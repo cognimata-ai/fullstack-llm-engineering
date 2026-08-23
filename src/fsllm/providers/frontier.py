@@ -26,12 +26,14 @@ call.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
 from typing import Any
 
 from fsllm.errors import ConfigError, PermanentError, RefusalError, TransientError
 from fsllm.pricing import FRONTIER_MODELS, spec_for
-from fsllm.providers.base import split_system
-from fsllm.types import FinishReason, Message, ProviderResult, Usage
+from fsllm.providers.base import check_tool_turns, split_system
+from fsllm.tools import ToolSpec, encode_tool_choice, encode_tools
+from fsllm.types import FinishReason, Message, ProviderResult, ToolCall, Usage
 
 _FINISH: dict[str, FinishReason] = {
     "end_turn": "stop",
@@ -82,6 +84,9 @@ class AnthropicProvider:
         seed: int | None = None,
         stop: list[str] | None = None,
         timeout_s: float | None = None,
+        tools: Sequence[ToolSpec] | None = None,
+        tool_choice: str | None = None,
+        output_schema: dict[str, Any] | None = None,
     ) -> ProviderResult:
         import anthropic
 
@@ -107,6 +112,7 @@ class AnthropicProvider:
                 "is not available; pin behaviour with the local path or the fake provider."
             )
 
+        check_tool_turns(messages)
         system, rest = split_system(messages)
         if not rest:
             raise ConfigError("the Messages API needs at least one non-system turn")
@@ -114,7 +120,7 @@ class AnthropicProvider:
         kwargs: dict[str, Any] = {
             "model": model,
             "max_tokens": min(max_tokens, spec.max_output_tokens),
-            "messages": [m.to_dict() for m in rest],
+            "messages": _encode_turns(rest),
         }
         if system:
             kwargs["system"] = system
@@ -124,8 +130,23 @@ class AnthropicProvider:
             kwargs["stop_sequences"] = stop
         if self._adaptive_thinking and spec.supports_adaptive_thinking:
             kwargs["thinking"] = {"type": "adaptive"}
+
+        # `effort` and `format` share one `output_config` object. Assigning it
+        # twice drops whichever went first, silently -- the request succeeds and
+        # one of the two settings simply never happened.
+        output_config: dict[str, Any] = {}
         if self._effort and spec.supports_effort:
-            kwargs["output_config"] = {"effort": self._effort}
+            output_config["effort"] = self._effort
+        if output_schema is not None:
+            output_config["format"] = {"type": "json_schema", "schema": output_schema}
+        if output_config:
+            kwargs["output_config"] = output_config
+
+        if tools:
+            kwargs["tools"] = encode_tools(tools, wire="anthropic")
+            choice = encode_tool_choice(tool_choice, wire="anthropic", tools=tools)
+            if choice is not None:
+                kwargs["tool_choice"] = choice
 
         use_beta = self._server_fallbacks and spec.supports_server_fallbacks
         if use_beta:
@@ -171,6 +192,16 @@ class AnthropicProvider:
         text = "".join(
             block.text for block in response.content if getattr(block, "type", None) == "text"
         )
+        tool_calls = tuple(
+            ToolCall(
+                id=getattr(block, "id", "") or "",
+                name=getattr(block, "name", "") or "",
+                # Anthropic hands back a decoded object, not a JSON string.
+                arguments=dict(getattr(block, "input", {}) or {}),
+            )
+            for block in response.content
+            if getattr(block, "type", None) == "tool_use"
+        )
         raw_usage = response.usage
         usage = Usage(
             input_tokens=raw_usage.input_tokens or 0,
@@ -186,6 +217,7 @@ class AnthropicProvider:
             model=response.model or model,
             usage=usage,
             finish_reason=_FINISH.get(response.stop_reason or "", "unknown"),
+            tool_calls=tool_calls,
             raw=response,
         )
 
@@ -217,3 +249,44 @@ def _retry_after_seconds(response: Any) -> float | None:
         return float(raw)
     except (TypeError, ValueError):
         return None
+
+
+def _encode_turns(messages: list[Message]) -> list[dict[str, Any]]:
+    """Encode turns as Anthropic content blocks.
+
+    Two shape differences from the OpenAI wire format, and both bite:
+
+    * A tool call is a ``tool_use`` **content block on the assistant turn**, not
+      a sibling field. It has to be replayed alongside the text, or the follow-up
+      turn refers to a call the API has no record of.
+    * A tool result is a ``tool_result`` block on a **user** turn -- there is no
+      ``"tool"`` role. Consecutive results are merged into one user turn, which
+      the API requires and which is also what parallel tool use looks like.
+    """
+    out: list[dict[str, Any]] = []
+    for message in messages:
+        if message.role == "tool":
+            block = {
+                "type": "tool_result",
+                "tool_use_id": message.tool_call_id,
+                "content": message.content,
+            }
+            if out and out[-1]["role"] == "user" and isinstance(out[-1]["content"], list):
+                out[-1]["content"].append(block)
+            else:
+                out.append({"role": "user", "content": [block]})
+            continue
+
+        if message.role == "assistant" and message.tool_calls:
+            blocks: list[dict[str, Any]] = []
+            if message.content:
+                blocks.append({"type": "text", "text": message.content})
+            blocks.extend(
+                {"type": "tool_use", "id": call.id, "name": call.name, "input": call.arguments}
+                for call in message.tool_calls
+            )
+            out.append({"role": "assistant", "content": blocks})
+            continue
+
+        out.append({"role": message.role, "content": message.content})
+    return out
