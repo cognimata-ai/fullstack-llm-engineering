@@ -357,10 +357,11 @@ is a multiple, not a percentage.
 
 **Prompt caching will not save you here.** The obvious optimisation — the system
 prompt is identical across all 150 calls of a variant, so cache it — does not
-apply, because the minimum cacheable prefix is around 1,024 tokens and this
-system prompt is 200. Caching is the highest-leverage cost technique in
-production and it is silently inert below that floor. Part 05 covers when it
-does apply, and how to verify it did.
+apply. There is a minimum cacheable prefix, it is per model, and this system
+prompt of 200 tokens is under every one of them: 512 tokens on Opus 5, 1,024 on
+Sonnet 5, 4,096 on Haiku 4.5. Below the floor a `cache_control` marker is
+ignored without an error. Part 05 covers when caching does apply, how the
+floors differ, and how to verify it happened.
 
 **The Batch API halves it.** An eval is the canonical batch workload: hundreds
 of independent requests, no user waiting. Fifty percent off, at the cost of

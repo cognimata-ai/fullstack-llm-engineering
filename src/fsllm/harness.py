@@ -30,6 +30,7 @@ import time
 from collections.abc import Sequence
 from typing import Any
 
+from fsllm.caching import CachePolicy
 from fsllm.config import Path, Settings, get_settings
 from fsllm.errors import ConfigError
 from fsllm.meter import CostMeter, session_meter
@@ -97,6 +98,7 @@ def llm_call(
     tools: Sequence[ToolSpec] | None = None,
     tool_choice: str | None = None,
     output_schema: dict[str, Any] | None = None,
+    cache: CachePolicy | None = None,
     meter: CostMeter | None = None,
     tag: str | None = None,
     provider: Provider | None = None,
@@ -126,6 +128,10 @@ def llm_call(
             ``response_format`` locally. Constraining the shape is not the same
             as validating it -- use :func:`fsllm.structured.call_structured`
             when you need a Python object you can rely on.
+        cache: Where to place prompt-cache breakpoints. Frontier path only --
+            the local path has no cache to address, so the policy is accepted
+            and does nothing, and ``usage.cache_read_tokens`` stays 0, which is
+            the truth rather than a silence.
         meter: Meter to gate and record against. Defaults to the session meter.
         tag: Label recorded in the ledger, e.g. ``"part-04/exercise-2"``.
         provider: Inject an adapter directly, bypassing path selection. This is
@@ -188,6 +194,7 @@ def llm_call(
             tools=tools,
             tool_choice=tool_choice,
             output_schema=output_schema,
+            cache=cache,
         ),
         policy=_policy(settings),
     )

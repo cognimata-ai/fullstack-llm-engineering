@@ -19,6 +19,7 @@ from __future__ import annotations
 from collections.abc import Sequence
 from typing import Any, Protocol, runtime_checkable
 
+from fsllm.caching import CachePolicy
 from fsllm.errors import ConfigError
 from fsllm.tools import ToolSpec
 from fsllm.types import Message, ProviderResult
@@ -43,6 +44,7 @@ class Provider(Protocol):
         tools: Sequence[ToolSpec] | None = None,
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
+        cache: CachePolicy | None = None,
     ) -> ProviderResult:
         """Perform one attempt. Must raise a classified
         :class:`~fsllm.errors.ProviderError` on failure."""

@@ -30,6 +30,7 @@ from collections import deque
 from collections.abc import Iterable, Sequence
 from typing import Any
 
+from fsllm.caching import CachePolicy
 from fsllm.errors import PermanentError, TransientError
 from fsllm.pricing import estimate_tokens
 from fsllm.providers.base import check_tool_turns, split_system
@@ -174,6 +175,7 @@ class FakeProvider:
         tools: Sequence[ToolSpec] | None = None,
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
+        cache: CachePolicy | None = None,
     ) -> ProviderResult:
         self.calls.append(list(messages))
         self.tool_specs.append(list(tools or ()))

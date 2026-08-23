@@ -17,6 +17,7 @@ import json
 from collections.abc import Sequence
 from typing import Any
 
+from fsllm.caching import CachePolicy
 from fsllm.errors import PermanentError, TransientError
 from fsllm.providers.base import check_tool_turns, split_system
 from fsllm.tools import ToolSpec, decode_arguments, encode_tool_choice, encode_tools
@@ -62,6 +63,7 @@ class OllamaProvider:
         tools: Sequence[ToolSpec] | None = None,
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
+        cache: CachePolicy | None = None,
     ) -> ProviderResult:
         # max_retries=0 above is not an oversight. The SDK has its own retry
         # loop, and letting both ladders run means the observed attempt count

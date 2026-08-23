@@ -27,13 +27,17 @@ call.
 from __future__ import annotations
 
 from collections.abc import Sequence
-from typing import Any
+from typing import TYPE_CHECKING, Any
 
+from fsllm.caching import CachePolicy
 from fsllm.errors import ConfigError, PermanentError, RefusalError, TransientError
 from fsllm.pricing import FRONTIER_MODELS, spec_for
 from fsllm.providers.base import check_tool_turns, split_system
 from fsllm.tools import ToolSpec, encode_tool_choice, encode_tools
 from fsllm.types import FinishReason, Message, ProviderResult, ToolCall, Usage
+
+if TYPE_CHECKING:  # pragma: no cover - import cycle: tokens imports this module
+    from fsllm.tokens import TokenCount
 
 _FINISH: dict[str, FinishReason] = {
     "end_turn": "stop",
@@ -87,6 +91,7 @@ class AnthropicProvider:
         tools: Sequence[ToolSpec] | None = None,
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
+        cache: CachePolicy | None = None,
     ) -> ProviderResult:
         import anthropic
 
@@ -123,7 +128,13 @@ class AnthropicProvider:
             "messages": _encode_turns(rest),
         }
         if system:
-            kwargs["system"] = system
+            # A cached system prompt has to be a *block*, because that is where
+            # `cache_control` goes. A bare string cannot carry one.
+            kwargs["system"] = (
+                [{"type": "text", "text": system, "cache_control": cache.marker()}]
+                if cache and cache.system
+                else system
+            )
         if temperature is not None:
             kwargs["temperature"] = temperature
         if stop:
@@ -143,7 +154,13 @@ class AnthropicProvider:
             kwargs["output_config"] = output_config
 
         if tools:
-            kwargs["tools"] = encode_tools(tools, wire="anthropic")
+            encoded = encode_tools(tools, wire="anthropic")
+            if cache and cache.tools and encoded:
+                # Tools render first, so a marker on the last one caches the
+                # whole tool list. Sorting is the caller's job -- reordering
+                # tools between requests invalidates everything.
+                encoded[-1] = {**encoded[-1], "cache_control": cache.marker()}
+            kwargs["tools"] = encoded
             choice = encode_tool_choice(tool_choice, wire="anthropic", tools=tools)
             if choice is not None:
                 kwargs["tool_choice"] = choice
@@ -220,6 +237,35 @@ class AnthropicProvider:
             tool_calls=tool_calls,
             raw=response,
         )
+
+    def count_tokens(
+        self,
+        messages: list[Message],
+        *,
+        model: str,
+        system: str | None = None,
+        tools: Sequence[ToolSpec] | None = None,
+    ) -> TokenCount:
+        """Exact prompt size from ``POST /v1/messages/count_tokens``.
+
+        Counts what will actually be sent -- the system prompt and the tool
+        definitions included, since both are prompt tokens and both are billed
+        on every turn. Free, and a real round trip.
+        """
+        import anthropic
+
+        kwargs: dict[str, Any] = {"model": model, "messages": _encode_turns(messages)}
+        if system:
+            kwargs["system"] = system
+        if tools:
+            kwargs["tools"] = encode_tools(tools, wire="anthropic")
+        try:
+            response = self._client.messages.count_tokens(**kwargs)
+        except anthropic.APIConnectionError as exc:
+            raise TransientError("could not reach the Anthropic API", provider=self.name) from exc
+        except anthropic.APIStatusError as exc:
+            raise self._classify(exc) from exc
+        return TokenCount(int(response.input_tokens), exact=True, source="count_tokens")
 
     def _classify(self, exc: Any) -> Exception:
         status = getattr(exc, "status_code", None)
