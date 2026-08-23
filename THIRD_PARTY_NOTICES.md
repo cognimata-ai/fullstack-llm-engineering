@@ -14,6 +14,10 @@ one. Two corrections matter and are reflected below:
 - `NirDiamant/Agent_Memory_Techniques` shows no licence in metadata but ships
   **Apache-2.0** — the one permissive repository in that author's set, and the
   only one of theirs we adapt from.
+- `aishwaryanr/awesome-generative-ai-guide` keeps its grant in `LICENSE.md`, not
+  `LICENSE`; a request for `/LICENSE` returns 404, which is the likeliest reason
+  scrapers report it unlicensed. Read directly, it is **MIT**, © 2024 Aishwarya
+  Naresh Reganti.
 
 ## How to read the tables
 
@@ -41,6 +45,9 @@ Everything in this table is permissively licensed and attributed here.
 | [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `setup/diagnostics.py`, `setup/SETUP-new.md` | MIT | Part 01 exercise (`preflight.py`) | Adapted into the graded Part 01 exercise. Added the `.env`-is-gitignored assertion and a dual-path probe; dropped the course-specific checks. |
 | [`ed-donner/production`](https://github.com/ed-donner/production) | `guides/09_ai_apis_and_ollama.ipynb` | MIT | Part 01 concept notebook | Restructured around `llm_call()` so the same cell runs on all three paths; outputs committed. |
 | [`Haozhe-Xing/agent_learning`](https://github.com/Haozhe-Xing/agent_learning) | its `FakeProvider` | MIT | `src/fsllm/providers/fake.py` | Re-authored in English (the source's canned responses are Chinese-only). Added deterministic hash-derived replies, a scripted-reply queue, and programmable transient/permanent failures so the retry ladder is tested against something that behaves like a rate limiter. |
+| [`rasbt/LLMs-from-scratch`](https://github.com/rasbt/LLMs-from-scratch) | `ch05/01_main-chapter-code/ch05.ipynb`, `gpt_generate.py` | Apache-2.0 | Part 02 chapter, notebook, worked example, exercise | Took the nine-token vocabulary and its logits vector verbatim, so chapter, notebook and grader quote the same numbers. Re-implemented the sampler in **stdlib Python instead of `torch`** — the source's tensor does no work a list cannot do, and an ~800 MB dependency for nine floats would exclude constrained machines from a part that has no business requiring one. Extended with top-p and min-p, which the source does not implement. |
+| [`aishwaryanr/awesome-generative-ai-guide`](https://github.com/aishwaryanr/awesome-generative-ai-guide) | `resources/agentic_ai_course_lil/action_autonomy.ipynb` | MIT | Part 03 worked example, notebook, capstone | Took the routing task, the seven-department label set and both system prompts. Replaced the inline `OpenAI` client with `llm_call()`; dropped `temperature=0.1` (removed on current Claude models); dropped the Arize Phoenix instrumentation, which cannot run offline. **Added repeats** — the source runs each case once — and the whole statistical layer, which the source has none of. Its `route()` lets a malformed reply raise, which silently unpairs the comparison; ours falls back and keeps the row. |
+| [`aishwaryanr/awesome-generative-ai-guide`](https://github.com/aishwaryanr/awesome-generative-ai-guide) | `resources/agentic_ai_course_lil/data/v1_test_cases.csv` | MIT | `parts/part-03-empirical-prompting/data/v1_test_cases.csv` | Verbatim, all thirty rows. Kept unmodified on purpose: it is a small shared benchmark, and a reader who fetches the original should find the same file. |
 
 ## Written here, with nothing to adapt
 
@@ -54,6 +61,9 @@ opening the candidates. They are gaps in the pool, not gaps we invented.
 | Pre-call budget enforcement | No repository meters spend at all, let alone refuses a call before sending it. | `src/fsllm/meter.py` |
 | Cache-aware usage records | No repository reads `cache_read_input_tokens` off a response. A usage record that collapses cached and uncached input cannot express the saving it is meant to teach. | `src/fsllm/types.py` |
 | Request-parameter capability gating | Sampling parameters are *removed* on current Claude models; nothing in the pool accounts for it, so a forwarded `temperature` 400s every frontier call. | `src/fsllm/pricing.py`, `src/fsllm/providers/frontier.py` |
+| Top-p and min-p sampling | Absent from all 41 audited repositories; `rasbt` implements top-k only, and one other source names top-p in an exercise without writing it. | Part 02 worked example and exercise |
+| Significance testing of an eval result | No repository in the pool runs any significance test on an eval. `"bootstrap"`, `"kappa"` and `"inter-annotator"` return single-sentence mentions across all 41 and no worked example. | Part 03 worked example and exercise |
+| Eval power analysis | "How many eval cases do I need" is not asked anywhere in the pool, and it is the question that sets an eval budget. | `power_at()`, Part 03 |
 
 ## Reference-only sources — read, never copied
 
@@ -65,11 +75,11 @@ Listed so the boundary stays visible rather than implicit.
 | [`NirDiamant/RAG_Techniques`](https://github.com/NirDiamant/RAG_Techniques) | Custom non-commercial | Reserves all commercial rights; terms changeable unilaterally. |
 | [`NirDiamant/GenAI_Agents`](https://github.com/NirDiamant/GenAI_Agents) | Custom non-commercial | As above. |
 | [`NirDiamant/agents-towards-production`](https://github.com/NirDiamant/agents-towards-production) | Custom non-commercial | As above. |
-| [`NirDiamant/Prompt_Engineering`](https://github.com/NirDiamant/Prompt_Engineering) | Custom non-commercial | As above. |
+| [`NirDiamant/Prompt_Engineering`](https://github.com/NirDiamant/Prompt_Engineering) | Custom non-commercial | As above. Read for Part 03 (`evaluating-prompt-effectiveness.ipynb`, `self-consistency.ipynb`); nothing derived. |
 | [`DataTalksClub/llm-zoomcamp`](https://github.com/DataTalksClub/llm-zoomcamp) | **None** | No grant; all rights reserved by default. |
 | [`curiousily/AI-Bootcamp`](https://github.com/curiousily/AI-Bootcamp) | **None** | As above. |
 | [`dipakkr/ai-engineering-guide`](https://github.com/dipakkr/ai-engineering-guide) | **None** | As above. |
-| [`towardsai/ai-tutor-rag-system`](https://github.com/towardsai/ai-tutor-rag-system) | **None** | As above. |
+| [`towardsai/ai-tutor-rag-system`](https://github.com/towardsai/ai-tutor-rag-system) | **None** | As above. Read for Part 03 (`notebooks/Prompting_101.ipynb`); nothing derived. |
 
 `NirDiamant/Agent_Memory_Techniques` is the exception in that author's set — it
 is **Apache-2.0**, and appears in the adapted table when Parts 05 and 22–23 land.
