@@ -64,6 +64,24 @@ class TestFitting:
         result = fit(turns, ContextPolicy(limit_tokens=4096), counter=counter)
         assert all(d in turns[2:-6] for d in result.dropped)
 
+    def test_takes_the_smallest_cut_that_works(self) -> None:
+        """The regression this exists for.
+
+        An earlier version grew the cut from the largest allowed and returned
+        the first fit, which threw away 52 of 60 turns to save 2k tokens. The
+        cheapest trim that works is the one to take.
+        """
+        turns = chat(30)
+        policy = ContextPolicy(limit_tokens=4096)
+        result = fit(turns, policy, counter=counter)
+        assert result.after <= policy.prompt_budget
+        # One fewer dropped turn must not also fit -- i.e. the cut is minimal.
+        one_less = [
+            *turns[: policy.keep_first],
+            *turns[policy.keep_first + len(result.dropped) - 1 :],
+        ]
+        assert counter(one_less).tokens > policy.prompt_budget
+
     def test_dropped_turns_are_handed_back(self) -> None:
         """A dropped turn is only gone if the caller throws it away."""
         result = fit(chat(30), ContextPolicy(limit_tokens=4096), counter=counter)

@@ -234,30 +234,34 @@ def fit(
         )
 
     legal = _cut_points(turns)
-    head, tail = protected_head, protected_tail
-    dropped: list[Message] = []
+    head = protected_head
     summary: str | None = None
 
-    # Walk the tail boundary backwards, dropping from the middle, until it fits.
-    while tail > head:
-        candidate_tail = _snap(tail, legal, upper=len(turns))
+    # Grow the cut from the smallest that could help to the largest allowed, and
+    # stop at the first that fits. Starting from the largest and shrinking would
+    # also terminate, and would throw away most of the conversation to save a
+    # few hundred tokens -- the cheapest trim that works is the one to take.
+    for cut_end in range(head + 1, protected_tail + 1):
+        candidate_tail = _snap(cut_end, legal, upper=protected_tail)
+        if candidate_tail <= head:
+            continue
         trial_dropped = turns[head:candidate_tail]
         kept = [*turns[:head], *turns[candidate_tail:]]
+        summary = None
         if policy.compact and len(trial_dropped) >= policy.min_compact_turns:
             assert summarise is not None
             summary = summarise(trial_dropped)
             digest = Message("user", f"[earlier conversation, summarised]\n{summary}")
             kept = [*turns[:head], digest, *turns[candidate_tail:]]
-        if measure(kept).tokens <= policy.prompt_budget:
+        after = measure(kept).tokens
+        if after <= policy.prompt_budget:
             return Fitted(
                 messages=kept,
                 dropped=trial_dropped,
                 summary=summary,
                 before=before,
-                after=measure(kept).tokens,
+                after=after,
             )
-        tail -= 1
-        summary = None
 
     # Everything droppable is dropped and it still does not fit.
     kept = [*turns[:head], *turns[protected_tail:]]
