@@ -13,11 +13,14 @@ setting is called ``base_url`` and not ``ollama_url``.
 
 from __future__ import annotations
 
+import json
+from collections.abc import Sequence
 from typing import Any
 
 from fsllm.errors import PermanentError, TransientError
-from fsllm.providers.base import split_system
-from fsllm.types import FinishReason, Message, ProviderResult, Usage
+from fsllm.providers.base import check_tool_turns, split_system
+from fsllm.tools import ToolSpec, decode_arguments, encode_tool_choice, encode_tools
+from fsllm.types import FinishReason, Message, ProviderResult, ToolCall, Usage
 
 _FINISH: dict[str, FinishReason] = {
     "stop": "stop",
@@ -56,6 +59,9 @@ class OllamaProvider:
         seed: int | None = None,
         stop: list[str] | None = None,
         timeout_s: float | None = None,
+        tools: Sequence[ToolSpec] | None = None,
+        tool_choice: str | None = None,
+        output_schema: dict[str, Any] | None = None,
     ) -> ProviderResult:
         # max_retries=0 above is not an oversight. The SDK has its own retry
         # loop, and letting both ladders run means the observed attempt count
@@ -63,17 +69,32 @@ class OllamaProvider:
         # One ladder, ours, in fsllm.retry.
         import openai
 
+        check_tool_turns(messages)
         system, rest = split_system(messages)
-        payload: list[dict[str, str]] = []
+        payload: list[dict[str, Any]] = []
         if system:
             payload.append({"role": "system", "content": system})
-        payload.extend(m.to_dict() for m in rest)
+        payload.extend(_encode_turn(m) for m in rest)
 
         kwargs: dict[str, Any] = {
             "model": model,
             "messages": payload,
             "max_tokens": max_tokens,
         }
+        if tools:
+            kwargs["tools"] = encode_tools(tools, wire="openai")
+            choice = encode_tool_choice(tool_choice, wire="openai", tools=tools)
+            if choice is not None:
+                kwargs["tool_choice"] = choice
+        if output_schema is not None:
+            # Ollama implements the OpenAI `json_schema` response format. Older
+            # local servers only understand `{"type": "json_object"}`, which
+            # constrains the output to *some* JSON and not to yours -- worth
+            # knowing when a schema appears to be ignored rather than rejected.
+            kwargs["response_format"] = {
+                "type": "json_schema",
+                "json_schema": {"name": "output", "strict": True, "schema": output_schema},
+            }
         if temperature is not None:
             kwargs["temperature"] = temperature
         if seed is not None:
@@ -96,17 +117,18 @@ class OllamaProvider:
         except openai.APIStatusError as exc:
             raise self._classify(exc) from exc
 
-        choice = response.choices[0]
+        first = response.choices[0]
         raw_usage = response.usage
         usage = Usage(
             input_tokens=getattr(raw_usage, "prompt_tokens", 0) or 0,
             output_tokens=getattr(raw_usage, "completion_tokens", 0) or 0,
         )
         return ProviderResult(
-            text=choice.message.content or "",
+            text=first.message.content or "",
             model=response.model or model,
             usage=usage,
-            finish_reason=_FINISH.get(choice.finish_reason or "", "unknown"),
+            finish_reason=_FINISH.get(first.finish_reason or "", "unknown"),
+            tool_calls=_decode_tool_calls(first.message),
             raw=response,
         )
 
@@ -146,3 +168,50 @@ def _retry_after_seconds(response: Any) -> float | None:
         # The header may be an HTTP-date rather than a delta-seconds. Falling
         # back to the computed backoff is safer than parsing it wrong.
         return None
+
+
+def _encode_turn(message: Message) -> dict[str, Any]:
+    """One message in the OpenAI wire format, tool metadata included."""
+    if message.role == "tool":
+        return {
+            "role": "tool",
+            "tool_call_id": message.tool_call_id,
+            "content": message.content,
+        }
+    turn: dict[str, Any] = {"role": message.role, "content": message.content}
+    if message.tool_calls:
+        # `arguments` goes back as a JSON *string*, which is how it arrived.
+        turn["tool_calls"] = [
+            {
+                "id": call.id,
+                "type": "function",
+                "function": {
+                    "name": call.name,
+                    "arguments": call.raw_arguments
+                    if call.raw_arguments is not None
+                    else json.dumps(call.arguments),
+                },
+            }
+            for call in message.tool_calls
+        ]
+    return turn
+
+
+def _decode_tool_calls(message: Any) -> tuple[ToolCall, ...]:
+    """Pull tool calls off an OpenAI-shaped message, arguments decoded."""
+    raw_calls = getattr(message, "tool_calls", None) or ()
+    out: list[ToolCall] = []
+    for call in raw_calls:
+        function = getattr(call, "function", None)
+        if function is None:
+            continue
+        arguments, unparsed = decode_arguments(getattr(function, "arguments", None))
+        out.append(
+            ToolCall(
+                id=getattr(call, "id", "") or "",
+                name=getattr(function, "name", "") or "",
+                arguments=arguments,
+                raw_arguments=unparsed,
+            )
+        )
+    return tuple(out)

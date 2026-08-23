@@ -3,8 +3,11 @@
 An adapter has exactly two jobs beyond making the call:
 
 1. Return a :class:`~fsllm.types.ProviderResult` -- normalised text, model,
-   usage and finish reason. Cost, latency and attempt count are the facade's
-   business, not the adapter's.
+   usage, finish reason and any tool calls, with the arguments already decoded.
+   Cost, latency and attempt count are the facade's business, not the adapter's.
+   Whether the arguments *validate* is nobody's business here: an adapter that
+   raises on a bad argument denies the caller the one thing that fixes it, which
+   is showing the model its own mistake (see :mod:`fsllm.structured`).
 2. Classify its own SDK's failures into
    :class:`~fsllm.errors.TransientError` or
    :class:`~fsllm.errors.PermanentError`. The retry ladder will not guess, and
@@ -13,8 +16,11 @@ An adapter has exactly two jobs beyond making the call:
 
 from __future__ import annotations
 
-from typing import Protocol, runtime_checkable
+from collections.abc import Sequence
+from typing import Any, Protocol, runtime_checkable
 
+from fsllm.errors import ConfigError
+from fsllm.tools import ToolSpec
 from fsllm.types import Message, ProviderResult
 
 
@@ -34,6 +40,9 @@ class Provider(Protocol):
         seed: int | None = None,
         stop: list[str] | None = None,
         timeout_s: float | None = None,
+        tools: Sequence[ToolSpec] | None = None,
+        tool_choice: str | None = None,
+        output_schema: dict[str, Any] | None = None,
     ) -> ProviderResult:
         """Perform one attempt. Must raise a classified
         :class:`~fsllm.errors.ProviderError` on failure."""
@@ -51,3 +60,36 @@ def split_system(messages: list[Message]) -> tuple[str | None, list[Message]]:
     system_parts = [m.content for m in messages if m.role == "system"]
     rest = [m for m in messages if m.role != "system"]
     return ("\n\n".join(system_parts) if system_parts else None), rest
+
+
+def check_tool_turns(messages: Sequence[Message]) -> None:
+    """Refuse a conversation whose tool results do not answer a tool call.
+
+    Both providers reject an orphan tool result, and both do it with a message
+    about content-block ordering rather than about the missing call. Catching it
+    here costs nothing and names the actual problem: an id that was never
+    issued, or a tool result appended without the assistant turn that asked
+    for it.
+
+    Raises:
+        ConfigError: A ``"tool"`` turn has no id, or its id matches no preceding
+            tool call.
+    """
+    issued: set[str] = set()
+    for message in messages:
+        if message.role == "assistant":
+            issued.update(call.id for call in message.tool_calls)
+            continue
+        if message.role != "tool":
+            continue
+        if not message.tool_call_id:
+            raise ConfigError(
+                "a tool result needs the id of the call it answers; "
+                "build it with fsllm.tool_result(call, ...)"
+            )
+        if message.tool_call_id not in issued:
+            raise ConfigError(
+                f"tool result {message.tool_call_id!r} answers a call that was "
+                "never made. Append the assistant turn carrying the tool call "
+                "before the result -- the provider needs both halves."
+            )

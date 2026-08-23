@@ -4,12 +4,12 @@ from __future__ import annotations
 
 import pytest
 
-from fsllm import llm_call
+from fsllm import ToolSpec, llm_call
 from fsllm.config import Path, Settings
 from fsllm.errors import BudgetExceeded, ConfigError, PermanentError, RetryExhausted
 from fsllm.meter import CostMeter
 from fsllm.providers.fake import FakeProvider
-from fsllm.types import Message
+from fsllm.types import Message, ToolCall, tool_result
 
 
 @pytest.fixture
@@ -159,3 +159,58 @@ class TestPathSelection:
         frontier = Settings(path=Path.FRONTIER, frontier={"model": "claude-imaginary-9"})
         with pytest.raises(KeyError):
             llm_call("hi", provider=FakeProvider(), settings=frontier, meter=CostMeter())
+
+
+class TestToolsThroughTheFacade:
+    """Tools are offered and chosen through `llm_call`, not around it."""
+
+    SPEC = ToolSpec(
+        name="convert_temperature",
+        description="Use when the user asks to convert between Celsius and Fahrenheit.",
+        parameters={
+            "type": "object",
+            "properties": {"value": {"type": "number"}},
+            "required": ["value"],
+        },
+    )
+
+    def test_the_provider_is_offered_the_tools(self) -> None:
+        provider = FakeProvider()
+        llm_call("convert 32C", tools=[self.SPEC], provider=provider)
+        assert [t.name for t in provider.tool_specs[0]] == ["convert_temperature"]
+
+    def test_a_chosen_tool_arrives_decoded_on_the_completion(self) -> None:
+        call = ToolCall(id="t1", name="convert_temperature", arguments={"value": 32.0})
+        completion = llm_call(
+            "convert 32C", tools=[self.SPEC], provider=FakeProvider(tool_script=[call])
+        )
+        assert completion.tool_calls[0].arguments == {"value": 32.0}
+        assert completion.wants_tool is True
+
+    def test_no_tool_means_no_tool_calls(self) -> None:
+        completion = llm_call("hello", provider=FakeProvider())
+        assert completion.tool_calls == () and completion.wants_tool is False
+
+    def test_the_summary_names_the_tools(self) -> None:
+        call = ToolCall(id="t1", name="convert_temperature")
+        completion = llm_call(
+            "convert 32C", tools=[self.SPEC], provider=FakeProvider(tool_script=[call])
+        )
+        assert "tools=convert_temperature" in completion.summary()
+
+    def test_a_tool_result_turn_round_trips(self) -> None:
+        call = ToolCall(id="t1", name="convert_temperature", arguments={"value": 32.0})
+        provider = FakeProvider(tool_script=[call, None])
+        first = llm_call("convert 32C", tools=[self.SPEC], provider=provider)
+        turns = [
+            Message("user", "convert 32C"),
+            Message("assistant", first.text, tool_calls=first.tool_calls),
+            tool_result(first.tool_calls[0], '{"value": 89.6}'),
+        ]
+        second = llm_call(turns, tools=[self.SPEC], provider=provider)
+        assert second.tool_calls == ()
+        assert provider.calls[1][-1].tool_call_id == "t1"
+
+    def test_an_orphan_tool_result_is_refused_before_the_call(self) -> None:
+        with pytest.raises(ConfigError, match="never made"):
+            llm_call([Message("user", "hi"), tool_result("t9", "{}")], provider=FakeProvider())

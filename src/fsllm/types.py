@@ -11,17 +11,61 @@ from __future__ import annotations
 from dataclasses import dataclass, field
 from typing import Any, Literal
 
-Role = Literal["system", "user", "assistant"]
+Role = Literal["system", "user", "assistant", "tool"]
+
+
+@dataclass(frozen=True, slots=True)
+class ToolCall:
+    """A tool the model asked to run, normalised across providers.
+
+    The two wire formats disagree about almost everything here. OpenAI nests the
+    call under ``message.tool_calls[].function`` and hands back ``arguments`` as
+    a **JSON string**; Anthropic emits a ``tool_use`` content block whose
+    ``input`` is already a decoded object. Downstream code should never have to
+    know which, so the adapters decode into this shape and the ``id`` is
+    whatever that provider needs echoed back with the result.
+
+    Attributes:
+        id: Provider-issued identifier. Must be returned verbatim on the
+            matching tool result or the provider rejects the follow-up turn.
+        name: Tool name.
+        arguments: Decoded arguments. **Not validated** -- the model is free to
+            emit a string where the schema said number, and finding that out is
+            :mod:`fsllm.structured`'s job, not the adapter's.
+        raw_arguments: The undecoded text, kept when a provider sent a string
+            that failed to parse. A tool call that arrives as broken JSON is a
+            real and common failure, and discarding the text would leave nothing
+            to put in a repair prompt.
+    """
+
+    id: str
+    name: str
+    arguments: dict[str, Any] = field(default_factory=dict)
+    raw_arguments: str | None = None
 
 
 @dataclass(frozen=True, slots=True)
 class Message:
-    """One turn of a conversation."""
+    """One turn of a conversation.
+
+    ``tool_calls`` is populated on an assistant turn the model ended by asking
+    for a tool; ``tool_call_id`` marks a ``"tool"`` turn carrying that tool's
+    result. Both default to empty, so every message written before tools existed
+    still means exactly what it meant.
+    """
 
     role: Role
     content: str
+    tool_calls: tuple[ToolCall, ...] = ()
+    tool_call_id: str | None = None
 
     def to_dict(self) -> dict[str, str]:
+        """The plain ``{role, content}`` form. Tool metadata is dropped.
+
+        Adapters must not use this for a turn carrying tool metadata -- each
+        provider needs its own encoding, and silently flattening a tool result
+        into prose is how a conversation stops making sense two turns later.
+        """
         return {"role": self.role, "content": self.content}
 
 
@@ -38,6 +82,22 @@ def assistant(content: str) -> Message:
 def system(content: str) -> Message:
     """Shorthand for a system turn."""
     return Message("system", content)
+
+
+def tool_result(call: ToolCall | str, content: str) -> Message:
+    """A turn carrying what a tool returned.
+
+    Args:
+        call: The :class:`ToolCall` being answered, or its bare id.
+        content: The result, already serialised. Tools return objects; the wire
+            takes text. Serialise with ``json.dumps`` rather than ``str()`` so
+            the model reads JSON instead of a Python repr.
+    """
+    return Message(
+        "tool",
+        content,
+        tool_call_id=call.id if isinstance(call, ToolCall) else call,
+    )
 
 
 @dataclass(frozen=True, slots=True)
@@ -98,6 +158,7 @@ class ProviderResult:
     model: str
     usage: Usage
     finish_reason: FinishReason = "unknown"
+    tool_calls: tuple[ToolCall, ...] = ()
     raw: Any = field(default=None, repr=False, compare=False)
 
 
@@ -118,7 +179,12 @@ class Completion:
             which is the honest number and the point of the free path.
         latency_s: Wall clock for the whole ladder, retries and sleeps included.
         attempts: How many requests were actually sent. ``1`` means no retry.
+            This counts *transport* attempts only. A schema repair sends a
+            different request, so it is counted separately -- see
+            :class:`fsllm.structured.Structured`.
         finish_reason: Why generation stopped.
+        tool_calls: Tools the model asked for, normalised. Empty unless
+            ``tools`` was passed and the model chose to use one.
         raw: The provider-native response, kept for the escape hatch.
     """
 
@@ -131,7 +197,13 @@ class Completion:
     latency_s: float
     attempts: int = 1
     finish_reason: FinishReason = "unknown"
+    tool_calls: tuple[ToolCall, ...] = ()
     raw: Any = field(default=None, repr=False, compare=False)
+
+    @property
+    def wants_tool(self) -> bool:
+        """Whether the model ended its turn asking for a tool."""
+        return bool(self.tool_calls)
 
     def __str__(self) -> str:
         return self.text
@@ -144,8 +216,9 @@ class Completion:
             else ""
         )
         retried = f" attempts={self.attempts}" if self.attempts > 1 else ""
+        tools = " tools=" + ",".join(c.name for c in self.tool_calls) if self.tool_calls else ""
         return (
             f"[{self.path}:{self.provider}/{self.model}] "
             f"{self.usage.prompt_tokens} in -> {self.usage.output_tokens} out{cached} "
-            f"${self.cost_usd:.6f} {self.latency_s:.2f}s{retried}"
+            f"${self.cost_usd:.6f} {self.latency_s:.2f}s{retried}{tools}"
         )

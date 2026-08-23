@@ -28,6 +28,7 @@ from __future__ import annotations
 
 import time
 from collections.abc import Sequence
+from typing import Any
 
 from fsllm.config import Path, Settings, get_settings
 from fsllm.errors import ConfigError
@@ -35,6 +36,7 @@ from fsllm.meter import CostMeter, session_meter
 from fsllm.pricing import cost_usd, estimate_tokens, spec_for
 from fsllm.providers import Provider, get_provider
 from fsllm.retry import RetryPolicy, retry_call
+from fsllm.tools import ToolSpec
 from fsllm.types import Completion, Message, Usage
 
 PromptLike = str | Sequence[Message] | Sequence[dict[str, str]]
@@ -92,6 +94,9 @@ def llm_call(
     seed: int | None = None,
     stop: list[str] | None = None,
     timeout_s: float | None = None,
+    tools: Sequence[ToolSpec] | None = None,
+    tool_choice: str | None = None,
+    output_schema: dict[str, Any] | None = None,
     meter: CostMeter | None = None,
     tag: str | None = None,
     provider: Provider | None = None,
@@ -112,6 +117,15 @@ def llm_call(
         seed: Local path only.
         stop: Stop sequences.
         timeout_s: Per-request timeout.
+        tools: Tools to offer, as :class:`~fsllm.tools.ToolSpec`. Encoded per
+            provider on the way out; chosen calls come back on
+            ``Completion.tool_calls`` with arguments already decoded.
+        tool_choice: ``"auto"``, ``"none"``, ``"required"``, or a tool name.
+        output_schema: A JSON Schema the reply must satisfy. Sent as
+            ``output_config.format`` on the frontier path and as
+            ``response_format`` locally. Constraining the shape is not the same
+            as validating it -- use :func:`fsllm.structured.call_structured`
+            when you need a Python object you can rely on.
         meter: Meter to gate and record against. Defaults to the session meter.
         tag: Label recorded in the ledger, e.g. ``"part-04/exercise-2"``.
         provider: Inject an adapter directly, bypassing path selection. This is
@@ -171,6 +185,9 @@ def llm_call(
             seed=seed,
             stop=stop,
             timeout_s=timeout_s,
+            tools=tools,
+            tool_choice=tool_choice,
+            output_schema=output_schema,
         ),
         policy=_policy(settings),
     )
@@ -186,6 +203,7 @@ def llm_call(
         latency_s=elapsed,
         attempts=attempts,
         finish_reason=result.finish_reason,
+        tool_calls=result.tool_calls,
         raw=result.raw,
     )
     meter.record(completion, tag=tag)
