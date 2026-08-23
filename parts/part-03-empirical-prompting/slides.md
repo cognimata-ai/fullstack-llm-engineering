@@ -186,8 +186,9 @@ Thirty cases is a smoke test, not an eval.
 ::: notes
 200 in / 80 out per call. Right column is 200 cases x 10 repeats x 4 variants —
 what this part actually recommends. Three qualifications: thinking is billed as
-output and Opus 5 thinks by default; prompt caching is inert below ~1024 tokens
-of prefix, so a 200-token system prompt never caches; the Batch API halves it.
+output and Opus 5 thinks by default; prompt caching has a per-model minimum
+prefix (512 on Opus 5, 4096 on Haiku 4.5) and a 200-token system prompt is under
+all of them, so it never caches; the Batch API halves it.
 :::
 
 ## The protocol

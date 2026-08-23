@@ -50,6 +50,8 @@ Everything in this table is permissively licensed and attributed here.
 | [`aishwaryanr/awesome-generative-ai-guide`](https://github.com/aishwaryanr/awesome-generative-ai-guide) | `resources/agentic_ai_course_lil/data/v1_test_cases.csv` | MIT | `parts/part-03-empirical-prompting/data/v1_test_cases.csv` | Verbatim, all thirty rows. Kept unmodified on purpose: it is a small shared benchmark, and a reader who fetches the original should find the same file. |
 | [`WenyuChiou/awesome-agentic-ai-zh`](https://github.com/WenyuChiou/awesome-agentic-ai-zh) | `examples/stage-3/06-schema-design/starter_{bad,good}.py`, `examples/stage-3/05-error-handling/starter.py` | MIT | Part 04 worked example, exercise, capstone | Took the bad/good schema pairing -- hold the model and the question fixed, change only the schema -- and the `{"error", "retry_hint"}` structured tool failure. Re-authored in English (the source is Traditional Chinese throughout), widened from two tools to four so a God Tool has other tools to steal from, and moved onto `ToolSpec` so one spec encodes for both providers. The source's `test.py` mocks the client and asserts a canned response parsed; ours checks the schema itself and grades a linter. The ReAct loop was not taken -- that is Part 13. |
 | [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `src/services/agents/models.py`, `tests/unit/services/agents/test_models.py` | MIT | Part 04 argument and output models | Took the structured-output model convention: one small Pydantic class per decision, `Field(description=)` on every field so the text reaches the schema, `Literal` rather than `str` for closed sets, bounds declared rather than checked later. Changed: the source validates only where LangChain happens to construct the model, so a malformed reply raises out of the graph; ours feeds `fsllm.structured`, which validates and repairs. |
+| [`NirDiamant/Agent_Memory_Techniques`](https://github.com/NirDiamant/Agent_Memory_Techniques) | `all_techniques/12_working_memory_context_window/*`, `all_techniques/15_memory_compaction/*` | Apache-2.0 | `src/fsllm/context.py`, Part 05 | Took the policy / mechanism / store separation, and the rule that an evicted item is archived rather than deleted. **Did not take the salience scorer**: it ranks by embedding similarity, and embeddings arrive in Part 07, so `fit()` scores on position and role instead and the chapter says why. Replaced `tiktoken` -- OpenAI's tokenizer, which undercounts Claude by 15-20% on prose -- with the provider's own `count_tokens` where one exists and a *labelled* estimate where none does. Replaced the inline `OpenAI` client, which makes the source unrunnable without a key. Progressive compaction is credited in prose and deferred to Parts 22-23. |
+| [`microsoft/ai-agents-for-beginners`](https://github.com/microsoft/ai-agents-for-beginners) | `12-context-engineering/README.md`, `12-context-engineering/code_samples/vacation_agent_scratchpad.md` | MIT | Part 05 chapter and slides | Took the four-way failure taxonomy -- poisoning, distraction, confusion, clash -- and the scratchpad as a place to hold state that can be *overwritten* rather than contradicted. Added: the fixes interact badly, so three of the four are made worse by the naive remedy for the fourth; and the scratchpad belongs after the cached prefix, since one in the system prompt invalidates the cache on every edit. The RAG-over-tools remedy for confusion was not taken -- that is Part 15. |
 
 ## Written here, with nothing to adapt
 
@@ -70,6 +72,11 @@ opening the candidates. They are gaps in the pool, not gaps we invented.
 | The retry-versus-repair distinction | Nowhere in the pool is a schema failure told apart from a transport failure. Repairing a 429 costs a call to receive the same 429 and discards its `Retry-After`. | `should_repair`, Part 04 |
 | Provider-neutral tool definitions | Every repository writes tools in one provider's format and cannot switch paths without rewriting them. `strict` is also silently downgraded on an open schema, and `model_json_schema()` emits an open one. | `fsllm.tools`, Part 04 |
 | Linting a tool schema | No source reviews a tool spec at all -- not the God Tool, not the undescribed parameter, not two tools whose descriptions say the same thing. | Part 04 exercise and capstone |
+| Prompt caching, at all | Nothing in the pool implements it; one source has prose and two SVGs. It is the highest-leverage cost technique in production. | `fsllm.caching`, Part 05 |
+| Per-model cache minimums | The floor is per model and **not monotonic** (512 on Opus 5, 4096 on Opus 4.6 and Haiku 4.5). Below it a `cache_control` marker is ignored with no error. Nothing records the thresholds. | `ModelSpec.cache_min_tokens` |
+| Pricing the cache counterfactual | A hit rate cannot tell a cache that is working from one that is only busy. A run can show 0% hits and cost 25% more than not caching. | `CacheReport`, Part 05 |
+| The trim/cache interaction | Nothing in the pool notices that trimming invalidates the prefix cache, because nothing in the pool caches. Trim cadence changes cost fourfold. | Part 05 chapter and capstone |
+| Measurement-versus-estimate labelling | Every source either counts exactly or estimates, and none says which it did. | `TokenCount.exact` |
 
 ## Reference-only sources — read, never copied
 
@@ -84,11 +91,14 @@ Listed so the boundary stays visible rather than implicit.
 | [`NirDiamant/Prompt_Engineering`](https://github.com/NirDiamant/Prompt_Engineering) | Custom non-commercial | As above. Read for Part 03 (`evaluating-prompt-effectiveness.ipynb`, `self-consistency.ipynb`); nothing derived. |
 | [`DataTalksClub/llm-zoomcamp`](https://github.com/DataTalksClub/llm-zoomcamp) | **None** | No grant; all rights reserved by default. |
 | [`curiousily/AI-Bootcamp`](https://github.com/curiousily/AI-Bootcamp) | **None** | As above. |
-| [`dipakkr/ai-engineering-guide`](https://github.com/dipakkr/ai-engineering-guide) | **None** | As above. Confirmed 2026-08-23: no licence file at the repository root. Read for Part 04 (`code/07-structured-output/main.py`); nothing derived. |
+| [`dipakkr/ai-engineering-guide`](https://github.com/dipakkr/ai-engineering-guide) | **None** | As above. Confirmed 2026-08-23: no licence file at the repository root. Read for Part 04 (`code/07-structured-output/main.py`) and Part 05 (`02-prompt-engineering/02-context-engineering.md`, the pool's only mention of prompt caching -- prose and two SVGs, no implementation); nothing derived. |
 | [`towardsai/ai-tutor-rag-system`](https://github.com/towardsai/ai-tutor-rag-system) | **None** | As above. Read for Part 03 (`notebooks/Prompting_101.ipynb`); nothing derived. |
 
 `NirDiamant/Agent_Memory_Techniques` is the exception in that author's set — it
-is **Apache-2.0**, and appears in the adapted table when Parts 05 and 22–23 land.
+is **Apache-2.0**, verified by reading the file on 2026-08-23, and it is in the
+adapted table above from Part 05. Parts 22–23 adapt more of it. Confusing it
+with the other four in that set would be the highest-risk mistake available in
+this repository, which is why the licence was read rather than the metadata.
 
 ## Avoided entirely
 

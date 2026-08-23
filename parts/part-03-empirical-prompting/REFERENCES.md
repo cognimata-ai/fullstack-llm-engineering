@@ -129,9 +129,13 @@ cell. Not reproduced, and worth knowing about before anyone runs one.
   `claude-sonnet-5` $3/$15, `claude-haiku-4-5` $1/$5.
 - Thinking is **on by default** on Claude Opus 5 and is billed as output tokens,
   which is why the cost table's output assumption is called out as optimistic.
-- The minimum cacheable prefix for prompt caching is approximately 1,024 tokens;
-  below it, `cache_control` is silently inert. A 200-token router system prompt
-  never caches.
+- The minimum cacheable prefix for prompt caching is **per model** and is not
+  monotonic across generations: 512 tokens on Opus 5 and Fable 5, 1,024 on Opus
+  4.8 / Sonnet 5 / Sonnet 4.6, 2,048 on Opus 4.7, 4,096 on Opus 4.6 and Haiku
+  4.5. Below the floor `cache_control` is silently inert. A 200-token router
+  system prompt is under all of them, so it never caches. (An earlier draft of
+  this part gave the floor as "around 1,024" for every model; corrected in Part
+  05, where the value became `ModelSpec.cache_min_tokens`.)
 - The Batch API is 50% off and is the natural home for an eval workload.
 - `temperature` is removed on Claude Opus 5, Sonnet 5, Fable 5 and the Opus
   4.7/4.8 family, so the source's `temperature=0.1` has no equivalent on the

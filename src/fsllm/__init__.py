@@ -22,7 +22,9 @@ From Part 04, the same facade carries tools and schemas:
 
 from __future__ import annotations
 
+from fsllm.caching import NO_CACHE, CachePolicy, CacheReport, break_even_calls
 from fsllm.config import Path, Settings, get_settings, reload_settings
+from fsllm.context import ContextPolicy, Fitted, fit, would_overflow
 from fsllm.errors import (
     BudgetExceeded,
     ConfigError,
@@ -46,6 +48,7 @@ from fsllm.structured import (
     validate_text,
     validate_tool_call,
 )
+from fsllm.tokens import TokenCount, calibrate, count_tokens, observed
 from fsllm.tools import ToolSpec, harden
 from fsllm.types import (
     Completion,
@@ -62,11 +65,16 @@ __version__ = "0.1.0"
 
 __all__ = [
     "DEFAULT_MAX_REPAIRS",
+    "NO_CACHE",
     "BudgetExceeded",
+    "CachePolicy",
+    "CacheReport",
     "CallRecord",
     "Completion",
     "ConfigError",
+    "ContextPolicy",
     "CostMeter",
+    "Fitted",
     "FsllmError",
     "Message",
     "Path",
@@ -78,18 +86,24 @@ __all__ = [
     "SchemaViolation",
     "Settings",
     "Structured",
+    "TokenCount",
     "ToolCall",
     "ToolSpec",
     "TransientError",
     "Usage",
     "__version__",
     "assistant",
+    "break_even_calls",
     "budget",
+    "calibrate",
     "call_structured",
+    "count_tokens",
     "describe_errors",
+    "fit",
     "get_settings",
     "harden",
     "llm_call",
+    "observed",
     "reload_settings",
     "reset_session_meter",
     "retry_call",
@@ -100,4 +114,5 @@ __all__ = [
     "user",
     "validate_text",
     "validate_tool_call",
+    "would_overflow",
 ]
