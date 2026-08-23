@@ -1,0 +1,188 @@
+"""``llm_call()`` -- the facade the whole curriculum is written against.
+
+One function. It picks the provider from a single environment variable, runs the
+retry ladder, reserves and records against the cost meter, and returns the same
+:class:`~fsllm.types.Completion` record whichever path served the request.
+
+Authored here. Every repository in the audited pool shows the local/frontier
+substitution as a manual edit -- change the client, change the base URL, change
+the model string, hope the usage fields line up. None of them wraps it, so
+none of them can report cost across both paths or retry either one.
+
+    >>> from fsllm import llm_call
+    >>> r = llm_call("Name one failure mode of naive RAG.")   # doctest: +SKIP
+    >>> r.text, r.cost_usd, r.usage.total_tokens              # doctest: +SKIP
+
+The ordering inside is deliberate:
+
+1. Resolve settings, path and model.
+2. Reserve worst-case cost with the meter -- **before** any network traffic, so
+   a budget breach costs nothing.
+3. Run the ladder.
+4. Price the real usage and record it.
+
+Reserving after the call would make the gate a report.
+"""
+
+from __future__ import annotations
+
+import time
+from collections.abc import Sequence
+
+from fsllm.config import Path, Settings, get_settings
+from fsllm.errors import ConfigError
+from fsllm.meter import CostMeter, session_meter
+from fsllm.pricing import cost_usd, estimate_tokens, spec_for
+from fsllm.providers import Provider, get_provider
+from fsllm.retry import RetryPolicy, retry_call
+from fsllm.types import Completion, Message, Usage
+
+PromptLike = str | Sequence[Message] | Sequence[dict[str, str]]
+
+
+def _as_messages(prompt: PromptLike, system: str | None) -> list[Message]:
+    """Accept a bare string, Message objects, or OpenAI-style dicts."""
+    if isinstance(prompt, str):
+        messages = [Message("user", prompt)]
+    else:
+        messages = [
+            item if isinstance(item, Message) else Message(item["role"], item["content"])  # type: ignore[arg-type]
+            for item in prompt
+        ]
+    if system is not None:
+        messages = [Message("system", system), *messages]
+    if not messages:
+        raise ConfigError("llm_call() needs at least one message")
+    return messages
+
+
+def _policy(settings: Settings) -> RetryPolicy:
+    r = settings.retry
+    return RetryPolicy(
+        max_attempts=r.max_attempts,
+        base_delay_s=r.base_delay_s,
+        max_delay_s=r.max_delay_s,
+        multiplier=r.multiplier,
+        jitter=r.jitter,  # type: ignore[arg-type]
+        respect_retry_after=r.respect_retry_after,
+        max_retry_after_s=r.max_retry_after_s,
+    )
+
+
+def _worst_case_usd(messages: list[Message], model: str, max_tokens: int, path: str) -> float:
+    """Price the most expensive outcome of the pending call.
+
+    Prompt as measured, plus the full ``max_tokens`` at the output rate. Output
+    length is unknown until the response arrives, and a gate that assumes short
+    answers is not a gate.
+    """
+    prompt_tokens = sum(estimate_tokens(m.content) for m in messages)
+    usage = Usage(input_tokens=prompt_tokens, output_tokens=max_tokens)
+    return cost_usd(model, usage, path=path)
+
+
+def llm_call(
+    prompt: PromptLike,
+    *,
+    system: str | None = None,
+    model: str | None = None,
+    path: Path | str | None = None,
+    max_tokens: int | None = None,
+    temperature: float | None = None,
+    seed: int | None = None,
+    stop: list[str] | None = None,
+    timeout_s: float | None = None,
+    meter: CostMeter | None = None,
+    tag: str | None = None,
+    provider: Provider | None = None,
+    settings: Settings | None = None,
+) -> Completion:
+    """Call a model on whichever path is configured, and account for it.
+
+    Args:
+        prompt: A string, a sequence of :class:`~fsllm.types.Message`, or a
+            sequence of ``{"role": ..., "content": ...}`` dicts.
+        system: Prepended as a system turn.
+        model: Override the path's configured model.
+        path: Override ``FSLLM_PATH`` for this call.
+        max_tokens: Output cap. Defaults to the frontier setting on the paid
+            path and to the local model spec otherwise.
+        temperature: Sampling temperature. **Rejected by current Claude models**
+            -- see :mod:`fsllm.providers.frontier`.
+        seed: Local path only.
+        stop: Stop sequences.
+        timeout_s: Per-request timeout.
+        meter: Meter to gate and record against. Defaults to the session meter.
+        tag: Label recorded in the ledger, e.g. ``"part-04/exercise-2"``.
+        provider: Inject an adapter directly, bypassing path selection. This is
+            how tests drive the harness without touching the environment.
+        settings: Inject settings, likewise.
+
+    Returns:
+        A :class:`~fsllm.types.Completion`.
+
+    Raises:
+        BudgetExceeded: Before the request is sent, when it would breach the cap.
+        RetryExhausted: Every attempt raised a transient error.
+        ProviderError: A non-retryable provider failure.
+        ConfigError: The request is invalid for the chosen model or path.
+    """
+    settings = settings or get_settings()
+    resolved_path = Path(path) if path is not None else settings.path
+
+    if model is None:
+        model = {
+            Path.FRONTIER: settings.frontier.model,
+            Path.LOCAL: settings.local.model,
+            Path.FAKE: "fake-echo",
+        }[resolved_path]
+
+    if max_tokens is None:
+        max_tokens = (
+            settings.frontier.max_tokens
+            if resolved_path is Path.FRONTIER
+            else spec_for(model, path=resolved_path.value).max_output_tokens
+        )
+
+    messages = _as_messages(prompt, system)
+    meter = meter if meter is not None else session_meter()
+
+    # Gate first. Nothing has been sent yet, so a breach here costs nothing.
+    meter.reserve(
+        _worst_case_usd(messages, model, max_tokens, resolved_path.value),
+        tag=tag,
+    )
+
+    if provider is None:
+        scoped = settings if path is None else settings.model_copy(update={"path": resolved_path})
+        provider = get_provider(scoped)
+
+    started = time.perf_counter()
+    result, attempts = retry_call(
+        lambda: provider.complete(
+            messages,
+            model=model,
+            max_tokens=max_tokens,
+            temperature=temperature,
+            seed=seed,
+            stop=stop,
+            timeout_s=timeout_s,
+        ),
+        policy=_policy(settings),
+    )
+    elapsed = time.perf_counter() - started
+
+    completion = Completion(
+        text=result.text,
+        model=result.model,
+        provider=provider.name,
+        path=resolved_path.value,
+        usage=result.usage,
+        cost_usd=cost_usd(result.model, result.usage, path=resolved_path.value),
+        latency_s=elapsed,
+        attempts=attempts,
+        finish_reason=result.finish_reason,
+        raw=result.raw,
+    )
+    meter.record(completion, tag=tag)
+    return completion

@@ -1,0 +1,91 @@
+name: ci
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  # Every job runs on the offline provider. No key is available to a fork's PR,
+  # and a curriculum whose CI needs a budget is a curriculum that stops running.
+  FSLLM_PATH: fake
+
+jobs:
+  check:
+    name: lint · types · tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --group dev
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy
+      - run: uv run pytest -q --cov --cov-report=term-missing
+
+  notebooks:
+    name: execute notebooks
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --all-extras --group dev --group notebooks
+      - name: Execute every notebook
+        # Importing a notebook proves nothing. This runs them, and a raised
+        # exception in any cell fails the build — which is the only way a
+        # committed output stays true.
+        run: |
+          shopt -s globstar nullglob
+          files=(parts/**/*.ipynb)
+          if [ ${#files[@]} -eq 0 ]; then echo "no notebooks yet"; exit 0; fi
+          uv run jupyter nbconvert --to notebook --execute \
+            --output-dir="$RUNNER_TEMP/nb" \
+            --ExecutePreprocessor.timeout=600 "${files[@]}"
+
+  artifacts:
+    name: build chapter + slides
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install the document toolchain
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq pandoc libreoffice-writer libreoffice-impress poppler-utils
+      - name: Install the brand font
+        # Without DM Sans present, LibreOffice substitutes silently and the
+        # PDF stops being branded while the build still reports success.
+        run: make fonts
+      - uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+      - run: uv sync --group dev
+      - name: Build every part's documents
+        run: |
+          shopt -s nullglob
+          for dir in parts/part-*/; do
+            part=$(basename "$dir")
+            [ -f "$dir/chapter.md" ] && make chapter PART="$part"
+            [ -f "$dir/slides.md" ] && make slides PART="$part"
+          done
+      - name: Fail if a document lost its brand font
+        run: |
+          shopt -s nullglob
+          for pdf in build-artifacts/*.pdf; do
+            pdffonts "$pdf" | grep -qi "DMSans" \
+              || { echo "::error::$pdf was rendered without DM Sans"; exit 1; }
+          done
+      - uses: actions/upload-artifact@v4
+        with:
+          name: documents
+          path: |
+            build-artifacts/*.pdf
+            build-artifacts/*.pptx
+          if-no-files-found: ignore

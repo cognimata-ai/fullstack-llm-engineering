@@ -1,0 +1,54 @@
+# --- repo-development guidance, not product ----------------------------------
+# These files exist only to steer how this repository gets built. They are of no
+# use to a reader of the curriculum, so they stay out of the published tree.
+CLAUDE.md
+AGENTS.md
+GEMINI.md
+.claude/
+.cursor/
+.aider*
+
+# --- secrets -----------------------------------------------------------------
+# preflight (Part 01) asserts this line exists before it will let you continue.
+.env
+.env.*
+!.env.example
+
+# --- python ------------------------------------------------------------------
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+*.egg-info/
+build/
+dist/
+.eggs/
+
+# --- tooling caches ----------------------------------------------------------
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.ipynb_checkpoints/
+
+# --- generated artifacts -----------------------------------------------------
+# Chapters and slides are authored as Markdown and built on demand; the built
+# PDF/PPTX are release artifacts, not sources.
+*.pdf
+*.pptx
+*.docx
+!docs/templates/*.docx
+!docs/templates/*.pptx
+build-artifacts/
+
+# --- local model + data caches ----------------------------------------------
+.ollama/
+data/cache/
+models/
+
+# --- editors -----------------------------------------------------------------
+.DS_Store
+.idea/
+.vscode/

@@ -1,0 +1,127 @@
+# Third-party notices
+
+This repository is MIT-licensed (Cognimata / Artavision UG). It **adapts** code
+from several third-party projects and **reads without copying** from several
+others. This file records every one of them: the source, the file, its licence,
+and what we changed.
+
+Licences were read from each repository's `LICENSE` file, **not** from GitHub's
+metadata — which was missing for 15 of the 41 audited repositories and wrong for
+one. Two corrections matter and are reflected below:
+
+- `rasbt/LLMs-from-scratch` displays `NOASSERTION` but is plain **Apache-2.0**;
+  only the Manning book text is reserved.
+- `NirDiamant/Agent_Memory_Techniques` shows no licence in metadata but ships
+  **Apache-2.0** — the one permissive repository in that author's set, and the
+  only one of theirs we adapt from.
+
+## How to read the tables
+
+| Class | Meaning |
+|---|---|
+| **Adapt** | Permissive licence. We may adapt the code into this repository with attribution, and this file is that attribution. |
+| **Reference only** | Non-commercial, or no licence at all. We read it, then implement independently. Taking code or figures is a licensing defect, not a shortcut. **No file in this repository may be derived from these.** |
+| **Avoid** | Copyleft that would relicense this repository. Not read for implementation at all. |
+
+An unlicensed repository is the **most** restrictive state, not the least:
+without a grant, default copyright reserves all rights.
+
+---
+
+## Adapted sources
+
+Everything in this table is permissively licensed and attributed here.
+
+| Source | File(s) | Licence | Used in | What we changed |
+|---|---|---|---|---|
+| [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `src/config.py` | MIT | `src/fsllm/config.py` | Took the pydantic-settings layering shape and `env_nested_delimiter="__"`. The `FSLLM_PATH` selector, the retry/budget blocks, and per-model capability gating are ours. |
+| [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `src/services/ollama/client.py`, `.env.example` | MIT | `src/fsllm/providers/ollama.py`, `.env.example` | Rewrote the error path: the source raises the OpenAI SDK's exceptions straight through, so nothing downstream can tell a 429 from a 400. Ours classifies into `TransientError`/`PermanentError`, reads `Retry-After`, normalises usage, disables the SDK's own retry loop, and passes `num_ctx` through. |
+| [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `Makefile`, `compose.yml`, `.pre-commit-config.yaml` | MIT | `Makefile`, `compose.yml`, `.pre-commit-config.yaml` | Kept the self-documenting `help` target and the compose shape. Added the artifact-build targets, `OLLAMA_KEEP_ALIVE`, and a secret scanner in place of `nbstripout` — notebook outputs are committed here on purpose. |
+| [`rasbt/LLMs-from-scratch`](https://github.com/rasbt/LLMs-from-scratch) | multi-OS notebook CI workflows | Apache-2.0 | `.github/workflows/ci.yml` | Took the principle that CI must **execute** notebooks rather than import them. Our workflow runs them on the offline `fake` path so no key is needed. |
+| [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `setup/diagnostics.py`, `setup/SETUP-new.md` | MIT | Part 01 exercise (`preflight.py`) | Adapted into the graded Part 01 exercise. Added the `.env`-is-gitignored assertion and a dual-path probe; dropped the course-specific checks. |
+| [`ed-donner/production`](https://github.com/ed-donner/production) | `guides/09_ai_apis_and_ollama.ipynb` | MIT | Part 01 concept notebook | Restructured around `llm_call()` so the same cell runs on all three paths; outputs committed. |
+| [`Haozhe-Xing/agent_learning`](https://github.com/Haozhe-Xing/agent_learning) | its `FakeProvider` | MIT | `src/fsllm/providers/fake.py` | Re-authored in English (the source's canned responses are Chinese-only). Added deterministic hash-derived replies, a scripted-reply queue, and programmable transient/permanent failures so the retry ladder is tested against something that behaves like a rate limiter. |
+
+## Written here, with nothing to adapt
+
+Each of the following was established by grepping all 41 audited file trees and
+opening the candidates. They are gaps in the pool, not gaps we invented.
+
+| Component | Evidence | Where |
+|---|---|---|
+| The `llm_call()` facade | Every repository in the pool performs the local↔frontier substitution as a manual edit — swap the client, the base URL and the model string, and hope the usage fields line up. None wraps it, so none can report cost across both paths. | `src/fsllm/harness.py` |
+| The retry ladder | `tenacity` appears in **zero of 41** repositories, and nothing anywhere retries an LLM call. Bounded backoff, full jitter, retryable-vs-never classification, and `Retry-After` honoured and capped are all ours. | `src/fsllm/retry.py` |
+| Pre-call budget enforcement | No repository meters spend at all, let alone refuses a call before sending it. | `src/fsllm/meter.py` |
+| Cache-aware usage records | No repository reads `cache_read_input_tokens` off a response. A usage record that collapses cached and uncached input cannot express the saving it is meant to teach. | `src/fsllm/types.py` |
+| Request-parameter capability gating | Sampling parameters are *removed* on current Claude models; nothing in the pool accounts for it, so a forwarded `temperature` 400s every frontier call. | `src/fsllm/pricing.py`, `src/fsllm/providers/frontier.py` |
+
+## Reference-only sources — read, never copied
+
+**No file in this repository may be derived from anything in this table.**
+Listed so the boundary stays visible rather than implicit.
+
+| Source | Licence | Why restricted |
+|---|---|---|
+| [`NirDiamant/RAG_Techniques`](https://github.com/NirDiamant/RAG_Techniques) | Custom non-commercial | Reserves all commercial rights; terms changeable unilaterally. |
+| [`NirDiamant/GenAI_Agents`](https://github.com/NirDiamant/GenAI_Agents) | Custom non-commercial | As above. |
+| [`NirDiamant/agents-towards-production`](https://github.com/NirDiamant/agents-towards-production) | Custom non-commercial | As above. |
+| [`NirDiamant/Prompt_Engineering`](https://github.com/NirDiamant/Prompt_Engineering) | Custom non-commercial | As above. |
+| [`DataTalksClub/llm-zoomcamp`](https://github.com/DataTalksClub/llm-zoomcamp) | **None** | No grant; all rights reserved by default. |
+| [`curiousily/AI-Bootcamp`](https://github.com/curiousily/AI-Bootcamp) | **None** | As above. |
+| [`dipakkr/ai-engineering-guide`](https://github.com/dipakkr/ai-engineering-guide) | **None** | As above. |
+| [`towardsai/ai-tutor-rag-system`](https://github.com/towardsai/ai-tutor-rag-system) | **None** | As above. |
+
+`NirDiamant/Agent_Memory_Techniques` is the exception in that author's set — it
+is **Apache-2.0**, and appears in the adapted table when Parts 05 and 22–23 land.
+
+## Avoided entirely
+
+| Source | Licence | Why |
+|---|---|---|
+| [`datawhalechina/hello-agents`](https://github.com/datawhalechina/hello-agents) | CC BY-NC-SA | Share-alike is viral and would relicense this entire repository. |
+| [`dipanjanS/mastering-intelligent-agents-langgraph-workshop-dhs2025`](https://github.com/dipanjanS/mastering-intelligent-agents-langgraph-workshop-dhs2025) | GPL-3.0 | Adapting its code would relicense this repository. Its two decks are PDF exports, so nothing is lost. |
+
+## Known-broken source code — never copied, deliberately
+
+Places where copying from an otherwise-recommended repository looks safe and is
+not. Each is re-implemented here and the defect is taught in the part that
+covers it.
+
+| Source | Defect | Corrected in |
+|---|---|---|
+| `NirDiamant/RAG_Techniques` → `fusion_retrieval.py` | Adds BM25 scores in **corpus-index order** to vector scores in **similarity order**. The fusion is wrong. | Part 10 — RRF written properly |
+| `ed-donner/llm_engineering` → nDCG in `week5/evaluation/` | Derives IDCG from the *retrieved* list, which makes the metric blind to recall. | Part 11 — IDCG over the full judgment set, graded relevance |
+| `rohitg00/ai-engineering-from-scratch` | Its "NF4" quantizer is uniform int4; its reranker is a lexical heuristic; its HyDE is a canned template; its LLM-judge is a substring check; its LoRA run trains on `torch.randn` inputs against independent random labels. | Track M4, Parts 10, 24 |
+| `Haozhe-Xing/agent_learning` | Listings were never executed; the Langfuse snippets use a removed v2 API and the wrong class name (`LangFuse`; the real one is `Langfuse`). | Part 26 |
+| `ed-donner/agents`, `ed-donner/llm_engineering` | Notebooks ship with **zero** saved outputs; several week3/week7 notebooks are a single markdown cell holding a Colab link, so the code is not in the repository at all. | Every notebook here commits its outputs, and CI executes them. |
+
+## Brand assets and fonts
+
+The Cognimata logo, wordmark and palette are the property of Cognimata /
+Artavision UG and are **not** covered by this repository's MIT licence. They may
+not be reused to identify anything other than Cognimata.
+
+| Asset | Origin | Licence | Notes |
+|---|---|---|---|
+| `assets/brand/cognimata-*.png` | Cognimata | Proprietary — all rights reserved | Logo and wordmark. The palette in `docs/brand/brand.toml` is sampled from the mark's own gradient. |
+| `assets/brand/fonts/DMSans-*.ttf` | [DM Sans](https://github.com/googlefonts/dm-fonts) | SIL Open Font License 1.1 (`assets/brand/fonts/OFL.txt`) | Static Regular/Bold/Italic/BoldItalic instances cut from the upstream variable font at `opsz=14`. OFL permits redistribution, bundled or sold, provided the licence travels with the fonts — it does, in the same directory. |
+| `docs/templates/reference.{docx,pptx}` | derived from pandoc's defaults | GPL-2.0-or-later applies to pandoc itself, not to its data files | Pandoc's reference documents are inputs it ships for users to restyle; the restyling and all brand content are ours. |
+
+## Asset licences
+
+Datasets and figures used verbatim under their own permissive terms.
+
+| Asset | From | Licence | Used by |
+|---|---|---|---|
+| Insurellm knowledge base (76 markdown docs) | `ed-donner/llm_engineering` | MIT | Parts 06–12 RAG corpus |
+| Insurellm eval set (150 questions) | `ed-donner/llm_engineering` | MIT | Part 11 golden set |
+| Instruction + DPO datasets (1,100 records each) | `rasbt/LLMs-from-scratch` | Apache-2.0 | Track M3, M5 |
+| Judge calibration set | `rasbt/LLMs-from-scratch` | Apache-2.0 | Part 24 |
+| Agent trajectory eval cases | `aishwaryanr/awesome-generative-ai-guide` | MIT | Part 25 |
+| Memory diagrams (Mermaid source) | `NirDiamant/Agent_Memory_Techniques` | Apache-2.0 | Parts 22–23 |
+
+---
+
+*Maintained per commit. A new adapted file without a row here is an incomplete
+change, and a row that points at a reference-only source is a defect to fix
+before merge.*

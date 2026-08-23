@@ -1,0 +1,26 @@
+# The local stack. Everything here is free and runs on CPU.
+#
+# Later stages add services beside this one (an OpenSearch node in Stage 2, a
+# trace collector in Stage 5). Ollama arrives in Part 01 and never leaves.
+services:
+  ollama:
+    image: ollama/ollama:latest
+    container_name: fsllm-ollama
+    ports:
+      - "11434:11434"
+    volumes:
+      # Named volume, so `docker compose down` does not re-download the model.
+      - ollama-models:/root/.ollama
+    environment:
+      # Keep a pulled model resident between calls; the default 5m unload makes
+      # every notebook cell pay the load cost again.
+      OLLAMA_KEEP_ALIVE: "30m"
+    healthcheck:
+      test: ["CMD-SHELL", "ollama list >/dev/null 2>&1 || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+    restart: unless-stopped
+
+volumes:
+  ollama-models:
