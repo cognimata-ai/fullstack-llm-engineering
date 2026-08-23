@@ -67,6 +67,27 @@ references (so the deck's logo image is put back after the fact).
 
 ## Slide source conventions
 
+Pandoc's `pptx` writer exits `0` while silently mangling things, so three rules
+are enforced by `tools/build_docs.py` and the build fails if you break them:
+
+**A slide holding a table holds nothing else.** Prose beside a table drops the
+slide into pandoc's "Content with Caption" layout — a narrow left column at a
+fraction of the normal size. Prose *after* a table starts a new, titleless
+slide. Put commentary in `::: notes`.
+
+**No display math on slides.** `$$…$$` is dropped, sometimes taking the rest of
+the slide body with it. Write it as a code block. The chapter renders real math
+fine — this is a slide-writer limitation only.
+
+**Code lines stay under ~58 characters.** Longer lines wrap mid-token in the
+mono face and read badly.
+
+Run the checks with `make qa` — it rebuilds every document, then verifies no
+text falls outside the canvas, no slide is titleless or body-less, and every
+PDF embeds DM Sans.
+
+## Slide source conventions
+
 `slides.md` is pandoc Markdown built with `--slide-level=2`:
 
 ```markdown

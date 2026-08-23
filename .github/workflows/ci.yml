@@ -79,13 +79,11 @@ jobs:
             [ -f "$dir/chapter.md" ] && make chapter PART="$part"
             [ -f "$dir/slides.md" ] && make slides PART="$part"
           done
-      - name: Fail if a document lost its brand font
-        run: |
-          shopt -s nullglob
-          for pdf in build-artifacts/*.pdf; do
-            pdffonts "$pdf" | grep -qi "DMSans" \
-              || { echo "::error::$pdf was rendered without DM Sans"; exit 1; }
-          done
+      - name: Verify every document renders correctly
+        # Off-canvas text, content the renderer dropped, and a substituted
+        # font are all silent failures — the build succeeds and the document
+        # ships wrong. Each of these has caught a real defect here.
+        run: make qa
       - uses: actions/upload-artifact@v4
         with:
           name: documents
