@@ -1,0 +1,39 @@
+# The Cognimata brand, as the document templates consume it.
+#
+# Colours were sampled from the logo's own gradient rather than guessed, so the
+# accent in a chapter PDF is the same orange as the mark beside it. Change a
+# value here and run `make templates` — nothing else hard-codes a brand colour.
+
+[identity]
+name = "Cognimata"
+legal = "Artavision UG"
+product = "Fullstack LLM Engineering"
+
+[logo]
+# Wordmark for document headers; square mark for slide corners and the title slide.
+wordmark = "assets/brand/cognimata-wordmark-2x.png"
+mark = "assets/brand/cognimata-logo.png"
+
+[colour]
+# --- the gradient, light to dark -------------------------------------------
+amber      = "FFC21B"   # highlight, sampled from the mark's lit edge
+orange     = "EE8A05"   # PRIMARY — the dominant pixel in the logo
+ember      = "D2701A"   # mid-tone, for rules and secondary accents
+sienna     = "983D1C"   # deep, for headings on light ground
+rust       = "772F13"   # darkest vivid, sampled from the mark's shadow
+
+# --- neutrals, warmed toward the orange so nothing reads as cold -----------
+ink        = "1A1614"   # body text
+graphite   = "3F3A36"   # secondary text
+slate      = "7A726C"   # captions, muted
+rule       = "E3DDD7"   # hairlines and table borders
+paper      = "FFFFFF"
+paper_warm = "FDF9F4"   # code blocks, callouts, slide alternates
+
+[type]
+# DM Sans is the Cognimata web face; the deck and the chapter use it throughout.
+# Fallbacks matter: LibreOffice silently substitutes, and a substituted heading
+# is how a branded template quietly stops being branded.
+sans  = "DM Sans"
+sans_fallback = "Liberation Sans"
+mono  = "DejaVu Sans Mono"

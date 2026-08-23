@@ -1,0 +1,42 @@
+default_language_version:
+  python: python3.12
+
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v5.0.0
+    hooks:
+      - id: check-added-large-files
+        args: [--maxkb=2048]
+      - id: check-merge-conflict
+      - id: check-toml
+      - id: check-yaml
+      - id: end-of-file-fixer
+      - id: trailing-whitespace
+      - id: mixed-line-ending
+      - id: detect-private-key
+
+  - repo: https://github.com/astral-sh/ruff-pre-commit
+    rev: v0.16.4
+    hooks:
+      - id: ruff-check
+        args: [--fix]
+      - id: ruff-format
+
+  - repo: local
+    hooks:
+      # Notebook outputs are committed on purpose — an unexecuted notebook
+      # teaches nothing offline — so nbstripout is deliberately absent. What we
+      # do strip is credentials that leak into a cell's output or source.
+      - id: no-api-keys-in-notebooks
+        name: no API keys in notebooks
+        entry: python tools/check_no_secrets.py
+        language: system
+        files: \.(ipynb|md|py)$
+        pass_filenames: true
+
+      - id: mypy
+        name: mypy (strict, src only)
+        entry: uv run mypy
+        language: system
+        pass_filenames: false
+        files: ^src/
