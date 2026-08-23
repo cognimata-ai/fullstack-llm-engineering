@@ -392,6 +392,66 @@ def brand_docx_output(docx: Path, brand: Brand) -> None:
 
 
 # --------------------------------------------------------------------------
+# Standard widescreen. Pandoc's reference deck is 10 x 5.625in, which is 16:9 but
+# unusually small: at the same point sizes it holds far less text, and dense
+# slides overflow the canvas and are clipped at the bottom edge. Scaling the
+# whole deck by 4/3 keeps the aspect ratio and the type sizes while giving each
+# slide ~78% more area.
+SLIDE_W_EMU = 12_192_000  # 13.333in
+SLIDE_H_EMU = 6_858_000  # 7.5in
+
+
+def _resize_deck(work: Path) -> tuple[int, int]:
+    """Rescale the master and layouts to a standard widescreen canvas.
+
+    Every shape offset and extent in the slide master and layouts is multiplied
+    by the same factor, so the layout is identical and only the scale changes.
+    Font sizes are in points and are deliberately left alone -- that is what buys
+    the extra room.
+
+    Returns:
+        The new ``(width, height)`` in EMU.
+    """
+    presentation = work / "ppt" / "presentation.xml"
+    xml = presentation.read_text(encoding="utf-8")
+    match = re.search(r'<p:sldSz cx="(\d+)" cy="(\d+)"', xml)
+    if match is None:  # pragma: no cover - pandoc always writes one
+        return SLIDE_W_EMU, SLIDE_H_EMU
+    old_w, old_h = int(match.group(1)), int(match.group(2))
+    if (old_w, old_h) == (SLIDE_W_EMU, SLIDE_H_EMU):
+        return old_w, old_h
+    scale = SLIDE_W_EMU / old_w
+
+    xml = re.sub(
+        r'<p:sldSz cx="\d+" cy="\d+"',
+        f'<p:sldSz cx="{SLIDE_W_EMU}" cy="{SLIDE_H_EMU}"',
+        xml,
+        count=1,
+    )
+    presentation.write_text(xml, encoding="utf-8")
+
+    parts = [work / "ppt" / "slideMasters" / "slideMaster1.xml"]
+    parts += sorted((work / "ppt" / "slideLayouts").glob("slideLayout*.xml"))
+    for part in parts:
+        body = part.read_text(encoding="utf-8")
+        body = re.sub(
+            r'<a:off x="(-?\d+)" y="(-?\d+)"',
+            lambda m: (
+                f'<a:off x="{round(int(m.group(1)) * scale)}" y="{round(int(m.group(2)) * scale)}"'
+            ),
+            body,
+        )
+        body = re.sub(
+            r'<a:ext cx="(\d+)" cy="(\d+)"',
+            lambda m: (
+                f'<a:ext cx="{round(int(m.group(1)) * scale)}" cy="{round(int(m.group(2)) * scale)}"'
+            ),
+            body,
+        )
+        part.write_text(body, encoding="utf-8")
+    return SLIDE_W_EMU, SLIDE_H_EMU
+
+
 def build_pptx_template(brand: Brand) -> Path:
     """Restyle pandoc's reference.pptx and put the mark on the slide master."""
     work = BUILD / "_tpl" / "pptx"
@@ -403,9 +463,7 @@ def build_pptx_template(brand: Brand) -> Path:
     theme = work / "ppt" / "theme" / "theme1.xml"
     theme.write_text(retheme(theme.read_text(encoding="utf-8"), brand), encoding="utf-8")
 
-    pres = (work / "ppt" / "presentation.xml").read_text(encoding="utf-8")
-    m = re.search(r'<p:sldSz cx="(\d+)" cy="(\d+)"', pres)
-    slide_w, slide_h = (int(m.group(1)), int(m.group(2))) if m else (9_144_000, 6_858_000)
+    slide_w, slide_h = _resize_deck(work)
 
     (work / "ppt" / "media").mkdir(parents=True, exist_ok=True)
     shutil.copy(brand.mark, work / "ppt" / "media" / "cognimata-mark.png")
@@ -596,6 +654,27 @@ def _slide_shapes(pptx: Path) -> list[tuple[str | None, list[str]]]:
     return out
 
 
+def _slide_layouts(pptx: Path) -> list[str]:
+    """The layout name each slide is built on, in slide order."""
+    with zipfile.ZipFile(pptx) as z:
+        found = {
+            n.split("/")[-1]: re.search(r'name="([^"]+)"', z.read(n).decode("utf-8"))
+            for n in z.namelist()
+            if re.fullmatch(r"ppt/slideLayouts/slideLayout\d+\.xml", n)
+        }
+        layouts = {k: (v.group(1) if v else "?") for k, v in found.items()}
+        slides = sorted(
+            (n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)),
+            key=lambda n: int(re.findall(r"\d+", n)[-1]),
+        )
+        out = []
+        for slide in slides:
+            rels = z.read(f"ppt/slides/_rels/{slide.split('/')[-1]}.rels").decode("utf-8")
+            match = re.search(r'Target="\.\./slideLayouts/(slideLayout\d+\.xml)"', rels)
+            out.append(layouts.get(match.group(1), "?") if match else "?")
+        return out
+
+
 def check_slides(pptx: Path, source: Path) -> None:
     """Fail the build on content pandoc silently rearranged or dropped.
 
@@ -626,6 +705,14 @@ def check_slides(pptx: Path, source: Path) -> None:
     slides = _slide_shapes(pptx)
     problems: list[str] = []
 
+    # Pandoc falls back to "Content with Caption" whenever a table shares a
+    # slide with any other content. That layout puts the title and the prose in
+    # a narrow left column at a fraction of the normal size -- it builds, it
+    # renders, and it looks nothing like the rest of the deck.
+    for index, layout in enumerate(_slide_layouts(pptx), start=1):
+        if layout in {"Content with Caption", "Two Content", "Comparison"}:
+            problems.append(f"    slide {index} uses the cramped {layout!r} layout")
+
     # Slide 1 is the metadata title slide and has no title placeholder of the
     # kind we look for; skip it.
     orphans = [(i, body) for i, (title, body) in enumerate(slides[1:], start=2) if title is None]
@@ -642,8 +729,8 @@ def check_slides(pptx: Path, source: Path) -> None:
         raise SystemExit(
             f"{pptx.name}: pandoc rearranged or dropped slide content.\n"
             + "\n".join(problems)
-            + "\n  Titleless slides: move any prose above the table, or into "
-            "`::: notes`, so the table is the last element on its slide.\n"
+            + "\n  A slide holding a table must hold nothing else -- move the "
+            "prose into `::: notes`.\n"
             "  Body-less slides: rewrite display math as a code block."
         )
 

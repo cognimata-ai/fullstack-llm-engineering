@@ -44,9 +44,9 @@ whose failure is unrecoverable, so preflight refuses to pass.
 ## One variable moves the whole curriculum
 
 ```bash
-FSLLM_PATH=local      # Ollama. Free. The default.
-FSLLM_PATH=frontier   # Anthropic Messages API. Metered.
-FSLLM_PATH=fake       # Offline, deterministic. How CI runs.
+FSLLM_PATH=local      # Ollama. Free. Default.
+FSLLM_PATH=frontier   # Anthropic. Metered.
+FSLLM_PATH=fake       # Offline. How CI runs.
 ```
 
 - Ollama speaks the OpenAI wire format on `/v1` — so does llama.cpp, vLLM,
@@ -92,15 +92,17 @@ Completion(text, model, provider, path, usage, cost_usd, latency_s, attempts, fi
 
 ## Why full jitter
 
-100 workers hit the same limit in the same second:
-
-- all sleep 1s → all retry together → all rate limited again
-- backoff **synchronised** the herd; the pattern repeats at 2s, then 4s
-
 | Variant | Sleep |
 |---|---|
 | Full | `uniform(0, d)` — decorrelates |
 | Equal | `d/2 + uniform(0, d/2)` — spreads over half the interval |
+
+::: notes
+100 workers hit the same rate limit in the same second. All sleep exactly
+one second, all retry in the same second, all are rate limited again —
+backoff has synchronised the herd it was meant to disperse, and the
+pattern repeats at two seconds, then four.
+:::
 
 ## And the off-by-one
 
@@ -157,10 +159,11 @@ it straight through to a 400 — the value most likely to be set on purpose.
 
 ```python
 with budget(0.50) as meter:
-    answer = llm_call("Name one failure mode of naive RAG.")
+    answer = llm_call("A failure mode of naive RAG?")
 
 answer.summary()
-# [local:ollama/llama3.2:1b] 24 in -> 41 out $0.000000 0.83s
+# [local:ollama/llama3.2:1b] 24 in -> 41 out
+#   $0.000000  0.83s
 meter.summary()
 # 1 calls | 24 in / 41 out | $0.0000 of $0.50
 ```

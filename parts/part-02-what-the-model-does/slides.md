@@ -105,7 +105,8 @@ crashes, the draw is just silently biased.
   is autoregressive, so it diverges from there
 
 ```python
->>> sum([1e16, 1.0, -1e16, 1.0]),  sum(reversed([1e16, 1.0, -1e16, 1.0]))
+>>> values = [1e16, 1.0, -1e16, 1.0]
+>>> sum(values), sum(reversed(values))
 (2.0, 0.0)
 ```
 

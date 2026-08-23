@@ -133,6 +133,10 @@ slides:  ## Build PART's slide Markdown into a branded PPTX (and a PDF preview)
 .PHONY: artifacts
 artifacts: chapter slides  ## Build both documents for PART (default: part-01)
 
+.PHONY: qa
+qa:  ## Rebuild every document and check it for overflow, lost text and fonts
+	@$(PYTHON) tools/qa_docs.py
+
 .PHONY: templates
 templates:  ## Regenerate the branded pandoc reference documents from brand.toml
 	@$(PYTHON) tools/build_docs.py templates
