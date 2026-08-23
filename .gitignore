@@ -5,6 +5,7 @@ CLAUDE.md
 AGENTS.md
 GEMINI.md
 .claude/
+skills-lock.json
 .cursor/
 .aider*
 
