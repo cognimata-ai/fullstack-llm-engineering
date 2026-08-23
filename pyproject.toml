@@ -84,6 +84,19 @@ ignore = [
 "src/fsllm/cli.py" = ["T20"]   # the CLI's whole job is printing
 "tools/*" = ["T20"]            # so is a pre-commit hook's
 
+# Curriculum content is held to correctness and formatting, not to the library's
+# API-surface rules. Printing is what a teaching script does; the graders take
+# pytest fixtures; and prose docstrings use real typography.
+"parts/*" = [
+    "T20",      # worked examples and capstone apps print — that is the output
+    "RUF002",   # en dashes in prose docstrings are intentional
+    "RUF003",
+]
+"parts/*/exercise/*" = ["T20", "RUF002", "RUF003", "ANN"]
+# Notebooks set FSLLM_PATH before importing anything that reads settings, which
+# is deliberate and unavoidable — the import order carries the lesson.
+"parts/*/*.ipynb" = ["T20", "RUF002", "RUF003", "E402", "I001", "ANN", "F401"]
+
 # ---------------------------------------------------------------------------
 [tool.mypy]
 python_version = "3.12"

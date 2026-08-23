@@ -83,6 +83,33 @@ class TestLedger:
         assert "$0.2500 of $5.00" in meter.summary()
 
 
+class TestSessionMeter:
+    def test_takes_its_limit_from_the_environment(self, monkeypatch) -> None:
+        """A documented budget variable that nothing reads is worse than none."""
+        from fsllm.config import reload_settings
+
+        monkeypatch.setenv("FSLLM_BUDGET__LIMIT_USD", "1.25")
+        reload_settings()
+        assert session_meter().limit_usd == 1.25
+
+    def test_reload_settings_picks_up_a_new_limit(self, monkeypatch) -> None:
+        from fsllm.config import reload_settings
+
+        monkeypatch.setenv("FSLLM_BUDGET__LIMIT_USD", "1.00")
+        reload_settings()
+        assert session_meter().limit_usd == 1.00
+
+        monkeypatch.setenv("FSLLM_BUDGET__LIMIT_USD", "2.00")
+        reload_settings()
+        assert session_meter().limit_usd == 2.00
+
+    def test_no_limit_when_unset(self) -> None:
+        from fsllm.config import reload_settings
+
+        reload_settings()
+        assert session_meter().limit_usd is None
+
+
 class TestBudgetContextManager:
     def test_scopes_the_limit_and_restores_the_previous_meter(self) -> None:
         outer = session_meter()

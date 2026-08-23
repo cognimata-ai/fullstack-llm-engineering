@@ -25,7 +25,7 @@ from fsllm.errors import (
     TransientError,
 )
 from fsllm.harness import llm_call
-from fsllm.meter import CallRecord, CostMeter, budget, session_meter
+from fsllm.meter import CallRecord, CostMeter, budget, reset_session_meter, session_meter
 from fsllm.retry import RetryPolicy, retry_call
 from fsllm.types import Completion, Message, Usage, assistant, system, user
 
@@ -54,6 +54,7 @@ __all__ = [
     "get_settings",
     "llm_call",
     "reload_settings",
+    "reset_session_meter",
     "retry_call",
     "session_meter",
     "system",

@@ -14,7 +14,9 @@ parts/part-NN-slug/
     starter.py                          what the learner edits
     test_exercise.py                    the grader — passes or fails, never self-assessment
     solution.py                         our answer, kept out of the learner's import path
-  capstone.md           6. Capstone     the diff moving the product vN → vN+1
+    conftest.py                         selects starter vs solution for the grader
+  capstone.md           6. Capstone     what changed, and why — vN → vN+1
+  capstone/                             the increment itself, runnable
   REFERENCES.md         7. References   what we adapted, and what we changed
 ```
 
@@ -33,6 +35,20 @@ committed output true.
 **Graded, not self-assessed.** `test_exercise.py` is the grader. It asserts
 behaviour, not the presence of a function name, and it must fail against
 `starter.py` and pass against `solution.py`.
+
+```bash
+make grade PART=part-NN-slug   # grades starter.py — the learner's loop
+make grade-solution            # grades every solution.py — CI runs this
+```
+
+The grader picks its module from `FSLLM_EXERCISE_MODULE`, defaulting to
+`starter`. CI runs it against `solution`, because an exercise whose own
+reference answer no longer passes has rotted into unsolvable, and nobody finds
+out until a learner is stuck on it.
+
+Every check must be **injectable**: the grader runs with no network, no
+subprocess and no access to the real environment, so a check takes the facts it
+needs as arguments rather than reaching for them.
 
 **Attribution travels with the code.** Anything adapted from a third-party
 source gets a row in the root [`THIRD_PARTY_NOTICES.md`](../THIRD_PARTY_NOTICES.md)

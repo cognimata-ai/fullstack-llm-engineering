@@ -68,6 +68,12 @@ class TestOtherGuards:
         with pytest.raises(ConfigError, match="unknown frontier model"):
             _complete(provider, model="claude-imaginary-9")
 
+    def test_missing_credentials_are_explained_not_dumped(self) -> None:
+        """The SDK raises a bare TypeError about headers. Say what is wrong instead."""
+        keyless = AnthropicProvider()
+        with pytest.raises(ConfigError, match="ANTHROPIC_API_KEY"):
+            keyless.complete([Message("user", "hi")], model="claude-opus-5", max_tokens=8)
+
     def test_a_system_only_conversation_is_refused(self, provider: AnthropicProvider) -> None:
         with pytest.raises(ConfigError, match="non-system turn"):
             provider.complete([Message("system", "be terse")], model="claude-opus-5", max_tokens=8)

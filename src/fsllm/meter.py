@@ -141,12 +141,29 @@ class CostMeter:
         )
 
 
-_session_meter = CostMeter()
+_session_meter: CostMeter | None = None
 
 
 def session_meter() -> CostMeter:
-    """The process-wide meter that :func:`fsllm.llm_call` uses by default."""
+    """The process-wide meter that :func:`fsllm.llm_call` uses by default.
+
+    Built lazily from ``FSLLM_BUDGET__LIMIT_USD`` on first use. Lazily, because
+    constructing it at import time would read the environment before a notebook
+    has had the chance to set it -- and a budget variable that is documented but
+    silently ignored is worse than no budget variable at all.
+    """
+    global _session_meter
+    if _session_meter is None:
+        from fsllm.config import get_settings
+
+        _session_meter = CostMeter(limit_usd=get_settings().budget.limit_usd)
     return _session_meter
+
+
+def reset_session_meter() -> None:
+    """Drop the process meter so the next call rebuilds it from current settings."""
+    global _session_meter
+    _session_meter = None
 
 
 @contextmanager
@@ -162,7 +179,7 @@ def budget(limit_usd: float | None) -> Iterator[CostMeter]:
         >>> meter.summary()  # doctest: +SKIP
     """
     global _session_meter
-    previous = _session_meter
+    previous = session_meter()
     scoped = CostMeter(limit_usd=limit_usd)
     _session_meter = scoped
     try:

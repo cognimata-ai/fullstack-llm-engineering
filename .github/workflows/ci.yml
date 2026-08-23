@@ -28,6 +28,10 @@ jobs:
       - run: uv run ruff format --check .
       - run: uv run mypy
       - run: uv run pytest -q --cov --cov-report=term-missing
+      - name: Grade every exercise against its solution
+        # An exercise whose own reference answer no longer passes its grader has
+        # rotted into unsolvable, and nobody notices until a learner is stuck.
+        run: make grade-solution
 
   notebooks:
     name: execute notebooks

@@ -144,6 +144,13 @@ def get_settings() -> Settings:
 
 
 def reload_settings() -> Settings:
-    """Drop the cache and re-read the environment."""
+    """Drop the cache and re-read the environment.
+
+    Also resets the process cost meter, so a new ``FSLLM_BUDGET__LIMIT_USD``
+    takes effect rather than being masked by a meter built under the old value.
+    """
+    from fsllm.meter import reset_session_meter
+
     get_settings.cache_clear()
+    reset_session_meter()
     return get_settings()

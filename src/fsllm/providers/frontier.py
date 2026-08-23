@@ -142,6 +142,16 @@ class AnthropicProvider:
 
         try:
             response = client.create(**kwargs)
+        except TypeError as exc:
+            # The SDK raises a bare TypeError when it cannot resolve any
+            # credential. Left unclassified it escapes the ladder as a stack
+            # trace about HTTP headers, which names neither the cause nor the fix.
+            if "authentication" not in str(exc).lower():
+                raise
+            raise ConfigError(
+                "no Anthropic credentials found. Set ANTHROPIC_API_KEY in .env, "
+                "run `ant auth login`, or use FSLLM_PATH=local for the free path."
+            ) from exc
         except anthropic.APIConnectionError as exc:
             raise TransientError("could not reach the Anthropic API", provider=self.name) from exc
         except anthropic.APIStatusError as exc:

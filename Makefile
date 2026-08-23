@@ -1,6 +1,7 @@
 # Self-documenting: `make` or `make help` lists every target with its ## comment.
 .DEFAULT_GOAL := help
 SHELL := /bin/bash
+.SHELLFLAGS := -eu -o pipefail -c
 
 PYTHON  := uv run python
 PYTEST  := uv run pytest
@@ -74,8 +75,22 @@ fmt:  ## Autoformat and autofix
 types:  ## Type-check with mypy (strict)
 	$(MYPY)
 
+.PHONY: grade
+grade:  ## Grade PART's exercise against your starter.py (red until you finish)
+	@FSLLM_PATH=fake FSLLM_EXERCISE_MODULE=starter \
+		$(PYTEST) parts/$(PART)/exercise --import-mode=importlib -q
+
+.PHONY: grade-solution
+grade-solution:  ## Grade every exercise against its solution.py — CI runs this
+	@shopt -s nullglob; failed=0; \
+	for dir in parts/part-*/exercise; do \
+		echo "grading $$dir"; \
+		FSLLM_PATH=fake FSLLM_EXERCISE_MODULE=solution \
+			$(PYTEST) "$$dir" --import-mode=importlib -q || failed=1; \
+	done; exit $$failed
+
 .PHONY: check
-check: lint types test  ## Everything CI runs, except notebooks
+check: lint types test grade-solution  ## Everything CI runs, except notebooks
 
 # --- notebooks ---------------------------------------------------------------
 

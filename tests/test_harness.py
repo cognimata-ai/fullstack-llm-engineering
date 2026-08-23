@@ -148,6 +148,13 @@ class TestPathSelection:
         )
         assert result.path == "fake"
 
+    def test_tolerates_a_path_set_without_validation(self) -> None:
+        """`model_copy` skips validation and leaves `path` a bare str."""
+        unvalidated = Settings(path=Path.LOCAL).model_copy(update={"path": "fake"})
+        assert isinstance(unvalidated.path, str)
+        result = llm_call("hi", provider=FakeProvider(), settings=unvalidated, meter=CostMeter())
+        assert result.path == "fake"
+
     def test_unknown_frontier_model_refuses_to_guess_a_price(self) -> None:
         frontier = Settings(path=Path.FRONTIER, frontier={"model": "claude-imaginary-9"})
         with pytest.raises(KeyError):

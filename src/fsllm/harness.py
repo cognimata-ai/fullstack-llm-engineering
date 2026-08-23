@@ -128,7 +128,11 @@ def llm_call(
         ConfigError: The request is invalid for the chosen model or path.
     """
     settings = settings or get_settings()
-    resolved_path = Path(path) if path is not None else settings.path
+    # Normalise both sources through the enum. `settings.path` is usually already
+    # a Path, but `Settings.model_copy(update={"path": "frontier"})` skips
+    # validation and leaves a bare str behind -- a very easy thing to reach for
+    # in a notebook, and it would otherwise fail deep inside pricing lookup.
+    resolved_path = Path(path) if path is not None else Path(settings.path)
 
     if model is None:
         model = {
