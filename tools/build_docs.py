@@ -568,6 +568,86 @@ def _brand_pptx_part(
 
 
 # --------------------------------------------------------------------------
+def _slide_shapes(pptx: Path) -> list[tuple[str | None, list[str]]]:
+    """For each slide: its title placeholder text (or None), and its body runs."""
+    out: list[tuple[str | None, list[str]]] = []
+    with zipfile.ZipFile(pptx) as z:
+        names = sorted(
+            (n for n in z.namelist() if re.fullmatch(r"ppt/slides/slide\d+\.xml", n)),
+            key=lambda n: int(re.findall(r"\d+", n)[-1]),
+        )
+        for name in names:
+            xml = z.read(name).decode("utf-8")
+            title: str | None = None
+            body: list[str] = []
+            for shape in re.findall(
+                r"<p:sp>.*?</p:sp>|<p:graphicFrame>.*?</p:graphicFrame>", xml, re.S
+            ):
+                runs = [
+                    t.strip() for t in re.findall(r"<a:t>(.*?)</a:t>", shape, re.S) if t.strip()
+                ]
+                if not runs:
+                    continue
+                if re.search(r'<p:ph[^>]*type="(?:ctr)?[Tt]itle"', shape):
+                    title = " ".join(runs)
+                else:
+                    body.extend(runs)
+            out.append((title, body))
+    return out
+
+
+def check_slides(pptx: Path, source: Path) -> None:
+    """Fail the build on content pandoc silently rearranged or dropped.
+
+    Pandoc's pptx writer exits 0 while quietly mangling two things, so a deck
+    can build, list fine, and ship broken:
+
+    * **Content after a table starts a new slide.** The continuation gets no
+      title, so a slide that read "title / table / one closing line" becomes a
+      correct slide plus a titleless orphan. Keep tables last on their slide.
+    * **Display math is dropped**, sometimes taking the rest of the body with
+      it. Write formulas as code blocks or plain text in slides.
+
+    Section dividers (a level-1 heading) are legitimately body-less, so those
+    are allowed up to the number of dividers in the source.
+
+    Raises:
+        SystemExit: A slide has no title, or more slides are body-less than the
+            source's dividers can account for.
+    """
+    fenced = False
+    dividers = 0
+    for line in source.read_text(encoding="utf-8").splitlines():
+        if line.startswith("```"):
+            fenced = not fenced
+        elif not fenced and re.match(r"^# \S", line):
+            dividers += 1
+
+    slides = _slide_shapes(pptx)
+    problems: list[str] = []
+
+    # Slide 1 is the metadata title slide and has no title placeholder of the
+    # kind we look for; skip it.
+    orphans = [(i, body) for i, (title, body) in enumerate(slides[1:], start=2) if title is None]
+    for index, body in orphans:
+        preview = (body[0][:60] + "...") if body else "(empty)"
+        problems.append(f"    slide {index} has no title: {preview}")
+
+    bodyless = [(i, title) for i, (title, body) in enumerate(slides[1:], start=2) if not body]
+    if len(bodyless) > dividers:
+        for index, title in bodyless:
+            problems.append(f"    slide {index} has no body: {title}")
+
+    if problems:
+        raise SystemExit(
+            f"{pptx.name}: pandoc rearranged or dropped slide content.\n"
+            + "\n".join(problems)
+            + "\n  Titleless slides: move any prose above the table, or into "
+            "`::: notes`, so the table is the last element on its slide.\n"
+            "  Body-less slides: rewrite display math as a code block."
+        )
+
+
 def _soffice_pdf(src: Path) -> Path:
     profile = BUILD / ".lo"
     profile.mkdir(parents=True, exist_ok=True)
@@ -636,6 +716,7 @@ def build_slides(part: str, brand: Brand) -> Path:
         check=True,
     )
     brand_pptx_output(pptx, brand)
+    check_slides(pptx, src)
     pdf = _soffice_pdf(pptx)
     print(f"built {pptx.relative_to(REPO)} and {pdf.relative_to(REPO)}")
     return pptx

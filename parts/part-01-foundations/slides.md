@@ -35,9 +35,8 @@ Pay it once, in one tested place — or thirty times, untested.
 | **`.env` is in `.gitignore`** | **the key — rotation is the only fix** |
 | Configured path answers | two hours of guessing |
 
-Deleting a committed key in a later commit does not remove it from history.
-
 ::: notes
+Deleting a committed key in a later commit does not remove it from history.
 Scrapers find keys in public repos within minutes. This is the only check
 whose failure is unrecoverable, so preflight refuses to pass.
 :::
@@ -148,8 +147,11 @@ meter.record(completion)
 | `seed` | works | no such parameter |
 | cache tokens | always 0 | real |
 
-- We raise `ConfigError` naming `effort`, rather than dropping it silently
-- `temperature=0.0` is falsy — `if temperature:` lets it through to a 400
+::: notes
+We raise ConfigError naming `effort` rather than dropping the parameter
+silently. Note that `temperature=0.0` is falsy, so `if temperature:` lets
+it straight through to a 400 — the value most likely to be set on purpose.
+:::
 
 ## A function that tells the truth
 
