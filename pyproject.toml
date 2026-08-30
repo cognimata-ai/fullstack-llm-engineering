@@ -105,7 +105,10 @@ strict = true
 warn_unreachable = true
 # Provider SDKs are imported lazily and typed loosely at the boundary.
 [[tool.mypy.overrides]]
-module = ["anthropic.*", "openai.*"]
+# Provider SDKs are imported lazily. So is docling, which Part 06 wires as an
+# optional extraction rung and deliberately does not depend on -- it brings a
+# deep learning stack, and `import fsllm` has to stay free of one.
+module = ["anthropic.*", "openai.*", "docling.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------------------

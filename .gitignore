@@ -42,6 +42,13 @@ htmlcov/
 *.docx
 !docs/templates/*.docx
 !docs/templates/*.pptx
+# A part's data/ holds fixtures, not build output. From Part 06 the corpus a
+# part ingests *is* PDFs and Office files, they are generated deterministically
+# by a committed script, and the graders read them -- so they are the artifact
+# of record here in the way the Markdown is everywhere else.
+!parts/*/data/*.pdf
+!parts/*/data/*.docx
+!parts/*/data/*.pptx
 build-artifacts/
 
 # --- local model + data caches ----------------------------------------------

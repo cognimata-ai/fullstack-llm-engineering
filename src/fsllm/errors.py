@@ -21,6 +21,16 @@ class ConfigError(FsllmError):
     """Settings are missing, contradictory, or unsupported by the chosen model."""
 
 
+class ExtractError(FsllmError):
+    """A document could not be read at all -- wrong format, or damaged.
+
+    Distinct from a *bad* extraction, which is not an exception: an extractor
+    that returns garbage has succeeded at its job and failed at the task, and
+    that difference is what :mod:`fsllm.ingest.quality` exists to judge. This is
+    raised only when there is nothing to judge.
+    """
+
+
 class ProviderError(FsllmError):
     """A call to a provider failed.
 

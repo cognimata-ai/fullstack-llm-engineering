@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "recorded": true,
+  "source": "receipt-02.pdf",
+  "note": "Ground truth for the scanned page, written down when the page was rasterised. This is a recording so the ladder can be demonstrated offline. It is not the output of an OCR engine and nothing in this repository claims that it is.",
+  "pages": [
+    "NORTHGATE ELECTRONICS\nUNIT 7 CANAL ROAD\nBRISTOL BS2 0RA\nVAT 428 7719 03\n----------------------------\n2026-08-19          09:07\nTILL 01      CASHIER RAY\n----------------------------\nCABLE TRAY 600MM      14.00\nHDMI CABLE 2M          9.99\n----------------------------\nSUBTOTAL              23.99\nVAT 20%                4.80\nTOTAL                 28.79\n----------------------------\nCASH                  30.00\nCHANGE                 1.21\n----------------------------\nORDER ORD-4482\nRETURNS WITHIN 30 DAYS\nTHANK YOU"
+  ]
+}
