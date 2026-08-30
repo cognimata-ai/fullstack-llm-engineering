@@ -4,7 +4,13 @@ from __future__ import annotations
 
 import pytest
 
-from fsllm.stats import bootstrap_delta_ci, compare, discordant, mcnemar_exact
+from fsllm.stats import (
+    bootstrap_delta_ci,
+    cohen_kappa,
+    compare,
+    discordant,
+    mcnemar_exact,
+)
 
 
 class TestMcNemar:
@@ -105,3 +111,43 @@ class TestCompare:
         result = compare("a", [1.0] * 30, "b", [1.0] * 30, binary=True)
         assert result.p_value == 1.0
         assert not result.significant
+
+
+class TestCohenKappa:
+    def test_perfect_agreement_is_one(self) -> None:
+        assert cohen_kappa([0, 1, 2, 2], [0, 1, 2, 2]).kappa == 1.0
+
+    def test_a_constant_assessor_learns_nothing(self) -> None:
+        """0.80 accuracy on a skewed set, and a kappa of exactly zero."""
+        human = [2] * 8 + [0] * 2
+        constant = [2] * 10
+        result = cohen_kappa(human, constant)
+        assert result.observed == 0.8
+        assert result.kappa == 0.0
+
+    def test_agreement_below_chance_is_negative(self) -> None:
+        assert cohen_kappa([0, 0, 1, 1], [1, 1, 0, 0]).kappa < 0.0
+
+    def test_linear_weights_forgive_a_near_miss(self) -> None:
+        """The scale is ordinal, so calling a 2 a 1 is not calling it a 0."""
+        human = [2, 2, 0, 0]
+        near = [1, 2, 0, 0]
+        far = [0, 2, 0, 0]
+        assert cohen_kappa(human, near, weighted=True).kappa > cohen_kappa(human, near).kappa
+        assert (
+            cohen_kappa(human, near, weighted=True).kappa
+            > cohen_kappa(human, far, weighted=True).kappa
+        )
+
+    def test_it_reports_the_chance_rate_it_corrected_for(self) -> None:
+        result = cohen_kappa([2] * 8 + [0] * 2, [2] * 10)
+        assert result.expected == pytest.approx(0.8)
+        assert "kappa" in result.summarise()
+
+    def test_mismatched_lengths_are_refused(self) -> None:
+        with pytest.raises(ValueError, match="same cases"):
+            cohen_kappa([1, 2], [1])
+
+    def test_an_empty_comparison_is_refused(self) -> None:
+        with pytest.raises(ValueError, match="no cases"):
+            cohen_kappa([], [])

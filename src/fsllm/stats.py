@@ -191,9 +191,96 @@ def compare(
     )
 
 
+# --- agreement ----------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class Agreement:
+    """How much two assessors agree, above what chance would give them.
+
+    Part 03 built this against two people labelling prompts; Part 11 needs it
+    against a model labelling answers, which is the same question with higher
+    stakes. **Report it instead of accuracy whenever the labels are skewed.**
+    On a set where 80% of answers are good, an assessor that says "good" every
+    time scores 0.80 accuracy and a kappa of exactly zero, and only one of
+    those two numbers has noticed that it learned nothing.
+
+    Attributes:
+        observed: Share of cases the two assessors labelled the same way.
+        expected: Share they would agree on by chance, from their own marginal
+            rates. An assessor that uses one label often agrees by accident
+            often, and this is the correction for it.
+        kappa: ``(observed - expected) / (1 - expected)``. One is perfect
+            agreement; zero is chance; negative is worse than chance, which
+            happens and is worth seeing rather than clipping away.
+        cases: How many pairs went in.
+        weighted: Whether disagreements were weighted by how far apart the two
+            labels are.
+    """
+
+    observed: float
+    expected: float
+    kappa: float
+    cases: int
+    weighted: bool = False
+
+    def summarise(self) -> str:
+        kind = "linear-weighted" if self.weighted else "unweighted"
+        return (
+            f"{kind} kappa {self.kappa:+.3f} "
+            f"(observed {self.observed:.3f}, chance {self.expected:.3f}, n={self.cases})"
+        )
+
+
+def cohen_kappa(a: Sequence[int], b: Sequence[int], *, weighted: bool = False) -> Agreement:
+    """Chance-corrected agreement between two assessors on the same cases.
+
+    Args:
+        a: One assessor's labels.
+        b: The other's, same cases in the same order.
+        weighted: Use linear weights, so labelling a 2 as a 1 costs less than
+            labelling it a 0. **Use this whenever the scale is ordinal** -- a
+            correctness rating of wrong/partial/right is ordinal, and the
+            unweighted form treats a near miss and a reversal as the same
+            error, which understates a usable judge and flatters a random one.
+
+    Raises:
+        ValueError: The two sequences differ in length, or are empty.
+    """
+    if len(a) != len(b):
+        raise ValueError(
+            f"agreement needs the same cases in the same order; got {len(a)} and {len(b)}"
+        )
+    if not a:
+        raise ValueError("no cases to compare")
+    labels = sorted(set(a) | set(b))
+    spread = (max(labels) - min(labels)) or 1
+
+    def distance(x: int, y: int) -> float:
+        return abs(x - y) / spread if weighted else (0.0 if x == y else 1.0)
+
+    count = len(a)
+    disagreement = sum(distance(x, y) for x, y in zip(a, b, strict=True)) / count
+    left = {label: sum(1 for x in a if x == label) / count for label in labels}
+    right = {label: sum(1 for y in b if y == label) / count for label in labels}
+    chance = sum(left[x] * right[y] * distance(x, y) for x in labels for y in labels)
+    observed = 1.0 - disagreement
+    expected = 1.0 - chance
+    kappa = 0.0 if chance == 0.0 else 1.0 - disagreement / chance
+    return Agreement(
+        observed=round(observed, 6),
+        expected=round(expected, 6),
+        kappa=round(kappa, 6),
+        cases=count,
+        weighted=weighted,
+    )
+
+
 __all__ = [
+    "Agreement",
     "Comparison",
     "bootstrap_delta_ci",
+    "cohen_kappa",
     "compare",
     "discordant",
     "mcnemar_exact",

@@ -57,6 +57,7 @@ Everything in this table is permissively licensed and attributed here.
 | [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/implementation/ingest.py`, `week5/implementation/answer.py` | MIT | Part 09 `fsllm.rag.NaiveRag` | Read 2026-08-30 for the shape of a minimal pipeline; the load-chunk-embed-retrieve-stuff sequence follows it. No code taken -- by Part 09 every stage already exists as a measured `fsllm` module and the pipeline is forty lines of composition over them. What the source has no equivalent of is the diagnostic step: it demonstrates a question that works and never measures one that does not. |
 | [`oxbshw/LLM-Agents-Ecosystem-Handbook`](https://github.com/oxbshw/LLM-Agents-Ecosystem-Handbook) | `agents/rag_doc_qa/main.py` | MIT | Part 09 `fsllm.rag.assemble` | Read 2026-08-30. Took the labelled-passage prompt assembly -- each retrieved chunk introduced by an index and a source name -- and generalised it to carry character offsets into the assembled string, which is what makes `signal_share` computable. Its single-file structure is the "under 120 lines, no framework" target the ToC sets. Not taken: the Streamlit surface and the in-memory store. |
 | [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/pro_implementation/{answer,ingest}.py`, `week5/knowledge-base/` | MIT | Part 10 `fsllm.rewrite`, `fsllm.rerank` | Read 2026-08-30 for the shape of a "pro" pipeline over the naive one. No code taken -- by Part 10 every stage is a measured `fsllm` module and the upgrades are composition over them. What it has no equivalent of is switching one upgrade on *alone* and re-scoring: the pro implementation is a second pipeline rather than a measured delta from the first, so nothing in it says which of its five changes paid. |
+| [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/evaluation/eval.py`, `week5/evaluation/test.py` | MIT | Part 11 `fsllm.metrics`, `fsllm.judge` | Read 2026-08-30 to **verify a defect this repository had recorded second-hand**, and it is worse than recorded — see *Known-broken source code*. No code taken. `broken_ndcg` in Part 11's worked example reproduces the faulty ideal from the source's own two lines so the difference can be measured rather than asserted; the corrected metric is written here. Its rubric (accuracy/completeness/relevance, 1--5) is not adopted: five ungrounded points per dimension is more resolution than any assessor reproduces, and none of the three separates a fluent wrong answer from a right but ungrounded one. |
 
 ## Written here, with nothing to adapt
 
@@ -114,6 +115,11 @@ opening the candidates. They are gaps in the pool, not gaps we invented.
 | A reranker measured on what it moved | Nothing in the pool records whether reranking changed a ranking, or what the depth cost. `promotion` reports the share of results that did not move; on this corpus the cross-encoder changes three probes of fifteen and two of those changes are wrong. | `fsllm.rerank.promotion`, Part 10 |
 | A citation checked against the passage it names | The pool's closest equivalent asks a model whether an answer is grounded. `verify` separates *misattributed* (in the prompt, in another passage) from *unsupported* (nowhere), which is the distinction a citation exists to make and a groundedness score cannot. | `fsllm.cite.verify`, Part 10 |
 | An ablation ladder with intervals | Each upgrade switched on alone against a frozen probe set, reported with a bootstrap interval. Four of Part 10's five techniques move nothing on this corpus, which is a result rather than a reason not to publish. | Part 10 worked example, `/ablate` |
+| A correct nDCG, and the property that proves it | The pool's version derives its ideal from the retrieved list, which makes it reward deleting a relevant result. Ours takes the ideal as an argument and builds it from the corpus; `rewards_truncation` is the check, and it fails the pool's version on 26 of this curriculum's 50 questions. | `fsllm.metrics`, Part 11 |
+| Graded relevance keyed on spans | Every graded judgment set in the pool is keyed on chunk or document ids, which cannot survive a chunker change. A judgment here names a region and one rule -- cover it, or be demoted to *partial* -- produces the whole four-grade ladder. | `fsllm.metrics.Judgments`, Part 11 |
+| Pooling bias, measured rather than stated | Every source that pools states the unjudged-is-irrelevant assumption and none prices it, because pricing it needs the labels you did not collect. On a corpus small enough to judge exhaustively: about five points of nDCG, more for the arms that built the pool. | `fsllm.metrics.pool`, Part 11 |
+| A judge that is itself evaluated | Nothing in the pool scores its own judge. Ours reports kappa against accuracy, the majority baseline beside both, both error rates separately, and an inter-annotator ceiling to compare against instead of 1.000. | `fsllm.judge`, Part 11 |
+| An eval set that detects its own rot | `verify` is a hard stop that cannot say what broke. `audit` slices each document at the frozen offsets and compares -- evidence the eval set had carried since Part 07 and nothing had ever read. | `fsllm.evalset.audit`, Part 11 |
 
 ## Reference-only sources — read, never copied
 
@@ -127,6 +133,8 @@ Listed so the boundary stays visible rather than implicit.
 | [`NirDiamant/agents-towards-production`](https://github.com/NirDiamant/agents-towards-production) | Custom non-commercial | As above. |
 | [`NirDiamant/Prompt_Engineering`](https://github.com/NirDiamant/Prompt_Engineering) | Custom non-commercial | As above. Read for Part 03 (`evaluating-prompt-effectiveness.ipynb`, `self-consistency.ipynb`); nothing derived. |
 | [`DataTalksClub/llm-zoomcamp`](https://github.com/DataTalksClub/llm-zoomcamp) | **None** | No grant; all rights reserved by default. Read for Part 08 (`02-vector-search/lessons/08-pgvector.md`, `code/vector_search_pgvector.ipynb`) on 2026-08-30: a clear pgvector walkthrough that builds an IVFFlat index with `lists` from the `rows / 1000` rule of thumb and never checks whether the index changed the answers — leaving the default `probes = 1`, which this part measures at 0.640 recall on its own corpus. Nothing derived. |
+| [`DataTalksClub/llm-zoomcamp`](https://github.com/DataTalksClub/llm-zoomcamp) | **None** | Read for Part 11 (`04-evaluation/code/{01-data-gen,02-search-eval,04-llm-judge}.ipynb`, `evaluation_utils.py`) on 2026-08-30. The clearest hit-rate and MRR treatment in the pool, and binary throughout — no graded relevance, so no nDCG worth the name. Its judge is a single 1--5 score with no agreement statistic, no error rates and no baseline to beat. Nothing derived. |
+| [`NirDiamant/RAG_Techniques`](https://github.com/NirDiamant/RAG_Techniques) | Custom non-commercial | Read for Part 11 (`evaluation/end-2-end_rag_evaluation.ipynb`, `evaluation/evaluation_deep_eval.ipynb`) on 2026-08-30. Both delegate to `deepeval` and report its numbers; neither states a rubric, an inter-annotator ceiling, or what the judge gets wrong. Nothing derived. |
 | [`curiousily/AI-Bootcamp`](https://github.com/curiousily/AI-Bootcamp) | **None** | As above. Read for Part 06 (`nanonets-ocr-s.ipynb`, `MinerU2.5-2509-1.2B.ipynb`) on 2026-08-30: both are good extractors run **unconditionally** on every page — the OCR one at roughly 66 seconds a page on a GPU — with no quality gate and no cost tracking. Nothing derived. |
 | [`dipakkr/ai-engineering-guide`](https://github.com/dipakkr/ai-engineering-guide) | **None** | As above. Confirmed 2026-08-23: no licence file at the repository root. Read for Part 04 (`code/07-structured-output/main.py`), Part 05 (`02-prompt-engineering/02-context-engineering.md`, the pool's only mention of prompt caching -- prose and two SVGs, no implementation) and Part 07 (`03-retrieval-and-rag/05-chunking-strategies.md`, `02-embedding-models.md` -- prose only, no code, no corpus, no measurement) and Part 08 (`03-vector-indexing.md`, `04-vector-databases.md` -- index families described correctly, then compared in a table of recall and latency with no corpus, no query set, no parameters and nothing to reproduce); nothing derived. |
 | [`towardsai/ai-tutor-rag-system`](https://github.com/towardsai/ai-tutor-rag-system) | **None** | As above. Read for Part 03 (`notebooks/Prompting_101.ipynb`), Part 06 (`notebooks/Crawl_a_Website.ipynb`, `notebooks/Firecrawl_Scraping.ipynb`) and Part 07 (`notebooks/07-RAG_Improve_Chunking.ipynb` plus the three embedding notebooks) on 2026-08-30. Part 07's finding: `generate_question_context_pairs(nodes, num_questions_per_chunk=1)` makes the gold a **node**, so the eval set cannot survive a change of chunker — which is why that notebook sweeps `top_k` and never compares chunk sizes. **Its data is unusable too**: the ToC nominates `ai_tutor_knowledge.jsonl` and `rag_eval_dataset_question_context_subset_50.json` as the corpus for Parts 07–11, and no licence means no grant to copy data either, so Part 07 writes its own. Nothing derived. |
@@ -153,8 +161,8 @@ covers it.
 | Source | Defect | Corrected in |
 |---|---|---|
 | `NirDiamant/RAG_Techniques` → `fusion_retrieval.py` | Adds BM25 scores in **corpus-index order** to vector scores in **similarity order**. The fusion is wrong. | **Done** — `fsllm.rerank.fuse` (Part 10) combines ranks and carries the chunk with the score, so the misalignment cannot be written. Part 10's first lab reproduces the defect from its description and shows one of five results appearing in either arm's own top five. |
-| `ed-donner/llm_engineering` → nDCG in `week5/evaluation/` | Derives IDCG from the *retrieved* list, which makes the metric blind to recall. | Part 11 — IDCG over the full judgment set, graded relevance |
-| `rohitg00/ai-engineering-from-scratch` | Its "NF4" quantizer is uniform int4; its reranker is a lexical heuristic; its HyDE is a canned template; its LLM-judge is a substring check; its LoRA run trains on `torch.randn` inputs against independent random labels. | Track M4, Parts 10, 24 |
+| `ed-donner/llm_engineering` → nDCG in `week5/evaluation/eval.py` | Derives IDCG from the *retrieved* list. **Verified 2026-08-30 and worse than recorded**: the metric is non-monotone in relevance, so retrieving a second relevant document at rank six takes the score from 1.000 to 0.832. A system tuned on it improves by returning fewer results. Its relevance test is also keyword substring containment, the defect Part 09 fixed in `fact_in`. | **Done** — `fsllm.metrics.ndcg_at_k` (Part 11) takes the ideal as a separate argument and `ideal_grades` builds it from the corpus. `rewards_truncation` is the property check; on this curriculum's fifty questions the pool's version fails it on 26 of them. |
+| `rohitg00/ai-engineering-from-scratch` | Its "NF4" quantizer is uniform int4; its reranker is a lexical heuristic; its HyDE is a canned template; its LLM-judge is a substring check; its LoRA run trains on `torch.randn` inputs against independent random labels. | Track M4, Parts 10, 24 — and the LLM-judge is **measured** in Part 11: `fsllm.judge.SubstringJudge` scores exactly the majority baseline (lift +0.000, κ +0.115) and grades six of eight fluent wrong answers as right. |
 | `Haozhe-Xing/agent_learning` | Listings were never executed; the Langfuse snippets use a removed v2 API and the wrong class name (`LangFuse`; the real one is `Langfuse`). | Part 26 |
 | `ed-donner/agents`, `ed-donner/llm_engineering` | Notebooks ship with **zero** saved outputs; several week3/week7 notebooks are a single markdown cell holding a Colab link, so the code is not in the repository at all. | Every notebook here commits its outputs, and CI executes them. |
 
@@ -176,21 +184,27 @@ Datasets and figures used verbatim under their own permissive terms.
 
 | Asset | From | Licence | Used by |
 |---|---|---|---|
-| Insurellm knowledge base (76 markdown docs) | `ed-donner/llm_engineering` | MIT | **not vendored** — see note |
-| Insurellm eval set (150 questions) | `ed-donner/llm_engineering` | MIT | Part 11 golden set (planned) |
+| Insurellm knowledge base (76 markdown docs) | `ed-donner/llm_engineering` | MIT | **not vendored** — resolved, see note |
+| Insurellm eval set (150 questions) | `ed-donner/llm_engineering` | MIT | **not vendored** — resolved, see note |
 | Instruction + DPO datasets (1,100 records each) | `rasbt/LLMs-from-scratch` | Apache-2.0 | Track M3, M5 |
 | Judge calibration set | `rasbt/LLMs-from-scratch` | Apache-2.0 | Part 24 |
 | Agent trajectory eval cases | `aishwaryanr/awesome-generative-ai-guide` | MIT | Part 25 |
 | Memory diagrams (Mermaid source) | `NirDiamant/Agent_Memory_Techniques` | Apache-2.0 | Parts 22–23 |
 
-**The two Insurellm rows are forward declarations, not descriptions of this
-tree.** No Insurellm file is vendored here. Parts 06, 07, 08 and 09 each
-generate their own corpus deterministically from a committed script, which is
-what lets a chunker change be re-derived offline and what lets one frozen eval
-set carry across five parts (Part 10 reproduces Part 08's published numbers on
-it exactly). Part 09 recorded the decision and its reasoning in
-`parts/part-09-naive-rag/REFERENCES.md`, and Part 10 kept it. The rows stay because the licence
-check is real and Part 11 may still want the golden set.
+**The two Insurellm rows are resolved as of Part 11: not vendored, and not
+planned.** No Insurellm file is in this tree. Parts 06 to 09 each generate their
+own corpus deterministically from a committed script, which is what lets a
+chunker change be re-derived offline and what lets one frozen eval set carry
+across five parts — Part 10 reproduces Part 08's published numbers on it
+exactly, and Part 11's graded metrics reproduce Part 07's for six arms.
+
+Part 11 was the part with a reason to want the 150-question set and declined it
+for two reasons, neither of them licensing: its labels are **keywords**, which
+is the chunk-shaped label Part 07 established this curriculum cannot use; and it
+arrives with a second 76-document corpus, which would end the continuous
+measurement Parts 07 to 11 are. The reasoning is in
+`parts/part-11-rag-evaluation/REFERENCES.md`. The rows stay so that a future part
+reaching for the set finds the decision rather than re-taking it.
 
 ---
 

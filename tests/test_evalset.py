@@ -13,6 +13,7 @@ from fsllm.evalset import (
     Arm,
     EvalCase,
     EvalSet,
+    audit,
     corpus_fingerprint,
     covers,
     evaluate,
@@ -267,3 +268,65 @@ class TestBakeOff:
         table = run_bakeoff(self.arms(), self.documents, self.set, k=5).table()
         assert "fixed x bm25" in table
         assert len(table.splitlines()) == 3
+
+
+class TestDriftAudit:
+    """`verify` is a hard stop; `audit` is the repair list it cannot give you."""
+
+    def _documents(self, text: str, doc: str = "returns") -> list[tuple[str, list[Block]]]:
+        return [(doc, [Block(kind="paragraph", text=text, page=1)])]
+
+    def _intact(self) -> tuple[EvalSet, list[tuple[str, list[Block]]]]:
+        text = FILLER + ANSWER + " " + FILLER
+        gold = case(start=text.index(ANSWER), end=text.index(ANSWER) + len(ANSWER))
+        return evalset(gold), self._documents(text)
+
+    def test_an_unchanged_corpus_audits_clean(self) -> None:
+        frozen, documents = self._intact()
+        report = audit(frozen, documents)
+        assert report.usable
+        assert report.rotted == ()
+        assert report.intact == 1
+
+    def test_a_case_whose_sentence_moved_is_named(self) -> None:
+        frozen, _ = self._intact()
+        shifted = self._documents("Extra sentence inserted. " + FILLER + ANSWER)
+        report = audit(frozen, shifted)
+        assert report.rotted == ("q01",)
+        assert not report.usable
+
+    def test_an_edit_after_the_span_leaves_the_case_intact(self) -> None:
+        """The whole point: one edit does not cost you all fifty questions."""
+        text = FILLER + ANSWER + " " + FILLER
+        frozen = evalset(case(start=text.index(ANSWER), end=text.index(ANSWER) + len(ANSWER)))
+        report = audit(frozen, self._documents(text + " A late addition."))
+        assert report.rotted == ()
+        assert report.usable
+
+    def test_a_document_a_case_names_and_the_corpus_lacks_is_orphaned(self) -> None:
+        frozen, _ = self._intact()
+        report = audit(frozen, self._documents(ANSWER, doc="somewhere-else"))
+        assert report.missing == ("q01",)
+        assert report.intact == 0
+
+    def test_documents_no_question_asks_about_are_counted(self) -> None:
+        frozen, documents = self._intact()
+        documents.append(("delivery", [Block(kind="paragraph", text=FILLER, page=1)]))
+        report = audit(frozen, documents)
+        assert report.unasked == ("delivery",)
+        assert report.coverage == 0.5
+
+    def test_a_moved_hash_is_reported_without_raising(self) -> None:
+        text = FILLER + ANSWER
+        frozen = EvalSet(
+            cases=(case(start=text.index(ANSWER), end=text.index(ANSWER) + len(ANSWER)),),
+            corpus_sha256="abc",
+        )
+        report = audit(frozen, self._documents(text), corpus_sha256="def")
+        assert report.moved
+        assert report.usable
+        assert "MOVED" in report.summarise()
+
+    def test_an_unknown_hash_is_not_a_moved_one(self) -> None:
+        frozen, documents = self._intact()
+        assert not audit(frozen, documents).moved

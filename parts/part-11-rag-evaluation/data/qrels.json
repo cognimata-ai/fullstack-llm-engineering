@@ -1,0 +1,1412 @@
+{
+ "synthetic": true,
+ "generator": "make_qrels.py",
+ "source": "derived+authored",
+ "note": "Graded relevance over Part 07's corpus for Part 07's frozen fifty. The grade-3 span and the whole-document topical span are derived from the eval set; every judgment in another document was written by hand and carries its reason. Regenerate after any change to the corpus or the eval set.",
+ "rule": "A chunk earns a judgment's grade by covering min_overlap of its region, and is demoted to partial (2) when it only clips it. Everything unlabelled is irrelevant (0).",
+ "min_overlap": 0.5,
+ "corpus_sha256": "40cd7547d6350d799af96a6af0d7ab3eff886772876706988e1d79dbe325df6f",
+ "evalset_fingerprint": "32ebf3b860fb184ce31096643b0d0212dadd768f69c26f15f8e70fd7639460fd",
+ "documents_read": [
+  "account-business",
+  "account-vat",
+  "billing-failed-payment",
+  "billing-payment-methods",
+  "delivery-collection",
+  "delivery-missing",
+  "delivery-tracking",
+  "price-match",
+  "recycling-weee",
+  "refunds-approval",
+  "refunds-timing",
+  "returns-business",
+  "returns-damaged",
+  "returns-window",
+  "troubleshoot-dock-no-display",
+  "troubleshoot-dock-power",
+  "troubleshoot-firmware",
+  "troubleshoot-hdmi-flicker",
+  "troubleshoot-monitor-arm-drift",
+  "warranty-claim",
+  "warranty-extended",
+  "warranty-standard"
+ ],
+ "counts": {
+  "judgments": 171,
+  "derived": 100,
+  "authored_topical": 63,
+  "authored_supporting": 8,
+  "questions": 50,
+  "questions_with_a_label_elsewhere": 49
+ },
+ "judgments": [
+  {
+   "qid": "q01",
+   "doc_id": "returns-window",
+   "start": 72,
+   "end": 159,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q01",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q01",
+   "doc_id": "returns-business",
+   "start": 0,
+   "end": 466,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q01",
+   "doc_id": "returns-damaged",
+   "start": 0,
+   "end": 488,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q01",
+   "doc_id": "returns-business",
+   "start": 69,
+   "end": 165,
+   "grade": 2,
+   "why": "authored: names a different window for a different customer; a support agent answering 'thirty days' without it gives a business customer the wrong answer"
+  },
+  {
+   "qid": "q02",
+   "doc_id": "returns-window",
+   "start": 161,
+   "end": 315,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q02",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q02",
+   "doc_id": "returns-business",
+   "start": 0,
+   "end": 466,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q03",
+   "doc_id": "returns-window",
+   "start": 328,
+   "end": 454,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q03",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q03",
+   "doc_id": "returns-damaged",
+   "start": 0,
+   "end": 488,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q04",
+   "doc_id": "returns-window",
+   "start": 588,
+   "end": 739,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q04",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q04",
+   "doc_id": "recycling-weee",
+   "start": 0,
+   "end": 276,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q05",
+   "doc_id": "returns-business",
+   "start": 69,
+   "end": 165,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q05",
+   "doc_id": "returns-business",
+   "start": 0,
+   "end": 466,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q05",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q05",
+   "doc_id": "returns-window",
+   "start": 72,
+   "end": 159,
+   "grade": 2,
+   "why": "authored: the baseline the sixty-day answer is defined against"
+  },
+  {
+   "qid": "q06",
+   "doc_id": "returns-business",
+   "start": 294,
+   "end": 389,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q06",
+   "doc_id": "returns-business",
+   "start": 0,
+   "end": 466,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q06",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q07",
+   "doc_id": "returns-business",
+   "start": 391,
+   "end": 466,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q07",
+   "doc_id": "returns-business",
+   "start": 0,
+   "end": 466,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q07",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q08",
+   "doc_id": "returns-damaged",
+   "start": 76,
+   "end": 220,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q08",
+   "doc_id": "returns-damaged",
+   "start": 0,
+   "end": 488,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q08",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q08",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q09",
+   "doc_id": "returns-damaged",
+   "start": 222,
+   "end": 349,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q09",
+   "doc_id": "returns-damaged",
+   "start": 0,
+   "end": 488,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q09",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q09",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q10",
+   "doc_id": "returns-damaged",
+   "start": 371,
+   "end": 488,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q10",
+   "doc_id": "returns-damaged",
+   "start": 0,
+   "end": 488,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q10",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q11",
+   "doc_id": "refunds-timing",
+   "start": 68,
+   "end": 191,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q11",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q11",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q11",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q11",
+   "doc_id": "refunds-approval",
+   "start": 70,
+   "end": 157,
+   "grade": 2,
+   "why": "authored: approval happens before the three-to-five days start, so it changes when the money actually arrives"
+  },
+  {
+   "qid": "q12",
+   "doc_id": "refunds-timing",
+   "start": 193,
+   "end": 286,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q12",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q12",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q13",
+   "doc_id": "refunds-timing",
+   "start": 303,
+   "end": 392,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q13",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q13",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q14",
+   "doc_id": "refunds-timing",
+   "start": 394,
+   "end": 452,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q14",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q14",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q15",
+   "doc_id": "refunds-approval",
+   "start": 70,
+   "end": 157,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q15",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q15",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q16",
+   "doc_id": "refunds-approval",
+   "start": 159,
+   "end": 261,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q16",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q16",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q17",
+   "doc_id": "refunds-approval",
+   "start": 279,
+   "end": 392,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q17",
+   "doc_id": "refunds-approval",
+   "start": 0,
+   "end": 392,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q17",
+   "doc_id": "refunds-timing",
+   "start": 0,
+   "end": 452,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q18",
+   "doc_id": "delivery-tracking",
+   "start": 74,
+   "end": 226,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q18",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q18",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q19",
+   "doc_id": "delivery-tracking",
+   "start": 228,
+   "end": 312,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q19",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q19",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q20",
+   "doc_id": "delivery-tracking",
+   "start": 326,
+   "end": 451,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q20",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q20",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q21",
+   "doc_id": "delivery-missing",
+   "start": 77,
+   "end": 174,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q21",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q21",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q22",
+   "doc_id": "delivery-missing",
+   "start": 176,
+   "end": 313,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q22",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q22",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q23",
+   "doc_id": "delivery-missing",
+   "start": 334,
+   "end": 449,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q23",
+   "doc_id": "delivery-missing",
+   "start": 0,
+   "end": 516,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q23",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q24",
+   "doc_id": "delivery-collection",
+   "start": 55,
+   "end": 174,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q24",
+   "doc_id": "delivery-collection",
+   "start": 0,
+   "end": 274,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q24",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q25",
+   "doc_id": "delivery-collection",
+   "start": 176,
+   "end": 274,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q25",
+   "doc_id": "delivery-collection",
+   "start": 0,
+   "end": 274,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q25",
+   "doc_id": "delivery-tracking",
+   "start": 0,
+   "end": 451,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q26",
+   "doc_id": "warranty-standard",
+   "start": 146,
+   "end": 239,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q26",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q26",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q26",
+   "doc_id": "warranty-extended",
+   "start": 0,
+   "end": 263,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q27",
+   "doc_id": "warranty-standard",
+   "start": 253,
+   "end": 391,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q27",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q27",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q27",
+   "doc_id": "warranty-extended",
+   "start": 0,
+   "end": 263,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q27",
+   "doc_id": "warranty-claim",
+   "start": 298,
+   "end": 393,
+   "grade": 2,
+   "why": "authored: the replace half of replace-or-repair, with what it costs in time"
+  },
+  {
+   "qid": "q28",
+   "doc_id": "warranty-claim",
+   "start": 62,
+   "end": 158,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q28",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q28",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q29",
+   "doc_id": "warranty-claim",
+   "start": 160,
+   "end": 277,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q29",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q29",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q30",
+   "doc_id": "warranty-claim",
+   "start": 298,
+   "end": 393,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q30",
+   "doc_id": "warranty-claim",
+   "start": 0,
+   "end": 393,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q30",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q30",
+   "doc_id": "warranty-extended",
+   "start": 0,
+   "end": 263,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q30",
+   "doc_id": "warranty-standard",
+   "start": 253,
+   "end": 391,
+   "grade": 2,
+   "why": "authored: whether a replacement ships at all depends on this, so a dispatch time alone can be true and useless"
+  },
+  {
+   "qid": "q31",
+   "doc_id": "warranty-extended",
+   "start": 52,
+   "end": 172,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q31",
+   "doc_id": "warranty-extended",
+   "start": 0,
+   "end": 263,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q31",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q31",
+   "doc_id": "warranty-standard",
+   "start": 253,
+   "end": 391,
+   "grade": 2,
+   "why": "authored: 'adds two years to the standard cover' means nothing without the standard cover"
+  },
+  {
+   "qid": "q32",
+   "doc_id": "warranty-extended",
+   "start": 174,
+   "end": 263,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q32",
+   "doc_id": "warranty-extended",
+   "start": 0,
+   "end": 263,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q32",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q33",
+   "doc_id": "account-vat",
+   "start": 61,
+   "end": 176,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q33",
+   "doc_id": "account-vat",
+   "start": 0,
+   "end": 367,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q33",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q34",
+   "doc_id": "account-vat",
+   "start": 178,
+   "end": 250,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q34",
+   "doc_id": "account-vat",
+   "start": 0,
+   "end": 367,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q34",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q35",
+   "doc_id": "account-vat",
+   "start": 265,
+   "end": 367,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q35",
+   "doc_id": "account-vat",
+   "start": 0,
+   "end": 367,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q35",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q36",
+   "doc_id": "account-business",
+   "start": 60,
+   "end": 173,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q36",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q36",
+   "doc_id": "account-vat",
+   "start": 0,
+   "end": 367,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q36",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q37",
+   "doc_id": "account-business",
+   "start": 175,
+   "end": 289,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q37",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q37",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q38",
+   "doc_id": "account-business",
+   "start": 306,
+   "end": 414,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q38",
+   "doc_id": "account-business",
+   "start": 0,
+   "end": 414,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q38",
+   "doc_id": "account-vat",
+   "start": 0,
+   "end": 367,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q39",
+   "doc_id": "billing-payment-methods",
+   "start": 56,
+   "end": 142,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q39",
+   "doc_id": "billing-payment-methods",
+   "start": 0,
+   "end": 362,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q39",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q40",
+   "doc_id": "billing-payment-methods",
+   "start": 235,
+   "end": 362,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q40",
+   "doc_id": "billing-payment-methods",
+   "start": 0,
+   "end": 362,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q40",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q41",
+   "doc_id": "billing-failed-payment",
+   "start": 70,
+   "end": 171,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q41",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q41",
+   "doc_id": "billing-payment-methods",
+   "start": 0,
+   "end": 362,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q42",
+   "doc_id": "billing-failed-payment",
+   "start": 173,
+   "end": 287,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q42",
+   "doc_id": "billing-failed-payment",
+   "start": 0,
+   "end": 287,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q42",
+   "doc_id": "billing-payment-methods",
+   "start": 0,
+   "end": 362,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q42",
+   "doc_id": "billing-payment-methods",
+   "start": 144,
+   "end": 218,
+   "grade": 2,
+   "why": "authored: a second real cause of a decline, and the one an agent will not guess from the address-mismatch answer"
+  },
+  {
+   "qid": "q43",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 75,
+   "end": 193,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q43",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 0,
+   "end": 443,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q43",
+   "doc_id": "troubleshoot-dock-power",
+   "start": 0,
+   "end": 345,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q43",
+   "doc_id": "troubleshoot-hdmi-flicker",
+   "start": 0,
+   "end": 274,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q43",
+   "doc_id": "troubleshoot-firmware",
+   "start": 0,
+   "end": 269,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q44",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 330,
+   "end": 443,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q44",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 0,
+   "end": 443,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q44",
+   "doc_id": "troubleshoot-dock-power",
+   "start": 0,
+   "end": 345,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q44",
+   "doc_id": "troubleshoot-firmware",
+   "start": 0,
+   "end": 269,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q45",
+   "doc_id": "troubleshoot-dock-power",
+   "start": 206,
+   "end": 345,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q45",
+   "doc_id": "troubleshoot-dock-power",
+   "start": 0,
+   "end": 345,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q45",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 0,
+   "end": 443,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q45",
+   "doc_id": "troubleshoot-firmware",
+   "start": 0,
+   "end": 269,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q46",
+   "doc_id": "troubleshoot-monitor-arm-drift",
+   "start": 68,
+   "end": 176,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q46",
+   "doc_id": "troubleshoot-monitor-arm-drift",
+   "start": 0,
+   "end": 273,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q46",
+   "doc_id": "warranty-standard",
+   "start": 0,
+   "end": 391,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q47",
+   "doc_id": "troubleshoot-hdmi-flicker",
+   "start": 71,
+   "end": 186,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q47",
+   "doc_id": "troubleshoot-hdmi-flicker",
+   "start": 0,
+   "end": 274,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q47",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 0,
+   "end": 443,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q47",
+   "doc_id": "troubleshoot-firmware",
+   "start": 0,
+   "end": 269,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q48",
+   "doc_id": "troubleshoot-firmware",
+   "start": 63,
+   "end": 169,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q48",
+   "doc_id": "troubleshoot-firmware",
+   "start": 0,
+   "end": 269,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q48",
+   "doc_id": "troubleshoot-dock-power",
+   "start": 0,
+   "end": 345,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q48",
+   "doc_id": "troubleshoot-dock-no-display",
+   "start": 0,
+   "end": 443,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q49",
+   "doc_id": "recycling-weee",
+   "start": 64,
+   "end": 182,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q49",
+   "doc_id": "recycling-weee",
+   "start": 0,
+   "end": 276,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  },
+  {
+   "qid": "q49",
+   "doc_id": "returns-window",
+   "start": 0,
+   "end": 739,
+   "grade": 1,
+   "why": "authored: same subject, does not hold the fact"
+  },
+  {
+   "qid": "q49",
+   "doc_id": "returns-window",
+   "start": 588,
+   "end": 739,
+   "grade": 2,
+   "why": "authored: the other half of take-back: some items are recycled by the customer rather than collected"
+  },
+  {
+   "qid": "q50",
+   "doc_id": "price-match",
+   "start": 146,
+   "end": 235,
+   "grade": 3,
+   "why": "derived: the frozen eval set's answering span"
+  },
+  {
+   "qid": "q50",
+   "doc_id": "price-match",
+   "start": 0,
+   "end": 235,
+   "grade": 1,
+   "why": "derived: the rest of the document holding the answer"
+  }
+ ]
+}
