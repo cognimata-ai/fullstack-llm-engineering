@@ -79,8 +79,11 @@ slide. Put commentary in `::: notes`.
 the slide body with it. Write it as a code block. The chapter renders real math
 fine — this is a slide-writer limitation only.
 
-**Code lines stay under ~58 characters.** Longer lines wrap mid-token in the
-mono face and read badly.
+**Code lines stay under ~52 characters.** Measured on the rendered deck while
+writing Part 06: a 51-character line fits, a 55-character one wraps mid-token
+in the mono face. `make qa` does not catch it -- the text is on-canvas and
+present, just broken across two lines -- so the only check is rendering the
+PDF and looking (`pdftoppm -jpeg -r 70`).
 
 Run the checks with `make qa` — it rebuilds every document, then verifies no
 text falls outside the canvas, no slide is titleless or body-less, and every
