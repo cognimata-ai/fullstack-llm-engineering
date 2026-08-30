@@ -54,6 +54,8 @@ Everything in this table is permissively licensed and attributed here.
 | [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `src/services/pdf_parser/{parser,docling,factory}.py`, `src/schemas/pdf_parser/models.py` | MIT | `src/fsllm/ingest/`, Part 06 | Licence re-read 2026-08-30 (MIT, © 2025 Jam With AI); the four files were read the same day. Took three things: that the record says **which parser produced it** (`PdfContent.parser_used` → `Reading.rung`, `Document.extractor`); that validation happens **before** parsing (their `%PDF-` header plus size and page limits → our `sniff()` and the per-document cost ceiling); and that `do_ocr=False` is the right default, which we generalise from a flag into a rung. Changed: `ParserType` has one member and there is **no fallback**, so a badly-read document stays badly read — the three-rung ladder is ours; the service is PDF-only and does not dispatch on format at all, so the router is ours; and there is **no quality gate** — `export_to_text()` is returned as-is, so a blank scan, a bad OCR layer and a two-column page all come back as successful parses, which is what `fsllm.ingest.quality` exists to fix. Their limits return `None` and corrupt files raise out of the service; ours records the attempt, carries on, and returns the best reading with `ok=False` attached. `PaperSection` has no page number; `Block.page` does, because Part 09 has to cite it. Not taken: the `async` surface, the arXiv schemas, the `pdfium` dependency. |
 | [`microsoft/ai-agents-for-beginners`](https://github.com/microsoft/ai-agents-for-beginners) | `12-context-engineering/README.md`, `12-context-engineering/code_samples/vacation_agent_scratchpad.md` | MIT | Part 05 chapter and slides | Took the four-way failure taxonomy -- poisoning, distraction, confusion, clash -- and the scratchpad as a place to hold state that can be *overwritten* rather than contradicted. Added: the fixes interact badly, so three of the four are made worse by the naive remedy for the fourth; and the scratchpad belongs after the cached prefix, since one in the system prompt invalidates the cache on every edit. The RAG-over-tools remedy for confusion was not taken -- that is Part 15. |
 | [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `compose.yml`; read `src/services/opensearch/{index_config_hybrid,client,query_builder}.py`, `src/services/indexing/hybrid_indexer.py` | MIT (verified from `LICENSE`, twice) | Part 08 `compose.yml`, chapter, worked example | Took the shape of a single-node `opensearchproject/opensearch:2.19.0` service; ours is profile-gated (`--profile search`) so CI never starts it. No index code taken -- their HNSW parameters are asserted and ours are measured. Reading it corrected two ToC claims: the `ef_construction=512` comment *is* a stated direction ("higher value = better recall, slower indexing"), and `rank_constant: 60` is the standard RRF value, not an arbitrary one. What it genuinely lacks: `hybrid_indexer.py` records no build time or index size and runs no post-index verification, and `query_builder.py` is lexical-only with unmeasured field boosts (`chunk_text^3, title^2, abstract^1`). |
+| [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/implementation/ingest.py`, `week5/implementation/answer.py` | MIT | Part 09 `fsllm.rag.NaiveRag` | Read 2026-08-30 for the shape of a minimal pipeline; the load-chunk-embed-retrieve-stuff sequence follows it. No code taken -- by Part 09 every stage already exists as a measured `fsllm` module and the pipeline is forty lines of composition over them. What the source has no equivalent of is the diagnostic step: it demonstrates a question that works and never measures one that does not. |
+| [`oxbshw/LLM-Agents-Ecosystem-Handbook`](https://github.com/oxbshw/LLM-Agents-Ecosystem-Handbook) | `agents/rag_doc_qa/main.py` | MIT | Part 09 `fsllm.rag.assemble` | Read 2026-08-30. Took the labelled-passage prompt assembly -- each retrieved chunk introduced by an index and a source name -- and generalised it to carry character offsets into the assembled string, which is what makes `signal_share` computable. Its single-file structure is the "under 120 lines, no framework" target the ToC sets. Not taken: the Streamlit surface and the in-memory store. |
 
 ## Written here, with nothing to adapt
 
@@ -103,6 +105,10 @@ opening the candidates. They are gaps in the pool, not gaps we invented.
 | Hybrid search measured with an interval | The pool combines arms and reports a total. Here hybrid beats BM25 by `+0.120 [+0.040, +0.220]` and the dense arm by `+0.040 [+0.000, +0.100]` — one is a result and one is not. | `fsllm.hybrid`, Part 08 |
 | Whether the second arm earns its keep | `rescued_by()` counts what each arm found alone: 42 / 43 / 165 here. Near zero and the combination is an expensive re-sort. | `rescued_by`, Part 08 |
 | Per-query normalisation breaking a threshold | Min-max pins the combined top score near 1.0 for every query, so a refusal floor on it stops refusing. Nothing in the pool has a refusal floor, so nothing has hit it. | Part 08 capstone (v0.8) |
+| A naive-RAG failure catalogue | Several sources have a "common pitfalls" paragraph. None has a corpus engineered to fail in a named way, a probe that triggers the failure every time, or a procedure that takes a wrong answer and returns the stage responsible. | `fsllm.rag.CATALOGUE`, Part 09 |
+| A triage ladder from symptom to stage | One wrong answer has eight causes at five stages with fixes in four different parts. Nothing in the pool distinguishes them, so every remedy is applied on a hunch. Ordering matters: a span the chunker destroyed is also a span no retrieved chunk holds. | `fsllm.rag.triage`, Part 09 |
+| The blindness of span-overlap recall | At `min_overlap = 0.5` one chunk boundary can never fail the check, because cutting a span leaves one side with at least half of it. No source computes span recall at all, so none has noticed that it is a ceiling rather than an estimate. | `fsllm.rag.holds_answer`, Part 09 |
+| A retrieval gate scored in both directions | The pipelines read here retrieve on every turn, greetings included. A gate is a classifier and has two error rates; the expensive one -- a refused question -- is worse than the failure the gate removes, and reporting only the cheap one is how a fix becomes a new failure. | `fsllm.rag.query_bearing`, Part 09 capstone |
 
 ## Reference-only sources — read, never copied
 
@@ -165,12 +171,20 @@ Datasets and figures used verbatim under their own permissive terms.
 
 | Asset | From | Licence | Used by |
 |---|---|---|---|
-| Insurellm knowledge base (76 markdown docs) | `ed-donner/llm_engineering` | MIT | Parts 06–12 RAG corpus |
-| Insurellm eval set (150 questions) | `ed-donner/llm_engineering` | MIT | Part 11 golden set |
+| Insurellm knowledge base (76 markdown docs) | `ed-donner/llm_engineering` | MIT | **not vendored** — see note |
+| Insurellm eval set (150 questions) | `ed-donner/llm_engineering` | MIT | Part 11 golden set (planned) |
 | Instruction + DPO datasets (1,100 records each) | `rasbt/LLMs-from-scratch` | Apache-2.0 | Track M3, M5 |
 | Judge calibration set | `rasbt/LLMs-from-scratch` | Apache-2.0 | Part 24 |
 | Agent trajectory eval cases | `aishwaryanr/awesome-generative-ai-guide` | MIT | Part 25 |
 | Memory diagrams (Mermaid source) | `NirDiamant/Agent_Memory_Techniques` | Apache-2.0 | Parts 22–23 |
+
+**The two Insurellm rows are forward declarations, not descriptions of this
+tree.** No Insurellm file is vendored here. Parts 06, 07, 08 and 09 each
+generate their own corpus deterministically from a committed script, which is
+what lets a chunker change be re-derived offline and what lets one frozen eval
+set carry across four parts. Part 09 recorded the decision and its reasoning in
+`parts/part-09-naive-rag/REFERENCES.md`. The rows stay because the licence
+check is real and Part 11 may still want the golden set.
 
 ---
 
