@@ -9,7 +9,7 @@ author: "Cognimata · Fullstack LLM Engineering"
 Parts 06 to 08 built the pieces: ingestion that knows when it failed, three
 chunkers that keep the span they came from, two retrieval arms with measured
 recall, and an index decision made on numbers rather than on habit. Putting them
-together takes about forty lines.
+together is three lines.
 
 ```python
 hits = retriever.search(question, k=5)
@@ -17,9 +17,11 @@ context = assemble(hits, budget_chars=6000)
 answer = reader.read(question, context.text)
 ```
 
-That is retrieval-augmented generation. Everything else is a refinement of one
-of those three lines, and this part is about what the three lines get wrong
-before any refinement is applied.
+That is retrieval-augmented generation. `fsllm.rag` is 133 lines of code around
+those three — prompt assembly, two interchangeable readers, a gate seam and the
+records that make a failure legible — and no framework. Everything else anyone
+adds is a refinement of one of the three lines, and this part is about what they
+get wrong before any refinement is applied.
 
 They get a lot wrong. On this curriculum's own corpus, with a frozen probe set
 and a deterministic reader, the naive pipeline answers **seven questions out of
