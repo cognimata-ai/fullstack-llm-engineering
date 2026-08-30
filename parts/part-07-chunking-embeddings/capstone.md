@@ -59,7 +59,7 @@ BM25 scores are unbounded and uncalibrated. On this corpus an answerable
 question scores 8 to 22 and an unanswerable one scores 1 to 4.2 — ranges close
 enough to touch. A cosine is at least bounded. Neither is a probability, and
 treating one as a confidence is how a system answers fluently from the wrong
-article. The real relevance check is Part 09's.
+article. The real relevance check is Part 10's.
 
 ## Why the recording cannot serve the product
 
