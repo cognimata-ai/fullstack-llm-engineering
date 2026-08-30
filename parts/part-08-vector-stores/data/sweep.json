@@ -1,0 +1,410 @@
+{
+ "recorded": true,
+ "note": "Deterministic sweeps over synthetic clustered vectors, produced by make_sweep.py. Committed because a pure-Python HNSW build is minutes, not because anything here needs a model or a network. Re-running the generator reproduces this file exactly, apart from the timings.",
+ "settings": {
+  "dim": 48,
+  "clusters": 40,
+  "queries": 25,
+  "k": 5,
+  "seed_corpus": 1,
+  "seed_queries": 99,
+  "study_size": 2000
+ },
+ "scale": [
+  {
+   "label": "flat",
+   "recall": 1.0,
+   "comparisons": 500.0,
+   "speedup": 1.0,
+   "build_comparisons": 0,
+   "memory_bytes": 96000,
+   "n": 500,
+   "index": "flat",
+   "param": 0
+  },
+  {
+   "label": "ivf(nlist=22,nprobe=1)",
+   "recall": 0.512,
+   "comparisons": 46.56,
+   "speedup": 10.74,
+   "build_comparisons": 44000,
+   "memory_bytes": 100224,
+   "n": 500,
+   "index": "ivf",
+   "param": 1
+  },
+  {
+   "label": "ivf(nlist=22,nprobe=2)",
+   "recall": 0.704,
+   "comparisons": 68.24,
+   "speedup": 7.33,
+   "build_comparisons": 44000,
+   "memory_bytes": 100224,
+   "n": 500,
+   "index": "ivf",
+   "param": 2
+  },
+  {
+   "label": "ivf(nlist=22,nprobe=4)",
+   "recall": 0.936,
+   "comparisons": 112.72,
+   "speedup": 4.44,
+   "build_comparisons": 44000,
+   "memory_bytes": 100224,
+   "n": 500,
+   "index": "ivf",
+   "param": 4
+  },
+  {
+   "label": "ivf(nlist=22,nprobe=8)",
+   "recall": 0.952,
+   "comparisons": 198.76,
+   "speedup": 2.52,
+   "build_comparisons": 44000,
+   "memory_bytes": 100224,
+   "n": 500,
+   "index": "ivf",
+   "param": 8
+  },
+  {
+   "label": "hnsw(m=8,ef=16)",
+   "recall": 0.832,
+   "comparisons": 135.08,
+   "speedup": 3.7,
+   "build_comparisons": 657255,
+   "memory_bytes": 130488,
+   "n": 500,
+   "index": "hnsw",
+   "param": 16,
+   "links": 8622
+  },
+  {
+   "label": "hnsw(m=8,ef=64)",
+   "recall": 1.0,
+   "comparisons": 287.44,
+   "speedup": 1.74,
+   "build_comparisons": 657255,
+   "memory_bytes": 130488,
+   "n": 500,
+   "index": "hnsw",
+   "param": 64,
+   "links": 8622
+  },
+  {
+   "label": "flat",
+   "recall": 1.0,
+   "comparisons": 1000.0,
+   "speedup": 1.0,
+   "build_comparisons": 0,
+   "memory_bytes": 192000,
+   "n": 1000,
+   "index": "flat",
+   "param": 0
+  },
+  {
+   "label": "ivf(nlist=31,nprobe=1)",
+   "recall": 0.616,
+   "comparisons": 65.0,
+   "speedup": 15.38,
+   "build_comparisons": 155000,
+   "memory_bytes": 197952,
+   "n": 1000,
+   "index": "ivf",
+   "param": 1
+  },
+  {
+   "label": "ivf(nlist=31,nprobe=2)",
+   "recall": 0.68,
+   "comparisons": 94.0,
+   "speedup": 10.64,
+   "build_comparisons": 155000,
+   "memory_bytes": 197952,
+   "n": 1000,
+   "index": "ivf",
+   "param": 2
+  },
+  {
+   "label": "ivf(nlist=31,nprobe=4)",
+   "recall": 0.784,
+   "comparisons": 161.0,
+   "speedup": 6.21,
+   "build_comparisons": 155000,
+   "memory_bytes": 197952,
+   "n": 1000,
+   "index": "ivf",
+   "param": 4
+  },
+  {
+   "label": "ivf(nlist=31,nprobe=8)",
+   "recall": 0.888,
+   "comparisons": 300.0,
+   "speedup": 3.33,
+   "build_comparisons": 155000,
+   "memory_bytes": 197952,
+   "n": 1000,
+   "index": "ivf",
+   "param": 8
+  },
+  {
+   "label": "hnsw(m=8,ef=16)",
+   "recall": 0.856,
+   "comparisons": 156.8,
+   "speedup": 6.38,
+   "build_comparisons": 1498551,
+   "memory_bytes": 261168,
+   "n": 1000,
+   "index": "hnsw",
+   "param": 16,
+   "links": 17292
+  },
+  {
+   "label": "hnsw(m=8,ef=64)",
+   "recall": 0.984,
+   "comparisons": 304.84,
+   "speedup": 3.28,
+   "build_comparisons": 1498551,
+   "memory_bytes": 261168,
+   "n": 1000,
+   "index": "hnsw",
+   "param": 64,
+   "links": 17292
+  },
+  {
+   "label": "flat",
+   "recall": 1.0,
+   "comparisons": 2000.0,
+   "speedup": 1.0,
+   "build_comparisons": 0,
+   "memory_bytes": 384000,
+   "n": 2000,
+   "index": "flat",
+   "param": 0
+  },
+  {
+   "label": "ivf(nlist=44,nprobe=1)",
+   "recall": 0.64,
+   "comparisons": 93.68,
+   "speedup": 21.35,
+   "build_comparisons": 528000,
+   "memory_bytes": 392448,
+   "n": 2000,
+   "index": "ivf",
+   "param": 1
+  },
+  {
+   "label": "ivf(nlist=44,nprobe=2)",
+   "recall": 0.72,
+   "comparisons": 129.8,
+   "speedup": 15.41,
+   "build_comparisons": 528000,
+   "memory_bytes": 392448,
+   "n": 2000,
+   "index": "ivf",
+   "param": 2
+  },
+  {
+   "label": "ivf(nlist=44,nprobe=4)",
+   "recall": 0.856,
+   "comparisons": 230.08,
+   "speedup": 8.69,
+   "build_comparisons": 528000,
+   "memory_bytes": 392448,
+   "n": 2000,
+   "index": "ivf",
+   "param": 4
+  },
+  {
+   "label": "ivf(nlist=44,nprobe=8)",
+   "recall": 0.92,
+   "comparisons": 403.36,
+   "speedup": 4.96,
+   "build_comparisons": 528000,
+   "memory_bytes": 392448,
+   "n": 2000,
+   "index": "ivf",
+   "param": 8
+  },
+  {
+   "label": "hnsw(m=8,ef=16)",
+   "recall": 0.68,
+   "comparisons": 162.88,
+   "speedup": 12.28,
+   "build_comparisons": 3395484,
+   "memory_bytes": 521768,
+   "n": 2000,
+   "index": "hnsw",
+   "param": 16,
+   "links": 34442
+  },
+  {
+   "label": "hnsw(m=8,ef=64)",
+   "recall": 0.968,
+   "comparisons": 324.48,
+   "speedup": 6.16,
+   "build_comparisons": 3395484,
+   "memory_bytes": 521768,
+   "n": 2000,
+   "index": "hnsw",
+   "param": 64,
+   "links": 34442
+  },
+  {
+   "label": "flat",
+   "recall": 1.0,
+   "comparisons": 4000.0,
+   "speedup": 1.0,
+   "build_comparisons": 0,
+   "memory_bytes": 768000,
+   "n": 4000,
+   "index": "flat",
+   "param": 0
+  },
+  {
+   "label": "ivf(nlist=63,nprobe=1)",
+   "recall": 0.704,
+   "comparisons": 136.88,
+   "speedup": 29.22,
+   "build_comparisons": 2016000,
+   "memory_bytes": 780096,
+   "n": 4000,
+   "index": "ivf",
+   "param": 1
+  },
+  {
+   "label": "ivf(nlist=63,nprobe=2)",
+   "recall": 0.848,
+   "comparisons": 196.8,
+   "speedup": 20.33,
+   "build_comparisons": 2016000,
+   "memory_bytes": 780096,
+   "n": 4000,
+   "index": "ivf",
+   "param": 2
+  },
+  {
+   "label": "ivf(nlist=63,nprobe=4)",
+   "recall": 0.944,
+   "comparisons": 332.48,
+   "speedup": 12.03,
+   "build_comparisons": 2016000,
+   "memory_bytes": 780096,
+   "n": 4000,
+   "index": "ivf",
+   "param": 4
+  },
+  {
+   "label": "ivf(nlist=63,nprobe=8)",
+   "recall": 1.0,
+   "comparisons": 589.08,
+   "speedup": 6.79,
+   "build_comparisons": 2016000,
+   "memory_bytes": 780096,
+   "n": 4000,
+   "index": "ivf",
+   "param": 8
+  },
+  {
+   "label": "hnsw(m=8,ef=16)",
+   "recall": 0.6,
+   "comparisons": 189.56,
+   "speedup": 21.1,
+   "build_comparisons": 7918304,
+   "memory_bytes": 1042760,
+   "n": 4000,
+   "index": "hnsw",
+   "param": 16,
+   "links": 68690
+  },
+  {
+   "label": "hnsw(m=8,ef=64)",
+   "recall": 0.856,
+   "comparisons": 320.04,
+   "speedup": 12.5,
+   "build_comparisons": 7918304,
+   "memory_bytes": 1042760,
+   "n": 4000,
+   "index": "hnsw",
+   "param": 64,
+   "links": 68690
+  }
+ ],
+ "construction": [
+  {
+   "label": "ef_construction=16",
+   "recall": 0.592,
+   "comparisons": 214.56,
+   "speedup": 9.32,
+   "build_comparisons": 2010364,
+   "memory_bytes": 521768,
+   "ef_construction": 16
+  },
+  {
+   "label": "ef_construction=32",
+   "recall": 0.76,
+   "comparisons": 233.28,
+   "speedup": 8.57,
+   "build_comparisons": 2382477,
+   "memory_bytes": 521768,
+   "ef_construction": 32
+  },
+  {
+   "label": "ef_construction=64",
+   "recall": 0.928,
+   "comparisons": 313.28,
+   "speedup": 6.38,
+   "build_comparisons": 2951110,
+   "memory_bytes": 521768,
+   "ef_construction": 64
+  },
+  {
+   "label": "ef_construction=100",
+   "recall": 0.968,
+   "comparisons": 324.48,
+   "speedup": 6.16,
+   "build_comparisons": 3395484,
+   "memory_bytes": 521768,
+   "ef_construction": 100
+  },
+  {
+   "label": "ef_construction=200",
+   "recall": 0.984,
+   "comparisons": 362.52,
+   "speedup": 5.52,
+   "build_comparisons": 4232639,
+   "memory_bytes": 521768,
+   "ef_construction": 200
+  }
+ ],
+ "degree": [
+  {
+   "label": "m=4",
+   "recall": 0.952,
+   "comparisons": 277.8,
+   "speedup": 7.2,
+   "build_comparisons": 1874827,
+   "memory_bytes": 458960,
+   "m": 4,
+   "links": 18740
+  },
+  {
+   "label": "m=8",
+   "recall": 0.968,
+   "comparisons": 324.48,
+   "speedup": 6.16,
+   "build_comparisons": 3395484,
+   "memory_bytes": 521768,
+   "m": 8,
+   "links": 34442
+  },
+  {
+   "label": "m=16",
+   "recall": 0.992,
+   "comparisons": 374.24,
+   "speedup": 5.34,
+   "build_comparisons": 6749922,
+   "memory_bytes": 649832,
+   "m": 16,
+   "links": 66458
+  }
+ ]
+}
