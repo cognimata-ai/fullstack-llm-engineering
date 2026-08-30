@@ -1,0 +1,9 @@
+{
+  "synthetic": true,
+  "recorded": true,
+  "source": "receipt-01.pdf",
+  "note": "Ground truth for the scanned page, written down when the page was rasterised. This is a recording so the ladder can be demonstrated offline. It is not the output of an OCR engine and nothing in this repository claims that it is.",
+  "pages": [
+    "NORTHGATE ELECTRONICS\n14 BRIDGE STREET\nBRISTOL BS1 4TR\nVAT 428 7719 03\n----------------------------\n2026-08-11          14:32\nTILL 03      CASHIER SAM\n----------------------------\nUSB-C DOCK 4K         89.99\nMONITOR ARM DUAL      54.50\nHDMI CABLE 2M          9.99\n----------------------------\nSUBTOTAL             154.48\nVAT 20%               30.90\nTOTAL                185.38\n----------------------------\nCARD ****4417        185.38\nAUTH 083112\n----------------------------\nORDER ORD-4417\nRETURNS WITHIN 30 DAYS\nTHANK YOU"
+  ]
+}

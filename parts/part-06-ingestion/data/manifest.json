@@ -1,0 +1,55 @@
+{
+  "synthetic": true,
+  "generator": "make_fixtures.py",
+  "note": "Every file here is generated from text in the generator, with the standard library and nothing else, so it is byte-identical on any machine. No file was produced by an office suite, a scanner or an OCR engine.",
+  "files": {
+    "article.html": {
+      "bytes": 2130,
+      "sha256": "99458ccc5837b4dc7b656416a5f71c00c1ef9e08f55e45b00396dcec996eb715"
+    },
+    "handbook.docx": {
+      "bytes": 1482,
+      "sha256": "84792d372b7299e21d3722e2eb62b3629d4ebd54649408446eb031164ef8acf2"
+    },
+    "invoice.pdf": {
+      "bytes": 1638,
+      "sha256": "123afa17e6cf1897445795fea6d15d1a2f0206eb63c9c5fecbb01bfa8ac0fb78"
+    },
+    "memo.pdf": {
+      "bytes": 1711,
+      "sha256": "99bb0b21a1c1aca22d89967f13816d92ec1a18ab15acfa1446ec62cd1407796e"
+    },
+    "paper-two-column.pdf": {
+      "bytes": 1926,
+      "sha256": "550fa3307da47d2880aeb0acb051c0b3c895088cceba3315f6eefcdfbc81720f"
+    },
+    "receipt-01.ocr.json": {
+      "bytes": 884,
+      "sha256": "cf0befc15b5db6cb98c143c09db7f643b1a280a9974e9ba2b5baa0a84eba2abd"
+    },
+    "receipt-01.pdf": {
+      "bytes": 10411,
+      "sha256": "0b9800fdd14613c430e2285cf8b39db05c9cff32687681819de1a29e031bc8c5"
+    },
+    "receipt-01.png": {
+      "bytes": 9360,
+      "sha256": "4c4ecede13d3bbf51e0e1bfd503c5a119ee5187e7ed7416d06f6c38a16271995"
+    },
+    "receipt-02.ocr.json": {
+      "bytes": 872,
+      "sha256": "4179efafa29b972868fc87cf08a2c4599ec8e07fd04620d550b6cbc6cd90215c"
+    },
+    "receipt-02.pdf": {
+      "bytes": 10651,
+      "sha256": "a0517f73415582a1a91c7c27779f951ec75a2f7cabe2afad5f4abdeff6a0d1bd"
+    },
+    "receipt-02.png": {
+      "bytes": 9218,
+      "sha256": "1711e0d1bc173c8dc6ae7f7fe0f8c621d2975d5b955d93677957ec41f90ed9b6"
+    },
+    "report.pdf": {
+      "bytes": 3548,
+      "sha256": "31c4a24f1d3d5d8a96569f5f478f3a3ac8f316fb351b978fa527056f4376155b"
+    }
+  }
+}
