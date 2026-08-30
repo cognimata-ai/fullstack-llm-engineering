@@ -2,6 +2,9 @@
 #
 # Later stages add services beside this one (an OpenSearch node in Stage 2, a
 # trace collector in Stage 5). Ollama arrives in Part 01 and never leaves.
+#
+# Services behind a profile are opt-in: `docker compose up -d` starts Ollama
+# alone, and `--profile search` adds the rest.
 services:
   ollama:
     image: ollama/ollama:latest
@@ -22,5 +25,40 @@ services:
       retries: 12
     restart: unless-stopped
 
+  # Stage 2's production store. Optional: nothing in `make check`, the
+  # notebooks or the graders touches it, because CI has to stay keyless,
+  # offline and quick -- Part 08's indexes are pure Python for exactly that
+  # reason. This is here so the parameters the chapter measures can be set on
+  # something real:
+  #
+  #     docker compose up -d opensearch
+  #
+  # `m` and `ef_construction` go in the index mapping; `ef_search` goes in the
+  # index settings and is the only one of the three you can change afterwards.
+  opensearch:
+    image: opensearchproject/opensearch:2.19.0
+    container_name: fsllm-opensearch
+    profiles: ["search"]
+    ports:
+      - "9200:9200"
+    environment:
+      discovery.type: single-node
+      # A single-node development box with no TLS and no password policy. Never
+      # any of these three in an environment that can be reached from outside.
+      DISABLE_SECURITY_PLUGIN: "true"
+      DISABLE_INSTALL_DEMO_CONFIG: "true"
+      OPENSEARCH_JAVA_OPTS: "-Xms512m -Xmx512m"
+    ulimits:
+      memlock: { soft: -1, hard: -1 }
+      nofile: { soft: 65536, hard: 65536 }
+    volumes:
+      - opensearch-data:/usr/share/opensearch/data
+    healthcheck:
+      test: ["CMD-SHELL", "curl -sf http://localhost:9200/_cluster/health || exit 1"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+
 volumes:
   ollama-models:
+  opensearch-data:
