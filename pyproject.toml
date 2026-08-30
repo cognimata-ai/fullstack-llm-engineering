@@ -105,10 +105,11 @@ strict = true
 warn_unreachable = true
 # Provider SDKs are imported lazily and typed loosely at the boundary.
 [[tool.mypy.overrides]]
-# Provider SDKs are imported lazily. So is docling, which Part 06 wires as an
-# optional extraction rung and deliberately does not depend on -- it brings a
-# deep learning stack, and `import fsllm` has to stay free of one.
-module = ["anthropic.*", "openai.*", "docling.*"]
+# Provider SDKs are imported lazily. So are docling (Part 06's optional layout
+# rung) and fastembed (Part 07's live encoder). Neither is a dependency: both
+# bring an inference runtime, CI runs `uv sync --all-extras`, and `import fsllm`
+# has to stay free of one. Both are replaced offline by committed recordings.
+module = ["anthropic.*", "openai.*", "docling.*", "fastembed.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------------------
