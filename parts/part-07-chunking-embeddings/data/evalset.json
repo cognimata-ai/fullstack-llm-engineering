@@ -1,0 +1,460 @@
+{
+  "synthetic": true,
+  "generator": "make_corpus.py",
+  "note": "Gold is a character span in the document text as fsllm.ingest returns it, never a chunk id. That is what lets one eval set survive every chunking arm, and it is the whole reason this set can be frozen once.",
+  "min_overlap": 0.5,
+  "documents": 54,
+  "corpus_sha256": "40cd7547d6350d799af96a6af0d7ab3eff886772876706988e1d79dbe325df6f",
+  "cases": [
+    {
+      "qid": "q01",
+      "question": "How many days do I have to return an unused item?",
+      "kind": "lexical",
+      "doc_id": "returns-window",
+      "start": 72,
+      "end": 159,
+      "answer": "A customer may return any unused item within thirty days of delivery for a full refund."
+    },
+    {
+      "qid": "q02",
+      "question": "If a courier leaves my parcel sitting in a warehouse for a week, does that eat into my window to send it back?",
+      "kind": "paraphrase",
+      "doc_id": "returns-window",
+      "start": 161,
+      "end": 315,
+      "answer": "The thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem."
+    },
+    {
+      "qid": "q03",
+      "question": "Does opening the box to look at something count as using it?",
+      "kind": "paraphrase",
+      "doc_id": "returns-window",
+      "start": 328,
+      "end": 454,
+      "answer": "The item must be unused and in its original packaging, although opening the box to inspect the contents does not count as use."
+    },
+    {
+      "qid": "q04",
+      "question": "Do I have to post back a cheap cable?",
+      "kind": "paraphrase",
+      "doc_id": "returns-window",
+      "start": 588,
+      "end": 739,
+      "answer": "Cables, adapters and consumables under twenty pounds do not need to be sent back at all; refund them and tell the customer to keep or recycle the item."
+    },
+    {
+      "qid": "q05",
+      "question": "How long do business accounts have to return an item?",
+      "kind": "lexical",
+      "doc_id": "returns-business",
+      "start": 69,
+      "end": 165,
+      "answer": "Business accounts have sixty days to return an unused item rather than the thirty consumers get."
+    },
+    {
+      "qid": "q06",
+      "question": "Is there a charge for sending back a large quantity of the same thing?",
+      "kind": "paraphrase",
+      "doc_id": "returns-business",
+      "start": 294,
+      "end": 389,
+      "answer": "A business return of more than ten identical units is subject to a ten per cent restocking fee."
+    },
+    {
+      "qid": "q07",
+      "question": "When is the restocking fee waived?",
+      "kind": "lexical",
+      "doc_id": "returns-business",
+      "start": 391,
+      "end": 466,
+      "answer": "The fee is waived when the return is caused by a picking error on our side."
+    },
+    {
+      "qid": "q08",
+      "question": "Something turned up broken. Do I have to send it back before you replace it?",
+      "kind": "paraphrase",
+      "doc_id": "returns-damaged",
+      "start": 76,
+      "end": 220,
+      "answer": "Never ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards."
+    },
+    {
+      "qid": "q09",
+      "question": "What evidence do you need to raise a replacement for damage?",
+      "kind": "lexical",
+      "doc_id": "returns-damaged",
+      "start": 222,
+      "end": 349,
+      "answer": "A photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships."
+    },
+    {
+      "qid": "q10",
+      "question": "I only noticed the dent three weeks later. How is that handled?",
+      "kind": "paraphrase",
+      "doc_id": "returns-damaged",
+      "start": 371,
+      "end": 488,
+      "answer": "Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim."
+    },
+    {
+      "qid": "q11",
+      "question": "How long does a card refund take to arrive?",
+      "kind": "lexical",
+      "doc_id": "refunds-timing",
+      "start": 68,
+      "end": 191,
+      "answer": "A card refund is issued the same working day the return is booked in and reaches the account in three to five working days."
+    },
+    {
+      "qid": "q12",
+      "question": "Can you make the money come back faster by doing it again?",
+      "kind": "paraphrase",
+      "doc_id": "refunds-timing",
+      "start": 193,
+      "end": 286,
+      "answer": "The delay is the card scheme's, not ours, and it cannot be shortened by reissuing the refund."
+    },
+    {
+      "qid": "q13",
+      "question": "How quickly is a bank transfer refund paid?",
+      "kind": "lexical",
+      "doc_id": "refunds-timing",
+      "start": 303,
+      "end": 392,
+      "answer": "A refund to a bank transfer is paid within one working day of the return being booked in."
+    },
+    {
+      "qid": "q14",
+      "question": "Does shop credit run out after a while?",
+      "kind": "paraphrase",
+      "doc_id": "refunds-timing",
+      "start": 394,
+      "end": 452,
+      "answer": "Store credit is available immediately and does not expire."
+    },
+    {
+      "qid": "q15",
+      "question": "Above what amount does a refund need sign-off?",
+      "kind": "paraphrase",
+      "doc_id": "refunds-approval",
+      "start": 70,
+      "end": 157,
+      "answer": "A refund above two hundred pounds must be approved by a supervisor before it is issued."
+    },
+    {
+      "qid": "q16",
+      "question": "What gets written down when a supervisor approves a refund?",
+      "kind": "lexical",
+      "doc_id": "refunds-approval",
+      "start": 159,
+      "end": 261,
+      "answer": "The approval is recorded against the order with the reason and the name of the supervisor who gave it."
+    },
+    {
+      "qid": "q17",
+      "question": "The customer has already had money back once on this order and wants more. What now?",
+      "kind": "paraphrase",
+      "doc_id": "refunds-approval",
+      "start": 279,
+      "end": 392,
+      "answer": "A second refund on an order that has already been refunded once always goes to a supervisor, whatever the amount."
+    },
+    {
+      "qid": "q18",
+      "question": "Does the number of tracking scans affect how often people contact support?",
+      "kind": "lexical",
+      "doc_id": "delivery-tracking",
+      "start": 74,
+      "end": 226,
+      "answer": "A tracking history with four or more scans generates a support contact about twelve per cent of the time, against three per cent for a history with two."
+    },
+    {
+      "qid": "q19",
+      "question": "What actually annoys customers about slow delivery?",
+      "kind": "paraphrase",
+      "doc_id": "delivery-tracking",
+      "start": 228,
+      "end": 312,
+      "answer": "Customers do not mind a parcel taking three days; they mind not knowing where it is."
+    },
+    {
+      "qid": "q20",
+      "question": "What does the order lookup tool do when its information is old?",
+      "kind": "lexical",
+      "doc_id": "delivery-tracking",
+      "start": 326,
+      "end": 451,
+      "answer": "The order lookup tool refuses to answer when its data is more than fifteen minutes old, and shows the age of what it returns."
+    },
+    {
+      "qid": "q21",
+      "question": "How long before you treat a parcel as lost?",
+      "kind": "paraphrase",
+      "doc_id": "delivery-missing",
+      "start": 77,
+      "end": 174,
+      "answer": "A parcel is not treated as lost until seven working days have passed since the last carrier scan."
+    },
+    {
+      "qid": "q22",
+      "question": "It says delivered but nothing is here. What should I do first?",
+      "kind": "paraphrase",
+      "doc_id": "delivery-missing",
+      "start": 176,
+      "end": 313,
+      "answer": "Check with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours."
+    },
+    {
+      "qid": "q23",
+      "question": "Who chases the courier for the money when a parcel goes missing?",
+      "kind": "paraphrase",
+      "doc_id": "delivery-missing",
+      "start": 334,
+      "end": 449,
+      "answer": "Once the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves."
+    },
+    {
+      "qid": "q24",
+      "question": "How long is a click and collect order held?",
+      "kind": "lexical",
+      "doc_id": "delivery-collection",
+      "start": 55,
+      "end": 174,
+      "answer": "A click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded."
+    },
+    {
+      "qid": "q25",
+      "question": "What do I need to bring to pick an order up?",
+      "kind": "paraphrase",
+      "doc_id": "delivery-collection",
+      "start": 176,
+      "end": 274,
+      "answer": "Collection requires the order number and any photographic identification in the name on the order."
+    },
+    {
+      "qid": "q26",
+      "question": "Is spilling coffee on it covered?",
+      "kind": "paraphrase",
+      "doc_id": "warranty-standard",
+      "start": 146,
+      "end": 239,
+      "answer": "It does not cover accidental damage, liquid ingress, or a cable that has been cut or crushed."
+    },
+    {
+      "qid": "q27",
+      "question": "Do you replace or repair a faulty unit?",
+      "kind": "lexical",
+      "doc_id": "warranty-standard",
+      "start": 253,
+      "end": 391,
+      "answer": "A warranty claim inside the first year is settled by replacement; after the first year it is settled by repair where a repair is possible."
+    },
+    {
+      "qid": "q28",
+      "question": "What information do you need for a warranty claim?",
+      "kind": "lexical",
+      "doc_id": "warranty-claim",
+      "start": 62,
+      "end": 158,
+      "answer": "A warranty claim needs the order number, the serial number and a short description of the fault."
+    },
+    {
+      "qid": "q29",
+      "question": "I bought it from another shop. Is it still covered?",
+      "kind": "paraphrase",
+      "doc_id": "warranty-claim",
+      "start": 160,
+      "end": 277,
+      "answer": "A proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed."
+    },
+    {
+      "qid": "q30",
+      "question": "How soon does a warranty replacement ship?",
+      "kind": "lexical",
+      "doc_id": "warranty-claim",
+      "start": 298,
+      "end": 393,
+      "answer": "A warranty replacement is dispatched within two working days of the faulty unit being received."
+    },
+    {
+      "qid": "q31",
+      "question": "Can I buy longer cover later on?",
+      "kind": "paraphrase",
+      "doc_id": "warranty-extended",
+      "start": 52,
+      "end": 172,
+      "answer": "An extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover."
+    },
+    {
+      "qid": "q32",
+      "question": "What does extended cover cost?",
+      "kind": "paraphrase",
+      "doc_id": "warranty-extended",
+      "start": 174,
+      "end": 263,
+      "answer": "It costs twelve per cent of the item price and is not available on cables or consumables."
+    },
+    {
+      "qid": "q33",
+      "question": "When can I download the VAT invoice?",
+      "kind": "lexical",
+      "doc_id": "account-vat",
+      "start": 61,
+      "end": 176,
+      "answer": "A VAT invoice is available from the order page as soon as the order has shipped, and is not issued before dispatch."
+    },
+    {
+      "qid": "q34",
+      "question": "What is your VAT number?",
+      "kind": "lexical",
+      "doc_id": "account-vat",
+      "start": 178,
+      "end": 250,
+      "answer": "Our VAT registration number is 428 7719 03 and appears on every invoice."
+    },
+    {
+      "qid": "q35",
+      "question": "I put the wrong company name on an order. Can that be fixed?",
+      "kind": "paraphrase",
+      "doc_id": "account-vat",
+      "start": 265,
+      "end": 367,
+      "answer": "A company name or address on an invoice can be corrected once, within thirty days of the invoice date."
+    },
+    {
+      "qid": "q36",
+      "question": "How long do approved business accounts get to pay?",
+      "kind": "lexical",
+      "doc_id": "account-business",
+      "start": 60,
+      "end": 173,
+      "answer": "Approved business accounts are invoiced on thirty-day terms from the invoice date rather than paying at checkout."
+    },
+    {
+      "qid": "q37",
+      "question": "What happens if a company pays an invoice late?",
+      "kind": "paraphrase",
+      "doc_id": "account-business",
+      "start": 175,
+      "end": 289,
+      "answer": "Late payment interest is charged at eight per cent above base rate under the Late Payment of Commercial Debts Act."
+    },
+    {
+      "qid": "q38",
+      "question": "How much can a new company spend before paying?",
+      "kind": "paraphrase",
+      "doc_id": "account-business",
+      "start": 306,
+      "end": 414,
+      "answer": "A new business account starts with a two thousand pound credit limit, reviewed after three settled invoices."
+    },
+    {
+      "qid": "q39",
+      "question": "Which cards do you take?",
+      "kind": "paraphrase",
+      "doc_id": "billing-payment-methods",
+      "start": 56,
+      "end": 142,
+      "answer": "We accept Visa, Mastercard, American Express, Apple Pay, Google Pay and bank transfer."
+    },
+    {
+      "qid": "q40",
+      "question": "When is my card actually charged?",
+      "kind": "lexical",
+      "doc_id": "billing-payment-methods",
+      "start": 235,
+      "end": 362,
+      "answer": "A card is authorised at checkout and charged at dispatch, so the amount shows as pending until the parcel leaves the warehouse."
+    },
+    {
+      "qid": "q41",
+      "question": "My payment was declined. How long do I have before the order goes?",
+      "kind": "paraphrase",
+      "doc_id": "billing-failed-payment",
+      "start": 70,
+      "end": 171,
+      "answer": "A failed payment holds the order for forty-eight hours before it is cancelled and the stock released."
+    },
+    {
+      "qid": "q42",
+      "question": "Why do card payments usually fail here?",
+      "kind": "paraphrase",
+      "doc_id": "billing-failed-payment",
+      "start": 173,
+      "end": 287,
+      "answer": "The most common cause is an address mismatch between the card and the billing address rather than a lack of funds."
+    },
+    {
+      "qid": "q43",
+      "question": "Only one of my two monitors works through the dock. Is the dock broken?",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-dock-no-display",
+      "start": 75,
+      "end": 193,
+      "answer": "A dock that drives one screen but not the second is almost always a laptop limitation rather than a fault in the dock."
+    },
+    {
+      "qid": "q44",
+      "question": "Neither screen is showing anything through the dock. What now?",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-dock-no-display",
+      "start": 330,
+      "end": 443,
+      "answer": "Unplug the dock from power for thirty seconds before reconnecting it, which clears the internal controller state."
+    },
+    {
+      "qid": "q45",
+      "question": "My laptop charges very slowly through the dock. Is that a fault?",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-dock-power",
+      "start": 206,
+      "end": 345,
+      "answer": "A laptop that needs more than the dock's rated output will charge slowly or only while asleep, which is expected behaviour and not a fault."
+    },
+    {
+      "qid": "q46",
+      "question": "The monitor arm keeps drooping. How do I fix it?",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-monitor-arm-drift",
+      "start": 68,
+      "end": 176,
+      "answer": "A monitor arm that sags needs its gas spring tension increased with the supplied hex key, turning clockwise."
+    },
+    {
+      "qid": "q47",
+      "question": "The picture keeps dropping out on a long cable run.",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-hdmi-flicker",
+      "start": 71,
+      "end": 186,
+      "answer": "Flicker at high refresh rates over a run longer than three metres is usually signal loss and needs an active cable."
+    },
+    {
+      "qid": "q48",
+      "question": "Should I install the latest firmware to be safe?",
+      "kind": "paraphrase",
+      "doc_id": "troubleshoot-firmware",
+      "start": 63,
+      "end": 169,
+      "answer": "Firmware should only be updated when a support agent has identified a fault that a specific release fixes."
+    },
+    {
+      "qid": "q49",
+      "question": "Will you take away my old one?",
+      "kind": "paraphrase",
+      "doc_id": "recycling-weee",
+      "start": 64,
+      "end": 182,
+      "answer": "We take back any old item of the same type free of charge when a replacement is delivered, under the WEEE regulations."
+    },
+    {
+      "qid": "q50",
+      "question": "Do you match prices from auction sites?",
+      "kind": "lexical",
+      "doc_id": "price-match",
+      "start": 146,
+      "end": 235,
+      "answer": "Marketplace listings, auction sites and clearance stock are excluded from price matching."
+    }
+  ]
+}

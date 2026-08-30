@@ -1,0 +1,11 @@
+{
+  "recorded": true,
+  "note": "Vectors produced once by the named models through fastembed, then quantised. Not an encoder. Regenerate with make_embeddings.py after any change to the corpus or the chunking arms.",
+  "models": [
+    "BAAI/bge-small-en-v1.5",
+    "sentence-transformers/all-MiniLM-L6-v2"
+  ],
+  "texts": 371,
+  "chunks": 321,
+  "questions": 50
+}
