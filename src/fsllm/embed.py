@@ -138,18 +138,43 @@ class RecordedEncoder:
     A text that is not in the recording raises rather than returning something
     plausible, because a silently wrong vector is a silently wrong result four
     stages later.
+
+    Recordings **layer**. ``extra`` holds further stores consulted after the
+    first, so a later part can record only the texts it adds rather than copying
+    everything an earlier part already recorded. Two files covering the same
+    texts is a drift waiting to happen; one file per part, stacked, is not.
+    Every store must carry the same model and dimension -- vectors from two
+    encoders in one space is a result that looks fine and means nothing.
+
+    Attributes:
+        store: The primary recording.
+        extra: Further recordings, consulted in order after ``store``.
     """
 
     store: VectorStore
+    extra: tuple[VectorStore, ...] = ()
     name: str = ""
     dim: int = 0
 
     def __post_init__(self) -> None:
         self.name = self.store.model
         self.dim = self.store.dim
+        for other in self.extra:
+            if other.model != self.store.model or other.dim != self.store.dim:
+                raise ConfigError(
+                    f"layered recordings disagree: {self.store.model} at {self.store.dim} "
+                    f"dimensions against {other.model} at {other.dim}. Mixing two encoders' "
+                    "vectors in one space produces rankings that look ordinary and are noise."
+                )
 
     def encode(self, texts: Sequence[str]) -> list[Vector]:
-        return [self.store.get(text) for text in texts]
+        return [self._lookup(text) for text in texts]
+
+    def _lookup(self, text: str) -> Vector:
+        for store in self.extra:
+            if text in store:
+                return store.get(text)
+        return self.store.get(text)  # raises with the message that names the fix
 
 
 def fastembed_available() -> bool:

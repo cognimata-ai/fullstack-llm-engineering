@@ -1,0 +1,7 @@
+{
+  "recorded": true,
+  "note": "The texts Part 09 adds, and only those. Layered over Part 07's recording with RecordedEncoder(part07, extra=(part09,)). Regenerate after any change to probes.json or to the failures corpus.",
+  "model": "BAAI/bge-small-en-v1.5",
+  "texts": 56,
+  "layers_over": "parts/part-07-chunking-embeddings/data/vectors-bge-small-en-v1.5"
+}
