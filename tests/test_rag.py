@@ -322,6 +322,13 @@ def test_support_abstains_rather_than_passing_when_nothing_is_checkable() -> Non
     assert check.share == 0.0
 
 
+def test_a_figure_and_its_unit_are_one_claim() -> None:
+    """`5` out of `5m` is a claim that can never be found in its own source."""
+    check = supported("The Cable 5m is 2-year covered.", "The Cable 5m is 2-year covered.")
+    assert check.unsupported == ()
+    assert check.share == 1.0
+
+
 def test_support_checks_names_as_well_as_numbers() -> None:
     check = supported("Pay with Klarna.", "We accept Visa and Mastercard.")
     assert "Klarna" in check.unsupported

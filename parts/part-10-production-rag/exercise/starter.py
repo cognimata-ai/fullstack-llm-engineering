@@ -1,0 +1,189 @@
+"""Exercise 10 -- fuse, rerank, cite, and decide what to ship. Edit this file.
+
+Six functions. The first is the one the audited pool gets wrong. The second and
+third are reranking and the measurement that says whether it did anything. The
+fourth is a citation check that can tell a fabricated claim from a misattributed
+one. The fifth is the decision nobody writes down: given the measurements, how
+deep should the reranker go -- and should there be one?
+
+Nothing here calls a model, opens a socket or reads the environment. The
+cross-encoder is a recording and every check takes its facts as arguments.
+
+Run `make grade PART=part-10-production-rag` to see how you are doing.
+"""
+
+from __future__ import annotations
+
+from collections.abc import Sequence
+
+from fixtures import Choice, Measured
+
+from fsllm.cite import CitationReport
+from fsllm.embed import Hit
+from fsllm.rag import Passage
+from fsllm.rerank import CrossEncoder, Fused, Ranked, Reranked
+
+__all__ = [
+    "choose_depth",
+    "fuse",
+    "promotion",
+    "rerank",
+    "rescued",
+    "verify",
+]
+
+RRF_K = 60
+"""The rank-fusion constant from Cormack, Clarke and Buettcher (2009)."""
+
+MIN_GAIN = 0.02
+"""Quality a deeper rerank must add to justify the calls it costs.
+
+Not a law of nature -- a defensible floor. The point is that there *is* one,
+and that a rule which sorts on quality alone always picks the deepest row.
+"""
+
+
+# --- your work ----------------------------------------------------------------
+
+
+def fuse(rankings: Sequence[Ranked], *, k: int = RRF_K, limit: int = 0) -> list[Fused]:
+    """Reciprocal Rank Fusion over any number of rankings.
+
+    ``score(d) = sum over arms that returned d of 1 / (k + rank + 1)``
+
+    The only from-scratch fusion in the audited pool is broken: it min-max
+    normalises an array of BM25 scores in **corpus order** and an array of
+    vector scores in **similarity order** and adds them elementwise. Same
+    length, no error, every result the wrong document.
+
+    You cannot make that mistake here, because a :class:`~fsllm.rerank.Ranked`
+    carries :class:`~fsllm.embed.Hit` objects and a ``Hit`` carries its chunk.
+    That is the lesson: the fix for a class of bug is a shape that cannot
+    express it, not a test for the instance you thought of.
+
+    Four things the grader checks past the arithmetic.
+
+    * **Identity is the span**, ``(doc_id, start, end)`` -- not the text and not
+      the object. Two arms return the same document as two different objects.
+    * **It is a union.** A document one arm found and the other missed keeps its
+      place, scoring on the arm that ranked it.
+    * **An arm that did not return a document is absent from ``ranks``**, not
+      present with a large number. "Not in the top twenty" is not a rank.
+    * **Ties are deterministic**: best single-arm rank, then arm name, then the
+      span. Two runs must agree exactly or no measurement is reproducible.
+
+    Args:
+        rankings: The arms' rankings. Two arms sharing a name is a
+            :class:`~fsllm.errors.ConfigError` -- one would overwrite the other
+            in ``ranks`` and the score would count an arm twice.
+        k: The damping constant. ``k < 1`` is a ``ConfigError``.
+        limit: Truncate the result. ``0`` returns everything.
+    """
+    raise NotImplementedError
+
+
+def rescued(fused: Sequence[Fused]) -> dict[str, int]:
+    """How many results each arm contributed **alone**, plus ``"both"``.
+
+    The number that says whether the second arm is earning its keep. Near zero
+    for every single arm and the fusion is an expensive re-sort: one arm would
+    have done, and you would only find that out by counting.
+
+    Returns:
+        Arm name to count, with ``"both"`` for documents more than one arm
+        returned. ``"both"`` is present even when it is zero, so a table has a
+        column rather than a hole.
+    """
+    raise NotImplementedError
+
+
+def rerank(
+    query: str,
+    hits: Sequence[Hit],
+    encoder: CrossEncoder,
+    *,
+    depth: int,
+    k: int,
+) -> list[Reranked]:
+    """Rescore the first ``depth`` hits with a cross-encoder and return the best ``k``.
+
+    A bi-encoder embeds the query and the passage separately, which is why a
+    corpus can be indexed once. A cross-encoder reads the pair together in one
+    forward pass, which is why it is better and why it cannot be indexed: the
+    cost is one call per **candidate**, at query time, on every request.
+
+    Three rules the grader checks.
+
+    * **Only the head is rescored.** Everything past ``depth`` is dropped, not
+      kept at its old rank. A list half rescored and half not is two scales in
+      one column and the boundary between them is invisible.
+    * **``was`` records where each result came from**, so ``was - rank`` is the
+      promotion. Without it there is no way to tell a reranker that reordered
+      the list from one that agreed with the retriever about everything.
+    * **An empty ranking costs no model call.** Cross-encoder calls are the
+      expensive thing in this part; spending one on nothing is a bug you will
+      only see in a bill.
+
+    Ties keep the retriever's order.
+    """
+    raise NotImplementedError
+
+
+def promotion(items: Sequence[Reranked]) -> dict[str, float]:
+    """How much the reranker actually moved the list.
+
+    Returns ``kept`` (share of results whose rank did not change), ``mean_move``
+    and ``max_move``, rounded to four places. ``kept == 1.0`` is a model call
+    per candidate that bought nothing, and it is the outcome nobody reports.
+
+    An empty input returns zeros rather than dividing by them.
+    """
+    raise NotImplementedError
+
+
+def verify(answer: str, passages: Sequence[Passage]) -> CitationReport:
+    """Check every claim in an answer against the passage it cites.
+
+    A citation is a claim about provenance, so it is either true or false. A
+    model emits ``[3]`` as easily as it emits the sentence; what makes it a
+    citation rather than a footnote is that somebody checked.
+
+    Use :func:`fsllm.cite.parse_citations` to split the answer into sentences
+    and read their markers, and :func:`fsllm.cite.checkable_items` for the
+    figures and names in each. Markers are **1-based**, matching the ``[1]``
+    labels :func:`fsllm.rag.assemble` writes.
+
+    Sort each checkable item into one of three:
+
+    * **supported** -- found in a passage this sentence cites;
+    * **elsewhere** -- found in the context but not in the cited passage. This
+      is the interesting one, and the one Part 09's groundedness check scores
+      as correct: the pipeline had the fact and the answer attributed it to the
+      wrong place;
+    * **missing** -- nowhere in the context.
+
+    A marker pointing past the end of ``passages`` is **dangling**. A sentence
+    citing several passages is satisfied if any one supports the item -- the
+    marker says "see these", not "see all of these".
+    """
+    raise NotImplementedError
+
+
+def choose_depth(points: Sequence[Measured]) -> Choice:
+    """Decide how deep to rerank, including not at all.
+
+    Every row costs ``depth`` cross-encoder calls **per query, forever**, and
+    quality flattens long before cost does. So the rule needs two clauses, not
+    one:
+
+    * take the **shallowest** depth whose quality is within :data:`MIN_GAIN` of
+      the best measured quality -- past that point you are paying for noise;
+    * and if depth ``0`` is already within that margin, **do not rerank**. A
+      reranker that cannot beat not having one is a per-request model call
+      buying a rounding error.
+
+    ``reason`` must name the depth it beat and by how much. "It scored highest"
+    is not a defence when the row above scored the same for a third of the
+    calls, and the grader checks that the sentence carries a number.
+    """
+    raise NotImplementedError

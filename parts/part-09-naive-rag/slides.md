@@ -105,6 +105,7 @@ passes every single-digit invention there is. That was a real bug here.
 ```
 covers(chunk, case, overlap)
     and fact_in(chunk.text, fact)
+
 ```
 
 - span alone: 51% of a sentence scores 1.0
@@ -137,6 +138,7 @@ not hit_holds      -> RETRIEVAL_MISS
 not fact_in_prompt -> ASSEMBLY_LOSS
 not fact_in_answer -> DILUTION
 support < 1.0      -> UNGROUNDED
+
 ```
 
 ## Order is the whole design
@@ -173,6 +175,7 @@ retrieval-miss        0
 assembly-loss         0
 dilution              5
 answered              7
+
 ```
 
 ## Change one parameter each
@@ -254,6 +257,7 @@ answer:  ...takes 12 working days and
          Evri handles it.
 checked: 4 claims, 50% supported
 missing: 12, Evri
+
 ```
 
 - figures, and names not sentence-initial

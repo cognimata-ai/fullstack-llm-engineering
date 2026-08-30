@@ -56,6 +56,7 @@ Everything in this table is permissively licensed and attributed here.
 | [`jamwithai/production-agentic-rag-course`](https://github.com/jamwithai/production-agentic-rag-course) | `compose.yml`; read `src/services/opensearch/{index_config_hybrid,client,query_builder}.py`, `src/services/indexing/hybrid_indexer.py` | MIT (verified from `LICENSE`, twice) | Part 08 `compose.yml`, chapter, worked example | Took the shape of a single-node `opensearchproject/opensearch:2.19.0` service; ours is profile-gated (`--profile search`) so CI never starts it. No index code taken -- their HNSW parameters are asserted and ours are measured. Reading it corrected two ToC claims: the `ef_construction=512` comment *is* a stated direction ("higher value = better recall, slower indexing"), and `rank_constant: 60` is the standard RRF value, not an arbitrary one. What it genuinely lacks: `hybrid_indexer.py` records no build time or index size and runs no post-index verification, and `query_builder.py` is lexical-only with unmeasured field boosts (`chunk_text^3, title^2, abstract^1`). |
 | [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/implementation/ingest.py`, `week5/implementation/answer.py` | MIT | Part 09 `fsllm.rag.NaiveRag` | Read 2026-08-30 for the shape of a minimal pipeline; the load-chunk-embed-retrieve-stuff sequence follows it. No code taken -- by Part 09 every stage already exists as a measured `fsllm` module and the pipeline is forty lines of composition over them. What the source has no equivalent of is the diagnostic step: it demonstrates a question that works and never measures one that does not. |
 | [`oxbshw/LLM-Agents-Ecosystem-Handbook`](https://github.com/oxbshw/LLM-Agents-Ecosystem-Handbook) | `agents/rag_doc_qa/main.py` | MIT | Part 09 `fsllm.rag.assemble` | Read 2026-08-30. Took the labelled-passage prompt assembly -- each retrieved chunk introduced by an index and a source name -- and generalised it to carry character offsets into the assembled string, which is what makes `signal_share` computable. Its single-file structure is the "under 120 lines, no framework" target the ToC sets. Not taken: the Streamlit surface and the in-memory store. |
+| [`ed-donner/llm_engineering`](https://github.com/ed-donner/llm_engineering) | `week5/pro_implementation/{answer,ingest}.py`, `week5/knowledge-base/` | MIT | Part 10 `fsllm.rewrite`, `fsllm.rerank` | Read 2026-08-30 for the shape of a "pro" pipeline over the naive one. No code taken -- by Part 10 every stage is a measured `fsllm` module and the upgrades are composition over them. What it has no equivalent of is switching one upgrade on *alone* and re-scoring: the pro implementation is a second pipeline rather than a measured delta from the first, so nothing in it says which of its five changes paid. |
 
 ## Written here, with nothing to adapt
 
@@ -109,6 +110,10 @@ opening the candidates. They are gaps in the pool, not gaps we invented.
 | A triage ladder from symptom to stage | One wrong answer has eight causes at five stages with fixes in four different parts. Nothing in the pool distinguishes them, so every remedy is applied on a hunch. Ordering matters: a span the chunker destroyed is also a span no retrieved chunk holds. | `fsllm.rag.triage`, Part 09 |
 | The blindness of span-overlap recall | At `min_overlap = 0.5` one chunk boundary can never fail the check, because cutting a span leaves one side with at least half of it. No source computes span recall at all, so none has noticed that it is a ceiling rather than an estimate. | `fsllm.rag.holds_answer`, Part 09 |
 | A retrieval gate scored in both directions | The pipelines read here retrieve on every turn, greetings included. A gate is a classifier and has two error rates; the expensive one -- a refused question -- is worse than the failure the gate removes, and reporting only the cheap one is how a fix becomes a new failure. | `fsllm.rag.query_bearing`, Part 09 capstone |
+| Reciprocal Rank Fusion, correctly | The pool's only from-scratch fusion adds BM25 scores in corpus order to vector scores in similarity order. Ours combines ranks, and takes `Hit` objects that carry their chunk so the alignment bug is unrepresentable rather than tested for. | `fsllm.rerank.fuse`, Part 10 |
+| A reranker measured on what it moved | Nothing in the pool records whether reranking changed a ranking, or what the depth cost. `promotion` reports the share of results that did not move; on this corpus the cross-encoder changes three probes of fifteen and two of those changes are wrong. | `fsllm.rerank.promotion`, Part 10 |
+| A citation checked against the passage it names | The pool's closest equivalent asks a model whether an answer is grounded. `verify` separates *misattributed* (in the prompt, in another passage) from *unsupported* (nowhere), which is the distinction a citation exists to make and a groundedness score cannot. | `fsllm.cite.verify`, Part 10 |
+| An ablation ladder with intervals | Each upgrade switched on alone against a frozen probe set, reported with a bootstrap interval. Four of Part 10's five techniques move nothing on this corpus, which is a result rather than a reason not to publish. | Part 10 worked example, `/ablate` |
 
 ## Reference-only sources — read, never copied
 
@@ -147,7 +152,7 @@ covers it.
 
 | Source | Defect | Corrected in |
 |---|---|---|
-| `NirDiamant/RAG_Techniques` → `fusion_retrieval.py` | Adds BM25 scores in **corpus-index order** to vector scores in **similarity order**. The fusion is wrong. | Part 10 — RRF written properly |
+| `NirDiamant/RAG_Techniques` → `fusion_retrieval.py` | Adds BM25 scores in **corpus-index order** to vector scores in **similarity order**. The fusion is wrong. | **Done** — `fsllm.rerank.fuse` (Part 10) combines ranks and carries the chunk with the score, so the misalignment cannot be written. Part 10's first lab reproduces the defect from its description and shows one of five results appearing in either arm's own top five. |
 | `ed-donner/llm_engineering` → nDCG in `week5/evaluation/` | Derives IDCG from the *retrieved* list, which makes the metric blind to recall. | Part 11 — IDCG over the full judgment set, graded relevance |
 | `rohitg00/ai-engineering-from-scratch` | Its "NF4" quantizer is uniform int4; its reranker is a lexical heuristic; its HyDE is a canned template; its LLM-judge is a substring check; its LoRA run trains on `torch.randn` inputs against independent random labels. | Track M4, Parts 10, 24 |
 | `Haozhe-Xing/agent_learning` | Listings were never executed; the Langfuse snippets use a removed v2 API and the wrong class name (`LangFuse`; the real one is `Langfuse`). | Part 26 |
@@ -182,8 +187,9 @@ Datasets and figures used verbatim under their own permissive terms.
 tree.** No Insurellm file is vendored here. Parts 06, 07, 08 and 09 each
 generate their own corpus deterministically from a committed script, which is
 what lets a chunker change be re-derived offline and what lets one frozen eval
-set carry across four parts. Part 09 recorded the decision and its reasoning in
-`parts/part-09-naive-rag/REFERENCES.md`. The rows stay because the licence
+set carry across five parts (Part 10 reproduces Part 08's published numbers on
+it exactly). Part 09 recorded the decision and its reasoning in
+`parts/part-09-naive-rag/REFERENCES.md`, and Part 10 kept it. The rows stay because the licence
 check is real and Part 11 may still want the golden set.
 
 ---
