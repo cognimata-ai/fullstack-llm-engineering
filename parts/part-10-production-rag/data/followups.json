@@ -1,0 +1,138 @@
+{
+  "synthetic": true,
+  "source": "authored",
+  "generator": "make_rewrites.py",
+  "note": "Five conversations whose second turn cannot be retrieved for on its own. Facts and spans are pinned the same way Part 09's probes are, so the same ladder scores them.",
+  "conversations": [
+    {
+      "cid": "f1",
+      "topic": "product price",
+      "turns": [
+        {
+          "pid": "f1t1",
+          "question": "How long is the warranty on the Northgate HDMI Cable 5m?",
+          "fact": "2-year",
+          "doc_id": "product-sku-0908",
+          "start": 910,
+          "end": 1009,
+          "answer": "Warranty and support\n\nThe Northgate HDMI Cable 5m carries a 2-year warranty from the delivery date.",
+          "needs_history": false
+        },
+        {
+          "pid": "f1t2",
+          "question": "How much is it?",
+          "fact": "17.49",
+          "doc_id": "product-sku-0908",
+          "start": 180,
+          "end": 247,
+          "answer": "It is stocked as SKU-0908 and sells for 17.49 pounds including VAT.",
+          "needs_history": true
+        }
+      ]
+    },
+    {
+      "cid": "f2",
+      "topic": "product warranty",
+      "turns": [
+        {
+          "pid": "f2t1",
+          "question": "What does the Northgate Monitor Arm Dual cost?",
+          "fact": "54.50",
+          "doc_id": "product-sku-1140",
+          "start": 183,
+          "end": 250,
+          "answer": "It is stocked as SKU-1140 and sells for 54.50 pounds including VAT.",
+          "needs_history": false
+        },
+        {
+          "pid": "f2t2",
+          "question": "What is the warranty on it?",
+          "fact": "5-year",
+          "doc_id": "product-sku-1140",
+          "start": 919,
+          "end": 1021,
+          "answer": "Warranty and support\n\nThe Northgate Monitor Arm Dual carries a 5-year warranty from the delivery date.",
+          "needs_history": true
+        }
+      ]
+    },
+    {
+      "cid": "f3",
+      "topic": "refund timing",
+      "turns": [
+        {
+          "pid": "f3t1",
+          "question": "When is my card actually charged?",
+          "fact": "authorised",
+          "doc_id": "billing-payment-methods",
+          "start": 220,
+          "end": 362,
+          "answer": "Authorisation\n\nA card is authorised at checkout and charged at dispatch, so the amount shows as pending until the parcel leaves the warehouse.",
+          "needs_history": false
+        },
+        {
+          "pid": "f3t2",
+          "question": "How long for the money to come back?",
+          "fact": "five",
+          "doc_id": "refunds-timing",
+          "start": 0,
+          "end": 191,
+          "answer": "Refunds: when the money arrives\n\n*Category: Refunds*\n\nCard refunds\n\nA card refund is issued the same working day the return is booked in and reaches the account in three to five working days.",
+          "needs_history": true
+        }
+      ]
+    },
+    {
+      "cid": "f4",
+      "topic": "extended warranty",
+      "turns": [
+        {
+          "pid": "f4t1",
+          "question": "How long does an extended warranty add to the standard cover?",
+          "fact": "two years",
+          "doc_id": "warranty-extended",
+          "start": 0,
+          "end": 172,
+          "answer": "Extended warranty\n\n*Category: Warranty*\n\nBuying it\n\nAn extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover.",
+          "needs_history": false
+        },
+        {
+          "pid": "f4t2",
+          "question": "How long do I have to buy one?",
+          "fact": "ninety",
+          "doc_id": "warranty-extended",
+          "start": 0,
+          "end": 172,
+          "answer": "Extended warranty\n\n*Category: Warranty*\n\nBuying it\n\nAn extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover.",
+          "needs_history": true
+        }
+      ]
+    },
+    {
+      "cid": "f5",
+      "topic": "product price",
+      "turns": [
+        {
+          "pid": "f5t1",
+          "question": "How long is the warranty on the Northgate Webcam 4K?",
+          "fact": "2-year",
+          "doc_id": "product-sku-5512",
+          "start": 897,
+          "end": 992,
+          "answer": "Warranty and support\n\nThe Northgate Webcam 4K carries a 2-year warranty from the delivery date.",
+          "needs_history": false
+        },
+        {
+          "pid": "f5t2",
+          "question": "And what does it cost?",
+          "fact": "119.00",
+          "doc_id": "product-sku-5512",
+          "start": 174,
+          "end": 242,
+          "answer": "It is stocked as SKU-5512 and sells for 119.00 pounds including VAT.",
+          "needs_history": true
+        }
+      ]
+    }
+  ]
+}

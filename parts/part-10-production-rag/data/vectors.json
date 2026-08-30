@@ -1,0 +1,10 @@
+{
+  "recorded": true,
+  "note": "The query strings Part 10 adds -- rewritten, fanned out, and the follow-up turns -- plus the chunk texts of its narrow arm. Layered over Parts 07 and 09 with RecordedEncoder(part07, extra=(part09, part10)). Regenerate after any change to rewrites.json or followups.json.",
+  "model": "BAAI/bge-small-en-v1.5",
+  "texts": 279,
+  "layers_over": [
+    "parts/part-07-chunking-embeddings/data/vectors-bge-small-en-v1.5",
+    "parts/part-09-naive-rag/data/vectors-bge-small-en-v1.5"
+  ]
+}

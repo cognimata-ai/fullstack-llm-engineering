@@ -1,0 +1,239 @@
+{
+  "synthetic": true,
+  "source": "authored",
+  "generator": "make_rewrites.py",
+  "note": "Hand-authored, NOT recorded from a model. A hand-written rewrite is close to the best a rewriter could produce on a fixed probe set, so what these buy is an upper bound on what query rewriting buys here. Swap in fsllm.rewrite.ModelRewriter for a model's actual numbers.",
+  "corpus_sha256": "40cd7547d6350d799af96a6af0d7ab3eff886772876706988e1d79dbe325df6f",
+  "rewrites": [
+    {
+      "key": "What is the delivery surcharge for the Channel Islands?",
+      "resolved": "What is the delivery surcharge for the Channel Islands?",
+      "variants": [
+        "What is the delivery surcharge for the Channel Islands?",
+        "Channel Islands surcharge amount",
+        "delivery surcharge table by destination"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "What is the restocking fee on a bulk order of twelve units?",
+      "resolved": "What is the restocking fee on a bulk order of twelve units?",
+      "variants": [
+        "What is the restocking fee on a bulk order of twelve units?",
+        "trade return restocking fee per unit",
+        "returns policy clauses bulk order"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How long does an escalated warranty claim have for a response?",
+      "resolved": "How long does an escalated warranty claim have for a response?",
+      "variants": [
+        "How long does an escalated warranty claim have for a response?",
+        "escalated warranty claim response target",
+        "warranty escalation account manager days"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How much does the Northgate HDMI Cable 5m cost?",
+      "resolved": "How much does the Northgate HDMI Cable 5m cost?",
+      "variants": [
+        "How much does the Northgate HDMI Cable 5m cost?",
+        "Northgate HDMI Cable 5m price including VAT",
+        "SKU-0908 sells for"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "What is the price of the Northgate DisplayPort Cable 2m?",
+      "resolved": "What is the price of the Northgate DisplayPort Cable 2m?",
+      "variants": [
+        "What is the price of the Northgate DisplayPort Cable 2m?",
+        "Northgate DisplayPort Cable 2m price including VAT",
+        "SKU-0909 sells for"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How long is the warranty on the Northgate Monitor Arm Dual?",
+      "resolved": "How long is the warranty on the Northgate Monitor Arm Dual?",
+      "variants": [
+        "How long is the warranty on the Northgate Monitor Arm Dual?",
+        "Northgate Monitor Arm Dual warranty from delivery date",
+        "SKU-1140 warranty years"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "What does the Northgate Webcam 4K sell for?",
+      "resolved": "What does the Northgate Webcam 4K sell for?",
+      "variants": [
+        "What does the Northgate Webcam 4K sell for?",
+        "Northgate Webcam 4K price including VAT",
+        "SKU-5512 sells for"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How many working days is delivery to the Channel Islands?",
+      "resolved": "How many working days is delivery to the Channel Islands?",
+      "variants": [
+        "How many working days is delivery to the Channel Islands?",
+        "standard delivery to the Channel Islands working days",
+        "Channel Islands dispatch time"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How long does delivery to the Republic of Ireland take?",
+      "resolved": "How long does delivery to the Republic of Ireland take?",
+      "variants": [
+        "How long does delivery to the Republic of Ireland take?",
+        "standard delivery to the Republic of Ireland working days",
+        "Republic of Ireland dispatch time"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "Do you deliver to Gibraltar?",
+      "resolved": "Do you deliver to Gibraltar?",
+      "variants": [
+        "Do you deliver to Gibraltar?",
+        "Gibraltar delivery service",
+        "shipping destinations outside the UK"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "What is the price of SKU-9999?",
+      "resolved": "What is the price of SKU-9999?",
+      "variants": [
+        "What is the price of SKU-9999?",
+        "SKU-9999 price",
+        "product price list"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "Can I pay with Klarna?",
+      "resolved": "Can I pay with Klarna?",
+      "variants": [
+        "Can I pay with Klarna?",
+        "Klarna payment option",
+        "accepted payment methods"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How many days do I have to return an unused item?",
+      "resolved": "How many days do I have to return an unused item?",
+      "variants": [
+        "How many days do I have to return an unused item?",
+        "return window unused item days",
+        "how long to send something back"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "When is the restocking fee waived?",
+      "resolved": "When is the restocking fee waived?",
+      "variants": [
+        "When is the restocking fee waived?",
+        "restocking fee waived picking error",
+        "when do we not charge for a return"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "Does the number of tracking scans affect how often people contact support?",
+      "resolved": "Does the number of tracking scans affect how often people contact support?",
+      "variants": [
+        "Does the number of tracking scans affect how often people contact support?",
+        "tracking scans support contact rate",
+        "do more scans mean fewer questions"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How long is a click and collect order held?",
+      "resolved": "How long is a click and collect order held?",
+      "variants": [
+        "How long is a click and collect order held?",
+        "click and collect held at counter days",
+        "how long before an uncollected order goes back to stock"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "Can I buy longer cover later on?",
+      "resolved": "Can I buy longer cover later on?",
+      "variants": [
+        "Can I buy longer cover later on?",
+        "extended warranty bought within days of delivery",
+        "adding cover after purchase"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "When is my card actually charged?",
+      "resolved": "When is my card actually charged?",
+      "variants": [
+        "When is my card actually charged?",
+        "card authorised at checkout charged at dispatch",
+        "when does the money leave my account"
+      ],
+      "note": "standalone: resolution is a no-op, this entry is the fan-out"
+    },
+    {
+      "key": "How long is the warranty on the Northgate HDMI Cable 5m? | How much is it?",
+      "resolved": "How much does the Northgate HDMI Cable 5m cost?",
+      "variants": [
+        "How much does the Northgate HDMI Cable 5m cost?",
+        "Northgate HDMI Cable 5m price including VAT",
+        "SKU-0908 sells for"
+      ],
+      "note": "follow-up f1: the subject is in the previous turn"
+    },
+    {
+      "key": "What does the Northgate Monitor Arm Dual cost? | What is the warranty on it?",
+      "resolved": "How long is the warranty on the Northgate Monitor Arm Dual?",
+      "variants": [
+        "How long is the warranty on the Northgate Monitor Arm Dual?",
+        "Northgate Monitor Arm Dual warranty from delivery date",
+        "SKU-1140 warranty"
+      ],
+      "note": "follow-up f2: the subject is in the previous turn"
+    },
+    {
+      "key": "When is my card actually charged? | How long for the money to come back?",
+      "resolved": "How long does a card refund take to reach the account?",
+      "variants": [
+        "How long does a card refund take to reach the account?",
+        "card refund working days to reach the account",
+        "refund timing card scheme"
+      ],
+      "note": "follow-up f3: the subject is in the previous turn"
+    },
+    {
+      "key": "How long does an extended warranty add to the standard cover? | How long do I have to buy one?",
+      "resolved": "How long after delivery may an extended warranty be bought?",
+      "variants": [
+        "How long after delivery may an extended warranty be bought?",
+        "extended warranty bought within days of delivery",
+        "deadline to add cover"
+      ],
+      "note": "follow-up f4: the subject is in the previous turn"
+    },
+    {
+      "key": "How long is the warranty on the Northgate Webcam 4K? | And what does it cost?",
+      "resolved": "What does the Northgate Webcam 4K sell for?",
+      "variants": [
+        "What does the Northgate Webcam 4K sell for?",
+        "Northgate Webcam 4K price including VAT",
+        "SKU-5512 sells for"
+      ],
+      "note": "follow-up f5: the subject is in the previous turn"
+    }
+  ]
+}

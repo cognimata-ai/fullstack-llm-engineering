@@ -75,7 +75,14 @@ of validity that makes the strictness affordable.
 """
 
 _SENTENCE = re.compile(r"(?<=[.!?])\s+(?=[A-Z(])")
-_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?")
+_NUMBER = re.compile(r"\d[\d,]*(?:\.\d+)?(?:-?[A-Za-z]+)?")
+"""A figure **and any unit stuck to it**: ``17.49``, ``5m``, ``2-year``, ``4K``.
+
+Matching the digits alone was a real bug. ``5m`` yielded the claim ``5``, and
+:func:`fact_in` matches on token boundaries, so it then looked for a standalone
+``5`` in a passage that says ``5m`` and reported the answer's own source
+sentence as unsupported. A claim has to be extracted in the shape it will be
+looked for."""
 _PROPER = re.compile(r"\b(?:[A-Z][a-z]{2,}|[A-Z]{2,}(?:-\d+)?)\b")
 _PUNCT = re.compile(r"[^\w\s.]+")
 _SPACE = re.compile(r"\s+")
