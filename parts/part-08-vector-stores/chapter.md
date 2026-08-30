@@ -191,7 +191,8 @@ whole graph and asserts it is in one piece.
 
 An index is only half of a vector store. The other half is everything around
 it — persistence, identity, and metadata — and one piece of that interacts
-badly enough with approximation to be worth naming before Part 09 needs it.
+badly enough with approximation to be worth naming here rather than leaving to
+the first system that trips over it.
 
 Real queries are rarely "the five nearest". They are "the five nearest **among
 documents this user may see**", or "…published this year". There are two ways
@@ -426,6 +427,17 @@ whose binary does not match its header.
 
 A corpus, a frozen eval set, an exact ruler, two index families that have been
 measured against it, and a retriever that beats either arm on the questions that
-matter. What none of it can do is tell a *good* chunk from a *plausible* one:
-everything so far is similarity, and similarity is not relevance. That is
-Part 09.
+matter. Every piece of a retrieval system, in other words, and each one measured.
+
+Part 09 puts them together into the smallest RAG pipeline that runs, and then
+catalogues the ways it fails: a chunk boundary through the middle of a numbered
+clause, a question the retriever answers from the wrong document, retrieval
+fired at "hello". Those failures are the argument for everything in Part 10 —
+query rewriting, rank fusion, reranking and citations — and the reason to name
+them before reaching for the fixes.
+
+Two of them are already visible here. The combination is a *score* fusion, so a
+chunk ranked second by both arms can lose to one ranked first by neither. And
+nothing in this part reranks: the five chunks that reach the prompt are the five
+the retriever liked, in the order it liked them. Everything so far is
+similarity, and similarity is not relevance.

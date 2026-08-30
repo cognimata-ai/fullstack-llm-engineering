@@ -237,6 +237,8 @@ no index looks identical to one that never considered it.
 A corpus, a frozen eval set, an exact ruler, two index families measured
 against it, and a retriever that beats either arm.
 
-What none of it can do: tell a **good** chunk from a **plausible** one.
+Part 09 assembles them into the smallest RAG pipeline that runs — and
+catalogues how it fails.
 
-Everything so far is similarity. Similarity is not relevance.
+What none of it can do yet: tell a **good** chunk from a **plausible**
+one. Similarity is not relevance, and that is Part 10.

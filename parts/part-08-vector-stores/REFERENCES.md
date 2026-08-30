@@ -86,7 +86,7 @@ index changed the answers, so the `lists` value and the default `probes = 1` are
 both unexamined — and `probes = 1` is precisely the configuration this part
 measures at 0.640 recall on its own corpus.
 
-Cited in the chapter's framing only. pgvector itself returns in Part 09.
+Cited in the chapter's framing only; nothing here derives from it.
 
 ## Authored here
 

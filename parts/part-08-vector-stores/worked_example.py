@@ -294,7 +294,9 @@ def main() -> int:
     _lab_two()
     _lab_three()
     print("What Part 09 gets: a corpus, a frozen eval set, an index whose recall")
-    print("against exact search is known, and a retriever that beats either arm.")
+    print("against exact search is known, and a retriever that beats either arm --")
+    print("which it assembles into the smallest RAG pipeline that runs, and then")
+    print("catalogues how that pipeline fails.")
     return 0
 
 

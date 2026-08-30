@@ -26,8 +26,9 @@ The encoder is a **recording** of BAAI/bge-small-en-v1.5, committed beside Part
 production the same seam takes the live encoder; see REFERENCES.md.
 
 What it still does badly is Part 09's subject: it retrieves for *every* turn,
-including "hello", and it has no way to tell a good chunk from a plausible one
-beyond a similarity floor on one arm.
+including "hello", and a similarity floor on one arm is the only thing standing
+between it and an answer built from the closest article that happened to be
+about something else. Telling a good chunk from a plausible one is Part 10's.
 """
 
 from __future__ import annotations
@@ -119,7 +120,7 @@ that is the trade rather than a defect.
 The two constants are not comparable with each other and neither transfers to
 another corpus. A similarity score is not a probability, and treating one as a
 confidence is how a system answers fluently from the wrong article. The real
-relevance check is Part 09's.
+relevance check is Part 10's.
 """
 
 HYBRID_WEIGHT = 0.5
