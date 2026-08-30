@@ -37,7 +37,7 @@ from collections.abc import Callable, Sequence
 from dataclasses import dataclass, field
 from pathlib import Path
 
-from fsllm.chunk import Chunk, Chunker, ChunkPolicy, chunk_corpus
+from fsllm.chunk import Chunk, Chunker, ChunkPolicy, chunk_corpus, document_text
 from fsllm.embed import Hit, Retriever
 from fsllm.errors import ConfigError
 from fsllm.ingest.types import Block
@@ -159,6 +159,119 @@ def load_evalset(path: Path) -> EvalSet:
         min_overlap=float(payload.get("min_overlap", 0.5)),
         corpus_sha256=str(payload.get("corpus_sha256", "")),
         fingerprint=fingerprint_cases(cases),
+    )
+
+
+# --- staleness ----------------------------------------------------------------
+
+
+@dataclass(frozen=True, slots=True)
+class Drift:
+    """What has moved between a frozen eval set and the corpus in front of it.
+
+    :meth:`EvalSet.verify` is a hard stop: the hash moved, so nothing may be
+    scored. That is right and it is not enough, because it says *that*
+    something moved and never *what*, so the only affordable response to a
+    one-sentence edit in one document is to re-freeze all fifty questions and
+    lose comparability with every number already published.
+
+    The repair is already in the file. Each case carries the answering sentence
+    **as text** beside its two offsets -- Part 07 kept it "so a failure can be
+    read rather than deduced from two integers", and its second use is this:
+    slice the document at the offsets and compare. A case whose slice still
+    matches is intact whatever the hash says.
+
+    The other two fields are the staleness nobody checks at all. An eval set is
+    written once and a corpus grows, so the questions end up describing a
+    shrinking share of what the product retrieves over -- and every metric
+    computed from them keeps reporting confidently on the part that has not
+    changed.
+
+    Attributes:
+        moved: Whether the corpus hash differs from the frozen one.
+        rotted: Cases whose span no longer holds the sentence they name. These
+            are the ones to re-write; the rest are still valid.
+        missing: Documents a case names that the corpus no longer has.
+        unasked: Documents in the corpus that no case asks about. Not an error
+            -- a number to look at. Retrieval quality is being reported on the
+            share of the corpus these questions reach.
+        cases: How many cases were checked.
+        documents: How many documents were in the corpus.
+    """
+
+    moved: bool
+    rotted: tuple[str, ...]
+    missing: tuple[str, ...]
+    unasked: tuple[str, ...]
+    cases: int
+    documents: int
+
+    @property
+    def intact(self) -> int:
+        """Cases still pinned to the sentence they were written against."""
+        return self.cases - len(self.rotted) - len(self.missing)
+
+    @property
+    def coverage(self) -> float:
+        """Share of the corpus's documents at least one case asks about."""
+        if not self.documents:
+            return 0.0
+        return round((self.documents - len(self.unasked)) / self.documents, 4)
+
+    @property
+    def usable(self) -> bool:
+        """Whether every case still points at its own sentence."""
+        return not self.rotted and not self.missing
+
+    def summarise(self) -> str:
+        state = "unchanged" if not self.moved else "MOVED"
+        return (
+            f"corpus {state}: {self.intact}/{self.cases} cases intact, "
+            f"{len(self.rotted)} rotted, {len(self.missing)} orphaned; "
+            f"questions reach {self.coverage:.0%} of {self.documents} documents "
+            f"({len(self.unasked)} unasked)"
+        )
+
+
+def audit(
+    evalset: EvalSet,
+    documents: Sequence[tuple[str, Sequence[Block]]],
+    *,
+    corpus_sha256: str = "",
+) -> Drift:
+    """Check a frozen eval set against the corpus actually in front of it.
+
+    Unlike :meth:`EvalSet.verify` this never raises. It is the report you want
+    *after* the hard stop fires, and the one worth running on a schedule
+    before it ever does.
+
+    Args:
+        evalset: The frozen set.
+        documents: ``(doc_id, blocks)``, as :func:`run_bakeoff` takes them.
+        corpus_sha256: The corpus's current hash, if you have it. Without it
+            ``moved`` is reported as ``False``, because unknown is not moved.
+    """
+    texts = {doc_id: document_text(blocks) for doc_id, blocks in documents}
+    rotted: list[str] = []
+    missing: list[str] = []
+    asked: set[str] = set()
+    for case in evalset.cases:
+        text = texts.get(case.doc_id)
+        if text is None:
+            missing.append(case.qid)
+            continue
+        asked.add(case.doc_id)
+        if text[case.start : case.end] != case.answer:
+            rotted.append(case.qid)
+    return Drift(
+        moved=bool(
+            corpus_sha256 and evalset.corpus_sha256 and corpus_sha256 != evalset.corpus_sha256
+        ),
+        rotted=tuple(rotted),
+        missing=tuple(missing),
+        unasked=tuple(sorted(set(texts) - asked)),
+        cases=len(evalset.cases),
+        documents=len(texts),
     )
 
 
@@ -357,8 +470,10 @@ __all__ = [
     "Arm",
     "ArmResult",
     "BakeOff",
+    "Drift",
     "EvalCase",
     "EvalSet",
+    "audit",
     "corpus_fingerprint",
     "covers",
     "evaluate",

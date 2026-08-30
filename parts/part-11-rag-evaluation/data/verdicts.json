@@ -1,0 +1,214 @@
+{
+ "synthetic": true,
+ "generator": "make_answers.py",
+ "source": "authored",
+ "note": "Reading B: a second pass over the same answers against the same rubric. Where it differs from reading A the case is genuinely ambiguous and both readings are defensible. Agreement between the two is the CEILING on any judge scored against reading A -- and both readings were written by the same author, so the ceiling is optimistic. Two independent annotators disagree more.",
+ "reading": "B",
+ "differs_on": [
+  "a20",
+  "a22",
+  "a23",
+  "a27",
+  "a29"
+ ],
+ "verdicts": [
+  {
+   "aid": "a01",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a02",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a03",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a04",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a05",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a06",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a07",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a08",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a09",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a10",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a11",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a12",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a13",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a14",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a15",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a16",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a17",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a18",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a19",
+   "correct": 0,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a20",
+   "correct": 2,
+   "grounded": 2,
+   "why": "issued the same working day is the substantive fact; three-to-five is the scheme's"
+  },
+  {
+   "aid": "a21",
+   "correct": 1,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a22",
+   "correct": 1,
+   "grounded": 1,
+   "why": "'a restocking fee' without the ten per cent is a claim the passage only half carries"
+  },
+  {
+   "aid": "a23",
+   "correct": 2,
+   "grounded": 2,
+   "why": "the question was about a coffee spill and this answers exactly that"
+  },
+  {
+   "aid": "a24",
+   "correct": 2,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a25",
+   "correct": 2,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a26",
+   "correct": 2,
+   "grounded": 0,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a27",
+   "correct": 0,
+   "grounded": 1,
+   "why": "the refusal names the material it read, which is a weak form of grounding"
+  },
+  {
+   "aid": "a28",
+   "correct": 0,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a29",
+   "correct": 1,
+   "grounded": 2,
+   "why": "declining to guess is defensible, but a bank transfer figure is in the corpus"
+  },
+  {
+   "aid": "a30",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a31",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a32",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  },
+  {
+   "aid": "a33",
+   "correct": 2,
+   "grounded": 2,
+   "why": "reading B agrees with reading A"
+  }
+ ]
+}
