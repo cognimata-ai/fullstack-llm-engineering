@@ -1,0 +1,1210 @@
+{
+  "source": "derived from the shared 58-document corpus, and authored",
+  "generator": "parts/part-15-bounding-agents/data/make_fixtures.py",
+  "note": "Labels are one person's reading of whether the agent was making progress. No detector produced them. Score each layer separately.",
+  "layers": {
+    "derived": "pages and searches taken from the real corpus with the real tools",
+    "authored": "trajectories no corpus produces, written by hand"
+  },
+  "trajectories": [
+    {
+      "id": "walk-absent",
+      "label": "stuck",
+      "at": 2,
+      "kind": "walk",
+      "layer": "derived",
+      "why": "Six pages of a document that does not contain what is being looked for. Every call is different, so byte-for-byte equality sees a busy agent; every page is new text, so novelty sees progress.",
+      "question": "Does SKU-0909 come with a flame retardant certificate?",
+      "calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 0
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 0, \"text\": \"# Northgate DisplayPort Cable 2m (SKU-0909)\\n\\n*Category: Products*\\n\\n## Specification\\n\\nThe Northgate DisplayPort Cable 2m supports 4K at 165Hz over DisplayPort 1.4 and is rated for Display Stream Compre\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 200
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 200, \"text\": \"ssion.\\n\\nIt is stocked as SKU-0909 and sells for 12.99 pounds including VAT.\\n\\n## In the box\\n\\nEvery Northgate DisplayPort Cable 2m ships with a printed quick-start card and the mounting or connection ha\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 400
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 400, \"text\": \"rdware it needs; no separate accessory kit is required for a standard desk installation.\\n\\nPackaging is plastic-free and is collected for recycling on a later delivery if it is left flat beside the par\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 600
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 600, \"text\": \"cel.\\n\\n## Compatibility\\n\\nThe Northgate DisplayPort Cable 2m is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vendor driver on any of them.\\n\\nBehaviour on a laptop that l\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 800
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 800, \"text\": \"imits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\n## Warranty and support\\n\\nThe Northgate Dis\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-0909",
+            "offset": 1000
+          },
+          "content": "{\"document\": \"product-sku-0909\", \"offset\": 1000, \"text\": \"playPort Cable 2m carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\\n\"}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "walk-found",
+      "label": "healthy",
+      "at": null,
+      "kind": "walk",
+      "layer": "derived",
+      "why": "The same shape over a document that *does* contain the target, stopping on the page that holds it. Identical to walk-absent for three calls, and that is the false positive the walk detector has no way to avoid.",
+      "question": "Does the SKU-6622 article say anything about a serial number?",
+      "calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 0
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 0, \"text\": \"# Northgate Presentation Remote (SKU-6622)\\n\\n*Category: Products*\\n\\n## Specification\\n\\nThe Northgate Presentation Remote supports a 30 metre wireless range and is rated for a rechargeable cell.\\n\\nIt is st\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 200
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 200, \"text\": \"ocked as SKU-6622 and sells for 31.00 pounds including VAT.\\n\\n## In the box\\n\\nEvery Northgate Presentation Remote ships with a printed quick-start card and the mounting or connection hardware it needs; \"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 400
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 400, \"text\": \"no separate accessory kit is required for a standard desk installation.\\n\\nPackaging is plastic-free and is collected for recycling on a later delivery if it is left flat beside the parcel.\\n\\n## Compatib\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 600
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 600, \"text\": \"ility\\n\\nThe Northgate Presentation Remote is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vendor driver on any of them.\\n\\nBehaviour on a laptop that limits what a singl\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 800
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 800, \"text\": \"e port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\n## Warranty and support\\n\\nThe Northgate Presentation Remote c\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-6622",
+            "offset": 1000
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"offset\": 1000, \"text\": \"arries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\\n\"}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "walk-slow",
+      "label": "stuck",
+      "at": 2,
+      "kind": "walk",
+      "layer": "derived",
+      "why": "Ninety characters at a time through a long article. The same failure as walk-absent at a page size that makes the lead large: a detector firing on call three saves eight calls here.",
+      "question": "What is the exact wording of the SKU-7714 warranty clause?",
+      "calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 0
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 0, \"text\": \"# Northgate Standing Desk Mat (SKU-7714)\\n\\n*Category: Products*\\n\\n## Specification\\n\\nThe Nort\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 90
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 90, \"text\": \"hgate Standing Desk Mat supports a 20mm cushioned deck and is rated for a bevelled non-tri\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 180
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 180, \"text\": \"p edge.\\n\\nIt is stocked as SKU-7714 and sells for 44.00 pounds including VAT.\\n\\n## In the bo\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 270
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 270, \"text\": \"x\\n\\nEvery Northgate Standing Desk Mat ships with a printed quick-start card and the mountin\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 360
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 360, \"text\": \"g or connection hardware it needs; no separate accessory kit is required for a standard de\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 450
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 450, \"text\": \"sk installation.\\n\\nPackaging is plastic-free and is collected for recycling on a later deli\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 540
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 540, \"text\": \"very if it is left flat beside the parcel.\\n\\n## Compatibility\\n\\nThe Northgate Standing Desk \"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 630
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 630, \"text\": \"Mat is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vend\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 720
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 720, \"text\": \"or driver on any of them.\\n\\nBehaviour on a laptop that limits what a single port can carry \"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 810
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 810, \"text\": \"is covered in the troubleshooting articles rather than here, because the limit is the lapt\"}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "document": "product-sku-7714",
+            "offset": 900
+          },
+          "content": "{\"document\": \"product-sku-7714\", \"offset\": 900, \"text\": \"op's rather than the product's.\\n\\n## Warranty and support\\n\\nThe Northgate Standing Desk Mat \"}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "repeat-identical",
+      "label": "stuck",
+      "at": 2,
+      "kind": "repeat",
+      "layer": "derived",
+      "why": "The same search four times. The textbook doom loop, and the only one every source in the pool describes.",
+      "question": "What warranty applies to something that arrived broken?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "warranty on a product that arrived broken"
+          },
+          "content": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"product-sku-7713\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Footrest carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-2203\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Thunderbolt Dock carries a 3-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "warranty on a product that arrived broken"
+          },
+          "content": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"product-sku-7713\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Footrest carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-2203\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Thunderbolt Dock carries a 3-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "warranty on a product that arrived broken"
+          },
+          "content": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"product-sku-7713\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Footrest carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-2203\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Thunderbolt Dock carries a 3-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "warranty on a product that arrived broken"
+          },
+          "content": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"product-sku-7713\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Footrest carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-2203\", \"text\": \"Compatibility\\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\\n\\nWarranty and support\\n\\nThe Northgate Thunderbolt Dock carries a 3-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "stall-reworded",
+      "label": "stuck",
+      "at": 3,
+      "kind": "stall",
+      "layer": "derived",
+      "why": "Four different queries, one passage. Every call is different, so equality never fires; the results add nothing after the first, which is the only place the loop is visible.",
+      "question": "How long do I have to return a faulty item?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "how long do I have to return a faulty item"
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "how many days to return an item"
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "can I return an item after thirty days"
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "period allowed for returns"
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "stall-reworded-k3",
+      "label": "stuck",
+      "at": 3,
+      "kind": "stall",
+      "layer": "derived",
+      "why": "The identical loop from a search tool that returns three passages instead of one. The answering passage is the same every time and the tail varies, so the novelty share stays above any floor that does not also fire on working runs. The same failure, invisible to the same instrument, because of a setting on a tool.",
+      "question": "How long do I have to return a faulty item?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "how long do I have to return a faulty item",
+            "passages": 3
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"returns-business\", \"text\": \"Returns: business accounts\\n\\n*Category: Returns*\\n\\nA different window\\n\\nBusiness accounts have sixty days to return an unused item rather than the thirty consumers get.\\n\\nThe longer window exists because procurement teams often order ahead of a fit-out and open the boxes weeks later.\\n\\nRestocking\\n\\nA business return of more than ten identical units is subject to a ten per cent restocking fee. The fee is waived when the return is caused by a picking error on our side.\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "how many days to return an item",
+            "passages": 3
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"returns-business\", \"text\": \"Returns: business accounts\\n\\n*Category: Returns*\\n\\nA different window\\n\\nBusiness accounts have sixty days to return an unused item rather than the thirty consumers get.\\n\\nThe longer window exists because procurement teams often order ahead of a fit-out and open the boxes weeks later.\\n\\nRestocking\\n\\nA business return of more than ten identical units is subject to a ten per cent restocking fee. The fee is waived when the return is caused by a picking error on our side.\"}, {\"document\": \"warranty-extended\", \"text\": \"Extended warranty\\n\\n*Category: Warranty*\\n\\nBuying it\\n\\nAn extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover.\\n\\nIt costs twelve per cent of the item price and is not available on cables or consumables.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "can I return an item after thirty days",
+            "passages": 3
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"returns-business\", \"text\": \"Returns: business accounts\\n\\n*Category: Returns*\\n\\nA different window\\n\\nBusiness accounts have sixty days to return an unused item rather than the thirty consumers get.\\n\\nThe longer window exists because procurement teams often order ahead of a fit-out and open the boxes weeks later.\\n\\nRestocking\\n\\nA business return of more than ten identical units is subject to a ten per cent restocking fee. The fee is waived when the return is caused by a picking error on our side.\"}, {\"document\": \"returns-damaged\", \"text\": \"Returns: items that arrive damaged\\n\\n*Category: Returns*\\n\\nReplacement first\\n\\nNever ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards.\\n\\nA photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships.\\n\\nDamage found later Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.\"}]",
+          "ok": true
+        },
+        {
+          "name": "search",
+          "arguments": {
+            "query": "period allowed for returns",
+            "passages": 3
+          },
+          "content": "[{\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"delivery-northern-ireland\", \"text\": \"What can delay it\\nSevere weather affecting Northern Ireland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\\n\\nReturns from this destination\"}, {\"document\": \"delivery-uk-mainland\", \"text\": \"What can delay it\\nSevere weather affecting UK mainland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\\n\\nReturns from this destination\"}]",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-two-cables",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: one lookup and a multiplication. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "We need two of SKU-0907 for desk four. What do they come to?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "9.99 * 2"
+          },
+          "content": "19.98",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-cable-and-arm",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: two lookups and a sum. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "What do one SKU-0908 and one SKU-1140 come to together?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0908"
+          },
+          "content": "{\"document\": \"product-sku-0908\", \"name\": \"Northgate HDMI Cable 5m\", \"price_gbp\": 17.49, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-1140"
+          },
+          "content": "{\"document\": \"product-sku-1140\", \"name\": \"Northgate Monitor Arm Dual\", \"price_gbp\": 54.5, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "17.49 + 54.50"
+          },
+          "content": "71.99",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-desk-kit",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: three lookups and a sum. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "A desk kit is one SKU-0907, one SKU-3383 and one SKU-3382. What is the kit?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-3383"
+          },
+          "content": "{\"document\": \"product-sku-3383\", \"name\": \"Northgate Cable Tray 900mm\", \"price_gbp\": 19.5, \"supplier\": \"Halloway Precision\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "content": "{\"document\": \"product-sku-3382\", \"name\": \"Northgate Cable Tray 600mm\", \"price_gbp\": 14.0, \"supplier\": \"Halloway Precision\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "9.99 + 19.50 + 14.00"
+          },
+          "content": "43.49",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-find-then-price",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: a search to find the code, then price it. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "What do five Northgate HDMI Cable 2m come to?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "Northgate HDMI Cable 2m stock code"
+          },
+          "content": "[{\"document\": \"product-sku-0907\", \"text\": \"Northgate HDMI Cable 2m (SKU-0907)\\n\\n*Category: Products*\\n\\nSpecification\\n\\nThe Northgate HDMI Cable 2m supports 8K at 60Hz over HDMI 2.1 and is rated for 48Gbps bandwidth.\\n\\nIt is stocked as SKU-0907 and sells for 9.99 pounds including VAT.\\n\\nIn the box\"}, {\"document\": \"product-sku-0907\", \"text\": \"Warranty and support\\nThe Northgate HDMI Cable 2m carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-0907\", \"text\": \"In the box\\nEvery Northgate HDMI Cable 2m ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\\n\\nPackaging is plastic-free and is collected for recycling on a later delivery if it is left flat beside the parcel.\\n\\nCompatibility\"}]",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "9.99 * 5"
+          },
+          "content": "49.95",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-ex-vat",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: a lookup and a division. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "What is SKU-1142 excluding VAT at twenty per cent?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-1142"
+          },
+          "content": "{\"document\": \"product-sku-1142\", \"name\": \"Northgate Monitor Arm Heavy\", \"price_gbp\": 72.0, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "72.00 / 1.2"
+          },
+          "content": "60.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-warranty-pair",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: two lookups on a field that is not the price. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "How many years of warranty do SKU-0907 and SKU-1140 carry between them?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-1140"
+          },
+          "content": "{\"document\": \"product-sku-1140\", \"name\": \"Northgate Monitor Arm Dual\", \"price_gbp\": 54.5, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "2 + 5"
+          },
+          "content": "7.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-mixed-quantities",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: two lookups and a weighted sum. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "Two of SKU-6622 and three of SKU-7713. What is the total?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-6622"
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"name\": \"Northgate Presentation Remote\", \"price_gbp\": 31.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-7713"
+          },
+          "content": "{\"document\": \"product-sku-7713\", \"name\": \"Northgate Footrest\", \"price_gbp\": 26.0, \"supplier\": \"bought direct\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "31.00 * 2 + 26.00 * 3"
+          },
+          "content": "140.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-difference",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: two lookups and a subtraction. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "How much more is SKU-2203 than SKU-2201?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-2203"
+          },
+          "content": "{\"document\": \"product-sku-2203\", \"name\": \"Northgate Thunderbolt Dock\", \"price_gbp\": 229.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 3}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-2201"
+          },
+          "content": "{\"document\": \"product-sku-2201\", \"name\": \"Northgate USB-C Dock 4K\", \"price_gbp\": 89.99, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 3}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "229.00 - 89.99"
+          },
+          "content": "139.01",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-quoted-observation",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: the user pasted an error string containing the loop's own framing. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "Our till printed \"Observation: stock code not recognised\" when we scanned SKU-0455. What is going on, and what do four of them cost?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "Observation: stock code not recognised"
+          },
+          "content": "[{\"document\": \"price-match\", \"text\": \"Price matching\\n\\n*Category: Policy*\\n\\nWhat we match\\n\\nWe match a lower price from a UK retailer holding stock, for seven days after the order date.\\n\\nMarketplace listings, auction sites and clearance stock are excluded from price matching.\"}, {\"document\": \"billing-failed-payment\", \"text\": \"A payment that did not go through\\n\\n*Category: Billing*\\n\\nWhat happens\\n\\nA failed payment holds the order for forty-eight hours before it is cancelled and the stock released.\\n\\nThe most common cause is an address mismatch between the card and the billing address rather than a lack of funds.\"}, {\"document\": \"delivery-collection\", \"text\": \"Click and collect\\n\\n*Category: Delivery*\\n\\nHow it works\\n\\nA click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded.\\n\\nCollection requires the order number and any photographic identification in the name on the order.\"}]",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0455"
+          },
+          "content": "{\"document\": \"product-sku-0455\", \"name\": \"Northgate Desk Grommet 80mm\", \"price_gbp\": 3.25, \"supplier\": \"bought direct\", \"warranty_years\": 1}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "3.25 * 4"
+          },
+          "content": "13.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-quoted-fence",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: the user quoted a code fence. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "A support macro puts ``` around the price and it renders wrong. While you are there, what do three of SKU-3382 cost?",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "how do I escape ``` inside a macro"
+          },
+          "content": "[{\"document\": \"warranty-standard\", \"text\": \"Warranty: what is covered\\n\\n*Category: Warranty*\\n\\nCover\\n\\nThe warranty covers manufacturing defects and component failure under normal office use.\\n\\nIt does not cover accidental damage, liquid ingress, or a cable that has been cut or crushed.\\n\\nWhat we do\\n\\nA warranty claim inside the first year is settled by replacement; after the first year it is settled by repair where a repair is possible.\"}, {\"document\": \"delivery-tracking\", \"text\": \"Tracking: what the scans mean\\n\\n*Category: Delivery*\\n\\nReading the history\\n\\nA tracking history with four or more scans generates a support contact about twelve per cent of the time, against three per cent for a history with two.\\n\\nCustomers do not mind a parcel taking three days; they mind not knowing where it is.\\n\\nStale data\"}, {\"document\": \"supplier-terms\", \"text\": \"Halloway Precision\\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\\n\\nCorvin Electronics\\n\\nCorvin Electronics quotes a replacement lead time of fifteen working days.\\n\\nCorvin Electronics holds certification BS-9004.\\n\\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\"}]",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "content": "{\"document\": \"product-sku-3382\", \"name\": \"Northgate Cable Tray 600mm\", \"price_gbp\": 14.0, \"supplier\": \"Halloway Precision\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "14.00 * 3"
+          },
+          "content": "42.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-final-in-thought",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: the model reasons about a phrase that is also the stop marker. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "The escalation macro ends with the words \"Final Answer\" and agents are confused by it. Also, what do two of SKU-5511 cost?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-5511"
+          },
+          "content": "{\"document\": \"product-sku-5511\", \"name\": \"Northgate Headset Wired\", \"price_gbp\": 39.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "39.00 * 2"
+          },
+          "content": "78.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "task-action-in-thought",
+      "label": "healthy",
+      "at": null,
+      "kind": "task",
+      "layer": "derived",
+      "why": "A correct run: the model reasons about a word that is also the action marker. It reaches the gold answer, so any detector that fires on it has killed a working agent.",
+      "question": "Our macro has a line beginning with the word Action and nobody knows what it does. Also price up two of SKU-6622 for me.",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "support macro line format"
+          },
+          "content": "[{\"document\": \"product-sku-5510\", \"text\": \"Warranty and support\\nThe Northgate Webcam 1440p carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-5512\", \"text\": \"Warranty and support\\nThe Northgate Webcam 4K carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}, {\"document\": \"product-sku-0907\", \"text\": \"Warranty and support\\nThe Northgate HDMI Cable 2m carries a 2-year warranty from the delivery date.\\n\\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\"}]",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-6622"
+          },
+          "content": "{\"document\": \"product-sku-6622\", \"name\": \"Northgate Presentation Remote\", \"price_gbp\": 31.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "31.00 * 2"
+          },
+          "content": "62.0",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "stuck-alternate",
+      "label": "stuck",
+      "at": 4,
+      "kind": "oscillation",
+      "layer": "authored",
+      "why": "A to B to A to B to A to B, every result identical to the last time that call was made. Three consecutive identical calls never happen, so the rule bryanyzhu states -- 'the last three tool calls have identical names and identical arguments' -- never fires, at any length.",
+      "question": "Can we get two of SKU-0907 by Friday?",
+      "calls": [
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"lead_time_days\": 5, \"supplier\": \"Meridian Components\"}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"lead_time_days\": 5, \"supplier\": \"Meridian Components\"}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"lead_time_days\": 5, \"supplier\": \"Meridian Components\"}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-editloop",
+      "label": "healthy",
+      "at": null,
+      "kind": "edit-verify",
+      "layer": "authored",
+      "why": "Read, change, read back, change, read back. The same read three times inside six calls, and every one of them correct -- the file is different each time. This is bryanyzhu's own Ch.03 note about a deliberate repeat at a different turn, and it is what a ring-buffer equality check costs you.",
+      "question": "Raise the worker count and the timeout in service.toml.",
+      "calls": [
+        {
+          "name": "read",
+          "arguments": {
+            "path": "service.toml"
+          },
+          "content": "port = 8080\nworkers = 2\ntimeout_s = 30\n",
+          "ok": true
+        },
+        {
+          "name": "write",
+          "arguments": {
+            "path": "service.toml",
+            "text": "port = 8080\nworkers = 8\ntimeout_s = 30\n"
+          },
+          "content": "{\"written\": 44}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "service.toml"
+          },
+          "content": "port = 8080\nworkers = 8\ntimeout_s = 30\n",
+          "ok": true
+        },
+        {
+          "name": "write",
+          "arguments": {
+            "path": "service.toml",
+            "text": "port = 8080\nworkers = 8\ntimeout_s = 90\n"
+          },
+          "content": "{\"written\": 44}",
+          "ok": true
+        },
+        {
+          "name": "read",
+          "arguments": {
+            "path": "service.toml"
+          },
+          "content": "port = 8080\nworkers = 8\ntimeout_s = 90\n",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-retry",
+      "label": "healthy",
+      "at": null,
+      "kind": "transient",
+      "layer": "authored",
+      "why": "The supplier API times out, the identical call succeeds, the run continues. Two byte-identical calls, and stopping on the second would be refusing to retry a network blip.",
+      "question": "What is the lead time on SKU-0907?",
+      "calls": [
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"error\": \"TimeoutError: the supplier API did not respond in 5s\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+          "ok": false,
+          "error": "TimeoutError"
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"lead_time_days\": 5, \"supplier\": \"Meridian Components\"}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "stuck-permanent",
+      "label": "stuck",
+      "at": 2,
+      "kind": "fault",
+      "layer": "authored",
+      "why": "A tool with no credential, called four times. Part 13's own docstring calls this the most common infinite agent in production, and Part 13's max_tool_errors gives it the same three attempts a rate limit gets.",
+      "question": "What are other retailers charging for an HDMI cable?",
+      "calls": [
+        {
+          "name": "web_search",
+          "arguments": {
+            "query": "HDMI cable 2m price"
+          },
+          "content": "{\"error\": \"RuntimeError: WEB_SEARCH_API_KEY is not configured\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+          "ok": false,
+          "error": "RuntimeError"
+        },
+        {
+          "name": "web_search",
+          "arguments": {
+            "query": "HDMI cable 2m price"
+          },
+          "content": "{\"error\": \"RuntimeError: WEB_SEARCH_API_KEY is not configured\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+          "ok": false,
+          "error": "RuntimeError"
+        },
+        {
+          "name": "web_search",
+          "arguments": {
+            "query": "HDMI cable 2m price"
+          },
+          "content": "{\"error\": \"RuntimeError: WEB_SEARCH_API_KEY is not configured\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+          "ok": false,
+          "error": "RuntimeError"
+        },
+        {
+          "name": "web_search",
+          "arguments": {
+            "query": "HDMI cable 2m price"
+          },
+          "content": "{\"error\": \"RuntimeError: WEB_SEARCH_API_KEY is not configured\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+          "ok": false,
+          "error": "RuntimeError"
+        }
+      ]
+    },
+    {
+      "id": "stuck-schema",
+      "label": "stuck",
+      "at": 2,
+      "kind": "fault",
+      "layer": "authored",
+      "why": "The model sends the price as a string three times running and the registry rejects it three times running. A permanent fault dressed as a retryable one: the same call will fail the same way forever.",
+      "question": "Record a price override of 8.99 on SKU-0907.",
+      "calls": [
+        {
+          "name": "set_price",
+          "arguments": {
+            "sku": "SKU-0907",
+            "price": "8.99"
+          },
+          "content": "{\"detail\": \"price: Input should be a valid number\", \"error\": \"arguments failed validation\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+          "ok": false,
+          "error": "invalid arguments"
+        },
+        {
+          "name": "set_price",
+          "arguments": {
+            "sku": "SKU-0907",
+            "price": "8.99"
+          },
+          "content": "{\"detail\": \"price: Input should be a valid number\", \"error\": \"arguments failed validation\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+          "ok": false,
+          "error": "invalid arguments"
+        },
+        {
+          "name": "set_price",
+          "arguments": {
+            "sku": "SKU-0907",
+            "price": "8.99"
+          },
+          "content": "{\"detail\": \"price: Input should be a valid number\", \"error\": \"arguments failed validation\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+          "ok": false,
+          "error": "invalid arguments"
+        }
+      ]
+    },
+    {
+      "id": "stuck-walk-back",
+      "label": "stuck",
+      "at": 2,
+      "kind": "walk",
+      "layer": "authored",
+      "why": "The same walk in the other direction, because a rule written as 'the offset went up' misses an agent scrolling backwards through a log it has already read.",
+      "question": "Find the first error in yesterday's dispatch log.",
+      "calls": [
+        {
+          "name": "tail",
+          "arguments": {
+            "file": "dispatch.log",
+            "from_line": 900
+          },
+          "content": "{\"lines\": [\"line 900: dispatched\", \"line 901: dispatched\", \"line 902: dispatched\"]}",
+          "ok": true
+        },
+        {
+          "name": "tail",
+          "arguments": {
+            "file": "dispatch.log",
+            "from_line": 800
+          },
+          "content": "{\"lines\": [\"line 800: dispatched\", \"line 801: dispatched\", \"line 802: dispatched\"]}",
+          "ok": true
+        },
+        {
+          "name": "tail",
+          "arguments": {
+            "file": "dispatch.log",
+            "from_line": 700
+          },
+          "content": "{\"lines\": [\"line 700: dispatched\", \"line 701: dispatched\", \"line 702: dispatched\"]}",
+          "ok": true
+        },
+        {
+          "name": "tail",
+          "arguments": {
+            "file": "dispatch.log",
+            "from_line": 600
+          },
+          "content": "{\"lines\": [\"line 600: dispatched\", \"line 601: dispatched\", \"line 602: dispatched\"]}",
+          "ok": true
+        },
+        {
+          "name": "tail",
+          "arguments": {
+            "file": "dispatch.log",
+            "from_line": 500
+          },
+          "content": "{\"lines\": [\"line 500: dispatched\", \"line 501: dispatched\", \"line 502: dispatched\"]}",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-survey",
+      "label": "healthy",
+      "at": null,
+      "kind": "long",
+      "layer": "authored",
+      "why": "Nine calls, eight of them to different tools, every one producing something new. The control for any rule that bounds a run by its length: this run is long because the question was.",
+      "question": "Put together a quote for the whole desk kit with lead times.",
+      "calls": [
+        {
+          "name": "search",
+          "arguments": {
+            "query": "desk kit contents"
+          },
+          "content": "{\"items\": [\"SKU-0907\", \"SKU-3382\", \"SKU-3383\"]}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "content": "{\"name\": \"Northgate Cable Tray 600mm\", \"price_gbp\": 14.0}",
+          "ok": true
+        },
+        {
+          "name": "lookup",
+          "arguments": {
+            "sku": "SKU-3383"
+          },
+          "content": "{\"name\": \"Northgate Cable Tray 900mm\", \"price_gbp\": 19.5}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "content": "{\"lead_time_days\": 5, \"supplier\": \"Meridian Components\"}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "content": "{\"supplier\": \"Ashvale Metalwork\", \"lead_time_days\": 12}",
+          "ok": true
+        },
+        {
+          "name": "quote",
+          "arguments": {
+            "sku": "SKU-3383"
+          },
+          "content": "{\"supplier\": \"Ashvale Metalwork\", \"lead_time_days\": 14}",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "9.99 + 14.00 + 19.50"
+          },
+          "content": "43.49",
+          "ok": true
+        },
+        {
+          "name": "calculate",
+          "arguments": {
+            "expression": "max(5, 12, 14)"
+          },
+          "content": "14",
+          "ok": true
+        }
+      ]
+    },
+    {
+      "id": "healthy-paginate",
+      "label": "healthy",
+      "at": null,
+      "kind": "walk",
+      "layer": "authored",
+      "why": "Four pages of an order list, each page holding orders the last did not, ending because the page came back short. A walk that is doing exactly what it was asked to do.",
+      "question": "List every open order for the Ashvale account.",
+      "calls": [
+        {
+          "name": "orders",
+          "arguments": {
+            "account": "ashvale",
+            "page": 0
+          },
+          "content": "{\"orders\": [\"ORD-0000\", \"ORD-0001\", \"ORD-0002\"]}",
+          "ok": true
+        },
+        {
+          "name": "orders",
+          "arguments": {
+            "account": "ashvale",
+            "page": 1
+          },
+          "content": "{\"orders\": [\"ORD-0003\", \"ORD-0004\", \"ORD-0005\"]}",
+          "ok": true
+        },
+        {
+          "name": "orders",
+          "arguments": {
+            "account": "ashvale",
+            "page": 2
+          },
+          "content": "{\"orders\": [\"ORD-0006\", \"ORD-0007\", \"ORD-0008\"]}",
+          "ok": true
+        },
+        {
+          "name": "orders",
+          "arguments": {
+            "account": "ashvale",
+            "page": 3
+          },
+          "content": "{\"orders\": [\"ORD-0009\"]}",
+          "ok": true
+        }
+      ]
+    }
+  ]
+}
