@@ -7,18 +7,22 @@ month. Part 09's rule, one layer up.
 
 from __future__ import annotations
 
+from collections.abc import Sequence
+
 import pytest
 from pydantic import BaseModel, Field
 
 from fsllm.agent import (
     AbortToken,
     AgentRun,
+    Intervention,
     Limits,
     ReActLoop,
     RunState,
     Tool,
     ToolLoop,
     ToolRegistry,
+    ToolResult,
     UnstablePrefix,
     assert_stable,
     prefix_sha,
@@ -559,3 +563,75 @@ def test_a_tool_can_be_registered_without_a_schema_and_then_nothing_validates() 
     reg.register(Tool(ToolSpec("search", "Search the catalogue."), lambda args: f"searched {args}"))
     result = reg.run(ToolCall("1", "search", {"anything": "at all"}))
     assert result.ok, "nothing rejected it, because there was nothing to reject it with"
+
+
+# --- the supervisor hook (Part 15) ---------------------------------------------
+
+
+class Counting:
+    """A supervisor that stops the run after ``after`` boundaries."""
+
+    def __init__(self, after: int, *, nudge: str = "") -> None:
+        self.after = after
+        self.nudge = nudge
+        self.seen = 0
+
+    def review(self, state: RunState, results: object) -> Intervention | None:
+        self.seen += 1
+        if self.seen < self.after:
+            return None
+        if self.nudge:
+            return Intervention(stop=None, detail="nudged", nudge=self.nudge)
+        return Intervention(stop="stuck", detail="going nowhere")
+
+
+def test_no_supervisor_leaves_the_loop_exactly_as_it_was() -> None:
+    run = replay(tool_loop(), QUESTION, GOOD)
+    assert run.stop == "answer" and run.interventions == ()
+
+
+def test_a_supervisor_can_end_a_run_with_its_own_reason() -> None:
+    run = replay(tool_loop(supervisor=Counting(1)), QUESTION, GOOD)
+    assert run.stop == "stuck" and run.detail == "going nowhere"
+
+
+def test_a_stopped_run_keeps_the_steps_that_prove_why() -> None:
+    run = replay(tool_loop(supervisor=Counting(2)), QUESTION, GOOD)
+    assert len(run.steps) == 2 and run.tool_calls == 2
+
+
+def test_a_nudge_reaches_the_conversation_and_the_run_continues() -> None:
+    supervisor = Counting(1, nudge="you already did that")
+    run = replay(tool_loop(supervisor=supervisor), QUESTION, GOOD)
+    assert run.stop == "answer"
+    assert any("you already did that" in str(m.content) for m in run.messages)
+
+
+def test_every_intervention_is_on_the_record_in_order() -> None:
+    supervisor = Counting(1, nudge="again?")
+    run = replay(tool_loop(supervisor=supervisor), QUESTION, GOOD)
+    assert [action.nudge for action in run.interventions] == ["again?", "again?"]
+
+
+def test_the_supervisor_is_not_consulted_once_the_model_has_answered() -> None:
+    supervisor = Counting(99)
+    replay(tool_loop(supervisor=supervisor), QUESTION, GOOD)
+    assert supervisor.seen == 2  # two tool steps; the answering step is not reviewed
+
+
+def test_a_supervisor_sees_every_result_so_far_not_only_this_step() -> None:
+    seen: list[int] = []
+
+    class Watching:
+        def review(self, state: RunState, results: Sequence[ToolResult]) -> Intervention | None:
+            seen.append(len(results))
+            return None
+
+    replay(tool_loop(supervisor=Watching()), QUESTION, GOOD)
+    assert seen == [1, 2]
+
+
+def test_the_supervisor_runs_inside_the_existing_bounds() -> None:
+    """A cap that would have stopped the run first still does."""
+    run = replay(tool_loop(limits=Limits(max_steps=1), supervisor=Counting(1)), QUESTION, GOOD)
+    assert run.stop == "step_limit"

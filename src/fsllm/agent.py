@@ -64,7 +64,7 @@ import time
 from collections import deque
 from collections.abc import Callable, Mapping, Sequence
 from dataclasses import dataclass, field, replace
-from typing import Any, Literal
+from typing import Any, Literal, Protocol, runtime_checkable
 
 from pydantic import BaseModel, ValidationError
 
@@ -97,14 +97,22 @@ StopReason = Literal[
     "tool_errors",
     "parse_errors",
     "aborted",
+    "stuck",
+    "governed",
 ]
 """Why a run ended.
 
-Seven values, and the reason there are seven rather than two is that the pool's
+Nine values, and the reason there are nine rather than two is that the pool's
 loops have one: they return ``None``, or the message array, for every ending
 there is. "The model answered" and "I gave up after five steps" are then the
 same event to the caller, which makes the failure rate of an agent unmeasurable
 by construction.
+
+``"stuck"`` and ``"governed"`` arrived with Part 15 and are the two endings this
+loop could not previously name: a run a detector judged to be going nowhere, and
+a run a cap outside :class:`Limits` refused. Both are additive -- nothing in
+this repository matches exhaustively on this type -- and both exist so that
+"a supervisor stopped it" never has to be reported as "it ran out of steps".
 """
 
 DEFAULT_MAX_RESULT_CHARS = 4000
@@ -385,6 +393,54 @@ def assert_stable(system: str, tools: Sequence[ToolSpec]) -> None:
 
 
 @dataclass(frozen=True, slots=True)
+class Intervention:
+    """What a supervisor decided at a step boundary.
+
+    Three shapes, and the middle one is the interesting one:
+
+    * ``stop`` set -- end the run now, with that reason and detail. The
+      :class:`AgentRun` still comes back whole, so a run stopped for going in
+      circles keeps every step that proves it was.
+    * ``nudge`` set and ``stop`` ``None`` -- say something to the model and keep
+      going. This is how a doom loop gets *broken* rather than merely ended:
+      the model is told it has already made this call, and the next step is its
+      chance to do something else. It is also how a grace call is spent.
+    * both empty -- returned as ``None`` instead. There is no such thing as an
+      intervention that intervenes in nothing.
+
+    Attributes:
+        stop: Why the run ends, or ``None`` to continue.
+        detail: One line, which becomes :attr:`AgentRun.detail` on a stop.
+        nudge: A message appended to the conversation before the next step.
+    """
+
+    stop: StopReason | None = None
+    detail: str = ""
+    nudge: str = ""
+
+
+@runtime_checkable
+class Supervisor(Protocol):
+    """Something consulted at the step boundary, after the results are in.
+
+    ``bryanyzhu``'s Ch.02 puts it exactly here -- *"the transition between Act
+    and Reflect, after results are collected and before they are appended, is
+    the natural checkpoint"* -- and lists five production capabilities that hang
+    off it. This loop exposes one hook rather than five, because the
+    alternative is five half-specified callbacks, and everything Part 15 needs
+    (a cap stack, a doom-loop detector, a grace call) is one decision made from
+    facts the loop already holds.
+
+    :class:`fsllm.govern.Guard` is the implementation. The protocol lives here
+    so that :mod:`fsllm.agent` does not import the module that supervises it.
+    """
+
+    def review(self, state: RunState, results: Sequence[ToolResult]) -> Intervention | None:
+        """End the run, nudge it, or ``None`` to let it continue."""
+        ...
+
+
+@dataclass(frozen=True, slots=True)
 class RunState:
     """What the loop knows about itself at the moment it decides to continue.
 
@@ -561,6 +617,10 @@ class AgentRun:
             worth recording because it is the cache key, so two runs with
             different fingerprints shared no cache however similar they look.
         dialect: ``"native"``, ``"bracket"`` or ``"json"``.
+        interventions: What a supervisor did, in order. Empty when there was
+            none. A run that was nudged twice and then stopped is a different
+            object from one that simply ended, and the two are indistinguishable
+            from ``stop`` alone.
     """
 
     answer: str
@@ -574,6 +634,7 @@ class AgentRun:
     elapsed_s: float = 0.0
     prefix_sha: str = ""
     dialect: str = "native"
+    interventions: tuple[Intervention, ...] = ()
 
     @property
     def answered(self) -> bool:
@@ -706,6 +767,11 @@ class BaseLoop:
         provider: Inject an adapter, which is how a run is scripted offline.
         meter: The cost gate. Built from ``limits.max_usd`` when not given.
         tag: Recorded in the meter's ledger against every call.
+        supervisor: Consulted at each step boundary once the results are in.
+            Optional, and ``None`` reproduces Part 13's behaviour exactly --
+            which is the point: the bounds that were there before are still
+            there, and this is the seam a cap stack or a doom-loop detector
+            attaches to without either of them being wired into the loop.
     """
 
     system: str
@@ -719,6 +785,7 @@ class BaseLoop:
     meter: CostMeter | None = None
     settings: Settings | None = None
     tag: str | None = None
+    supervisor: Supervisor | None = None
 
     dialect: str = "native"
 
@@ -781,6 +848,8 @@ class BaseLoop:
 
         messages: list[Message] = [*history, user(question)]
         steps: list[Step] = []
+        seen: list[ToolResult] = []
+        actions: list[Intervention] = []
         window: deque[str] = deque(maxlen=self.limits.repeat_window)
         usage = Usage()
         cost = 0.0
@@ -836,6 +905,7 @@ class BaseLoop:
                 if not result.ok:
                     tool_errors += 1
                 results.append(result)
+                seen.append(result)
             if turn.parse_error:
                 parse_errors += 1
 
@@ -856,6 +926,33 @@ class BaseLoop:
                 answer, stop, detail = turn.answer, "answer", "the model stopped asking for tools"
                 break
 
+            # The step boundary: the results are in and the next call has not
+            # been priced yet, so this is the last moment a decision is free.
+            #
+            # `Limits` stays the outer bound. A supervisor may tighten it and
+            # can never loosen it, so a run already past a ceiling is not asked
+            # -- otherwise a grace call could spend a step the caller's own
+            # `max_steps` had refused, and two bounds would disagree about what
+            # a bound is.
+            boundary = RunState(
+                steps=len(steps),
+                tokens=usage.total_tokens,
+                cost_usd=cost,
+                tool_errors=tool_errors,
+                parse_errors=parse_errors,
+                repeats=repeats,
+                aborted=abort.aborted if abort else False,
+            )
+            if self.supervisor is not None and self.limits.exceeded(boundary) is None:
+                action = self.supervisor.review(boundary, tuple(seen))
+                if action is not None:
+                    actions.append(action)
+                    if action.nudge:
+                        messages.append(user(action.nudge))
+                    if action.stop is not None:
+                        stop, detail = action.stop, action.detail
+                        break
+
         return AgentRun(
             answer=answer,
             stop=stop,
@@ -868,6 +965,7 @@ class BaseLoop:
             elapsed_s=time.perf_counter() - started,
             prefix_sha=fingerprint,
             dialect=self.dialect,
+            interventions=tuple(actions),
             _window=self.limits.repeat_window,
         )
 
