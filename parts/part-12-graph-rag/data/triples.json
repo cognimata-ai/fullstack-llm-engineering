@@ -1,0 +1,731 @@
+{
+ "source": "authored + derived",
+ "generator": "make_bridge.py",
+ "note": "The gold relations for sixteen documents. `derived` is the four bridge documents, whose text and relations were written together; `authored` is eight of Part 07's articles, read by hand. The two layers support different claims and the file says which is which: a derived gold measures a pattern against the pattern that produced it, so only the authored layer says anything about a corpus nobody wrote for this extractor.",
+ "layers": {
+  "derived": [
+   "carrier-routes",
+   "carrier-terms",
+   "supplier-terms",
+   "supply-lines"
+  ],
+  "authored": [
+   "delivery-isle-of-man",
+   "delivery-northern-ireland",
+   "delivery-uk-highlands",
+   "product-sku-0907",
+   "product-sku-0910",
+   "product-sku-1140",
+   "returns-window",
+   "warranty-standard"
+  ]
+ },
+ "aliases": {
+  "Meridian Components Ltd": "meridian components",
+  "Meridian Components": "meridian components",
+  "the Scottish Highlands": "scottish highlands and islands",
+  "the Scottish Highlands and Islands": "scottish highlands and islands"
+ },
+ "shared_corpus_sha256": "c894246c52d67248aaac8b6601de9ea7d19dec94720fbdf380833656fad44e13",
+ "bridge_sha256": "ce40d091b31c0363835a5463c71706b4fe7adee05a8f5ab5c8b0cc66f3c7b514",
+ "triples": [
+  {
+   "subject": "supply-lines",
+   "predicate": "in_category",
+   "object": "Supply",
+   "doc_id": "supply-lines",
+   "start": 30,
+   "end": 49,
+   "sentence": "*Category: Supply*",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components Ltd",
+   "predicate": "supplies",
+   "object": "SKU-0907",
+   "doc_id": "supply-lines",
+   "start": 74,
+   "end": 140,
+   "sentence": "Meridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components Ltd",
+   "predicate": "supplies",
+   "object": "SKU-0908",
+   "doc_id": "supply-lines",
+   "start": 74,
+   "end": 140,
+   "sentence": "Meridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components Ltd",
+   "predicate": "supplies",
+   "object": "SKU-0909",
+   "doc_id": "supply-lines",
+   "start": 74,
+   "end": 140,
+   "sentence": "Meridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components Ltd",
+   "predicate": "supplies",
+   "object": "SKU-0910",
+   "doc_id": "supply-lines",
+   "start": 141,
+   "end": 236,
+   "sentence": "SKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components Ltd",
+   "predicate": "supplies",
+   "object": "SKU-0455",
+   "doc_id": "supply-lines",
+   "start": 141,
+   "end": 236,
+   "sentence": "SKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-1140",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-1141",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-1142",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-3382",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-3383",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "supplies",
+   "object": "SKU-3384",
+   "doc_id": "supply-lines",
+   "start": 261,
+   "end": 410,
+   "sentence": "Halloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-2201",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-2202",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-2203",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-5510",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-5511",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-5512",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-5513",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-6620",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-6621",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "supplies",
+   "object": "SKU-6622",
+   "doc_id": "supply-lines",
+   "start": 447,
+   "end": 578,
+   "sentence": "Corvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.",
+   "layer": "derived"
+  },
+  {
+   "subject": "supplier-terms",
+   "predicate": "in_category",
+   "object": "Supply",
+   "doc_id": "supplier-terms",
+   "start": 16,
+   "end": 35,
+   "sentence": "*Category: Supply*",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components",
+   "predicate": "lead_time",
+   "object": "nine working days",
+   "doc_id": "supplier-terms",
+   "start": 57,
+   "end": 130,
+   "sentence": "Meridian Components quotes a replacement lead time of nine working days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Components",
+   "predicate": "certified_as",
+   "object": "BS-4419",
+   "doc_id": "supplier-terms",
+   "start": 131,
+   "end": 180,
+   "sentence": "Meridian Components holds certification BS-4419.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "lead_time",
+   "object": "eleven working days",
+   "doc_id": "supplier-terms",
+   "start": 314,
+   "end": 380,
+   "sentence": "Halloway Precision replaces a faulty unit in eleven working days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Halloway Precision",
+   "predicate": "certified_as",
+   "object": "BS-6218",
+   "doc_id": "supplier-terms",
+   "start": 381,
+   "end": 429,
+   "sentence": "Halloway Precision holds certification BS-6218.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "lead_time",
+   "object": "fifteen working days",
+   "doc_id": "supplier-terms",
+   "start": 572,
+   "end": 647,
+   "sentence": "Corvin Electronics quotes a replacement lead time of fifteen working days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Corvin Electronics",
+   "predicate": "certified_as",
+   "object": "BS-9004",
+   "doc_id": "supplier-terms",
+   "start": 648,
+   "end": 696,
+   "sentence": "Corvin Electronics holds certification BS-9004.",
+   "layer": "derived"
+  },
+  {
+   "subject": "carrier-routes",
+   "predicate": "in_category",
+   "object": "Delivery",
+   "doc_id": "carrier-routes",
+   "start": 16,
+   "end": 37,
+   "sentence": "*Category: Delivery*",
+   "layer": "derived"
+  },
+  {
+   "subject": "Fleetline Logistics",
+   "predicate": "serves",
+   "object": "the Isle of Man",
+   "doc_id": "carrier-routes",
+   "start": 47,
+   "end": 115,
+   "sentence": "Fleetline Logistics serves the Isle of Man and the Channel Islands.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Fleetline Logistics",
+   "predicate": "serves",
+   "object": "the Channel Islands",
+   "doc_id": "carrier-routes",
+   "start": 47,
+   "end": 115,
+   "sentence": "Fleetline Logistics serves the Isle of Man and the Channel Islands.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Bramford Carriers",
+   "predicate": "serves",
+   "object": "Northern Ireland",
+   "doc_id": "carrier-routes",
+   "start": 125,
+   "end": 204,
+   "sentence": "Northern Ireland and the Republic of Ireland are covered by Bramford Carriers.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Bramford Carriers",
+   "predicate": "serves",
+   "object": "the Republic of Ireland",
+   "doc_id": "carrier-routes",
+   "start": 125,
+   "end": 204,
+   "sentence": "Northern Ireland and the Republic of Ireland are covered by Bramford Carriers.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Logistics",
+   "predicate": "serves",
+   "object": "UK mainland",
+   "doc_id": "carrier-routes",
+   "start": 229,
+   "end": 295,
+   "sentence": "Meridian Logistics serves UK mainland and the Scottish Highlands.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Logistics",
+   "predicate": "serves",
+   "object": "the Scottish Highlands",
+   "doc_id": "carrier-routes",
+   "start": 229,
+   "end": 295,
+   "sentence": "Meridian Logistics serves UK mainland and the Scottish Highlands.",
+   "layer": "derived"
+  },
+  {
+   "subject": "carrier-terms",
+   "predicate": "in_category",
+   "object": "Delivery",
+   "doc_id": "carrier-terms",
+   "start": 15,
+   "end": 36,
+   "sentence": "*Category: Delivery*",
+   "layer": "derived"
+  },
+  {
+   "subject": "Fleetline Logistics",
+   "predicate": "claim_window",
+   "object": "twenty-one days",
+   "doc_id": "carrier-terms",
+   "start": 58,
+   "end": 123,
+   "sentence": "Fleetline Logistics accepts a loss claim within twenty-one days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Bramford Carriers",
+   "predicate": "claim_window",
+   "object": "twenty-eight days",
+   "doc_id": "carrier-terms",
+   "start": 255,
+   "end": 320,
+   "sentence": "Bramford Carriers accepts a loss claim within twenty-eight days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "Meridian Logistics",
+   "predicate": "claim_window",
+   "object": "forty-five days",
+   "doc_id": "carrier-terms",
+   "start": 456,
+   "end": 520,
+   "sentence": "Meridian Logistics accepts a loss claim within forty-five days.",
+   "layer": "derived"
+  },
+  {
+   "subject": "product-sku-0907",
+   "predicate": "in_category",
+   "object": "Products",
+   "doc_id": "product-sku-0907",
+   "start": 36,
+   "end": 57,
+   "sentence": "*Category: Products*",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate HDMI Cable 2m",
+   "predicate": "stocked_as",
+   "object": "SKU-0907",
+   "doc_id": "product-sku-0907",
+   "start": 171,
+   "end": 238,
+   "sentence": "It is stocked as SKU-0907 and sells for 9.99 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate HDMI Cable 2m",
+   "predicate": "priced_at",
+   "object": "9.99",
+   "doc_id": "product-sku-0907",
+   "start": 171,
+   "end": 238,
+   "sentence": "It is stocked as SKU-0907 and sells for 9.99 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate HDMI Cable 2m",
+   "predicate": "warranty_term",
+   "object": "2-year",
+   "doc_id": "product-sku-0907",
+   "start": 922,
+   "end": 1000,
+   "sentence": "The Northgate HDMI Cable 2m carries a 2-year warranty from the delivery date.",
+   "layer": "authored"
+  },
+  {
+   "subject": "product-sku-0910",
+   "predicate": "in_category",
+   "object": "Products",
+   "doc_id": "product-sku-0910",
+   "start": 37,
+   "end": 58,
+   "sentence": "*Category: Products*",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate USB-C Cable 1m",
+   "predicate": "stocked_as",
+   "object": "SKU-0910",
+   "doc_id": "product-sku-0910",
+   "start": 167,
+   "end": 235,
+   "sentence": "It is stocked as SKU-0910 and sells for 21.00 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate USB-C Cable 1m",
+   "predicate": "priced_at",
+   "object": "21.00",
+   "doc_id": "product-sku-0910",
+   "start": 167,
+   "end": 235,
+   "sentence": "It is stocked as SKU-0910 and sells for 21.00 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate USB-C Cable 1m",
+   "predicate": "warranty_term",
+   "object": "2-year",
+   "doc_id": "product-sku-0910",
+   "start": 921,
+   "end": 1000,
+   "sentence": "The Northgate USB-C Cable 1m carries a 2-year warranty from the delivery date.",
+   "layer": "authored"
+  },
+  {
+   "subject": "product-sku-1140",
+   "predicate": "in_category",
+   "object": "Products",
+   "doc_id": "product-sku-1140",
+   "start": 39,
+   "end": 60,
+   "sentence": "*Category: Products*",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate Monitor Arm Dual",
+   "predicate": "stocked_as",
+   "object": "SKU-1140",
+   "doc_id": "product-sku-1140",
+   "start": 183,
+   "end": 251,
+   "sentence": "It is stocked as SKU-1140 and sells for 54.50 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate Monitor Arm Dual",
+   "predicate": "priced_at",
+   "object": "54.50",
+   "doc_id": "product-sku-1140",
+   "start": 183,
+   "end": 251,
+   "sentence": "It is stocked as SKU-1140 and sells for 54.50 pounds including VAT.",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northgate Monitor Arm Dual",
+   "predicate": "warranty_term",
+   "object": "5-year",
+   "doc_id": "product-sku-1140",
+   "start": 941,
+   "end": 1022,
+   "sentence": "The Northgate Monitor Arm Dual carries a 5-year warranty from the delivery date.",
+   "layer": "authored"
+  },
+  {
+   "subject": "delivery-isle-of-man",
+   "predicate": "in_category",
+   "object": "Delivery",
+   "doc_id": "delivery-isle-of-man",
+   "start": 29,
+   "end": 50,
+   "sentence": "*Category: Delivery*",
+   "layer": "authored"
+  },
+  {
+   "subject": "the Isle of Man",
+   "predicate": "transit_time",
+   "object": "three working days",
+   "doc_id": "delivery-isle-of-man",
+   "start": 69,
+   "end": 146,
+   "sentence": "Standard delivery to the Isle of Man takes three working days from dispatch.",
+   "layer": "authored"
+  },
+  {
+   "subject": "delivery-northern-ireland",
+   "predicate": "in_category",
+   "object": "Delivery",
+   "doc_id": "delivery-northern-ireland",
+   "start": 30,
+   "end": 51,
+   "sentence": "*Category: Delivery*",
+   "layer": "authored"
+  },
+  {
+   "subject": "Northern Ireland",
+   "predicate": "transit_time",
+   "object": "three working days",
+   "doc_id": "delivery-northern-ireland",
+   "start": 70,
+   "end": 148,
+   "sentence": "Standard delivery to Northern Ireland takes three working days from dispatch.",
+   "layer": "authored"
+  },
+  {
+   "subject": "delivery-uk-highlands",
+   "predicate": "in_category",
+   "object": "Delivery",
+   "doc_id": "delivery-uk-highlands",
+   "start": 48,
+   "end": 69,
+   "sentence": "*Category: Delivery*",
+   "layer": "authored"
+  },
+  {
+   "subject": "the Scottish Highlands and Islands",
+   "predicate": "transit_time",
+   "object": "three working days",
+   "doc_id": "delivery-uk-highlands",
+   "start": 88,
+   "end": 184,
+   "sentence": "Standard delivery to the Scottish Highlands and Islands takes three working days from dispatch.",
+   "layer": "authored"
+  },
+  {
+   "subject": "returns-window",
+   "predicate": "in_category",
+   "object": "Returns",
+   "doc_id": "returns-window",
+   "start": 32,
+   "end": 52,
+   "sentence": "*Category: Returns*",
+   "layer": "authored"
+  },
+  {
+   "subject": "warranty-standard",
+   "predicate": "in_category",
+   "object": "Warranty",
+   "doc_id": "warranty-standard",
+   "start": 27,
+   "end": 48,
+   "sentence": "*Category: Warranty*",
+   "layer": "authored"
+  }
+ ],
+ "pairs": [
+  {
+   "left": "Meridian Components Ltd",
+   "right": "Meridian Components",
+   "same": true,
+   "note": "company-form suffix"
+  },
+  {
+   "left": "Meridian Components",
+   "right": "Meridian Logistics",
+   "same": false,
+   "note": "different companies, shared first word"
+  },
+  {
+   "left": "Meridian Components Ltd",
+   "right": "Meridian Logistics",
+   "same": false,
+   "note": "different companies"
+  },
+  {
+   "left": "the Scottish Highlands",
+   "right": "the Scottish Highlands and Islands",
+   "same": true,
+   "note": "one destination, two names"
+  },
+  {
+   "left": "the Isle of Man",
+   "right": "the Channel Islands",
+   "same": false,
+   "note": "two destinations"
+  },
+  {
+   "left": "Northgate HDMI Cable 2m",
+   "right": "Northgate HDMI Cable 5m",
+   "same": false,
+   "note": "two products, two SKUs, two prices"
+  },
+  {
+   "left": "Northgate HDMI Cable 2m",
+   "right": "Northgate HDMI Cable 2m",
+   "same": true,
+   "note": "identical"
+  },
+  {
+   "left": "Northgate Monitor Arm Dual",
+   "right": "Northgate Monitor Arm Single",
+   "same": false,
+   "note": "two products, two SKUs"
+  },
+  {
+   "left": "Northgate Monitor Arm Dual",
+   "right": "Northgate Monitor Arm Heavy",
+   "same": false,
+   "note": "two products, two SKUs"
+  },
+  {
+   "left": "Northgate Webcam 4K",
+   "right": "Northgate Webcam 1440p",
+   "same": false,
+   "note": "two products, two prices"
+  },
+  {
+   "left": "Northgate USB-C Dock 4K",
+   "right": "Northgate USB-C Dock 8K",
+   "same": false,
+   "note": "two products, 89.99 and 159.99"
+  },
+  {
+   "left": "Northgate KVM Switch",
+   "right": "Northgate KVM Switch Quad",
+   "same": false,
+   "note": "two products, 78.00 and 142.00"
+  },
+  {
+   "left": "Halloway Precision",
+   "right": "Halloway Precision",
+   "same": true,
+   "note": "identical"
+  },
+  {
+   "left": "Fleetline Logistics",
+   "right": "Bramford Carriers",
+   "same": false,
+   "note": "two carriers"
+  },
+  {
+   "left": "Corvin Electronics",
+   "right": "Corvin Electronics",
+   "same": true,
+   "note": "identical"
+  },
+  {
+   "left": "SKU-0907",
+   "right": "SKU-0908",
+   "same": false,
+   "note": "two SKUs one digit apart"
+  }
+ ]
+}
