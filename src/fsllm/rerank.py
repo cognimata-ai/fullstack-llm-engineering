@@ -308,7 +308,13 @@ class RecordedCrossEncoder:
         return out
 
     @classmethod
-    def read(cls, path: Path, texts: Sequence[str]) -> RecordedCrossEncoder:
+    def read(
+        cls,
+        path: Path,
+        texts: Sequence[str],
+        *,
+        extra: Sequence[Path] = (),
+    ) -> RecordedCrossEncoder:
         """Load a recording and rehydrate it against the passages it covers.
 
         The file stores a **digest** per passage rather than the passage, because
@@ -325,28 +331,47 @@ class RecordedCrossEncoder:
         The strict check lives one level down instead: :meth:`score` refuses a
         pair it does not hold. A missing pair is loud at the moment it matters
         and names the fix.
+
+        ``extra`` stacks further recordings over the first, the same way
+        :class:`fsllm.embed.RecordedEncoder` does and for the same reason: a
+        later part that adds documents to the corpus records **only the pairs it
+        adds** rather than regenerating a superset. Two files claiming the same
+        pair is a drift waiting to happen; one file per part, stacked, is not.
+        Later files win, and every file has to declare the same model -- scores
+        from two cross-encoders in one table is a ranking that looks ordinary
+        and is noise.
         """
-        payload = json.loads(Path(path).read_text(encoding="utf-8"))
-        if not payload.get("recorded"):
-            raise ConfigError(f"{path} does not declare itself a recording")
         by_digest = {digest(text): text for text in texts}
         scores: dict[tuple[str, str], float] = {}
         missing: set[str] = set()
-        for row in payload["queries"]:
-            query = str(row["q"])
-            for key, value in row["scores"].items():
-                text = by_digest.get(key)
-                if text is None:
-                    missing.add(key)
-                    continue
-                scores[(query, text)] = float(value)
+        model = ""
+        for source in (Path(path), *[Path(p) for p in extra]):
+            payload = json.loads(source.read_text(encoding="utf-8"))
+            if not payload.get("recorded"):
+                raise ConfigError(f"{source} does not declare itself a recording")
+            found = str(payload["model"])
+            if model and found != model:
+                raise ConfigError(
+                    f"layered cross-encoder recordings disagree: {model} against {found}. "
+                    "Scores from two models in one table produce a ranking that looks "
+                    "ordinary and is noise."
+                )
+            model = found
+            for row in payload["queries"]:
+                query = str(row["q"])
+                for key, value in row["scores"].items():
+                    text = by_digest.get(key)
+                    if text is None:
+                        missing.add(key)
+                        continue
+                    scores[(query, text)] = float(value)
         if not scores:
             raise ConfigError(
                 f"{path} covers {len(missing)} passages and none of them is in the corpus "
                 "it was given. The recording and the chunker are describing different "
                 "things; regenerate it."
             )
-        return cls(scores=scores, name=str(payload["model"]))
+        return cls(scores=scores, name=model)
 
 
 @dataclass(frozen=True, slots=True)

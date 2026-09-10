@@ -1,0 +1,9 @@
+{
+  "recorded": true,
+  "note": "The chunks of Part 12's four bridge documents and its twenty-four questions. Layered over Part 07 with RecordedEncoder(part07, extra=(part12,)). Regenerate after any change to data/bridge or questions.json.",
+  "model": "BAAI/bge-small-en-v1.5",
+  "texts": 31,
+  "layers_over": [
+    "parts/part-07-chunking-embeddings/data/vectors-bge-small-en-v1.5"
+  ]
+}

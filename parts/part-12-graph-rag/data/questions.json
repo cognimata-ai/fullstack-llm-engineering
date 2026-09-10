@@ -1,0 +1,282 @@
+{
+ "source": "authored",
+ "generator": "make_bridge.py",
+ "note": "Twenty-four labelled questions over the fifty-eight-document corpus. `route` is the arm that can answer, labelled by hand; `fact` is what the answer must contain, matched on token boundaries by fsllm.rag.fact_in. Part 07's frozen fifty are all `vector` by construction -- they were written to be answerable from one span -- and the worked example adds them rather than restating them here.",
+ "min_overlap": 0.5,
+ "target_words": 70,
+ "shared_corpus_sha256": "c894246c52d67248aaac8b6601de9ea7d19dec94720fbdf380833656fad44e13",
+ "bridge_sha256": "ce40d091b31c0363835a5463c71706b4fe7adee05a8f5ab5c8b0cc66f3c7b514",
+ "bm25_already_retrieves": 7,
+ "routes": [
+  {
+   "qid": "g01",
+   "question": "What is the replacement lead time on SKU-0907?",
+   "route": "graph",
+   "fact": "nine working days",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Meridian Components"
+  },
+  {
+   "qid": "g02",
+   "question": "What is the replacement lead time on SKU-0910?",
+   "route": "graph",
+   "fact": "nine working days",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Meridian Components",
+   "note": "the supplies edge for this SKU is stated as 'come from the same supplier'"
+  },
+  {
+   "qid": "g03",
+   "question": "What is the replacement lead time on SKU-1140?",
+   "route": "graph",
+   "fact": "eleven working days",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Halloway Precision"
+  },
+  {
+   "qid": "g04",
+   "question": "What is the replacement lead time on SKU-2202?",
+   "route": "graph",
+   "fact": "fifteen working days",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Corvin Electronics"
+  },
+  {
+   "qid": "g05",
+   "question": "Which certification covers SKU-0455?",
+   "route": "graph",
+   "fact": "BS-4419",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Meridian Components"
+  },
+  {
+   "qid": "g06",
+   "question": "Which certification covers SKU-3383?",
+   "route": "graph",
+   "fact": "BS-6218",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Halloway Precision"
+  },
+  {
+   "qid": "g07",
+   "question": "Which certification covers SKU-6620?",
+   "route": "graph",
+   "fact": "BS-9004",
+   "docs": [
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 2,
+   "via": "Corvin Electronics"
+  },
+  {
+   "qid": "g08",
+   "question": "Which certification covers the Northgate Monitor Arm Dual?",
+   "route": "graph",
+   "fact": "BS-6218",
+   "docs": [
+    "product-sku-1140",
+    "supply-lines",
+    "supplier-terms"
+   ],
+   "hops": 3,
+   "via": "Halloway Precision",
+   "note": "three hops: product name, SKU, supplier, mark"
+  },
+  {
+   "qid": "g09",
+   "question": "How long do I have to claim for a parcel lost on the way to the Isle of Man?",
+   "route": "graph",
+   "fact": "twenty-one days",
+   "docs": [
+    "carrier-routes",
+    "carrier-terms"
+   ],
+   "hops": 2,
+   "via": "Fleetline Logistics"
+  },
+  {
+   "qid": "g10",
+   "question": "How long do I have to claim for a parcel lost on the way to Northern Ireland?",
+   "route": "graph",
+   "fact": "twenty-eight days",
+   "docs": [
+    "carrier-routes",
+    "carrier-terms"
+   ],
+   "hops": 2,
+   "via": "Bramford Carriers",
+   "note": "the serves edge is stated as 'are covered by'"
+  },
+  {
+   "qid": "g11",
+   "question": "How long do I have to claim for a parcel lost on the way to the Scottish Highlands and Islands?",
+   "route": "graph",
+   "fact": "forty-five days",
+   "docs": [
+    "carrier-routes",
+    "carrier-terms"
+   ],
+   "hops": 2,
+   "via": "Meridian Logistics",
+   "note": "needs the declared alias; the two documents name the destination differently"
+  },
+  {
+   "qid": "g12",
+   "question": "How long do I have to claim for a parcel lost on the way to the Channel Islands?",
+   "route": "graph",
+   "fact": "twenty-one days",
+   "docs": [
+    "carrier-routes",
+    "carrier-terms"
+   ],
+   "hops": 2,
+   "via": "Fleetline Logistics"
+  },
+  {
+   "qid": "a01",
+   "question": "How many SKUs does Meridian Components supply?",
+   "route": "aggregate",
+   "fact": "5",
+   "docs": [
+    "supply-lines"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "a02",
+   "question": "How many SKUs does Halloway Precision supply?",
+   "route": "aggregate",
+   "fact": "6",
+   "docs": [
+    "supply-lines"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "a03",
+   "question": "How many SKUs does Corvin Electronics supply?",
+   "route": "aggregate",
+   "fact": "10",
+   "docs": [
+    "supply-lines"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "a04",
+   "question": "How many destinations does Fleetline Logistics serve?",
+   "route": "aggregate",
+   "fact": "2",
+   "docs": [
+    "carrier-routes"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "a05",
+   "question": "Which carrier serves the Channel Islands?",
+   "route": "aggregate",
+   "fact": "Fleetline Logistics",
+   "docs": [
+    "carrier-routes"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "a06",
+   "question": "How many products carry a 3-year warranty?",
+   "route": "aggregate",
+   "fact": "5",
+   "docs": [
+    "product-sku-2201"
+   ],
+   "hops": 1,
+   "note": "answerable only by counting the corpus; no passage states it"
+  },
+  {
+   "qid": "v01",
+   "question": "How is a recall notice from Meridian Components raised?",
+   "route": "vector",
+   "fact": "components desk",
+   "docs": [
+    "supplier-terms"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "v02",
+   "question": "What does Halloway Precision need before it will accept a return?",
+   "route": "vector",
+   "fact": "batch label",
+   "docs": [
+    "supplier-terms"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "v03",
+   "question": "Where is firmware for Corvin Electronics units published?",
+   "route": "vector",
+   "fact": "our own site",
+   "docs": [
+    "supplier-terms"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "v04",
+   "question": "How long does Fleetline Logistics keep proof of delivery?",
+   "route": "vector",
+   "fact": "seventy days",
+   "docs": [
+    "carrier-terms"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "v05",
+   "question": "How long does Bramford Carriers keep proof of delivery?",
+   "route": "vector",
+   "fact": "one hundred and eighty days",
+   "docs": [
+    "carrier-terms"
+   ],
+   "hops": 1
+  },
+  {
+   "qid": "v06",
+   "question": "Can a customer choose which carrier delivers their order?",
+   "route": "vector",
+   "fact": "delivery address",
+   "docs": [
+    "carrier-routes"
+   ],
+   "hops": 1
+  }
+ ]
+}
