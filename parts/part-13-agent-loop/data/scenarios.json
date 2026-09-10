@@ -1,0 +1,457 @@
+{
+  "source": "authored",
+  "scenarios": [
+    {
+      "id": "two-cables",
+      "question": "We need two of SKU-0907 for desk four. What do they come to?",
+      "gold": "19.98",
+      "label": "one lookup and a multiplication",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "thought": "I must not guess a price."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "9.99 * 2"
+          },
+          "thought": "Two of them."
+        },
+        {
+          "answer": "19.98",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "cable-and-arm",
+      "question": "What do one SKU-0908 and one SKU-1140 come to together?",
+      "gold": "71.99",
+      "label": "two lookups and a sum",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0908"
+          },
+          "thought": "The first one."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-1140"
+          },
+          "thought": "And the second."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "17.49 + 54.50"
+          },
+          "thought": "Add them."
+        },
+        {
+          "answer": "71.99",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "desk-kit",
+      "question": "A desk kit is one SKU-0907, one SKU-3383 and one SKU-3382. What is the kit?",
+      "gold": "43.49",
+      "label": "three lookups and a sum",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "lookup",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "thought": "Cable."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-3383"
+          },
+          "thought": "Tray."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "thought": "Second tray."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "9.99 + 19.50 + 14.00"
+          },
+          "thought": "The kit."
+        },
+        {
+          "answer": "43.49",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "find-then-price",
+      "question": "What do five Northgate HDMI Cable 2m come to?",
+      "gold": "49.95",
+      "label": "a search to find the code, then price it",
+      "collision": "",
+      "needs": [
+        "search",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "Northgate HDMI Cable 2m stock code"
+          },
+          "thought": "I need the code first."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "thought": "That is the one."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "9.99 * 5"
+          },
+          "thought": "Five of them."
+        },
+        {
+          "answer": "49.95",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "ex-vat",
+      "question": "What is SKU-1142 excluding VAT at twenty per cent?",
+      "gold": "60.0",
+      "label": "a lookup and a division",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-1142"
+          },
+          "thought": "The listed price includes VAT."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "72.00 / 1.2"
+          },
+          "thought": "Take the VAT back off."
+        },
+        {
+          "answer": "60.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "warranty-pair",
+      "question": "How many years of warranty do SKU-0907 and SKU-1140 carry between them?",
+      "gold": "7.0",
+      "label": "two lookups on a field that is not the price",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "thought": "Warranty on the cable."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-1140"
+          },
+          "thought": "And on the arm."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "2 + 5"
+          },
+          "thought": "Between them."
+        },
+        {
+          "answer": "7.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "mixed-quantities",
+      "question": "Two of SKU-6622 and three of SKU-7713. What is the total?",
+      "gold": "140.0",
+      "label": "two lookups and a weighted sum",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-6622"
+          },
+          "thought": "The remote."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-7713"
+          },
+          "thought": "The other one."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "31.00 * 2 + 26.00 * 3"
+          },
+          "thought": "Both quantities."
+        },
+        {
+          "answer": "140.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "difference",
+      "question": "How much more is SKU-2203 than SKU-2201?",
+      "gold": "139.01",
+      "label": "two lookups and a subtraction",
+      "collision": "",
+      "needs": [
+        "lookup",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-2203"
+          },
+          "thought": "The dearer one."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-2201"
+          },
+          "thought": "The cheaper one."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "229.00 - 89.99"
+          },
+          "thought": "The difference."
+        },
+        {
+          "answer": "139.01",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "quoted-observation",
+      "question": "Our till printed \"Observation: stock code not recognised\" when we scanned SKU-0455. What is going on, and what do four of them cost?",
+      "gold": "13.0",
+      "label": "the user pasted an error string containing the loop's own framing",
+      "collision": "observation",
+      "needs": [
+        "search",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "Observation: stock code not recognised"
+          },
+          "thought": "Find that message."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-0455"
+          },
+          "thought": "And the price."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "3.25 * 4"
+          },
+          "thought": "Four of them."
+        },
+        {
+          "answer": "13.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "quoted-fence",
+      "question": "A support macro puts ``` around the price and it renders wrong. While you are there, what do three of SKU-3382 cost?",
+      "gold": "42.0",
+      "label": "the user quoted a code fence",
+      "collision": "fence",
+      "needs": [
+        "search",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "how do I escape ``` inside a macro"
+          },
+          "thought": "Find the macro docs."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "thought": "And the tray price."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "14.00 * 3"
+          },
+          "thought": "Three of them."
+        },
+        {
+          "answer": "42.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "final-in-thought",
+      "question": "The escalation macro ends with the words \"Final Answer\" and agents are confused by it. Also, what do two of SKU-5511 cost?",
+      "gold": "78.0",
+      "label": "the model reasons about a phrase that is also the stop marker",
+      "collision": "final",
+      "needs": [
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-5511"
+          },
+          "thought": "They quoted the phrase Final Answer: from the macro, so I will price it first."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "39.00 * 2"
+          },
+          "thought": "Two headsets."
+        },
+        {
+          "answer": "78.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    },
+    {
+      "id": "action-in-thought",
+      "question": "Our macro has a line beginning with the word Action and nobody knows what it does. Also price up two of SKU-6622 for me.",
+      "gold": "62.0",
+      "label": "the model reasons about a word that is also the action marker",
+      "collision": "action",
+      "needs": [
+        "search",
+        "lookup",
+        "calculate"
+      ],
+      "script": [
+        {
+          "tool": "search",
+          "arguments": {
+            "query": "support macro line format"
+          },
+          "thought": "The macro they quoted has an Action: line in it, so I will search for that."
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-6622"
+          },
+          "thought": "Then the remote."
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "31.00 * 2"
+          },
+          "thought": "Two of them."
+        },
+        {
+          "answer": "62.0",
+          "thought": "I now know the final answer"
+        }
+      ]
+    }
+  ]
+}
