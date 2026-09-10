@@ -1,0 +1,175 @@
+{
+  "from": "the product documents of the shared 58-document corpus",
+  "generator": "parts/part-13-agent-loop/data/make_fixtures.py",
+  "rows": {
+    "SKU-0455": {
+      "document": "product-sku-0455",
+      "name": "Northgate Desk Grommet 80mm",
+      "price_gbp": 3.25,
+      "supplier": "bought direct",
+      "warranty_years": 1
+    },
+    "SKU-0907": {
+      "document": "product-sku-0907",
+      "name": "Northgate HDMI Cable 2m",
+      "price_gbp": 9.99,
+      "supplier": "Meridian Components Ltd",
+      "warranty_years": 2
+    },
+    "SKU-0908": {
+      "document": "product-sku-0908",
+      "name": "Northgate HDMI Cable 5m",
+      "price_gbp": 17.49,
+      "supplier": "Meridian Components Ltd",
+      "warranty_years": 2
+    },
+    "SKU-0909": {
+      "document": "product-sku-0909",
+      "name": "Northgate DisplayPort Cable 2m",
+      "price_gbp": 12.99,
+      "supplier": "Meridian Components Ltd",
+      "warranty_years": 2
+    },
+    "SKU-0910": {
+      "document": "product-sku-0910",
+      "name": "Northgate USB-C Cable 1m",
+      "price_gbp": 21.0,
+      "supplier": "bought direct",
+      "warranty_years": 2
+    },
+    "SKU-1140": {
+      "document": "product-sku-1140",
+      "name": "Northgate Monitor Arm Dual",
+      "price_gbp": 54.5,
+      "supplier": "Halloway Precision",
+      "warranty_years": 5
+    },
+    "SKU-1141": {
+      "document": "product-sku-1141",
+      "name": "Northgate Monitor Arm Single",
+      "price_gbp": 34.0,
+      "supplier": "Halloway Precision",
+      "warranty_years": 5
+    },
+    "SKU-1142": {
+      "document": "product-sku-1142",
+      "name": "Northgate Monitor Arm Heavy",
+      "price_gbp": 72.0,
+      "supplier": "Halloway Precision",
+      "warranty_years": 5
+    },
+    "SKU-2201": {
+      "document": "product-sku-2201",
+      "name": "Northgate USB-C Dock 4K",
+      "price_gbp": 89.99,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 3
+    },
+    "SKU-2202": {
+      "document": "product-sku-2202",
+      "name": "Northgate USB-C Dock 8K",
+      "price_gbp": 159.99,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 3
+    },
+    "SKU-2203": {
+      "document": "product-sku-2203",
+      "name": "Northgate Thunderbolt Dock",
+      "price_gbp": 229.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 3
+    },
+    "SKU-3382": {
+      "document": "product-sku-3382",
+      "name": "Northgate Cable Tray 600mm",
+      "price_gbp": 14.0,
+      "supplier": "Halloway Precision",
+      "warranty_years": 2
+    },
+    "SKU-3383": {
+      "document": "product-sku-3383",
+      "name": "Northgate Cable Tray 900mm",
+      "price_gbp": 19.5,
+      "supplier": "Halloway Precision",
+      "warranty_years": 2
+    },
+    "SKU-3384": {
+      "document": "product-sku-3384",
+      "name": "Northgate Cable Spine",
+      "price_gbp": 28.0,
+      "supplier": "Halloway Precision",
+      "warranty_years": 2
+    },
+    "SKU-5510": {
+      "document": "product-sku-5510",
+      "name": "Northgate Webcam 1440p",
+      "price_gbp": 64.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 2
+    },
+    "SKU-5511": {
+      "document": "product-sku-5511",
+      "name": "Northgate Headset Wired",
+      "price_gbp": 39.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 2
+    },
+    "SKU-5512": {
+      "document": "product-sku-5512",
+      "name": "Northgate Webcam 4K",
+      "price_gbp": 119.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 2
+    },
+    "SKU-5513": {
+      "document": "product-sku-5513",
+      "name": "Northgate Headset Wireless",
+      "price_gbp": 89.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 2
+    },
+    "SKU-6620": {
+      "document": "product-sku-6620",
+      "name": "Northgate KVM Switch",
+      "price_gbp": 78.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 3
+    },
+    "SKU-6621": {
+      "document": "product-sku-6621",
+      "name": "Northgate KVM Switch Quad",
+      "price_gbp": 142.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 3
+    },
+    "SKU-6622": {
+      "document": "product-sku-6622",
+      "name": "Northgate Presentation Remote",
+      "price_gbp": 31.0,
+      "supplier": "Corvin Electronics",
+      "warranty_years": 2
+    },
+    "SKU-7712": {
+      "document": "product-sku-7712",
+      "name": "Northgate Laptop Riser",
+      "price_gbp": 22.0,
+      "supplier": "bought direct",
+      "warranty_years": 2
+    },
+    "SKU-7713": {
+      "document": "product-sku-7713",
+      "name": "Northgate Footrest",
+      "price_gbp": 26.0,
+      "supplier": "bought direct",
+      "warranty_years": 2
+    },
+    "SKU-7714": {
+      "document": "product-sku-7714",
+      "name": "Northgate Standing Desk Mat",
+      "price_gbp": 44.0,
+      "supplier": "bought direct",
+      "warranty_years": 1
+    }
+  },
+  "source": "derived"
+}

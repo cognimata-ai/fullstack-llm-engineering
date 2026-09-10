@@ -1,0 +1,261 @@
+{
+  "source": "derived+authored",
+  "generator": "parts/part-13-agent-loop/data/make_fixtures.py",
+  "layers": {
+    "derived": [
+      {
+        "label": "lookup SKU-0455",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-0455"
+        }
+      },
+      {
+        "label": "lookup SKU-0907",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-0907"
+        }
+      },
+      {
+        "label": "lookup SKU-0908",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-0908"
+        }
+      },
+      {
+        "label": "lookup SKU-0909",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-0909"
+        }
+      },
+      {
+        "label": "lookup SKU-0910",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-0910"
+        }
+      },
+      {
+        "label": "lookup SKU-1140",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-1140"
+        }
+      },
+      {
+        "label": "lookup SKU-1141",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-1141"
+        }
+      },
+      {
+        "label": "lookup SKU-1142",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-1142"
+        }
+      },
+      {
+        "label": "lookup SKU-2201",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-2201"
+        }
+      },
+      {
+        "label": "lookup SKU-2202",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-2202"
+        }
+      },
+      {
+        "label": "lookup SKU-2203",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-2203"
+        }
+      },
+      {
+        "label": "lookup SKU-3382",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-3382"
+        }
+      },
+      {
+        "label": "lookup SKU-3383",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-3383"
+        }
+      },
+      {
+        "label": "lookup SKU-3384",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-3384"
+        }
+      },
+      {
+        "label": "lookup SKU-5510",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-5510"
+        }
+      },
+      {
+        "label": "lookup SKU-5511",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-5511"
+        }
+      },
+      {
+        "label": "lookup SKU-5512",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-5512"
+        }
+      },
+      {
+        "label": "lookup SKU-5513",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-5513"
+        }
+      },
+      {
+        "label": "lookup SKU-6620",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-6620"
+        }
+      },
+      {
+        "label": "lookup SKU-6621",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-6621"
+        }
+      },
+      {
+        "label": "lookup SKU-6622",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-6622"
+        }
+      },
+      {
+        "label": "lookup SKU-7712",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-7712"
+        }
+      },
+      {
+        "label": "lookup SKU-7713",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-7713"
+        }
+      },
+      {
+        "label": "lookup SKU-7714",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-7714"
+        }
+      }
+    ],
+    "authored": [
+      {
+        "label": "a query holding an Observation: line",
+        "tool": "search",
+        "arguments": {
+          "query": "Observation: stock code not recognised"
+        },
+        "why": "A user pastes the error string their till printed. It is the commonest shape of support question there is, and it contains the loop's own framing."
+      },
+      {
+        "label": "a query holding a code fence",
+        "tool": "search",
+        "arguments": {
+          "query": "how do I escape ``` inside a macro"
+        },
+        "why": "The json dialect wraps its action in a fence and JSON does not escape backticks, so the fence closes early and the rest of the call is prose."
+      },
+      {
+        "label": "a query holding the phrase Final Answer",
+        "tool": "search",
+        "arguments": {
+          "query": "what does Final Answer mean in the escalation macro"
+        },
+        "why": "Safe, and worth keeping in the set for that reason: it appears after the action marker, so the parser reads the action first."
+      },
+      {
+        "label": "a thought mentioning Final Answer:",
+        "tool": "lookup",
+        "arguments": {
+          "sku": "SKU-5511"
+        },
+        "thought": "They quoted the phrase Final Answer: from the macro, so I will price it first.",
+        "why": "Before the action marker rather than after it, which is the whole difference. A model reasoning about a format it was told to use writes this."
+      },
+      {
+        "label": "a thought mentioning Action:",
+        "tool": "search",
+        "arguments": {
+          "query": "support macro line format"
+        },
+        "thought": "The macro they quoted has an Action: line in it, so I will search for that.",
+        "why": "The bracket dialect takes the first Action: it finds, and the thought got there first. Taking the last one just moves the failure elsewhere."
+      },
+      {
+        "label": "a query holding a closing bracket",
+        "tool": "search",
+        "arguments": {
+          "query": "the [2m] cable in the desk kit"
+        },
+        "why": "Survives, because the bracket parser is greedy to the last ]. Kept in the set because a case set of only failures measures the author."
+      },
+      {
+        "label": "a query holding a newline",
+        "tool": "search",
+        "arguments": {
+          "query": "delivery to the Highlands\nand the Islands"
+        },
+        "why": "Survives the parse and is still a problem: the loop writes its own lines into this same transcript. Round-tripping is a lower bound."
+      },
+      {
+        "label": "a query holding a double quote",
+        "tool": "search",
+        "arguments": {
+          "query": "the \"price match\" policy"
+        },
+        "why": "JSON escapes it, and the bracket dialect never looked at it. This is what a format that escapes its payload buys you."
+      },
+      {
+        "label": "an expression holding a bracket",
+        "tool": "calculate",
+        "arguments": {
+          "expression": "(9.99 + 19.50) * 2"
+        },
+        "why": "Ordinary arithmetic. The bracket dialect's delimiter is a character that arithmetic uses, which is not a coincidence anybody planned."
+      },
+      {
+        "label": "a two-argument call",
+        "tool": "multiply",
+        "arguments": {
+          "a": 9.99,
+          "b": 2
+        },
+        "why": "Not in this registry, and that is the finding rather than an oversight: every tool here takes one argument because the bracket dialect has one slot. A tool that wants two is where the dialect stops being an option."
+      }
+    ]
+  }
+}
