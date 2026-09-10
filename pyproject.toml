@@ -24,6 +24,15 @@ local = ["openai>=2.0"]
 # The paid path. anthropic 1.x is built on httpx2, not httpx.
 frontier = ["anthropic>=1.0"]
 all = ["fsllm[local,frontier]"]
+# Part 16. A graph runtime, and the only third-party framework in the whole
+# curriculum. It is an extra rather than a dependency because `import fsllm`
+# must stay free of it -- but unlike docling and fastembed it is admitted to
+# CI's `uv sync --all-extras`, because it brings no inference runtime: 36
+# wheels and 53 MB of pure Python, measured. That admission is the point. It
+# means `tests/test_lg.py` runs the conformance check between `fsllm.pregel`
+# and the real library on every push, so a claim this repo makes about
+# LangGraph's semantics fails the build when the library changes its mind.
+langgraph = ["langgraph>=1.0"]
 
 [project.scripts]
 fsllm = "fsllm.cli:main"
@@ -109,7 +118,7 @@ warn_unreachable = true
 # rung) and fastembed (Part 07's live encoder). Neither is a dependency: both
 # bring an inference runtime, CI runs `uv sync --all-extras`, and `import fsllm`
 # has to stay free of one. Both are replaced offline by committed recordings.
-module = ["anthropic.*", "openai.*", "docling.*", "fastembed.*"]
+module = ["anthropic.*", "openai.*", "docling.*", "fastembed.*", "langgraph.*", "langchain_core.*"]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------------------
