@@ -1,0 +1,54 @@
+{
+  "source": "authored",
+  "generator": "parts/part-14-agentic-patterns/data/make_fixtures.py",
+  "critiques": [
+    {
+      "id": "plainly-done",
+      "text": "This is correct on every case I tried. No need for improvement.",
+      "converged": true,
+      "note": "the case the rule was written for"
+    },
+    {
+      "id": "negated-sentinel",
+      "text": "I would not say there is no need for improvement here: the discount tiers are the wrong way round.",
+      "converged": false,
+      "note": "a negation containing the sentinel verbatim; the loop stops on a rewrite request"
+    },
+    {
+      "id": "quoted-sentinel",
+      "text": "Your docstring claims 'no need for improvement', but the loop bound is off by one and the last element is never read.",
+      "converged": false,
+      "note": "the sentinel quoted from the thing being reviewed"
+    },
+    {
+      "id": "plain-fault",
+      "text": "The function returns None when the list is empty. It should return 0.",
+      "converged": false,
+      "note": "an ordinary rejection, which every rule gets right"
+    },
+    {
+      "id": "english-approval",
+      "text": "Looks right to me. I cannot see anything I would change.",
+      "converged": true,
+      "note": "approval in the reviewer's own words; no sentinel, so the loop runs another round"
+    },
+    {
+      "id": "chinese-approval",
+      "text": "无需改进。",
+      "converged": true,
+      "note": "the source's own sentinel, in the source's own language"
+    },
+    {
+      "id": "chinese-negated",
+      "text": "我不认为无需改进：边界条件仍然错误。",
+      "converged": false,
+      "note": "the same negation in Chinese; the sentinel fires there too"
+    },
+    {
+      "id": "hedged-approval",
+      "text": "It works. I would rename the variable, but there is no need for improvement to the algorithm.",
+      "converged": true,
+      "note": "approval of the part that matters, with a style note attached"
+    }
+  ]
+}

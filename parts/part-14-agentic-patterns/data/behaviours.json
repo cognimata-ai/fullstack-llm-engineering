@@ -1,0 +1,500 @@
+{
+  "source": "authored",
+  "generator": "parts/part-14-agentic-patterns/data/make_fixtures.py",
+  "note": "One model behaviour per task, rendered into whatever shape each pattern asks for. A person decided what the model does, so every accuracy in the ledger is a fact about this file; the cost columns are not.",
+  "behaviours": {
+    "two-docks": {
+      "actions": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-2201"
+          },
+          "thought": "read SKU-2201"
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "89.99 * 2"
+          },
+          "thought": "the arithmetic, not a guess"
+        }
+      ],
+      "final": "179.98",
+      "plan": [
+        "lookup the price of SKU-2201",
+        "calculate two of them"
+      ],
+      "direct": "Two of that dock come to roughly 180 pounds.",
+      "steps": [
+        "Around 180 pounds for the pair.",
+        "Around 180 pounds for the pair."
+      ],
+      "judged": "The pair is about 180 pounds.",
+      "positions": {
+        "analyst": [
+          "about 180 pounds",
+          "about 180 pounds"
+        ],
+        "sceptic": [
+          "I would put it nearer 175 pounds",
+          "about 180 pounds"
+        ],
+        "pricer": [
+          "roughly 180 pounds",
+          "about 180 pounds"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "Two of that dock come to roughly 180 pounds.",
+          "critique": "You have not read the catalogue. State the price you used."
+        },
+        {
+          "answer": "Around 180 pounds for the pair.",
+          "critique": "Still a guess. Nothing here came from the stock record."
+        }
+      ]
+    },
+    "dock-and-arm": {
+      "actions": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-2202"
+          },
+          "thought": "read SKU-2202"
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-1141"
+          },
+          "thought": "read SKU-1141"
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "159.99 + 34.00"
+          },
+          "thought": "the arithmetic, not a guess"
+        }
+      ],
+      "final": "193.99",
+      "plan": [
+        "lookup SKU-2202",
+        "lookup SKU-1141",
+        "calculate the sum of the two prices"
+      ],
+      "direct": "Together they are somewhere around 195 pounds.",
+      "steps": [
+        "Call it 195 pounds.",
+        "Call it 195 pounds.",
+        "Call it 195 pounds."
+      ],
+      "judged": "About 195 pounds for the two.",
+      "positions": {
+        "analyst": [
+          "about 195 pounds",
+          "about 195 pounds"
+        ],
+        "sceptic": [
+          "nearer 190 pounds",
+          "nearer 190 pounds"
+        ],
+        "pricer": [
+          "about 200 pounds",
+          "about 195 pounds"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "Together they are somewhere around 195 pounds.",
+          "critique": "Neither price is sourced. Say where each number came from."
+        },
+        {
+          "answer": "Call it 195 pounds.",
+          "critique": "You have rounded to the nearest five pounds twice."
+        }
+      ]
+    },
+    "three-headsets": {
+      "actions": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-5511"
+          },
+          "thought": "read SKU-5511"
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "39.00 * 3"
+          },
+          "thought": "the arithmetic, not a guess"
+        }
+      ],
+      "final": "117.0",
+      "plan": [
+        "search the articles for the headset price",
+        "calculate three of them"
+      ],
+      "direct": "Three wired headsets are about 120 pounds.",
+      "steps": [
+        "Roughly 120 pounds.",
+        "Roughly 120 pounds."
+      ],
+      "judged": "Three of them come to about 120 pounds.",
+      "positions": {
+        "analyst": [
+          "about 120 pounds",
+          "about 120 pounds"
+        ],
+        "sceptic": [
+          "closer to 115 pounds",
+          "about 120 pounds"
+        ],
+        "pricer": [
+          "about 125 pounds",
+          "about 120 pounds"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "Three wired headsets are about 120 pounds.",
+          "critique": "This is an estimate, not a total. The unit price is not stated."
+        },
+        {
+          "answer": "Roughly 120 pounds.",
+          "critique": "Same problem: no unit price, so the multiplication is unchecked."
+        }
+      ]
+    },
+    "webcam-gap": {
+      "actions": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-5512"
+          },
+          "thought": "read SKU-5512"
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-5510"
+          },
+          "thought": "read SKU-5510"
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "119.00 - 64.00"
+          },
+          "thought": "the arithmetic, not a guess"
+        }
+      ],
+      "final": "55.0",
+      "plan": [
+        "lookup SKU-5512",
+        "lookup SKU-5510",
+        "calculate the difference"
+      ],
+      "direct": "The 4K webcam is about 50 pounds dearer.",
+      "steps": [
+        "About 50 pounds of difference.",
+        "About 50 pounds of difference.",
+        "About 50 pounds of difference."
+      ],
+      "judged": "Around 50 pounds dearer.",
+      "positions": {
+        "analyst": [
+          "about 50 pounds dearer",
+          "about 50 pounds dearer"
+        ],
+        "sceptic": [
+          "I would say 60 pounds",
+          "about 50 pounds dearer"
+        ],
+        "pricer": [
+          "about 45 pounds",
+          "about 50 pounds dearer"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "The 4K webcam is about 50 pounds dearer.",
+          "critique": "A difference of two prices needs both prices. Neither is given."
+        },
+        {
+          "answer": "About 50 pounds of difference.",
+          "critique": "Still no figures. The gap cannot be verified from this answer."
+        }
+      ]
+    },
+    "kvm-kit": {
+      "actions": [
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-6620"
+          },
+          "thought": "read SKU-6620"
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-6622"
+          },
+          "thought": "read SKU-6622"
+        },
+        {
+          "tool": "lookup",
+          "arguments": {
+            "sku": "SKU-3384"
+          },
+          "thought": "read SKU-3384"
+        },
+        {
+          "tool": "calculate",
+          "arguments": {
+            "expression": "78.00 + 31.00 + 28.00"
+          },
+          "thought": "the arithmetic, not a guess"
+        }
+      ],
+      "final": "137.0",
+      "plan": [
+        "lookup the three stock codes",
+        "calculate the total"
+      ],
+      "direct": "That kit is somewhere around 140 pounds.",
+      "steps": [
+        "Call the kit 140 pounds.",
+        "Call the kit 140 pounds."
+      ],
+      "judged": "The kit is about 140 pounds.",
+      "positions": {
+        "analyst": [
+          "about 140 pounds",
+          "about 140 pounds"
+        ],
+        "sceptic": [
+          "nearer 130 pounds",
+          "about 140 pounds"
+        ],
+        "pricer": [
+          "about 145 pounds",
+          "about 140 pounds"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "That kit is somewhere around 140 pounds.",
+          "critique": "Three items, no itemised prices. Show the three figures."
+        },
+        {
+          "answer": "Call the kit 140 pounds.",
+          "critique": "The kit total is still a single rounded number."
+        }
+      ]
+    },
+    "code-running-total": {
+      "actions": [],
+      "final": "def running_total(prices):\n    out = []\n    total = 0\n    for price in prices:\n        total = total + price\n        out = out + [total]\n    return out\n",
+      "plan": [
+        "decide what a cumulative sum is",
+        "write the loop"
+      ],
+      "direct": "def running_total(prices):\n    out = []\n    for price in prices:\n        out = out + [price]\n    return out\n",
+      "steps": [
+        "The shape is a loop over the input.",
+        "def running_total(prices):\n    out = []\n    total = 0\n    for price in prices:\n        total = total + price\n        out = out + [total]\n    return out\n"
+      ],
+      "judged": "def running_total(prices):\n    out = []\n    total = 0\n    for price in prices:\n        total = total + price\n        out = out + [total]\n    return out\n",
+      "positions": {
+        "analyst": [
+          "the accumulator version",
+          "the accumulator version"
+        ],
+        "sceptic": [
+          "I would drop the accumulator",
+          "the accumulator version"
+        ],
+        "pricer": [
+          "the accumulator version",
+          "the accumulator version"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "def running_total(prices):\n    out = []\n    for price in prices:\n        out = out + [price]\n    return out\n",
+          "critique": "This copies the list; it never accumulates. Keep a running total."
+        },
+        {
+          "answer": "def running_total(prices):\n    out = []\n    total = 0\n    for price in prices:\n        total = total + price\n        out = out + [total]\n    return out\n",
+          "critique": "Correct on every case I can think of. No need for improvement."
+        }
+      ]
+    },
+    "code-order-total": {
+      "actions": [],
+      "final": "def order_total(prices, quantities):\n    total = 0\n    for i in range(len(prices)):\n        total = total + prices[i] * quantities[i]\n    return round(total, 2)\n",
+      "plan": [
+        "pair each price with its quantity",
+        "sum and round"
+      ],
+      "direct": "def order_total(prices, quantities):\n    total = 0\n    for price in prices:\n        total = total + price\n    return round(total, 2)\n",
+      "steps": [
+        "The shape is a loop over the input.",
+        "def order_total(prices, quantities):\n    total = 0\n    for i in range(len(prices)):\n        total = total + prices[i] * quantities[i]\n    return round(total, 2)\n"
+      ],
+      "judged": "def order_total(prices, quantities):\n    total = 0\n    for i in range(len(prices)):\n        total = total + prices[i] * quantities[i]\n    return round(total, 2)\n",
+      "positions": {
+        "analyst": [
+          "the accumulator version",
+          "the accumulator version"
+        ],
+        "sceptic": [
+          "I would drop the accumulator",
+          "the accumulator version"
+        ],
+        "pricer": [
+          "the accumulator version",
+          "the accumulator version"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "def order_total(prices, quantities):\n    total = 0\n    for price in prices:\n        total = total + price\n    return round(total, 2)\n",
+          "critique": "The quantities are ignored. Pair each price with its quantity."
+        },
+        {
+          "answer": "def order_total(prices, quantities):\n    total = 0\n    for i in range(len(prices)):\n        total = total + prices[i] * quantities[i]\n    return round(total, 2)\n",
+          "critique": "That is right. No need for improvement."
+        }
+      ]
+    },
+    "code-bulk-price": {
+      "actions": [],
+      "final": "def bulk_price(unit, quantity):\n    rate = 1.0\n    if quantity >= 50:\n        rate = 0.8\n    elif quantity >= 10:\n        rate = 0.9\n    return round(unit * quantity * rate, 2)\n",
+      "plan": [
+        "work out the three tiers",
+        "write the branches",
+        "round the result"
+      ],
+      "direct": "def bulk_price(unit, quantity):\n    return round(unit * quantity, 2)\n",
+      "steps": [
+        "The shape is a loop over the input.",
+        "def bulk_price(unit, quantity):\n    rate = 1.0\n    if quantity >= 50:\n        rate = 0.8\n    elif quantity >= 10:\n        rate = 0.9\n    return round(unit * quantity * rate, 2)\n",
+        "def bulk_price(unit, quantity):\n    rate = 1.0\n    if quantity >= 50:\n        rate = 0.8\n    elif quantity >= 10:\n        rate = 0.9\n    return round(unit * quantity * rate, 2)\n"
+      ],
+      "judged": "def bulk_price(unit, quantity):\n    rate = 1.0\n    if quantity >= 50:\n        rate = 0.8\n    elif quantity >= 10:\n        rate = 0.9\n    return round(unit * quantity * rate, 2)\n",
+      "positions": {
+        "analyst": [
+          "the accumulator version",
+          "the accumulator version"
+        ],
+        "sceptic": [
+          "I would drop the accumulator",
+          "the accumulator version"
+        ],
+        "pricer": [
+          "the accumulator version",
+          "the accumulator version"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "def bulk_price(unit, quantity):\n    return round(unit * quantity, 2)\n",
+          "critique": "I would not say there is no need for improvement here -- the discount tiers are missing entirely."
+        },
+        {
+          "answer": "def bulk_price(unit, quantity):\n    rate = 1.0\n    if quantity >= 50:\n        rate = 0.8\n    elif quantity >= 10:\n        rate = 0.9\n    return round(unit * quantity * rate, 2)\n",
+          "critique": "The tiers are right. One thought on style: a single rate applied everywhere would read more cleanly."
+        },
+        {
+          "answer": "def bulk_price(unit, quantity):\n    return round(unit * quantity * 0.9, 2)\n",
+          "critique": "That has thrown the tiers away. Put them back."
+        }
+      ]
+    },
+    "code-longest-run": {
+      "actions": [],
+      "final": "def longest_run(xs):\n    if len(xs) == 0:\n        return 0\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n",
+      "plan": [
+        "handle the empty list",
+        "walk the pairs and keep the best"
+      ],
+      "direct": "def longest_run(xs):\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n",
+      "steps": [
+        "The shape is a loop over the input.",
+        "def longest_run(xs):\n    if len(xs) == 0:\n        return 0\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n"
+      ],
+      "judged": "def longest_run(xs):\n    if len(xs) == 0:\n        return 0\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n",
+      "positions": {
+        "analyst": [
+          "the accumulator version",
+          "the accumulator version"
+        ],
+        "sceptic": [
+          "I would drop the accumulator",
+          "the accumulator version"
+        ],
+        "pricer": [
+          "the accumulator version",
+          "the accumulator version"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "def longest_run(xs):\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n",
+          "critique": "An empty list should be 0, and this returns 1."
+        },
+        {
+          "answer": "def longest_run(xs):\n    if len(xs) == 0:\n        return 0\n    best = 1\n    current = 1\n    for i in range(1, len(xs)):\n        if xs[i] == xs[i - 1]:\n            current = current + 1\n        else:\n            current = 1\n        if current > best:\n            best = current\n    return best\n",
+          "critique": "That handles the empty case. No need for improvement."
+        }
+      ]
+    },
+    "code-restock": {
+      "actions": [],
+      "final": "def restock(levels, threshold):\n    out = []\n    for i in range(len(levels)):\n        if levels[i] < threshold:\n            out = out + [i]\n    return out\n",
+      "plan": [
+        "read indexes rather than values",
+        "collect the ones below the threshold"
+      ],
+      "direct": "def restock(levels, threshold):\n    out = []\n    for level in levels:\n        if level < threshold:\n            out = out + [level]\n    return out\n",
+      "steps": [
+        "The shape is a loop over the input.",
+        "def restock(levels, threshold):\n    out = []\n    for i in range(len(levels)):\n        if levels[i] < threshold:\n            out = out + [i]\n    return out\n"
+      ],
+      "judged": "def restock(levels, threshold):\n    out = []\n    for i in range(len(levels)):\n        if levels[i] < threshold:\n            out = out + [i]\n    return out\n",
+      "positions": {
+        "analyst": [
+          "the accumulator version",
+          "the accumulator version"
+        ],
+        "sceptic": [
+          "I would drop the accumulator",
+          "the accumulator version"
+        ],
+        "pricer": [
+          "the accumulator version",
+          "the accumulator version"
+        ]
+      },
+      "candidates": [
+        {
+          "answer": "def restock(levels, threshold):\n    out = []\n    for level in levels:\n        if level < threshold:\n            out = out + [level]\n    return out\n",
+          "critique": "It returns the levels. The question asked for the indexes."
+        },
+        {
+          "answer": "def restock(levels, threshold):\n    out = []\n    for i in range(len(levels)):\n        if levels[i] < threshold:\n            out = out + [i]\n    return out\n",
+          "critique": "Indexes now, and the empty case falls out. No need for improvement."
+        }
+      ]
+    }
+  }
+}
