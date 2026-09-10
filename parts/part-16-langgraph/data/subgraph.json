@@ -1,0 +1,17 @@
+{
+  "inner_channels": [
+    "out",
+    "secret"
+  ],
+  "outer_channels": [
+    "ask",
+    "out"
+  ],
+  "raised": false,
+  "source": "recorded",
+  "values": {
+    "ask": "q",
+    "out": "answered:?"
+  },
+  "version": "1.2.11"
+}

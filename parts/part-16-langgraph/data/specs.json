@@ -1,0 +1,651 @@
+{
+  "note": "Ten graphs described as data so fsllm.pregel and langgraph build the same one. Neither runtime is the source.",
+  "source": "authored",
+  "specs": [
+    {
+      "channels": {
+        "findings": "last_value",
+        "log": "add"
+      },
+      "edges": [
+        [
+          "search",
+          "__end__"
+        ],
+        [
+          "browse",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "search",
+        "browse"
+      ],
+      "inputs": {
+        "findings": [],
+        "log": []
+      },
+      "name": "unreduced_parallel",
+      "nodes": [
+        {
+          "name": "search",
+          "writes": {
+            "findings": [
+              "from-search"
+            ],
+            "log": [
+              "search"
+            ]
+          }
+        },
+        {
+          "name": "browse",
+          "writes": {
+            "findings": [
+              "from-browse"
+            ],
+            "log": [
+              "browse"
+            ]
+          }
+        }
+      ],
+      "note": "two writers, one superstep: the unreduced key is a loud error",
+      "resume": null
+    },
+    {
+      "channels": {
+        "findings": "last_value",
+        "log": "add"
+      },
+      "edges": [
+        [
+          "search",
+          "browse"
+        ],
+        [
+          "browse",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "search"
+      ],
+      "inputs": {
+        "findings": [],
+        "log": []
+      },
+      "name": "unreduced_sequential",
+      "nodes": [
+        {
+          "name": "search",
+          "writes": {
+            "findings": [
+              "from-search"
+            ],
+            "log": [
+              "search"
+            ]
+          }
+        },
+        {
+          "name": "browse",
+          "writes": {
+            "findings": [
+              "from-browse"
+            ],
+            "log": [
+              "browse"
+            ]
+          }
+        }
+      ],
+      "note": "the same schema on a path: the write is lost and nothing says so",
+      "resume": null
+    },
+    {
+      "channels": {
+        "findings": "add",
+        "log": "add"
+      },
+      "edges": [
+        [
+          "search",
+          "browse"
+        ],
+        [
+          "browse",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "search"
+      ],
+      "inputs": {
+        "findings": [],
+        "log": []
+      },
+      "name": "reduced_sequential",
+      "nodes": [
+        {
+          "name": "search",
+          "writes": {
+            "findings": [
+              "from-search"
+            ],
+            "log": [
+              "search"
+            ]
+          }
+        },
+        {
+          "name": "browse",
+          "writes": {
+            "findings": [
+              "from-browse"
+            ],
+            "log": [
+              "browse"
+            ]
+          }
+        }
+      ],
+      "note": "one word of schema, and both findings survive",
+      "resume": null
+    },
+    {
+      "channels": {
+        "seq": "add"
+      },
+      "edges": [
+        [
+          "browse",
+          "__end__"
+        ],
+        [
+          "search",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "browse",
+        "search"
+      ],
+      "inputs": {
+        "seq": []
+      },
+      "name": "name_order",
+      "nodes": [
+        {
+          "name": "browse",
+          "writes": {
+            "seq": [
+              "B"
+            ]
+          }
+        },
+        {
+          "name": "search",
+          "writes": {
+            "seq": [
+              "S"
+            ]
+          }
+        }
+      ],
+      "note": "two parallel writers; note which value lands first",
+      "resume": null
+    },
+    {
+      "channels": {
+        "seq": "add"
+      },
+      "edges": [
+        [
+          "zoom",
+          "__end__"
+        ],
+        [
+          "search",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "zoom",
+        "search"
+      ],
+      "inputs": {
+        "seq": []
+      },
+      "name": "name_order_renamed",
+      "nodes": [
+        {
+          "name": "zoom",
+          "writes": {
+            "seq": [
+              "B"
+            ]
+          }
+        },
+        {
+          "name": "search",
+          "writes": {
+            "seq": [
+              "S"
+            ]
+          }
+        }
+      ],
+      "note": "the same graph with 'browse' renamed to 'zoom'; the list order flips",
+      "resume": null
+    },
+    {
+      "channels": {
+        "done": "add",
+        "items": "last_value"
+      },
+      "edges": [
+        [
+          "work",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "dispatch"
+      ],
+      "inputs": {
+        "done": [],
+        "items": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7
+        ]
+      },
+      "name": "fan_out_small",
+      "nodes": [
+        {
+          "name": "dispatch",
+          "sends": "work"
+        },
+        {
+          "name": "work",
+          "send_from": "item",
+          "writes": {
+            "done": []
+          }
+        }
+      ],
+      "note": "eight Sends: two supersteps, nine tasks",
+      "resume": null
+    },
+    {
+      "channels": {
+        "done": "add",
+        "items": "last_value"
+      },
+      "edges": [
+        [
+          "work",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "dispatch"
+      ],
+      "inputs": {
+        "done": [],
+        "items": [
+          0,
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9,
+          10,
+          11,
+          12,
+          13,
+          14,
+          15,
+          16,
+          17,
+          18,
+          19,
+          20,
+          21,
+          22,
+          23,
+          24,
+          25,
+          26,
+          27,
+          28,
+          29,
+          30,
+          31,
+          32,
+          33,
+          34,
+          35,
+          36,
+          37,
+          38,
+          39,
+          40,
+          41,
+          42,
+          43,
+          44,
+          45,
+          46,
+          47,
+          48,
+          49,
+          50,
+          51,
+          52,
+          53,
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          63,
+          64,
+          65,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75,
+          76,
+          77,
+          78,
+          79,
+          80,
+          81,
+          82,
+          83,
+          84,
+          85,
+          86,
+          87,
+          88,
+          89,
+          90,
+          91,
+          92,
+          93,
+          94,
+          95,
+          96,
+          97,
+          98,
+          99,
+          100,
+          101,
+          102,
+          103,
+          104,
+          105,
+          106,
+          107,
+          108,
+          109,
+          110,
+          111,
+          112,
+          113,
+          114,
+          115,
+          116,
+          117,
+          118,
+          119,
+          120,
+          121,
+          122,
+          123,
+          124,
+          125,
+          126,
+          127,
+          128,
+          129,
+          130,
+          131,
+          132,
+          133,
+          134,
+          135,
+          136,
+          137,
+          138,
+          139,
+          140,
+          141,
+          142,
+          143,
+          144,
+          145,
+          146,
+          147,
+          148,
+          149,
+          150,
+          151,
+          152,
+          153,
+          154,
+          155,
+          156,
+          157,
+          158,
+          159,
+          160,
+          161,
+          162,
+          163,
+          164,
+          165,
+          166,
+          167,
+          168,
+          169,
+          170,
+          171,
+          172,
+          173,
+          174,
+          175,
+          176,
+          177,
+          178,
+          179,
+          180,
+          181,
+          182,
+          183,
+          184,
+          185,
+          186,
+          187,
+          188,
+          189,
+          190,
+          191,
+          192,
+          193,
+          194,
+          195,
+          196,
+          197,
+          198,
+          199
+        ]
+      },
+      "name": "fan_out_wide",
+      "nodes": [
+        {
+          "name": "dispatch",
+          "sends": "work"
+        },
+        {
+          "name": "work",
+          "send_from": "item",
+          "writes": {
+            "done": []
+          }
+        }
+      ],
+      "note": "two hundred Sends, still two supersteps: recursion_limit sees nothing",
+      "resume": null
+    },
+    {
+      "channels": {
+        "approved": "add",
+        "log": "add"
+      },
+      "edges": [
+        [
+          "before",
+          "review"
+        ],
+        [
+          "review",
+          "after"
+        ],
+        [
+          "after",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "before"
+      ],
+      "inputs": {
+        "approved": [],
+        "log": []
+      },
+      "name": "interrupt_resume",
+      "nodes": [
+        {
+          "name": "before",
+          "writes": {
+            "log": [
+              "before"
+            ]
+          }
+        },
+        {
+          "interrupt_with": {
+            "question": "approve this plan?"
+          },
+          "name": "review",
+          "writes": {
+            "log": [
+              "review"
+            ]
+          }
+        },
+        {
+          "name": "after",
+          "writes": {
+            "log": [
+              "after"
+            ]
+          }
+        }
+      ],
+      "note": "the node holding the interrupt runs twice; the channel writes do not",
+      "resume": "yes"
+    },
+    {
+      "channels": {
+        "log": "add"
+      },
+      "edges": [
+        [
+          "spin",
+          "spin"
+        ]
+      ],
+      "entry": [
+        "spin"
+      ],
+      "inputs": {
+        "log": []
+      },
+      "name": "runaway_cycle",
+      "nodes": [
+        {
+          "name": "spin",
+          "writes": {
+            "log": [
+              "spin"
+            ]
+          }
+        }
+      ],
+      "note": "no stop condition: we return a partial trace, the library raises",
+      "resume": null
+    },
+    {
+      "channels": {
+        "log": "add"
+      },
+      "edges": [
+        [
+          "done",
+          "__end__"
+        ]
+      ],
+      "entry": [
+        "spin"
+      ],
+      "inputs": {
+        "log": []
+      },
+      "name": "bounded_cycle",
+      "nodes": [
+        {
+          "goto": "done",
+          "name": "spin",
+          "writes": {
+            "log": [
+              "spin"
+            ]
+          }
+        },
+        {
+          "name": "done",
+          "writes": {
+            "log": [
+              "done"
+            ]
+          }
+        }
+      ],
+      "note": "Command(goto=) leaves the cycle from inside the node",
+      "resume": null
+    }
+  ]
+}

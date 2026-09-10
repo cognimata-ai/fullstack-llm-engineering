@@ -1,0 +1,43 @@
+{
+  "accounting_in_checkpoints": {
+    "attempts": false,
+    "cost": false,
+    "prompt_tokens": false,
+    "usage": false
+  },
+  "checkpoint_fields": [
+    "config",
+    "created_at",
+    "interrupts",
+    "metadata",
+    "next",
+    "parent_config",
+    "tasks",
+    "values"
+  ],
+  "checkpoint_metadata_keys": [
+    "parents",
+    "source",
+    "step"
+  ],
+  "default_recursion_limit": 10007,
+  "default_recursion_limit_source": "langgraph/_internal/_config.py: DEFAULT_RECURSION_LIMIT = int(getenv(\"LANGGRAPH_DEFAULT_RECURSION_LIMIT\", \"10007\"))",
+  "distinct_execution_orders_durable": 2,
+  "distinct_execution_orders_plain": 1,
+  "distinct_reduced_values": 1,
+  "durable_checkpointer_in_the_box": false,
+  "execution_orders_seen": [
+    [
+      "browse",
+      "search"
+    ],
+    [
+      "search",
+      "browse"
+    ]
+  ],
+  "order_runs": 100,
+  "recursion_limit_counts": "supersteps",
+  "source": "recorded",
+  "version": "1.2.11"
+}
