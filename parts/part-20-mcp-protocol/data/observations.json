@@ -1,0 +1,97 @@
+{
+  "note": "What the reference MCP SDK 2.2.0 did with each of the nine scenarios. Compared against our stdlib server by fsllm.bridge.conformance; the recording is what makes the comparison runnable with no extra installed.",
+  "observations": [
+    {
+      "implementation": "mcp",
+      "keys": [
+        "content",
+        "isError",
+        "resultType",
+        "structuredContent"
+      ],
+      "outcome": "ok",
+      "scenario": "call_extra_argument",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [
+        "content",
+        "isError",
+        "resultType",
+        "structuredContent"
+      ],
+      "outcome": "ok",
+      "scenario": "call_ok",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [
+        "content",
+        "isError",
+        "resultType"
+      ],
+      "outcome": "error-result",
+      "scenario": "call_unknown_tool",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [
+        "content",
+        "isError",
+        "resultType"
+      ],
+      "outcome": "error-result",
+      "scenario": "call_wrong_type",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [
+        "cacheScope",
+        "capabilities",
+        "resultType",
+        "supportedVersions",
+        "ttlMs"
+      ],
+      "outcome": "ok",
+      "scenario": "discover",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [],
+      "outcome": "error:-32602",
+      "scenario": "no_meta",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [
+        "cacheScope",
+        "resultType",
+        "tools",
+        "ttlMs"
+      ],
+      "outcome": "ok",
+      "scenario": "tools_list",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [],
+      "outcome": "error:-32601",
+      "scenario": "unknown_method",
+      "version": "2.2.0"
+    },
+    {
+      "implementation": "mcp",
+      "keys": [],
+      "outcome": "error:-32022",
+      "scenario": "wrong_version",
+      "version": "2.2.0"
+    }
+  ]
+}

@@ -1,0 +1,81 @@
+{
+  "note": "Protocol scenarios as data, so neither implementation is the source of the question. Four of the nine are refusals.",
+  "scenarios": [
+    {
+      "method": "tools/list",
+      "name": "tools_list",
+      "params": {}
+    },
+    {
+      "method": "server/discover",
+      "name": "discover",
+      "params": {}
+    },
+    {
+      "method": "tools/call",
+      "name": "call_ok",
+      "params": {
+        "arguments": {
+          "goal_id": 1,
+          "steps": [
+            "a",
+            "b"
+          ]
+        },
+        "name": "plan_steps"
+      }
+    },
+    {
+      "method": "tools/call",
+      "name": "call_unknown_tool",
+      "params": {
+        "arguments": {},
+        "name": "no_such_tool"
+      }
+    },
+    {
+      "method": "tools/call",
+      "name": "call_wrong_type",
+      "params": {
+        "arguments": {
+          "goal_id": "one",
+          "steps": [
+            "a"
+          ]
+        },
+        "name": "plan_steps"
+      }
+    },
+    {
+      "method": "tools/call",
+      "name": "call_extra_argument",
+      "params": {
+        "arguments": {
+          "colour": "blue",
+          "goal_id": 1,
+          "steps": [
+            "a"
+          ]
+        },
+        "name": "plan_steps"
+      }
+    },
+    {
+      "method": "tools/nope",
+      "name": "unknown_method",
+      "params": {}
+    },
+    {
+      "meta": false,
+      "method": "tools/list",
+      "name": "no_meta",
+      "params": {}
+    },
+    {
+      "meta": "2019-01-01",
+      "method": "tools/list",
+      "name": "wrong_version",
+      "params": {}
+    }
+  ]
+}
