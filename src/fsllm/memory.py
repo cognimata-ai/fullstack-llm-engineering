@@ -1258,11 +1258,15 @@ class EpisodicMemory:
     ``boundary`` is ``"session"`` or ``"topic"``. The session boundary is free
     and is not a guess. The topic boundary asks a model, once per turn, whether
     the last message changed the subject -- so it is a **classifier costing a
-    call per turn**, and it is the eighth time this curriculum has met one
-    (after a retrieval gate, a judge, a router, a stop rule, a stuck detector, a
-    relevance grader and a catalogue selector). Its errors are not symmetric: a
-    missed boundary welds two topics into one summary, and a spurious one leaves
-    single-message episodes that summarise nothing.
+    call per turn**, and its errors are not symmetric: a missed boundary welds
+    two topics into one summary, and a spurious one leaves single-message
+    episodes that summarise nothing. It is not scored here and so is not the
+    numbered occurrence; the one this part scores against labels is
+    :func:`fsllm.recall.score_grader`, the eighth. The reason it is unscored is
+    worth stating: labelling topic shifts is a second annotation pass over the
+    same conversation, and a boundary detector nobody scored is a boundary
+    detector nobody should default to -- which is why ``"session"`` is the
+    default here.
 
     ``recency`` is ``"index"`` or ``"time"``. ``"index"`` is the source's:
     ``i / (n - 1)`` over the episode list, so an episode's recency is a function
