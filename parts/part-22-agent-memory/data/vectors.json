@@ -1,0 +1,7 @@
+{
+  "recorded": true,
+  "note": "The texts Part 22 adds: extracted statements, authored summaries, probe questions and the conflict set. Layered over Part 07's recording with RecordedEncoder(part07, extra=(part22,)). Regenerate after any change to conversation_source.py.",
+  "model": "BAAI/bge-small-en-v1.5",
+  "texts": 141,
+  "layers_over": "parts/part-07-chunking-embeddings/data/vectors-bge-small-en-v1.5"
+}

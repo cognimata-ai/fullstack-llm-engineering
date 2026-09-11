@@ -1,0 +1,54 @@
+{
+ "source": "authored",
+ "note": "Statement pairs a person labels as contradicting. Authored because contradiction is a judgement; the measurement asks what a cosine decides about pairs already decided.",
+ "conflicts": [
+  [
+   "The user's courier is Marlingford Freight.",
+   "The user's courier is Westbrook Logistics."
+  ],
+  [
+   "The user prefers dark mode.",
+   "The user prefers light mode."
+  ],
+  [
+   "The delivery bay closes at 15:30 on weekdays.",
+   "The delivery bay closes at 17:00 on weekdays."
+  ],
+  [
+   "The user's site is the Doncaster office.",
+   "The user's site is the London office."
+  ],
+  [
+   "The floor has a headcount of 47 positions.",
+   "The floor has a headcount of 62 positions."
+  ],
+  [
+   "The approved ceiling for the fit-out is 18,400 pounds.",
+   "The approved ceiling for the fit-out is 24,000 pounds."
+  ],
+  [
+   "Purchase orders are signed off by Devereux in finance.",
+   "Purchase orders are signed off by Hollingsworth in finance."
+  ],
+  [
+   "The loading dock has a height limit of 1.12 metres.",
+   "The loading dock has no height limit."
+  ],
+  [
+   "The user wants under-desk drawers for about half the positions.",
+   "The user wants under-desk drawers for every position."
+  ],
+  [
+   "Structural items must carry BS-4419 certification.",
+   "Structural items must carry BS-7671 certification."
+  ],
+  [
+   "There are no deliveries on the last Friday of each month.",
+   "There are no deliveries on the first Monday of each month."
+  ],
+  [
+   "Storage goes to whichever quote arrives soonest.",
+   "Storage goes to whichever quote is cheapest."
+  ]
+ ]
+}
