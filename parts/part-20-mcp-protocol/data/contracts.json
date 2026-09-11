@@ -1,0 +1,89 @@
+{
+  "note": "What the reference MCP SDK 2.2.0 published for those three functions, captured over real stdio from a subprocess rather than by introspection. Part 17's rule: a field list is not a surface.",
+  "sdk_version": "2.2.0",
+  "tools": [
+    {
+      "description": "Mark a todo done and record a short summary of what was accomplished.\n\n    Args:\n        task_id: The id of the todo to mark done.\n        result: A short summary of what was accomplished.\n\n    Returns:\n        The task id and its new status.\n    ",
+      "inputSchema": {
+        "properties": {
+          "result": {
+            "title": "Result",
+            "type": "string"
+          },
+          "task_id": {
+            "title": "Task Id",
+            "type": "integer"
+          }
+        },
+        "required": [
+          "task_id",
+          "result"
+        ],
+        "title": "complete_taskArguments",
+        "type": "object"
+      },
+      "name": "complete_task",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "complete_taskDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "Break a goal into an ordered checklist of steps on the board.\n\n    Args:\n        goal_id: The id of the goal to break down.\n        steps: Short descriptions of the steps to take, in order.\n\n    Returns:\n        The goal id and the ids of the steps created.\n    ",
+      "inputSchema": {
+        "properties": {
+          "goal_id": {
+            "title": "Goal Id",
+            "type": "integer"
+          },
+          "steps": {
+            "items": {
+              "type": "string"
+            },
+            "title": "Steps",
+            "type": "array"
+          }
+        },
+        "required": [
+          "goal_id",
+          "steps"
+        ],
+        "title": "plan_stepsArguments",
+        "type": "object"
+      },
+      "name": "plan_steps",
+      "outputSchema": {
+        "additionalProperties": true,
+        "title": "plan_stepsDictOutput",
+        "type": "object"
+      }
+    },
+    {
+      "description": "List every todo on the board, goals and steps, oldest first.\n\n    Returns:\n        One dict per todo.\n    ",
+      "inputSchema": {
+        "properties": {},
+        "title": "show_todosArguments",
+        "type": "object"
+      },
+      "name": "show_todos",
+      "outputSchema": {
+        "properties": {
+          "result": {
+            "items": {
+              "additionalProperties": true,
+              "type": "object"
+            },
+            "title": "Result",
+            "type": "array"
+          }
+        },
+        "required": [
+          "result"
+        ],
+        "title": "show_todosOutput",
+        "type": "object"
+      }
+    }
+  ]
+}

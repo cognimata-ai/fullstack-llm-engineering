@@ -1,0 +1,62 @@
+{
+  "note": "Part 17's three probe tools as their author meant them. The truth every fidelity number in Part 20 is subtracted from; authored here, never derived, because a derivation is one of the things measured.",
+  "tools": [
+    {
+      "closed": true,
+      "description": "List every todo on the board, goals and steps, oldest first.",
+      "name": "show_todos",
+      "params": [],
+      "runtime": "authored",
+      "schema_native": true,
+      "strict": null
+    },
+    {
+      "closed": true,
+      "description": "Break a goal into an ordered checklist of steps on the board.",
+      "name": "plan_steps",
+      "params": [
+        {
+          "description": "The id of the goal to break down.",
+          "items": null,
+          "name": "goal_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "Short descriptions of the steps to take, in order.",
+          "items": "string",
+          "name": "steps",
+          "required": true,
+          "type": "array"
+        }
+      ],
+      "runtime": "authored",
+      "schema_native": true,
+      "strict": null
+    },
+    {
+      "closed": true,
+      "description": "Mark a todo done and record a short summary of what was accomplished.",
+      "name": "complete_task",
+      "params": [
+        {
+          "description": "The id of the todo to mark done.",
+          "items": null,
+          "name": "task_id",
+          "required": true,
+          "type": "integer"
+        },
+        {
+          "description": "A short summary of what was accomplished.",
+          "items": null,
+          "name": "result",
+          "required": true,
+          "type": "string"
+        }
+      ],
+      "runtime": "authored",
+      "schema_native": true,
+      "strict": null
+    }
+  ]
+}

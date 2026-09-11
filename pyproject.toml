@@ -33,6 +33,21 @@ all = ["fsllm[local,frontier]"]
 # and the real library on every push, so a claim this repo makes about
 # LangGraph's semantics fails the build when the library changes its mind.
 langgraph = ["langgraph>=1.0"]
+# Part 20. The reference MCP SDK, and the second third-party runtime admitted
+# to CI on exactly the langgraph reasoning. The three reasons that exclude
+# docling, fastembed and five agent frameworks are an inference runtime,
+# `uv sync --all-extras` in CI, and a clean `import fsllm`. Measured, `mcp`
+# 2.2.0 is 28 wheels and 32 MB with no inference runtime -- strictly smaller
+# than the langgraph extra already here -- so only the third applies, and
+# `fsllm.bridge.available()` neutralises it the same way `fsllm.lg` does.
+#
+# The main line does not use it. `fsllm.mcp` implements both protocol
+# revisions in the standard library alone, and this part's exercise, notebook
+# and capstone never import this package: the topic is a published
+# specification, and a library is one reading of it. The extra exists so that
+# `tests/test_bridge.py` can check our reading against the reference one on
+# every push, which is the same bargain `tests/test_lg.py` strikes.
+mcp = ["mcp>=2.0"]
 
 [project.scripts]
 fsllm = "fsllm.cli:main"
@@ -121,6 +136,10 @@ warn_unreachable = true
 module = [
     "anthropic.*", "openai.*", "docling.*", "fastembed.*",
     "langgraph.*", "langchain_core.*",
+    # Part 20. The reference MCP SDK, imported lazily behind
+    # `fsllm.bridge.available()`. Unlike the five agent runtimes it *is* an
+    # extra CI installs, so this override covers only the path where it is not.
+    "mcp.*",
     # Part 17. Five agent runtimes, none of them a dependency or an extra:
     # measured, they resolve to 346 wheels and just under a gigabyte, and
     # `crewai` alone brings an ONNX inference runtime and a vector database.
