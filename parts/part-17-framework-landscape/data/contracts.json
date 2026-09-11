@@ -1,0 +1,1137 @@
+{
+  "note": "Eight derivations of the same three functions. Recorded by data/make_fixtures.py at the pinned versions in facts.json. Nothing here needed a model, a key or a network call to a provider.",
+  "observations": [
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "{\"error\": \"arguments failed validation\", \"detail\": \"- goal_id: Input should be a valid integer, unable to parse string as an integer (received \\\"one\\\")\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+        "raised": null,
+        "returned": "{\"error\": \"arguments failed validation\", \"detail\": \"- goal_id: Input should be a valid integer, unable to parse string as an integer (received \\\"one\\\")\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+        "runtime": "none"
+      },
+      "contracts": [
+        {
+          "closed": true,
+          "description": "List every todo on the board, goals and steps, oldest first.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "none",
+          "schema_native": true,
+          "strict": true
+        },
+        {
+          "closed": true,
+          "description": "Break a goal into an ordered checklist of steps on the board.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "none",
+          "schema_native": true,
+          "strict": true
+        },
+        {
+          "closed": true,
+          "description": "Mark a todo done and record a short summary of what was accomplished.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "none",
+          "schema_native": true,
+          "strict": true
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "{\"error\": \"RuntimeError: board is locked\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+        "raised": null,
+        "returned": "{\"error\": \"RuntimeError: board is locked\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+        "runtime": "none"
+      },
+      "incomplete": {
+        "closed": true,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "none",
+        "schema_native": true,
+        "strict": true
+      },
+      "incomplete_error": null,
+      "runtime": "none",
+      "surface": {
+        "bound": {
+          "counts": [
+            "steps",
+            "tokens",
+            "cost",
+            "faults"
+          ],
+          "gate": "before",
+          "knob": "Limits(max_steps=, max_tokens=, max_usd=, max_tool_errors=)",
+          "partial": true,
+          "runtime": "none"
+        },
+        "result": [
+          "_window",
+          "answer",
+          "answered",
+          "cost_usd",
+          "detail",
+          "dialect",
+          "elapsed_s",
+          "fabricated",
+          "interventions",
+          "messages",
+          "parse_errors",
+          "prefix_sha",
+          "question",
+          "repeats",
+          "steps",
+          "stop",
+          "summary",
+          "tool_calls",
+          "tool_errors",
+          "tools_used",
+          "transcript",
+          "usage"
+        ],
+        "runtime": "none",
+        "usage": [
+          "cache_hit_rate",
+          "cache_read_tokens",
+          "cache_write_tokens",
+          "input_tokens",
+          "output_tokens",
+          "prompt_tokens",
+          "total_tokens"
+        ],
+        "version": "0.1.0"
+      },
+      "version": "0.1.0"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "",
+        "raised": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+        "returned": null,
+        "runtime": "langchain"
+      },
+      "contracts": [
+        {
+          "closed": false,
+          "description": "List every todo on the board, goals and steps, oldest first.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "langchain",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Break a goal into an ordered checklist of steps on the board.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "langchain",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Mark a todo done and record a short summary of what was accomplished.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "langchain",
+          "schema_native": true,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "",
+        "raised": "RuntimeError: board is locked",
+        "returned": null,
+        "runtime": "langchain"
+      },
+      "incomplete": null,
+      "incomplete_error": "ValueError: Found invalid Google-Style docstring.",
+      "runtime": "langchain",
+      "surface": {
+        "bound": {
+          "counts": [
+            "supersteps"
+          ],
+          "gate": "after",
+          "knob": "compiled.invoke(..., {'recursion_limit': n})",
+          "partial": false,
+          "runtime": "langchain"
+        },
+        "result": [],
+        "runtime": "langchain",
+        "usage": [],
+        "version": "1.6.2"
+      },
+      "version": "1.6.2"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "",
+        "raised": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+        "returned": null,
+        "runtime": "langchain-default"
+      },
+      "contracts": [
+        {
+          "closed": false,
+          "description": "List every todo on the board, goals and steps, oldest first.\n\n    Returns:\n        One dict per todo.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "langchain-default",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Break a goal into an ordered checklist of steps on the board.\n\n    Args:\n        goal_id: The id of the goal to break down.\n        steps: Short descriptions of the steps to take, in order.\n\n    Returns:\n        The goal id and the ids of the steps created.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "langchain-default",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Mark a todo done and record a short summary of what was accomplished.\n\n    Args:\n        task_id: The id of the todo to mark done.\n        result: A short summary of what was accomplished.\n\n    Returns:\n        The task id and its new status.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "langchain-default",
+          "schema_native": true,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "",
+        "raised": "RuntimeError: board is locked",
+        "returned": null,
+        "runtime": "langchain-default"
+      },
+      "incomplete": {
+        "closed": false,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "langchain-default",
+        "schema_native": true,
+        "strict": null
+      },
+      "incomplete_error": null,
+      "runtime": "langchain-default",
+      "surface": {
+        "bound": {
+          "counts": [
+            "supersteps"
+          ],
+          "gate": "after",
+          "knob": "compiled.invoke(..., {'recursion_limit': n})",
+          "partial": false,
+          "runtime": "langchain-default"
+        },
+        "result": [],
+        "runtime": "langchain-default",
+        "usage": [],
+        "version": "1.6.2"
+      },
+      "version": "1.6.2"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 1,
+        "message": "{\"goal_id\": \"one\", \"step_ids\": [0]}",
+        "raised": null,
+        "returned": "{\"goal_id\": \"one\", \"step_ids\": [0]}",
+        "runtime": "smolagents"
+      },
+      "contracts": [
+        {
+          "closed": false,
+          "description": "List every todo on the board, goals and steps, oldest first.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "smolagents",
+          "schema_native": false,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Break a goal into an ordered checklist of steps on the board.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "smolagents",
+          "schema_native": false,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Mark a todo done and record a short summary of what was accomplished.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "smolagents",
+          "schema_native": false,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "",
+        "raised": "RuntimeError: board is locked",
+        "returned": null,
+        "runtime": "smolagents"
+      },
+      "incomplete": null,
+      "incomplete_error": "DocstringParsingException: Cannot generate JSON schema for plan_steps_bare because the docstring has no description for the argument 'goal_id'",
+      "runtime": "smolagents",
+      "surface": {
+        "bound": {
+          "counts": [
+            "steps"
+          ],
+          "gate": "after",
+          "knob": "agent.run(..., max_steps=n)",
+          "partial": false,
+          "runtime": "smolagents"
+        },
+        "result": [
+          "dict",
+          "messages",
+          "output",
+          "state",
+          "steps",
+          "timing",
+          "token_usage"
+        ],
+        "runtime": "smolagents",
+        "usage": [
+          "dict",
+          "input_tokens",
+          "output_tokens",
+          "total_tokens"
+        ],
+        "version": "1.26.0"
+      },
+      "version": "1.26.0"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool plan_steps",
+        "raised": null,
+        "returned": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool plan_steps",
+        "runtime": "openai-agents"
+      },
+      "contracts": [
+        {
+          "closed": true,
+          "description": "List every todo on the board, goals and steps, oldest first.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "openai-agents",
+          "schema_native": true,
+          "strict": true
+        },
+        {
+          "closed": true,
+          "description": "Break a goal into an ordered checklist of steps on the board.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "openai-agents",
+          "schema_native": true,
+          "strict": true
+        },
+        {
+          "closed": true,
+          "description": "Mark a todo done and record a short summary of what was accomplished.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "openai-agents",
+          "schema_native": true,
+          "strict": true
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "An error occurred while running the tool. Please try again. Error: board is locked",
+        "raised": null,
+        "returned": "An error occurred while running the tool. Please try again. Error: board is locked",
+        "runtime": "openai-agents"
+      },
+      "incomplete": {
+        "closed": true,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "openai-agents",
+        "schema_native": true,
+        "strict": true
+      },
+      "incomplete_error": null,
+      "runtime": "openai-agents",
+      "surface": {
+        "bound": {
+          "counts": [
+            "turns"
+          ],
+          "gate": "after",
+          "knob": "Runner.run(..., max_turns=n)",
+          "partial": false,
+          "runtime": "openai-agents"
+        },
+        "result": [
+          "_auto_previous_response_id",
+          "_conversation_id",
+          "_current_step_for_state",
+          "_current_turn",
+          "_current_turn_persisted_item_count",
+          "_generated_prompt_cache_key",
+          "_last_agent",
+          "_last_agent_ref",
+          "_last_processed_response",
+          "_model_input_items",
+          "_nested_history_owned_session_item_refs",
+          "_original_input",
+          "_pending_input_for_state",
+          "_previous_response_id",
+          "_reasoning_item_id_policy",
+          "_replay_from_model_input_items",
+          "_sandbox_resume_state",
+          "_sandbox_session",
+          "_starting_agent_for_state",
+          "_tool_use_tracker_snapshot",
+          "_trace_state",
+          "agent_tool_invocation",
+          "context_wrapper",
+          "final_output",
+          "final_output_as",
+          "input",
+          "input_guardrail_results",
+          "interruptions",
+          "last_agent",
+          "last_response_id",
+          "max_turns",
+          "new_items",
+          "output_guardrail_results",
+          "raw_responses",
+          "release_agents",
+          "to_input_list",
+          "to_state",
+          "tool_input_guardrail_results",
+          "tool_output_guardrail_results"
+        ],
+        "runtime": "openai-agents",
+        "usage": [
+          "add",
+          "input_tokens",
+          "input_tokens_details",
+          "output_tokens",
+          "output_tokens_details",
+          "request_usage_entries",
+          "requests",
+          "total_tokens"
+        ],
+        "version": "0.22.2"
+      },
+      "version": "0.22.2"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "",
+        "raised": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+        "returned": null,
+        "runtime": "pydantic-ai"
+      },
+      "contracts": [
+        {
+          "closed": true,
+          "description": "<summary>List every todo on the board, goals and steps, oldest first.</summary>\n<returns>\n<description>One dict per todo.</description>\n</returns>",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "pydantic-ai",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": true,
+          "description": "<summary>Break a goal into an ordered checklist of steps on the board.</summary>\n<returns>\n<description>The goal id and the ids of the steps created.</description>\n</returns>",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "pydantic-ai",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": true,
+          "description": "<summary>Mark a todo done and record a short summary of what was accomplished.</summary>\n<returns>\n<description>The task id and its new status.</description>\n</returns>",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "pydantic-ai",
+          "schema_native": true,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "",
+        "raised": "RuntimeError: board is locked",
+        "returned": null,
+        "runtime": "pydantic-ai"
+      },
+      "incomplete": {
+        "closed": true,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "pydantic-ai",
+        "schema_native": true,
+        "strict": null
+      },
+      "incomplete_error": null,
+      "runtime": "pydantic-ai",
+      "surface": {
+        "bound": {
+          "counts": [
+            "requests",
+            "tokens",
+            "cost",
+            "steps"
+          ],
+          "gate": "before",
+          "knob": "UsageLimits(request_limit=, total_tokens_limit=, cost_limit=, tool_calls_limit=)",
+          "partial": false,
+          "runtime": "pydantic-ai"
+        },
+        "result": [
+          "_new_message_index",
+          "_output_tool_name",
+          "_state",
+          "_traceparent_value",
+          "all_messages",
+          "all_messages_json",
+          "conversation_id",
+          "metadata",
+          "new_messages",
+          "new_messages_json",
+          "output",
+          "response",
+          "run_id",
+          "timestamp",
+          "usage"
+        ],
+        "runtime": "pydantic-ai",
+        "usage": [
+          "cache_audio_read_tokens",
+          "cache_hit_ratio",
+          "cache_read_tokens",
+          "cache_write_tokens",
+          "cost",
+          "details",
+          "has_values",
+          "incr",
+          "input_audio_tokens",
+          "input_tokens",
+          "opentelemetry_attributes",
+          "output_audio_tokens",
+          "output_tokens",
+          "requests",
+          "tool_calls",
+          "total_tokens"
+        ],
+        "version": "2.42.0"
+      },
+      "version": "2.42.0"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: Validation failed for input parameters: 1 validation error for Plan_stepsTool\\ngoal_id\\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/int_pa",
+        "raised": null,
+        "returned": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: Validation failed for input parameters: 1 validation error for Plan_stepsTool\\ngoal_id\\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/int_pa",
+        "runtime": "strands"
+      },
+      "contracts": [
+        {
+          "closed": false,
+          "description": "List every todo on the board, goals and steps, oldest first.\n\nReturns:\n    One dict per todo.",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "strands",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Break a goal into an ordered checklist of steps on the board.\n\nReturns:\n    The goal id and the ids of the steps created.",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "The id of the goal to break down.",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "Short descriptions of the steps to take, in order.",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "strands",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Mark a todo done and record a short summary of what was accomplished.\n\nReturns:\n    The task id and its new status.",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "The id of the todo to mark done.",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "A short summary of what was accomplished.",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "strands",
+          "schema_native": true,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: RuntimeError - board is locked\"}]}}",
+        "raised": null,
+        "returned": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: RuntimeError - board is locked\"}]}}",
+        "runtime": "strands"
+      },
+      "incomplete": {
+        "closed": false,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "Parameter goal_id",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "Parameter steps",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "strands",
+        "schema_native": true,
+        "strict": null
+      },
+      "incomplete_error": null,
+      "runtime": "strands",
+      "surface": {
+        "bound": {
+          "counts": [
+            "turns",
+            "tokens"
+          ],
+          "gate": "after",
+          "knob": "agent(..., limits=Limits(turns=, total_tokens=, output_tokens=))",
+          "partial": true,
+          "runtime": "strands"
+        },
+        "result": [
+          "checkpoint",
+          "context_size",
+          "from_dict",
+          "interrupts",
+          "message",
+          "metrics",
+          "projected_context_size",
+          "state",
+          "stop_reason",
+          "structured_output",
+          "to_dict"
+        ],
+        "runtime": "strands",
+        "usage": [
+          "accumulated_metrics",
+          "accumulated_usage",
+          "add_tool_usage",
+          "agent_invocations",
+          "cycle_count",
+          "cycle_durations",
+          "end_cycle",
+          "get_summary",
+          "latest_agent_invocation",
+          "latest_context_size",
+          "projected_context_size",
+          "reset_usage_metrics",
+          "start_cycle",
+          "tool_metrics",
+          "traces",
+          "update_metrics",
+          "update_usage"
+        ],
+        "version": "1.55.1"
+      },
+      "version": "1.55.1"
+    },
+    {
+      "bad_argument": {
+        "body_ran": 0,
+        "message": "",
+        "raised": "ValueError: Tool 'plan_steps' arguments validation failed: 1 validation error for Plan_Steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.12/v/int_parsing Expected arguments: {\"goal_id\": {\"title\": \"Goal Id\", \"type\": \"integer\"}, \"steps\": {\"items\": ",
+        "returned": null,
+        "runtime": "crewai"
+      },
+      "contracts": [
+        {
+          "closed": false,
+          "description": "List every todo on the board, goals and steps, oldest first.\n\n    Returns:\n        One dict per todo.\n    ",
+          "name": "show_todos",
+          "params": [],
+          "runtime": "crewai",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Break a goal into an ordered checklist of steps on the board.\n\n    Args:\n        goal_id: The id of the goal to break down.\n        steps: Short descriptions of the steps to take, in order.\n\n    Returns:\n        The goal id and the ids of the steps created.\n    ",
+          "name": "plan_steps",
+          "params": [
+            {
+              "description": "",
+              "items": null,
+              "name": "goal_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "",
+              "items": "string",
+              "name": "steps",
+              "required": true,
+              "type": "array"
+            }
+          ],
+          "runtime": "crewai",
+          "schema_native": true,
+          "strict": null
+        },
+        {
+          "closed": false,
+          "description": "Mark a todo done and record a short summary of what was accomplished.\n\n    Args:\n        task_id: The id of the todo to mark done.\n        result: A short summary of what was accomplished.\n\n    Returns:\n        The task id and its new status.\n    ",
+          "name": "complete_task",
+          "params": [
+            {
+              "description": "",
+              "items": null,
+              "name": "task_id",
+              "required": true,
+              "type": "integer"
+            },
+            {
+              "description": "",
+              "items": null,
+              "name": "result",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "runtime": "crewai",
+          "schema_native": true,
+          "strict": null
+        }
+      ],
+      "failing_tool": {
+        "body_ran": 1,
+        "message": "",
+        "raised": "RuntimeError: board is locked",
+        "returned": null,
+        "runtime": "crewai"
+      },
+      "incomplete": {
+        "closed": false,
+        "description": "Break a goal into an ordered checklist of steps on the board.",
+        "name": "plan_steps_bare",
+        "params": [
+          {
+            "description": "",
+            "items": null,
+            "name": "goal_id",
+            "required": true,
+            "type": "integer"
+          },
+          {
+            "description": "",
+            "items": "string",
+            "name": "steps",
+            "required": true,
+            "type": "array"
+          }
+        ],
+        "runtime": "crewai",
+        "schema_native": true,
+        "strict": null
+      },
+      "incomplete_error": null,
+      "runtime": "crewai",
+      "surface": {
+        "bound": {
+          "counts": [
+            "steps",
+            "time"
+          ],
+          "gate": "after",
+          "knob": "Agent(max_iter=, max_execution_time=, max_rpm=)",
+          "partial": false,
+          "runtime": "crewai"
+        },
+        "result": [
+          "construct",
+          "copy",
+          "dict",
+          "from_orm",
+          "has_tool_failures",
+          "json",
+          "json_dict",
+          "model_computed_fields",
+          "model_config",
+          "model_construct",
+          "model_copy",
+          "model_dump",
+          "model_dump_json",
+          "model_extra",
+          "model_fields",
+          "model_fields_set",
+          "model_json_schema",
+          "model_parametrized_name",
+          "model_post_init",
+          "model_rebuild",
+          "model_validate",
+          "model_validate_json",
+          "model_validate_strings",
+          "parse_file",
+          "parse_obj",
+          "parse_raw",
+          "pydantic",
+          "raw",
+          "schema",
+          "schema_json",
+          "tasks_output",
+          "to_dict",
+          "token_usage",
+          "tool_failures",
+          "update_forward_refs",
+          "usage_metrics",
+          "validate"
+        ],
+        "runtime": "crewai",
+        "usage": [
+          "add_usage_metrics",
+          "cache_creation_tokens",
+          "cached_prompt_tokens",
+          "completion_tokens",
+          "construct",
+          "copy",
+          "delta_since",
+          "dict",
+          "from_orm",
+          "from_provider_dict",
+          "json",
+          "model_computed_fields",
+          "model_config",
+          "model_construct",
+          "model_copy",
+          "model_dump",
+          "model_dump_json",
+          "model_extra",
+          "model_fields",
+          "model_fields_set",
+          "model_json_schema",
+          "model_parametrized_name",
+          "model_post_init",
+          "model_rebuild",
+          "model_validate",
+          "model_validate_json",
+          "model_validate_strings",
+          "parse_file",
+          "parse_obj",
+          "parse_raw",
+          "prompt_tokens",
+          "reasoning_tokens",
+          "schema",
+          "schema_json",
+          "successful_requests",
+          "total_tokens",
+          "update_forward_refs",
+          "validate"
+        ],
+        "version": "1.15.21"
+      },
+      "version": "1.15.21"
+    }
+  ],
+  "source": "recorded"
+}
