@@ -1,0 +1,45 @@
+{
+  "footprints": [
+    {
+      "inference_runtime": [
+        "chromadb==1.1.1",
+        "onnxruntime==1.30.0",
+        "tokenizers==0.23.2"
+      ],
+      "pin": "crewai==1.15.21",
+      "runtime": "crewai",
+      "size_mb": 654,
+      "wheels": 134
+    },
+    {
+      "inference_runtime": [],
+      "pin": "openai-agents==0.22.2",
+      "runtime": "openai-agents",
+      "size_mb": 44,
+      "wheels": 38
+    },
+    {
+      "inference_runtime": [],
+      "pin": "pydantic-ai==2.42.0",
+      "runtime": "pydantic-ai",
+      "size_mb": 95,
+      "wheels": 99
+    },
+    {
+      "inference_runtime": [],
+      "pin": "smolagents==1.26.0",
+      "runtime": "smolagents",
+      "size_mb": 48,
+      "wheels": 27
+    },
+    {
+      "inference_runtime": [],
+      "pin": "strands-agents[openai]==1.55.1",
+      "runtime": "strands",
+      "size_mb": 66,
+      "wheels": 54
+    }
+  ],
+  "note": "uv's own resolution and the bytes on disk afterwards, one throwaway environment per runtime. This is the evidence for Part 17 adding no dependency and no extra.",
+  "source": "recorded"
+}

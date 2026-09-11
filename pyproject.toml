@@ -118,7 +118,16 @@ warn_unreachable = true
 # rung) and fastembed (Part 07's live encoder). Neither is a dependency: both
 # bring an inference runtime, CI runs `uv sync --all-extras`, and `import fsllm`
 # has to stay free of one. Both are replaced offline by committed recordings.
-module = ["anthropic.*", "openai.*", "docling.*", "fastembed.*", "langgraph.*", "langchain_core.*"]
+module = [
+    "anthropic.*", "openai.*", "docling.*", "fastembed.*",
+    "langgraph.*", "langchain_core.*",
+    # Part 17. Five agent runtimes, none of them a dependency or an extra:
+    # measured, they resolve to 346 wheels and just under a gigabyte, and
+    # `crewai` alone brings an ONNX inference runtime and a vector database.
+    # `fsllm.ports` imports each one lazily behind `available()`, and every
+    # number this repository quotes about them is a committed recording.
+    "smolagents.*", "agents.*", "pydantic_ai.*", "strands.*", "crewai.*",
+]
 ignore_missing_imports = true
 
 # ---------------------------------------------------------------------------

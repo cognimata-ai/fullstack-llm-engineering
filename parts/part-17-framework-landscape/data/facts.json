@@ -1,0 +1,567 @@
+{
+  "absent_record_fields": {
+    "crewai": [
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "steps",
+      "stop",
+      "tool_errors"
+    ],
+    "langchain": [
+      "answer",
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "steps",
+      "stop",
+      "tool_calls",
+      "tool_errors",
+      "usage"
+    ],
+    "langchain-default": [
+      "answer",
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "steps",
+      "stop",
+      "tool_calls",
+      "tool_errors",
+      "usage"
+    ],
+    "none": [],
+    "openai-agents": [
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "stop",
+      "tool_errors"
+    ],
+    "pydantic-ai": [
+      "parse_errors",
+      "repeats",
+      "stop",
+      "tool_errors"
+    ],
+    "smolagents": [
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "stop",
+      "tool_errors"
+    ],
+    "strands": [
+      "cost_usd",
+      "parse_errors",
+      "repeats",
+      "steps",
+      "tool_calls",
+      "tool_errors"
+    ]
+  },
+  "accounting": {
+    "crewai": {
+      "answer": [
+        "field",
+        "raw"
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "none",
+        ""
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "derived",
+        "tasks_output"
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "field",
+        "token_usage"
+      ]
+    },
+    "langchain": {
+      "answer": [
+        "none",
+        ""
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "none",
+        ""
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "none",
+        ""
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "none",
+        ""
+      ]
+    },
+    "langchain-default": {
+      "answer": [
+        "none",
+        ""
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "none",
+        ""
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "none",
+        ""
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "none",
+        ""
+      ]
+    },
+    "none": {
+      "answer": [
+        "field",
+        "answer"
+      ],
+      "cost_usd": [
+        "field",
+        "cost_usd"
+      ],
+      "parse_errors": [
+        "field",
+        "parse_errors"
+      ],
+      "repeats": [
+        "field",
+        "repeats"
+      ],
+      "steps": [
+        "field",
+        "steps"
+      ],
+      "stop": [
+        "field",
+        "stop"
+      ],
+      "tool_calls": [
+        "field",
+        "tool_calls"
+      ],
+      "tool_errors": [
+        "field",
+        "tool_errors"
+      ],
+      "usage": [
+        "field",
+        "usage"
+      ]
+    },
+    "openai-agents": {
+      "answer": [
+        "field",
+        "final_output"
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "derived",
+        "new_items"
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "derived",
+        "new_items"
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "field",
+        "total_tokens"
+      ]
+    },
+    "pydantic-ai": {
+      "answer": [
+        "field",
+        "output"
+      ],
+      "cost_usd": [
+        "field",
+        "cost"
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "derived",
+        "all_messages"
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "field",
+        "tool_calls"
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "field",
+        "usage"
+      ]
+    },
+    "smolagents": {
+      "answer": [
+        "field",
+        "output"
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "field",
+        "steps"
+      ],
+      "stop": [
+        "none",
+        ""
+      ],
+      "tool_calls": [
+        "derived",
+        "messages"
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "field",
+        "token_usage"
+      ]
+    },
+    "strands": {
+      "answer": [
+        "field",
+        "message"
+      ],
+      "cost_usd": [
+        "none",
+        ""
+      ],
+      "parse_errors": [
+        "none",
+        ""
+      ],
+      "repeats": [
+        "none",
+        ""
+      ],
+      "steps": [
+        "none",
+        ""
+      ],
+      "stop": [
+        "field",
+        "stop_reason"
+      ],
+      "tool_calls": [
+        "none",
+        ""
+      ],
+      "tool_errors": [
+        "none",
+        ""
+      ],
+      "usage": [
+        "field",
+        "metrics"
+      ]
+    }
+  },
+  "bad_argument": {
+    "crewai": {
+      "body_ran": 0,
+      "handling": "raised",
+      "message": "ValueError: Tool 'plan_steps' arguments validation failed: 1 validation error for Plan_Steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.12/v/int_parsing Expected arguments: {\"goal_id\": {\"title\": \"Goal Id\", \"type\": \"integer\"}, \"steps\": {\"items\": ",
+      "names_the_parameter": false
+    },
+    "langchain": {
+      "body_ran": 0,
+      "handling": "raised",
+      "message": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+      "names_the_parameter": false
+    },
+    "langchain-default": {
+      "body_ran": 0,
+      "handling": "raised",
+      "message": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+      "names_the_parameter": false
+    },
+    "none": {
+      "body_ran": 0,
+      "handling": "returned",
+      "message": "{\"error\": \"arguments failed validation\", \"detail\": \"- goal_id: Input should be a valid integer, unable to parse string as an integer (received \\\"one\\\")\", \"retry_hint\": \"call the tool again with arguments matching its schema\"}",
+      "names_the_parameter": true
+    },
+    "openai-agents": {
+      "body_ran": 0,
+      "handling": "returned",
+      "message": "An error occurred while running the tool. Please try again. Error: Invalid JSON input for tool plan_steps",
+      "names_the_parameter": false
+    },
+    "pydantic-ai": {
+      "body_ran": 0,
+      "handling": "raised",
+      "message": "ValidationError: 1 validation error for plan_steps goal_id   Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]     For further information visit https://errors.pydantic.dev/2.13/v/int_parsing",
+      "names_the_parameter": false
+    },
+    "smolagents": {
+      "body_ran": 1,
+      "handling": "executed",
+      "message": "{\"goal_id\": \"one\", \"step_ids\": [0]}",
+      "names_the_parameter": true
+    },
+    "strands": {
+      "body_ran": 0,
+      "handling": "returned",
+      "message": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: Validation failed for input parameters: 1 validation error for Plan_stepsTool\\ngoal_id\\n  Input should be a valid integer, unable to parse string as an integer [type=int_parsing, input_value='one', input_type=str]\\n    For further information visit https://errors.pydantic.dev/2.13/v/int_pa",
+      "names_the_parameter": true
+    }
+  },
+  "bounds": {
+    "crewai": {
+      "counts": [
+        "steps",
+        "time"
+      ],
+      "gate": "after",
+      "knob": "Agent(max_iter=, max_execution_time=, max_rpm=)",
+      "partial": false,
+      "runtime": "crewai"
+    },
+    "langchain": {
+      "counts": [
+        "supersteps"
+      ],
+      "gate": "after",
+      "knob": "compiled.invoke(..., {'recursion_limit': n})",
+      "partial": false,
+      "runtime": "langchain"
+    },
+    "langchain-default": {
+      "counts": [
+        "supersteps"
+      ],
+      "gate": "after",
+      "knob": "compiled.invoke(..., {'recursion_limit': n})",
+      "partial": false,
+      "runtime": "langchain-default"
+    },
+    "none": {
+      "counts": [
+        "steps",
+        "tokens",
+        "cost",
+        "faults"
+      ],
+      "gate": "before",
+      "knob": "Limits(max_steps=, max_tokens=, max_usd=, max_tool_errors=)",
+      "partial": true,
+      "runtime": "none"
+    },
+    "openai-agents": {
+      "counts": [
+        "turns"
+      ],
+      "gate": "after",
+      "knob": "Runner.run(..., max_turns=n)",
+      "partial": false,
+      "runtime": "openai-agents"
+    },
+    "pydantic-ai": {
+      "counts": [
+        "requests",
+        "tokens",
+        "cost",
+        "steps"
+      ],
+      "gate": "before",
+      "knob": "UsageLimits(request_limit=, total_tokens_limit=, cost_limit=, tool_calls_limit=)",
+      "partial": false,
+      "runtime": "pydantic-ai"
+    },
+    "smolagents": {
+      "counts": [
+        "steps"
+      ],
+      "gate": "after",
+      "knob": "agent.run(..., max_steps=n)",
+      "partial": false,
+      "runtime": "smolagents"
+    },
+    "strands": {
+      "counts": [
+        "turns",
+        "tokens"
+      ],
+      "gate": "after",
+      "knob": "agent(..., limits=Limits(turns=, total_tokens=, output_tokens=))",
+      "partial": true,
+      "runtime": "strands"
+    }
+  },
+  "failing_tool": {
+    "crewai": {
+      "message": "RuntimeError: board is locked",
+      "on_failure": "raised"
+    },
+    "langchain": {
+      "message": "RuntimeError: board is locked",
+      "on_failure": "raised"
+    },
+    "langchain-default": {
+      "message": "RuntimeError: board is locked",
+      "on_failure": "raised"
+    },
+    "none": {
+      "message": "{\"error\": \"RuntimeError: board is locked\", \"retry_hint\": \"the tool failed; try different arguments or another tool\"}",
+      "on_failure": "returned"
+    },
+    "openai-agents": {
+      "message": "An error occurred while running the tool. Please try again. Error: board is locked",
+      "on_failure": "returned"
+    },
+    "pydantic-ai": {
+      "message": "RuntimeError: board is locked",
+      "on_failure": "raised"
+    },
+    "smolagents": {
+      "message": "RuntimeError: board is locked",
+      "on_failure": "raised"
+    },
+    "strands": {
+      "message": "{\"type\": \"tool_result\", \"tool_result\": {\"toolUseId\": \"probe\", \"status\": \"error\", \"content\": [{\"text\": \"Error: RuntimeError - board is locked\"}]}}",
+      "on_failure": "returned"
+    }
+  },
+  "note": "Version-level facts every number in this part is quoted at.",
+  "on_incomplete": {
+    "crewai": "drops",
+    "langchain": "raises",
+    "langchain-default": "drops",
+    "none": "drops",
+    "openai-agents": "drops",
+    "pydantic-ai": "drops",
+    "smolagents": "raises",
+    "strands": "invents"
+  },
+  "prefix_chars": {
+    "crewai": 1108,
+    "langchain": 887,
+    "langchain-default": 1090,
+    "none": 974,
+    "openai-agents": 974,
+    "pydantic-ai": 1281,
+    "smolagents": 887,
+    "strands": 1035
+  },
+  "source": "recorded",
+  "versions": {
+    "crewai": "1.15.21",
+    "langchain": "1.6.2",
+    "langchain-default": "1.6.2",
+    "none": "0.1.0",
+    "openai-agents": "0.22.2",
+    "pydantic-ai": "2.42.0",
+    "smolagents": "1.26.0",
+    "strands": "1.55.1"
+  }
+}
