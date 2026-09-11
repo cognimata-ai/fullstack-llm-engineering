@@ -1,0 +1,91 @@
+{
+ "generator": "parts/part-19-agentic-rag/data/make_fixtures.py",
+ "note": "One second-hop query per join, hand-written. Near the best a rewriter could do on this set, so what it measures is the arm's ceiling. The single and absent questions have NO entry on purpose: RecordedRewriter falls through to identity, so the loop re-issues its own query, which is what the audited template does and why fsllm.decide.repeats is True for it.",
+ "rewrites": [
+  {
+   "key": "What is the replacement lead time on SKU-0907?",
+   "resolved": "Meridian Components replacement lead time terms",
+   "variants": [
+    "Meridian Components replacement lead time terms"
+   ]
+  },
+  {
+   "key": "What is the replacement lead time on SKU-0910?",
+   "resolved": "Meridian Components replacement lead time terms",
+   "variants": [
+    "Meridian Components replacement lead time terms"
+   ]
+  },
+  {
+   "key": "What is the replacement lead time on SKU-1140?",
+   "resolved": "Halloway Precision replacement lead time terms",
+   "variants": [
+    "Halloway Precision replacement lead time terms"
+   ]
+  },
+  {
+   "key": "What is the replacement lead time on SKU-2202?",
+   "resolved": "Corvin Electronics replacement lead time terms",
+   "variants": [
+    "Corvin Electronics replacement lead time terms"
+   ]
+  },
+  {
+   "key": "Which certification covers SKU-0455?",
+   "resolved": "Meridian Components certification standard",
+   "variants": [
+    "Meridian Components certification standard"
+   ]
+  },
+  {
+   "key": "Which certification covers SKU-3383?",
+   "resolved": "Halloway Precision certification standard",
+   "variants": [
+    "Halloway Precision certification standard"
+   ]
+  },
+  {
+   "key": "Which certification covers SKU-6620?",
+   "resolved": "Corvin Electronics certification standard",
+   "variants": [
+    "Corvin Electronics certification standard"
+   ]
+  },
+  {
+   "key": "Which certification covers the Northgate Monitor Arm Dual?",
+   "resolved": "Halloway Precision certification standard",
+   "variants": [
+    "Halloway Precision certification standard"
+   ]
+  },
+  {
+   "key": "How long do I have to claim for a parcel lost on the way to the Isle of Man?",
+   "resolved": "Fleetline Logistics claim window for a lost parcel",
+   "variants": [
+    "Fleetline Logistics claim window for a lost parcel"
+   ]
+  },
+  {
+   "key": "How long do I have to claim for a parcel lost on the way to Northern Ireland?",
+   "resolved": "Bramford Carriers claim window for a lost parcel",
+   "variants": [
+    "Bramford Carriers claim window for a lost parcel"
+   ]
+  },
+  {
+   "key": "How long do I have to claim for a parcel lost on the way to the Scottish Highlands and Islands?",
+   "resolved": "Meridian Logistics claim window for a lost parcel",
+   "variants": [
+    "Meridian Logistics claim window for a lost parcel"
+   ]
+  },
+  {
+   "key": "How long do I have to claim for a parcel lost on the way to the Channel Islands?",
+   "resolved": "Fleetline Logistics claim window for a lost parcel",
+   "variants": [
+    "Fleetline Logistics claim window for a lost parcel"
+   ]
+  }
+ ],
+ "source": "authored"
+}
