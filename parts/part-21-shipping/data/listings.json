@@ -1,0 +1,862 @@
+{
+ "note": "Four catalogues. `marketplace` and `marketplace-skill` describe the same nine plugins from two surfaces, which is the drift measurement. Every row declares its source; exactly one is authored.",
+ "recorded": "2026-09-11",
+ "catalogues": {
+  "registry": [
+   {
+    "dialect": "server.json",
+    "name": "io.github.apatilgtn/k8scortex-mcp",
+    "description": "Kubernetes MCP server: 75 tools for GKE, AKS, EKS, RBAC, audit logging, GitOps, multi-cluster.",
+    "version": "1.0.2",
+    "title": "",
+    "repository": "https://github.com/apatilgtn/k8scortex-mcp",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "npm",
+      "identifier": "k8scortex-mcp",
+      "version": "1.0.2",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "KUBECONFIG",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "DISABLE_AUTH",
+        "secret": false,
+        "required": false
+       }
+      ],
+      "entrypoint": ""
+     }
+    ],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.deepwired/mcp-jira-scoped",
+    "description": "Jira MCP server with scoped API tokens via api.atlassian.com gateway",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "https://github.com/deepwired/mcp-jira",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "npm",
+      "identifier": "mcp-jira-scoped",
+      "version": "1.0.0",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "JIRA_INSTANCE",
+        "secret": false,
+        "required": true
+       },
+       {
+        "name": "JIRA_USER_EMAIL",
+        "secret": false,
+        "required": true
+       },
+       {
+        "name": "JIRA_API_TOKEN",
+        "secret": true,
+        "required": true
+       },
+       {
+        "name": "JIRA_SCOPES",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "JIRA_CLOUD_ID",
+        "secret": false,
+        "required": false
+       }
+      ],
+      "entrypoint": ""
+     }
+    ],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "com.anymailmcp/mail",
+    "description": "Read, send, organize, watch email on any IMAP mailbox: Gmail, iCloud, OVH, Zoho, Fastmail + CalDAV.",
+    "version": "1.43.2",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.ClicheFactory/clichefactory-mcp",
+    "description": "Extract structured JSON from PDFs, images, DOCX, XLSX, CSV, EML attachments, and DSPy pipelines.",
+    "version": "0.1.8",
+    "title": "ClicheFactory Document Intelligence",
+    "repository": "https://github.com/ClicheFactory/clichefactory-mcp",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "pypi",
+      "identifier": "clichefactory-mcp",
+      "version": "0.1.8",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "CLICHEFACTORY_API_KEY",
+        "secret": true,
+        "required": false
+       },
+       {
+        "name": "CLICHEFACTORY_API_URL",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "LLM_MODEL_NAME",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "LLM_API_KEY",
+        "secret": true,
+        "required": false
+       },
+       {
+        "name": "OCR_MODEL_NAME",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "OCR_API_KEY",
+        "secret": true,
+        "required": false
+       }
+      ],
+      "entrypoint": ""
+     }
+    ],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "com.puppetflow/mcp",
+    "description": "Build, run, monitor, and control Puppetflow browser automations from AI clients.",
+    "version": "1.0.0",
+    "title": "Puppetflow",
+    "repository": "https://github.com/puppetflow/puppetflow",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "ai.dinglebear/synapse-rmcp",
+    "description": "Rust MCP and CLI server for Docker, host inspection, SSH, logs, ZFS, and safe file operations.",
+    "version": "0.5.4",
+    "title": "Synapse RMCP",
+    "repository": "https://github.com/jmagar/synapse-rmcp",
+    "repository_id": "1247261737",
+    "licence": "",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "npm",
+      "identifier": "synapse-rmcp",
+      "version": "0.5.4",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "SYNAPSE_HOME",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "SYNAPSE_HOSTS_CONFIG",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "SYNAPSE_CONFIG_FILE",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "SYNAPSE_RMCP_VERSION",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "SYNAPSE_RMCP_REPO",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "SYNAPSE_RMCP_RELEASE_BASE_URL",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "RUST_LOG",
+        "secret": false,
+        "required": false
+       }
+      ],
+      "entrypoint": ""
+     }
+    ],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "app.miniaccountant/mini-accountant",
+    "description": "Hosted MCP server for Mini Accountant: invoices, expenses, customers, analytics, tax estimates.",
+    "version": "1.0.0",
+    "title": "Mini Accountant",
+    "repository": "https://github.com/miniaccountant/mcp-setup",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "ai.kooma/kooma",
+    "description": "Bambara AI over MCP: text-to-speech, transcription and translation (Bamanankan + more).",
+    "version": "1.0.0",
+    "title": "Kooma — Bambara AI",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "com.dxtra/dxtra-radio",
+    "description": "Radio frequency database: FM, AM, shortwave, TV, ham, weather, emergency alerts. 15+ countries.",
+    "version": "1.0.0",
+    "title": "dxtra Radio — Frequency Database",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "sse"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.codespar/mcp-adyen",
+    "description": "MCP server for Adyen Checkout API v71 — enterprise payments (iFood, Uber, Spotify in LatAm)",
+    "version": "0.2.2",
+    "title": "",
+    "repository": "https://github.com/codespar/mcp-dev-latam",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "npm",
+      "identifier": "@codespar/mcp-adyen",
+      "version": "0.2.2",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "ADYEN_API_KEY",
+        "secret": true,
+        "required": true
+       },
+       {
+        "name": "ADYEN_MERCHANT_ACCOUNT",
+        "secret": false,
+        "required": true
+       },
+       {
+        "name": "ADYEN_ENV",
+        "secret": false,
+        "required": false
+       },
+       {
+        "name": "ADYEN_LIVE_URL_PREFIX",
+        "secret": false,
+        "required": false
+       }
+      ],
+      "entrypoint": ""
+     }
+    ],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.ainsof/mcp",
+    "description": "Human-made production music for sync — search by brief or reference, preview, score to picture.",
+    "version": "1.0.0",
+    "title": "AINSOF",
+    "repository": "https://github.com/AINSOF-Tech/mcp",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "com.recaloapp/recalo",
+    "description": "Your life in Recalo, from your AI: recipes, movies, books, places, people. Needs a Recalo account.",
+    "version": "1.0.0",
+    "title": "Recalo",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "ai.saascloud/cryptopulse",
+    "description": "Pay-per-call crypto market intelligence for AI agents. USDC on Base via x402.",
+    "version": "1.0.0",
+    "title": "CryptoPulse Data API",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.BuilderIO/agent-native-brain",
+    "description": "Cited company knowledge from Slack, meetings, transcripts, and decisions",
+    "version": "1.0.0",
+    "title": "Agent-Native Brain",
+    "repository": "https://github.com/BuilderIO/agent-native",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "com.aiengineerprofessional/guide-registry",
+    "description": "Read-only Bicycle Guide registry: published guides, homes, taxonomy, capability spine. No auth.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "https://github.com/people-analyst/bicycle-guide",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "guide.mealprep/guide-registry",
+    "description": "Read-only Bicycle Guide registry: published guides, homes, taxonomy, capability spine. No auth.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "https://github.com/people-analyst/bicycle-guide",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.sadri-dridi/util-019",
+    "description": "Small public utility for autonomous clients.",
+    "version": "1.0.0",
+    "title": "Utility 19",
+    "repository": "https://github.com/sadri-dridi/named-mcp-utilities",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.sadri-dridi/util-044",
+    "description": "Small public utility for autonomous clients.",
+    "version": "1.0.0",
+    "title": "Utility 44",
+    "repository": "https://github.com/sadri-dridi/named-mcp-utilities",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [
+     "streamable-http"
+    ],
+    "source": "derived"
+   },
+   {
+    "dialect": "server.json",
+    "name": "io.github.cognimata/repo-notes",
+    "description": "Search and write notes pinned to files and line ranges in a git repository.",
+    "version": "0.1.0",
+    "title": "Repo Notes",
+    "repository": "https://github.com/cognimata/repo-notes",
+    "repository_id": "R_kgDOExample",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [
+     {
+      "channel": "pypi",
+      "identifier": "repo-notes-mcp",
+      "version": "0.1.0",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "REPO_NOTES_ROOT",
+        "secret": false,
+        "required": true
+       }
+      ],
+      "entrypoint": "repo-notes-mcp"
+     },
+     {
+      "channel": "npm",
+      "identifier": "@cognimata/repo-notes-mcp",
+      "version": "0.1.0",
+      "transport": "stdio",
+      "sha256": false,
+      "env": [
+       {
+        "name": "REPO_NOTES_ROOT",
+        "secret": false,
+        "required": true
+       }
+      ],
+      "entrypoint": "repo-notes-mcp"
+     }
+    ],
+    "remotes": [],
+    "source": "authored"
+   }
+  ],
+  "marketplace": [
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-model-trainer",
+    "description": "Train or fine-tune language models using TRL on Hugging Face Jobs infrastructure. Covers SFT, DPO, GRPO and reward modeling training methods, plus GGUF conversion for local deployment. Includes hardware selection, cost estimation, Trackio monitoring, and Hub persistence.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-paper-publisher",
+    "description": "Publish and manage research papers on Hugging Face Hub. Supports creating paper pages, linking papers to models/datasets, claiming authorship, and generating professional markdown-based research articles.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-datasets",
+    "description": "Create and manage datasets on Hugging Face Hub. Supports initializing repos, defining configs/system prompts, streaming row updates, and SQL-based dataset querying/transformation.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-evaluation",
+    "description": "Add and manage evaluation results in Hugging Face model cards. Supports extracting eval tables from README content, importing scores from Artificial Analysis API, and running custom evaluations with vLLM/lighteval.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-tool-builder",
+    "description": "Build reusable scripts for Hugging Face API operations. Useful for chaining API calls or automating repeated tasks.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-cli",
+    "description": "Execute Hugging Face Hub operations using the hf CLI. Download models/datasets, upload files, manage repos, and run cloud compute jobs.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-jobs",
+    "description": "Run compute jobs on Hugging Face infrastructure. Execute Python scripts, manage scheduled jobs, and monitor job status.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "hugging-face-trackio",
+    "description": "Track and visualize ML training experiments with Trackio. Log metrics via Python API and retrieve them via CLI. Supports real-time dashboards synced to HF Spaces.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "marketplace.json",
+    "name": "brightdata-web-mcp",
+    "description": "Use Brightdata Web MCP to interact with the web and perform various tasks.",
+    "version": "1.0.0",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   }
+  ],
+  "marketplace-skill": [
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-model-trainer",
+    "description": "This skill should be used when users want to train or fine-tune language models using TRL (Transformer Reinforcement Learning) on Hugging Face Jobs infrastructure. Covers SFT, DPO, GRPO and reward modeling training methods, plus GGUF conversion for local deployment. Includes guidance on the TRL Jobs package, UV scripts with PEP 723 format, dataset preparation and validation, hardware selection, cost estimation, Trackio monitoring, Hub authentication, and model persistence. Should be invoked for tasks involving cloud GPU training, GGUF conversion, or when users mention training on Hugging Face Jobs without local GPU setup.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Complete terms in LICENSE.txt",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-paper-publisher",
+    "description": "Publish and manage research papers on Hugging Face Hub. Supports creating paper pages, linking papers to models/datasets, claiming authorship, and generating professional markdown-based research articles.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-datasets",
+    "description": "Create and manage datasets on Hugging Face Hub. Supports initializing repos, defining configs/system prompts, streaming row updates, and SQL-based dataset querying/transformation. Designed to work alongside HF MCP server for comprehensive dataset workflows.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-evaluation",
+    "description": "Add and manage evaluation results in Hugging Face model cards. Supports extracting eval tables from README content, importing scores from Artificial Analysis API, and running custom model evaluations with vLLM/lighteval. Works with the model-index metadata format.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-tool-builder",
+    "description": "Use this skill when the user wants to build tool/scripts or achieve a task where using data from the Hugging Face API would help. This is especially useful when chaining or combining API calls or the task will be repeated/automated. This Skill creates a reusable script to fetch, enrich or process data.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-cli",
+    "description": "Execute Hugging Face Hub operations using the `hf` CLI. Use when the user needs to download models/datasets/spaces, upload files to Hub repositories, create repos, manage local cache, or run compute jobs on HF infrastructure. Covers authentication, file transfers, repository creation, cache operations, and cloud compute.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-jobs",
+    "description": "This skill should be used when users want to run any workload on Hugging Face Jobs infrastructure. Covers UV scripts, Docker-based jobs, hardware selection, cost estimation, authentication with tokens, secrets management, timeout configuration, and result persistence. Designed for general-purpose compute workloads including data processing, inference, experiments, batch jobs, and any Python-based tasks. Should be invoked for tasks involving cloud compute, GPU workloads, or when users mention running jobs on Hugging Face infrastructure without local setup.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Complete terms in LICENSE.txt",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "hugging-face-trackio",
+    "description": "Track and visualize ML training experiments with Trackio. Use when logging metrics during training (Python API) or retrieving/analyzing logged metrics (CLI). Supports real-time dashboard visualization, HF Space syncing, and JSON output for automation.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "brightdata-web-mcp",
+    "description": "Search the web, scrape websites, extract structured data from URLs, and automate browsers using Bright Data's Web MCP. Use when fetching live web content, bypassing blocks/CAPTCHAs, getting product data from Amazon/eBay, social media posts, or when standard requests fail.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   }
+  ],
+  "skills": [
+   {
+    "dialect": "SKILL.md",
+    "name": "advisor-orchestrator-worker",
+    "description": "Use when a task is too large for one model pass, needs parallel research or generation across many subtasks (like researching a dozen competitors at once), or the user asks to orchestrate multiple models, split work across a model team, run an advisor-worker loop, have a stronger model review the plan while cheap workers execute, or says \"too big for one model\" or \"fan this out\". Not for single-file edits or tasks one model handles in one pass.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "commit-archaeologist",
+    "description": "Reconstructs why code exists from local git history, including the introducing commit, later changes, current authors, repeated companion files, and likely intent. Use when the user asks \"why does this code exist\", \"who wrote this function and why\", or to \"explain the history of this function\" before a rewrite, refactor, or risky edit. Runs entirely locally.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "dependency-doctor",
+    "description": "Checks requirements.txt, pyproject.toml, and package.json dependency manifests for surface-level direct-dependency footguns: standard-library shadowing pins, abandoned backports, unpinned dependencies, and obvious intra-manifest conflicts, plus opt-in PyPI yanked releases. Use when the user asks to check a manifest for dependency problems, asks why dependencies won't install or whether anything is wrong with their dependencies, wants a dependency autopsy, or suspects dependency manifest rot. Runs offline by default as a local tool for the user's own project, not repository CI.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "first-reader",
+    "description": "Beta readers for any draft, run by simulating how a real reader experiences it, moment by moment. A skim gate, a no-lookahead timed read producing an attention transcript with quit points, a recall test of what a reader remembers the next day, and a trust ledger of the implied author. Use when the user asks for a beta read, beta readers, test readers, human review, reader review, to read something like a human, to be a first reader, whether a piece holds attention or will actually get read, for a quick read of whether a busy skimmer would even open a post, what readers will remember or take away tomorrow, where readers stop reading or bounce, or why a draft still feels off or hollow after anti-slop or humanizer edits. Final gate before publishing; reports where the reading broke; never rewrites.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "project-graveyard",
+    "description": "Scans the developer's machine for dead side projects, autopsies each one from its git history (died at the payments wall, killed by a newer project, finished but never shipped), surfaces their personal death patterns, and picks the corpse most worth resurrecting — then helps ship it. Use when the user mentions abandoned, unfinished, or old side projects, asks \"what should I finish\", wants to revive or resurrect a project, says \"run the graveyard\", wonders why they never finish anything, or is about to start a new project that sounds like one they already built. Runs entirely locally.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "scope-creep-detector",
+    "description": "Analyzes git diffs against a stated intent to detect scope creep, unrelated files, broad pull requests, changes that grew beyond a fix, dependency additions, public API renames, config or CI edits, oversized hunks, and formatting-only files. Use when the user asks whether a change grew beyond the fix, a PR is too broad, or what unrelated stuff they touched, and wants keep, split, or justify guidance. Operates locally and offline.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   },
+   {
+    "dialect": "SKILL.md",
+    "name": "thinking-out-loud",
+    "description": "A contract for what the agent does when a long, messy, stream-of-consciousness ramble arrives (usually voice dictation): act on nothing until the echo brief is approved. The echo audits the entire transfer, mission, locked decisions and constraints, open questions, flips and parked tangents, with the model's inferences and guesses quarantined away from the user's own phrasing, so the user verifies what the model believes, not just what it doubts. Use when the user says \"let me think out loud\" or wants to ramble a bit before building anything, when a message opens with a speech-to-text preamble like \"switching to voice, sorry for typos\", when input is a long weakly punctuated stream with restarts and mid-message reversals (\"actually no, wait, scrap that idea entirely\"), or when the user asks to be interviewed about a fuzzy half-formed idea. Includes an optional capture mode for rambles spread across several messages and an optional targeted interview.",
+    "version": "",
+    "title": "",
+    "repository": "",
+    "repository_id": "",
+    "licence": "Apache-2.0",
+    "reach": [],
+    "packages": [],
+    "remotes": [],
+    "source": "derived"
+   }
+  ]
+ }
+}

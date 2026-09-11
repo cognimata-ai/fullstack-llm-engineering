@@ -1,0 +1,445 @@
+{
+ "note": "Labelled requests, authored for this part. `derived` lifts vocabulary from the listing's own description and is the best case; `authored` is what a person would say. `lexical: false` marks a need no vocabulary overlap could settle.",
+ "needs": [
+  {
+   "id": "r-d1",
+   "catalogue": "registry",
+   "prompt": "kubernetes GKE AKS EKS RBAC audit logging",
+   "expect": "io.github.apatilgtn/k8scortex-mcp",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d2",
+   "catalogue": "registry",
+   "prompt": "jira with scoped api tokens via atlassian",
+   "expect": "io.github.deepwired/mcp-jira-scoped",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d3",
+   "catalogue": "registry",
+   "prompt": "read send and organize email on an imap mailbox",
+   "expect": "com.anymailmcp/mail",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d4",
+   "catalogue": "registry",
+   "prompt": "extract structured json from pdfs images and docx",
+   "expect": "io.github.ClicheFactory/clichefactory-mcp",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d5",
+   "catalogue": "registry",
+   "prompt": "build run and monitor browser automations",
+   "expect": "com.puppetflow/mcp",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d6",
+   "catalogue": "registry",
+   "prompt": "docker host inspection ssh logs and file operations",
+   "expect": "ai.dinglebear/synapse-rmcp",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d7",
+   "catalogue": "registry",
+   "prompt": "invoices expenses customers analytics tax estimates",
+   "expect": "app.miniaccountant/mini-accountant",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-d8",
+   "catalogue": "registry",
+   "prompt": "text to speech transcription and translation",
+   "expect": "ai.kooma/kooma",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "r-a1",
+   "catalogue": "registry",
+   "prompt": "my pods keep restarting on the staging cluster, take a look",
+   "expect": "io.github.apatilgtn/k8scortex-mcp",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a2",
+   "catalogue": "registry",
+   "prompt": "raise a ticket on the board for this bug",
+   "expect": "io.github.deepwired/mcp-jira-scoped",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a3",
+   "catalogue": "registry",
+   "prompt": "clear the newsletters out of my inbox",
+   "expect": "com.anymailmcp/mail",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a4",
+   "catalogue": "registry",
+   "prompt": "pull the line items off this scanned receipt",
+   "expect": "io.github.ClicheFactory/clichefactory-mcp",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a5",
+   "catalogue": "registry",
+   "prompt": "fill in the signup form on that page for me",
+   "expect": "com.puppetflow/mcp",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a6",
+   "catalogue": "registry",
+   "prompt": "tail the container logs on the box",
+   "expect": "ai.dinglebear/synapse-rmcp",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a7",
+   "catalogue": "registry",
+   "prompt": "how much did we spend last quarter and what tax do we owe",
+   "expect": "app.miniaccountant/mini-accountant",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a8",
+   "catalogue": "registry",
+   "prompt": "what did we decide about pricing, somebody said it in a channel",
+   "expect": "io.github.BuilderIO/agent-native-brain",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a9",
+   "catalogue": "registry",
+   "prompt": "take a card payment for this order",
+   "expect": "io.github.codespar/mcp-adyen",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a10",
+   "catalogue": "registry",
+   "prompt": "find me a track I can licence for the trailer",
+   "expect": "io.ainsof/mcp",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a11",
+   "catalogue": "registry",
+   "prompt": "what is bitcoin doing today",
+   "expect": "ai.saascloud/cryptopulse",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "r-a12",
+   "catalogue": "registry",
+   "prompt": "which frequency carries the emergency broadcast round here",
+   "expect": "com.dxtra/dxtra-radio",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a13",
+   "catalogue": "registry",
+   "prompt": "look up a published bicycle guide in the registry",
+   "expect": "com.aiengineerprofessional/guide-registry",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-a14",
+   "catalogue": "registry",
+   "prompt": "call the small public utility for autonomous clients",
+   "expect": "io.github.sadri-dridi/util-019",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-u1",
+   "catalogue": "registry",
+   "prompt": "convert this mov to a gif",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-u2",
+   "catalogue": "registry",
+   "prompt": "book me a flight to lisbon",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-u3",
+   "catalogue": "registry",
+   "prompt": "run terraform plan against our aws account",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-u4",
+   "catalogue": "registry",
+   "prompt": "what is the weather forecast for tomorrow",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "r-u5",
+   "catalogue": "registry",
+   "prompt": "generate a qr code for this url",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-d1",
+   "catalogue": "marketplace",
+   "prompt": "train or fine-tune language models using trl",
+   "expect": "hugging-face-model-trainer",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "m-d2",
+   "catalogue": "marketplace",
+   "prompt": "create and manage datasets on the hugging face hub",
+   "expect": "hugging-face-datasets",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "m-d3",
+   "catalogue": "marketplace",
+   "prompt": "add evaluation results to a model card",
+   "expect": "hugging-face-evaluation",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "m-d4",
+   "catalogue": "marketplace",
+   "prompt": "publish a research paper page and link it to models",
+   "expect": "hugging-face-paper-publisher",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "m-a1",
+   "catalogue": "marketplace",
+   "prompt": "fine-tune a small model on preference pairs",
+   "expect": "hugging-face-model-trainer",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-a2",
+   "catalogue": "marketplace",
+   "prompt": "push my training set up so the team can pull it",
+   "expect": "hugging-face-datasets",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "m-a3",
+   "catalogue": "marketplace",
+   "prompt": "record the benchmark numbers next to the checkpoint",
+   "expect": "hugging-face-evaluation",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "m-a4",
+   "catalogue": "marketplace",
+   "prompt": "put our preprint up and claim authorship",
+   "expect": "hugging-face-paper-publisher",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "m-a5",
+   "catalogue": "marketplace",
+   "prompt": "download a checkpoint from the terminal",
+   "expect": "hugging-face-cli",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "m-a6",
+   "catalogue": "marketplace",
+   "prompt": "run this python script on their gpus",
+   "expect": "hugging-face-jobs",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-a7",
+   "catalogue": "marketplace",
+   "prompt": "chart the loss curve while it trains",
+   "expect": "hugging-face-trackio",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-a8",
+   "catalogue": "marketplace",
+   "prompt": "scrape the product pages off a website",
+   "expect": "brightdata-web-mcp",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-a9",
+   "catalogue": "marketplace",
+   "prompt": "write a small reusable script that calls the hub api",
+   "expect": "hugging-face-tool-builder",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-u1",
+   "catalogue": "marketplace",
+   "prompt": "deploy the model to sagemaker",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "m-u2",
+   "catalogue": "marketplace",
+   "prompt": "annotate these images by hand",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-d1",
+   "catalogue": "skills",
+   "prompt": "reconstruct why code exists from local git history",
+   "expect": "commit-archaeologist",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "s-d2",
+   "catalogue": "skills",
+   "prompt": "check requirements.txt and pyproject.toml for dependency footguns",
+   "expect": "dependency-doctor",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "s-d3",
+   "catalogue": "skills",
+   "prompt": "analyze a git diff against a stated intent for scope creep",
+   "expect": "scope-creep-detector",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "s-d4",
+   "catalogue": "skills",
+   "prompt": "scan the machine for dead side projects and autopsy them",
+   "expect": "project-graveyard",
+   "layer": "derived",
+   "lexical": true
+  },
+  {
+   "id": "s-a1",
+   "catalogue": "skills",
+   "prompt": "why is this cache class here, who put it in and what for",
+   "expect": "commit-archaeologist",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-a2",
+   "catalogue": "skills",
+   "prompt": "is this pull request doing more than its title says",
+   "expect": "scope-creep-detector",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-a3",
+   "catalogue": "skills",
+   "prompt": "my pins look dodgy, take a look before I ship",
+   "expect": "dependency-doctor",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "s-a4",
+   "catalogue": "skills",
+   "prompt": "which of my half-finished repos is worth reviving",
+   "expect": "project-graveyard",
+   "layer": "authored",
+   "lexical": false
+  },
+  {
+   "id": "s-a5",
+   "catalogue": "skills",
+   "prompt": "will anyone actually finish reading this draft",
+   "expect": "first-reader",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-a6",
+   "catalogue": "skills",
+   "prompt": "I dictated a long ramble, read it back before you touch anything",
+   "expect": "thinking-out-loud",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-a7",
+   "catalogue": "skills",
+   "prompt": "this is too big for one pass, spread it over cheap workers",
+   "expect": "advisor-orchestrator-worker",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-u1",
+   "catalogue": "skills",
+   "prompt": "rename every variable in this file",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  },
+  {
+   "id": "s-u2",
+   "catalogue": "skills",
+   "prompt": "write me a commit message",
+   "expect": "",
+   "layer": "authored",
+   "lexical": true
+  }
+ ]
+}

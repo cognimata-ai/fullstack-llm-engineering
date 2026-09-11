@@ -1,0 +1,86 @@
+{
+ "note": "Measured by installing each package into an empty environment and counting what landed. A size is a claim about a date.",
+ "installs": [
+  {
+   "channel": "npm",
+   "identifier": "@modelcontextprotocol/sdk",
+   "version": "1.30.0",
+   "units": 97,
+   "megabytes": 29,
+   "entrypoint": "",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "npm",
+   "identifier": "@modelcontextprotocol/server-everything",
+   "version": "2026.8.31",
+   "units": 123,
+   "megabytes": 31,
+   "entrypoint": "mcp-server-everything",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "npm",
+   "identifier": "@modelcontextprotocol/server-memory",
+   "version": "2026.8.31",
+   "units": 111,
+   "megabytes": 29,
+   "entrypoint": "mcp-server-memory",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "npm",
+   "identifier": "@modelcontextprotocol/server-filesystem",
+   "version": "2026.8.31",
+   "units": 135,
+   "megabytes": 36,
+   "entrypoint": "mcp-server-filesystem",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "npm",
+   "identifier": "@modelcontextprotocol/server-sequential-thinking",
+   "version": "2026.8.31",
+   "units": 129,
+   "megabytes": 30,
+   "entrypoint": "mcp-server-sequential-thinking",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "pypi",
+   "identifier": "mcp",
+   "version": "2.2.0",
+   "units": 28,
+   "megabytes": 32,
+   "entrypoint": "",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "pypi",
+   "identifier": "mcp-server-fetch",
+   "version": "2026.8.18",
+   "units": 43,
+   "megabytes": 50,
+   "entrypoint": "mcp-server-fetch",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "pypi",
+   "identifier": "mcp-server-time",
+   "version": "2026.8.18",
+   "units": 32,
+   "megabytes": 35,
+   "entrypoint": "mcp-server-time",
+   "recorded": "2026-09-11"
+  },
+  {
+   "channel": "pypi",
+   "identifier": "mcp-server-git",
+   "version": "2026.8.18",
+   "units": 33,
+   "megabytes": 33,
+   "entrypoint": "mcp-server-git",
+   "recorded": "2026-09-11"
+  }
+ ]
+}
