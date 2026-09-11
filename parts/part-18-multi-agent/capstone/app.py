@@ -1,0 +1,4906 @@
+"""The product, v0.18. The org chart is priced before it is drawn.
+
+Changes from v0.17 (Part 17):
+
+* **``/topology`` is the increment, and it costs nothing to run.** The four
+  shapes this product could be arranged in -- one agent with every tool, a fixed
+  chain, a supervisor with specialists, a shared board -- priced as closed forms
+  before a single token is spent. The column that is new is ``prefixes``: a solo
+  agent pays one system-plus-tools block on every step of one conversation, and a
+  team pays one per member. v0.13 priced an unstable prefix at 1.24x of no cache
+  at all; a team has this many to keep byte-stable rather than one.
+* **``/packet`` measures the boundary with no model in it.** Everything a worker
+  will ever know about its task has to cross a packet, and the packet has nine
+  fields. The prose boundary the most-copied example in the pool uses has a slot
+  for **two** of them. That is not carelessness and it is not fixable by writing
+  more carefully: ``structural`` is the count of fields the format cannot carry.
+* **``/delegate <q>`` runs the same question twice**, once as this product's
+  single agent and once as a supervisor with four specialists, and prints both
+  rows with the same tools, the same model and the bound stated per arm.
+* **``/tax`` splits what the org chart charged** by the boundary that charged it:
+  prefixes paid per member, context restated into packets because a worker does
+  not share your conversation, worker prose the supervisor reads back, and the
+  extra model calls spent reading it. Two of the four are structural and two are
+  what a result contract is for.
+* **``/rollup`` keeps every member's nine numbers** instead of flattening them
+  into a total, which is what makes ``/who``-style blame possible at all.
+  v0.17 measured ``tool_errors``, ``parse_errors`` and ``repeats`` as absent from
+  **all seven** third-party runtimes, so this roll-up is the thing you lose when
+  you port the diagram.
+* **``/earn`` is the verdict with the caveat attached.** *"The same bound"* is
+  ambiguous for a team and the ambiguous reading is the flattering one:
+  ``max_steps`` given per member instead of per team is ``agents`` times the
+  budget. The caveat travels with the multiple rather than beside it.
+
+Changes from v0.16 (Part 16):
+
+* **``/survive`` is the increment.** Part 04's capstone lints tools at startup:
+  is the schema well formed, is the description a sentence. v0.17 adds the
+  question that lint could not ask -- *does what I wrote survive the runtime I
+  am about to ship it on* -- and the answer is on the banner before the first
+  question. Our three tools carry five parameter descriptions between them; on
+  two of the eight runtimes, none of the five reaches the model.
+* **``/port`` is the table that makes it a measurement.** Eight runtimes, the
+  identical three Python functions, the identical Google-style docstrings, and
+  eight different contracts. Recorded by ``data/make_fixtures.py`` at pinned
+  versions, with no model anywhere in it.
+* **``/contract <tool>`` shows one tool eight ways**, because a rate hides the
+  difference between a runtime that drops your parameter descriptions and one
+  that relocates them into a blob of prose.
+* **``/record`` asks how many of v0.13's nine numbers survive the port.**
+  ``tool_errors``, ``parse_errors`` and ``repeats`` are absent from **all seven**
+  third-party runtimes -- which is to say the detectors of v0.15 and the fault
+  classifier of v0.13 have nothing to read on any of them.
+* **``/price`` puts two numbers beside each other**: what a runtime costs to
+  install, and what its encoding of your tools costs on every step. The dearest
+  is 1.44x the cheapest for the identical three functions.
+* **``/ship`` is the decision, with its three bars written down** so that
+  somebody who disagrees can point at the line they would change. Two of eight
+  clear all three, and one of the two is not a framework.
+
+**No framework was installed to produce any of this.** Five of them together are
+352 wheels and 907 MB, and one brings an ONNX inference runtime and a vector
+database. ``fsllm.ports`` gates each one behind ``available()``; the committed
+recording is what the product reads.
+
+Changes from v0.15 (Part 15):
+
+* **``/flow`` runs the research step as a state graph** -- three nodes, two of
+  them writing the same ``findings`` key. It prints the supersteps, and then it
+  prints ``lost``, which is the number no graph runtime reports.
+* **``/lost`` is the reason there is a number to print.** One schema, two
+  topologies: in parallel the unreduced key is an ``InvalidUpdate`` and the run
+  stops; on a path it is a wrong answer that reports success. The defect is the
+  same. The topology only decides whether you hear about it.
+* **``/reduce`` asks whether the reducer cares about order**, because the order
+  is node-*name* order and therefore an identifier is load-bearing. Renaming a
+  node reorders a reduced list. ``add_unique`` deduplicates and is **still**
+  order-sensitive; ``union`` is not.
+* **``/durable`` writes the thread to disk and reads it back with a new object**,
+  which is what "durable" has to mean. ``MemoryCheckpointer`` is the default in
+  every tutorial and clears no part of that bar.
+* **``/fork`` shows that rewinding is a move, not a copy.** ``update_state`` on
+  a past checkpoint makes the fork the thread's *head*; the original leaf is
+  orphaned and reachable only by id.
+* **``/approve`` puts a human in the middle with ``interrupt()``**, written
+  inside an ordinary node rather than through a wrapper -- and counts the
+  replays, because the node body runs ``1 + resumes`` times while its channel
+  writes do not.
+* **``/conform`` holds our arithmetic against the recording** of what real
+  LangGraph 1.2.11 did with the same ten graphs, and prints the disagreements
+  rather than the rate.
+
+**The bound moved with it.** ``GraphLimits`` carries ``max_tasks`` as well as
+``max_supersteps``, because ``recursion_limit`` counts supersteps, ships at
+10007, and cannot see the width of one. A breach returns a partial record, the
+way Part 13's ``AgentRun`` does and the way ``GraphRecursionError`` does not.
+
+Changes from v0.14 (Part 14):
+
+* **``/runaway`` breaks it on purpose.** The v0.13 loop with the step ceiling
+  moved out of the way and one tool that cannot work. It runs until a ceiling
+  that happens to be set stops it, having learned nothing on any of the twenty
+  four calls -- and the bill is quadratic in the step count while every cap in
+  the audited pool is linear in it. Everything v0.13 needed in order to stop was
+  already on the record: ``ok`` was false on every result and every signature was
+  already in the ring buffer.
+* **``/detect`` scores three doom-loop detectors as classifiers.** Nothing in
+  the audited pool implements one; three sources describe one. Byte-for-byte
+  equality, the offset-walk shape, and how much of what came back had not come
+  back before -- both error rates, per declared layer, over twenty-six labelled
+  trajectories. They lose **disjoint** cases, so the members are printed and not
+  only the union, and the union aborts one working run in six.
+* **``/stuck`` points them at the run you just did.** With the reasons, and with
+  the two columns precision and recall cannot express: how many calls a firing
+  saved, and how many a miss burned.
+* **``/govern`` audits the cap stack rather than listing it.** Five layers from
+  the audited cost governor, on its own runaway profile, with the column it does
+  not have: how many runs each cap bound that no other cap would have. Four of
+  the five come back zero. *An instrument that has never fired is an assertion.*
+* **``/fault`` splits one counter into two populations.** ``max_tool_errors``
+  gives a missing credential the three attempts a rate limit deserves. A
+  permanent fault gets none, because it will fail identically forever.
+* **Every agent command runs under a supervisor**, attached at the step
+  boundary, and the app says which layer stopped the run. ``stuck`` and
+  ``governed`` are endings v0.14 could not name.
+
+    FSLLM_PATH=local uv run python parts/part-16-langgraph/capstone/app.py
+    FSLLM_PATH=fake  uv run python parts/part-16-langgraph/capstone/app.py --demo
+
+The honest limits, unchanged in kind from v0.15. The graph commands run on
+``fsllm.pregel``, which is a model of a state graph's semantics and not a
+reimplementation of LangGraph -- ``langgraph`` is an optional extra and the
+product does not require it. What makes that honest rather than convenient is
+``/conform``: the same ten graphs were run on the real library by
+``data/make_fixtures.py``, and the recording is what our arithmetic is scored
+against.
+
+ ``/agent`` and ``/pattern`` on
+the **fake** path answer without choosing tools, because the offline provider
+does not choose them, and that is left visible rather than special-cased. Every
+rate ``/detect`` prints is a fact about ``data/trajectories.json``, which
+declares its two layers and says in its own header that its labels are a
+person's reading of whether the agent was making progress. **No model produced
+those trajectories.** What is measured is the detector's arithmetic and the cap
+stack's order of operations -- the parts a vendor's next checkpoint cannot move.
+"""
+
+from __future__ import annotations
+
+import json
+import sys
+from collections.abc import Sequence
+from dataclasses import dataclass, field, replace
+from operator import add as _op_add
+from pathlib import Path as FilePath
+from typing import Annotated, Literal, cast
+
+from pydantic import BaseModel, Field, ValidationError
+from typing_extensions import TypedDict
+
+from fsllm import (
+    BudgetExceeded,
+    CachePolicy,
+    Completion,
+    ContextPolicy,
+    CostMeter,
+    FsllmError,
+    Message,
+    Path,
+    ProviderError,
+    RetryExhausted,
+    ToolCall,
+    ToolSpec,
+    describe_errors,
+    fit,
+    get_settings,
+    llm_call,
+    tool_result,
+    validate_tool_call,
+)
+from fsllm.agent import (
+    AgentRun,
+    Limits,
+    ReActLoop,
+    Tool,
+    ToolLoop,
+    ToolRegistry,
+    divergence,
+    load_scenarios,
+    price_loop,
+    replay,
+)
+from fsllm.bench import (
+    GoldVerifier,
+    Ledger,
+    Task,
+    TestVerifier,
+    Verifier,
+    load_behaviours,
+    load_critiques,
+    load_tasks,
+)
+from fsllm.caching import report
+from fsllm.chunk import CHUNKERS, Chunk, ChunkPolicy, chunk_corpus, document_text
+from fsllm.cite import CitingReader, verify
+from fsllm.contract import Contract as PortContract
+from fsllm.contract import absent as port_absent
+from fsllm.contract import dropped as port_dropped
+from fsllm.contract import fidelity as port_fidelity
+from fsllm.contract import handling as port_handling
+from fsllm.contract import leaks as port_leaks
+from fsllm.contract import losses as port_losses
+from fsllm.contract import on_failure as port_on_failure
+from fsllm.contract import portable as port_portable
+from fsllm.contract import prefix_chars as port_prefix_chars
+from fsllm.embed import (
+    BGE_SMALL,
+    Bm25Retriever,
+    DenseRetriever,
+    Encoder,
+    Hit,
+    RecordedEncoder,
+    Retriever,
+    VectorStore,
+    fastembed_available,
+    fastembed_encoder,
+)
+from fsllm.errors import ConfigError, ExtractError
+from fsllm.evalset import audit, corpus_fingerprint, load_evalset
+from fsllm.govern import (
+    DetectorCap,
+    FaultCap,
+    Governor,
+    GraceCall,
+    Guard,
+    Profile,
+    RequestCap,
+    SpendCap,
+    StepCap,
+    VelocityCap,
+    attribution,
+    classify_fault,
+    faults,
+    simulate,
+)
+from fsllm.graph import (
+    AggregateResult,
+    CommunitySummary,
+    EdgeReader,
+    ExtractiveSummariser,
+    GraphRetriever,
+    KnowledgeGraph,
+    Mention,
+    PatternExtractor,
+    Resolution,
+    Triple,
+    Walk,
+    adjusted_rand,
+    aggregate,
+    build_graph,
+    global_search,
+    link,
+    load_pairs,
+    load_triples,
+    louvain,
+    plan_aggregate,
+    refine,
+    resolve,
+    score_extraction,
+    score_resolution,
+    summarise_communities,
+)
+from fsllm.handoff import DIALECTS as PACKET_DIALECTS
+from fsllm.handoff import PACKET_FIELDS, Packet, classify_return, render, structural
+from fsllm.handoff import fidelity as packet_fidelity
+from fsllm.handoff import losses as packet_losses
+from fsllm.handoff import round_trip as packet_round_trip
+from fsllm.hybrid import Contribution, HybridRetriever
+from fsllm.ingest import Document, ingest, why
+from fsllm.judge import (
+    CORRECTNESS,
+    GROUNDING,
+    AnswerCase,
+    Judge,
+    ModelJudge,
+    SubstringJudge,
+    Verdict,
+    load_answers,
+    score_judge,
+)
+from fsllm.lg import conformance, load_observations
+from fsllm.metrics import Judgments, load_judgments, score_run, table
+from fsllm.patterns import (
+    Debate,
+    Direct,
+    Divergence,
+    NeverStop,
+    Pattern,
+    PatternRun,
+    Plan,
+    PlanAndSolve,
+    ReActPattern,
+    Reflect,
+    SentinelStop,
+    VerifierStop,
+    changed_minds,
+    contributions,
+    cost_shape,
+    measure,
+    reading,
+    with_script,
+)
+from fsllm.ports import RUNTIMES as PORT_RUNTIMES
+from fsllm.ports import Observation as PortObservation
+from fsllm.ports import authored as port_authored
+from fsllm.ports import load_observations as load_port_observations
+from fsllm.pregel import END as PREGEL_END
+from fsllm.pregel import START as PREGEL_START
+from fsllm.pregel import Channel as PregelChannel
+from fsllm.pregel import Command as PregelCommand
+from fsllm.pregel import (
+    FileCheckpointer,
+    GraphLimits,
+    InvalidUpdate,
+    MemoryCheckpointer,
+    add,
+    add_unique,
+    as_spec,
+    load_specs,
+    lost_writes,
+    order_sensitive,
+    schema_of,
+    shape,
+    union,
+)
+from fsllm.pregel import Schema as PregelSchema
+from fsllm.pregel import StateGraph as PregelGraph
+from fsllm.pregel import fork as pregel_fork
+from fsllm.pregel import history as pregel_history
+from fsllm.pregel import interrupt as pregel_interrupt
+from fsllm.pregel import replays as pregel_replays
+from fsllm.pricing import spec_for
+from fsllm.rag import (
+    Evidence,
+    ExtractiveReader,
+    Support,
+    assemble,
+    fact_in,
+    query_bearing,
+    supported,
+    tally,
+    triage,
+)
+from fsllm.react import DIALECTS, survives, system_prompt
+from fsllm.react import Action as ReactAction
+from fsllm.rerank import RecordedCrossEncoder, Reranker, reranked_as_hits
+from fsllm.rewrite import (
+    IdentityRewriter,
+    MultiQueryRetriever,
+    RecordedRewriter,
+    Rewriter,
+    load_rewrites,
+)
+from fsllm.route import CascadeRouter, HeuristicRouter, Route, RouteCase, Router, score_router
+from fsllm.stats import compare
+from fsllm.stuck import (
+    AnyOf,
+    RepeatDetector,
+    StallDetector,
+    WalkDetector,
+    disagreements,
+    load_trajectories,
+    results_of,
+    score_detector,
+)
+from fsllm.team import (
+    Blackboard,
+    Delegated,
+    Member,
+    Pipeline,
+    Solo,
+    TeamLedger,
+    TeamRun,
+    Topology,
+    context_tax,
+    earns_its_keep,
+    prefix_report,
+    stuck_member,
+    team_shape,
+    team_tools,
+    visibility,
+)
+from fsllm.tokens import count_tokens
+
+DEFAULT_LIMIT_USD = 0.25
+MAX_TOOL_HOPS = 3
+
+TRIM_EVERY = 5
+"""Turns between trims.
+
+Not a tuning knob so much as the lesson: every trim is a cache write, so a
+session that trims whenever it *could* pays the write premium on every single
+turn. Trim rarely, in large steps. See the chapter's cadence table.
+"""
+
+TOP_K = 5
+"""Chunks retrieved per question.
+
+Part 07 measured this rather than guessing it: on the frozen eval set, recall
+goes 0.74 at k=1, 0.94 at k=3 and 0.98 at k=10, while the prompt grows linearly.
+Five is where the curve flattens, and every one of those words is re-sent every
+turn -- which is Part 05's arithmetic, now applied to retrieved context.
+"""
+
+DENSE_FLOOR = 0.55
+"""Below this cosine, the best chunk is not an answer.
+
+Calibrated against the frozen eval set: the fifty answerable questions score
+between 0.61 and 0.89, so a floor at 0.55 sits below every one of them.
+"""
+
+BM25_FLOOR = 6.0
+"""The same idea for BM25, and **on a completely different scale**.
+
+BM25 scores are unbounded and uncalibrated. Measured on this corpus, answerable
+questions score 8 to 22 and questions the corpus cannot answer score 1 to 4.2 --
+close enough that the ranges nearly touch -- and the eval set's tenth percentile
+is 6.14. So a floor at 6.0 refuses roughly one answerable question in ten, and
+that is the trade rather than a defect.
+
+The two constants are not comparable with each other and neither transfers to
+another corpus. A similarity score is not a probability, and treating one as a
+confidence is how a system answers fluently from the wrong article. The real
+relevance check is Part 10's.
+"""
+
+HYBRID_WEIGHT = 0.5
+"""Share of the combined score given to the dense arm.
+
+Swept on the frozen fifty: 0.4, 0.5 and 0.6 all score 0.980 and the two ends of
+the range score 0.900 and 0.960. That is a **plateau, not a peak** -- reading a
+maximum off a column of fifty questions is fitting noise -- so this is the
+middle of the flat region rather than the argmax.
+"""
+
+RETRIEVAL_DEPTH = 20
+"""How deep each arm is asked before combining.
+
+A chunk only one arm found can only be rescued if the other arm's list was long
+enough to reach it. Three to four times :data:`TOP_K`. Too shallow and the
+second arm is an expensive re-sort.
+"""
+
+INDEX_THRESHOLD = 2_000
+"""Chunks below which an approximate index is not worth building.
+
+Measured in this part rather than assumed. On synthetic clustered vectors, IVF
+at four probes buys 4.4x fewer comparisons at 500 vectors and 12x at 4,000; on
+this corpus's 131 chunks the best configuration saves a bit over half the
+comparisons and loses recall doing it, and probing every cell costs *more* than
+the flat scan it replaced. So: exact search, and a threshold that says when to
+look again. See ``/index``.
+"""
+
+CORPUS = FilePath(__file__).resolve().parents[2] / "part-07-chunking-embeddings" / "data"
+"""Part 07's corpus, shared rather than copied.
+
+Fifty-four articles, one frozen eval set and one recorded encoder. Duplicating
+them here would give this part its own corpus and its own numbers, and the two
+sets of numbers would stop being comparable -- which is the whole reason the
+eval set was frozen with a fingerprint in the first place.
+"""
+
+PART10 = FilePath(__file__).resolve().parents[2] / "part-10-production-rag" / "data"
+PROBES = FilePath(__file__).resolve().parents[2] / "part-09-naive-rag" / "data" / "probes.json"
+
+DATA11 = FilePath(__file__).resolve().parents[2] / "part-11-rag-evaluation" / "data"
+"""Part 11's judgment set and labelled answers, named absolutely.
+
+Written this way because the class of bug is now on the record twice. Moving
+this file from Part 10's directory to Part 11's broke ``PART10``, which had been
+``parents[1]``, and ``/ablate`` silently dropped four of its eight rows -- no
+error, a shorter table. Moving it again to Part 12 would have done the same to
+``DATA11``. **A path that resolves to a directory with nothing in it fails by
+producing less output, and less output does not look like a failure.**
+"""
+
+DATA12 = FilePath(__file__).resolve().parents[2] / "part-12-graph-rag" / "data"
+"""And it happened a third time, moving this file from Part 12's directory here.
+
+``DATA12`` was ``parents[1] / "data"``, so it became Part 13's data directory,
+which holds no bridge documents and no gold triples. The demo did not raise: the
+graph came back with 54 documents instead of 58, 132 relations instead of 161,
+and a line saying extraction quality was unknown. Every one of those is a
+plausible number. Only the corpus count gave it away.
+
+The rule this repository keeps re-learning: **name a shared fixture by the part
+that owns it, never relative to the file reading it.** ``DATA13`` below is the
+only path that may be relative, because it is this part's own.
+"""
+
+DATA13 = FilePath(__file__).resolve().parents[2] / "part-13-agent-loop" / "data"
+"""A fourth time, and this one was caught by the rule rather than by a symptom.
+
+``DATA13`` was ``parents[1] / "data"`` in v0.13, which was correct there because
+Part 13 owned those files. Copying this file into Part 14 made the same
+expression resolve to *this* part's data directory -- which exists, and holds ten
+benchmark tasks rather than twelve scenarios. ``/loops`` would have found no
+``scenarios.json`` and printed a shorter table.
+
+**Name a shared fixture by the part that owns it, never relative to the file
+reading it.** ``DATA14`` below is the only path here that may be relative.
+"""
+
+DATA14 = FilePath(__file__).resolve().parents[2] / "part-14-agentic-patterns" / "data"
+"""A fifth time. ``DATA14`` was ``parents[1] / "data"`` in v0.14, and copying this
+file into Part 15 makes that expression resolve to *this* part's data directory,
+which exists and holds one labelled trajectory file rather than ten benchmark
+tasks. ``/bench`` would have raised on a missing ``tasks.json`` -- which is the
+loud version, and only because a guard added in v0.14 checks for the file.
+
+**Name a shared fixture by the part that owns it, never relative to the file
+reading it.** ``DATA16`` below is the only path here that may be relative."""
+
+DATA15 = FilePath(__file__).resolve().parents[2] / "part-15-bounding-agents" / "data"
+"""A sixth time, and the rule caught it again rather than a symptom. ``DATA15``
+was ``parents[1] / "data"`` in v0.15 and was correct there; copying this file
+into Part 16 makes it resolve to Part 16's own directory, which exists and holds
+graph specs rather than trajectories. ``/detect`` would have failed to find a
+single labelled trajectory and reported error rates over an empty set."""
+
+DATA16 = FilePath(__file__).resolve().parents[2] / "part-16-langgraph" / "data"
+"""A seventh time, and the rule caught it again before it could fire.
+
+``DATA16`` was ``parents[1] / "data"`` in v0.16 and was correct there. Copied
+into Part 17 it resolves to a directory of tool-contract recordings, so
+``/conform`` would have scored our graph semantics against eight framework
+observations -- ``load_observations`` would have raised on the missing ``spec``
+key, which is the loud direction, but ``/flow`` and ``/lost`` read ``specs.json``
+and would simply have found nothing. **Exactly one path in this file may be
+relative, and it is the one belonging to the part that owns this copy.**"""
+
+DATA17 = FilePath(__file__).resolve().parents[2] / "part-17-framework-landscape" / "data"
+"""An eighth time, and the rule caught it again.
+
+``DATA17`` was ``parents[1] / "data"`` in v0.17 and was correct there. Copied
+into Part 18 it resolves to a directory of delegation packets and support-triage
+tasks, so ``contracts.json`` would simply be absent -- and the guard added in
+v0.17 turns that into ``ports: no contract recording found`` on the banner of
+every single run, which is the quiet direction. The banner would have been wrong
+from startup and nothing would have raised.
+
+Its own docstring had already rotted in the same way: it described *"ten graph
+specs and what LangGraph did with them"*, which is Part 16's fixture, because
+that sentence was copied forward with the line and never re-read."""
+
+DATA18 = FilePath(__file__).resolve().parents[1] / "data"
+"""This part's own fixture: the delegation packets, and the support-triage tasks.
+
+**Exactly one path in this file may be relative, and it is this one** -- the
+directory belonging to the part that owns this copy. Eight occurrences now."""
+BRIDGE = DATA12 / "bridge"
+TRIPLES = DATA12 / "triples.json"
+QUESTIONS = DATA12 / "questions.json"
+EVALSET = CORPUS / "evalset.json"
+QRELS = DATA11 / "qrels.json"
+ANSWERS = DATA11 / "answers.json"
+BASELINE = FilePath(__file__).resolve().parent / "baseline.json"
+"""Where ``/regress`` compares against. Committed, so the first run has something.
+
+A baseline nobody can see is a baseline nobody re-derives. This one names the
+configuration it was measured under and carries the judgment fingerprint, and
+``/regress`` refuses to compare across a different one: two runs quoting
+different fingerprints are two experiments whatever the table says.
+"""
+
+EVAL_K = 5
+"""Depth ``/eval`` scores to. Quote it -- nDCG@5 and nDCG@10 are two metrics."""
+"""Part 09's 26 labelled turns, and the vectors for their questions.
+
+Committed, which is what makes ``/catalogue`` and ``/gate`` regression checks
+rather than demonstrations.
+"""
+
+RERANK_DEPTH = 20
+"""Candidates a cross-encoder rescores. The entire cost knob, paid per query.
+
+Measured in this part rather than assumed: on 70-word chunks the depth sweep is
+flat from 3 upwards and *below* not reranking at all, and at 25-word chunks the
+same model takes the near-duplicate probes from 0.333 to 1.000. See ``/ablate``.
+"""
+
+FUSE_BY_DEFAULT = False
+"""Off. v0.10 shipped RRF as the default; v0.11's own metrics say it was wrong.
+
+Part 10 chose rank fusion over Part 08's weighted score sum because the two were
+"two questions apart with an interval that touches zero" -- and that interval was
+computed on **presence at k**, the one metric that cannot see a result move
+inside the list. Scored on rank instead, over the same fifty questions and the
+same corpus:
+
+    mrr   rrf - weighted: -0.087 [-0.153, -0.033]  significant
+    ndcg  rrf - weighted: -0.071 [-0.124, -0.028]  significant
+    hit   rrf - weighted: -0.040 [-0.100, +0.000]  inside the noise
+
+The mechanism is not subtle. The weighted sum puts the answering chunk **first**
+on 46 of 50 questions; RRF on 40. Six answers moved down the list, and every
+metric Part 10 looked at was blind to that by construction.
+
+Part 10's own reference notes say "measure the order, never presence at k" --
+about the reranker, one section after choosing the fusion on presence at k. The
+flag stays, because on a corpus where the two arms disagree more often the
+constant-free version may well win; ``/fuse`` and ``/regress`` are how you
+retake the decision on yours.
+"""
+
+RERANK_BY_DEFAULT = False
+"""Off. On this corpus it costs 300 forward passes a query to lose two probes.
+
+Not deleted, because that is a fact about 145 chunks of 70 words and not about
+cross-encoders. ``/rerank`` turns it on and ``/ablate`` says what it did.
+"""
+
+GRAPH_HOPS = 2
+"""How far the graph arm walks. Two, because two is what a join needs.
+
+Swept in this part's worked example rather than assumed: one hop answers none of
+the twelve join questions -- one hop is the document you already had -- and three
+answers one more at the cost of a wider neighbourhood on every other question.
+"""
+
+GRAPH_BY_DEFAULT = False
+"""The graph is a second arm, and this is the measurement that says so.
+
+On Part 07's frozen fifty -- ordinary single-passage lookups -- the graph arm
+scores ``hit@5 0.040`` against the hybrid retriever's ``0.980``, and returns
+nothing at all on forty-seven of them, because most ordinary questions name no
+entity a graph holds. On the twelve join questions the order reverses: 11 of 12
+against 0 of 12.
+
+So neither arm is the default. The **router** is, and it is a classifier whose
+two error rates ``/route`` prints. Making the graph the default would be the
+same mistake Part 10 made with rank fusion, from the same cause: choosing on the
+questions the new thing was built for.
+"""
+
+CHUNKER = "structural"
+"""The arm Part 07's bake-off chose: block-aligned, heading carried.
+
+It was not the highest-scoring arm -- it tied with sliding inside the noise and
+indexes 19 fewer chunks per hundred. Choosing the cheaper of two arms a
+measurement cannot separate is the whole point of running the comparison.
+"""
+
+DOC_HEADER = "Reference document: {name} (read by {rung}, {pages} page(s))"
+"""How a loaded document announces itself in the prompt.
+
+After the cached prefix, never inside it. A document interpolated into the
+system prompt changes the prefix the moment somebody loads a different one,
+which is Part 05's rule and costs a full cache write per load.
+"""
+
+HEADROOM = 0.85
+"""Trim when the prompt passes this fraction of the budget, not when it breaks it.
+
+Waiting for the actual limit means the turn that discovers the problem is the
+turn that fails. Leaving a margin means the trim happens on a turn that was
+going to succeed anyway.
+"""
+
+
+def load_recordings() -> dict[str, list[str]]:
+    """The OCR recordings shipped with this part, if they are where they should be.
+
+    A recording, not an OCR run, and labelled as one in its own metadata. It
+    stands in for the top rung so the ladder can be exercised with no key and no
+    model; see the part's REFERENCES.md.
+    """
+    data = FilePath(__file__).resolve().parents[2] / "part-06-ingestion" / "data"
+    out: dict[str, list[str]] = {}
+    for path in sorted(data.glob("*.ocr.json")):
+        payload = json.loads(path.read_text(encoding="utf-8"))
+        out[str(payload["source"])] = list(payload["pages"])
+    return out
+
+
+@dataclass(frozen=True, slots=True)
+class KnowledgeBase:
+    """Fifty-four articles, chunked once and searchable.
+
+    Built at startup rather than per question: ingestion, chunking and encoding
+    are the expensive half of retrieval and none of them depends on what is
+    asked. What a question costs is one encode and a scan.
+    """
+
+    chunks: tuple[Chunk, ...]
+    retriever: Retriever
+    gate: Retriever
+    documents: int
+    floor: float
+    encoder: str
+    arms: str
+    reranker: Reranker | None = None
+    rewriter: Rewriter | None = None
+    # v0.12: a second arm and the store behind it. Built here for the same
+    # reason as everything else in this record -- extraction, resolution and
+    # community detection are indexing costs, and a product that pays them per
+    # question has misunderstood which half is expensive.
+    graph: KnowledgeGraph | None = None
+    resolution: Resolution | None = None
+    triples: tuple[Triple, ...] = ()
+    graph_arm: GraphRetriever | None = None
+    summaries: tuple[CommunitySummary, ...] = ()
+    router: Router | None = None
+
+    def graph_search(self, question: str, k: int = TOP_K) -> tuple[list[Hit], Walk | None]:
+        """The graph arm's passages, and the walk that found them.
+
+        The walk comes back with the hits because it is the explanation. An
+        answer assembled from a neighbourhood nobody can see is *less* auditable
+        than the vector search it replaced, which at least named its chunks.
+        """
+        if self.graph_arm is None:
+            return [], None
+        hits = self.graph_arm.search(question, k)
+        return hits, self.graph_arm.last_walk
+
+    def answer_relation(self, question: str) -> str | None:
+        """The sentence of the edge that answers, if the walk crossed one.
+
+        This is :class:`fsllm.graph.EdgeReader`, and it is in the product
+        because of a measurement rather than a hunch: a reader that ranks
+        context sentences by similarity to the question cannot answer a join,
+        because a join's answer sentence is the sentence in the context least
+        like the question. The relation goes into the prompt beside the
+        passages, which is what stops a model repeating the same mistake.
+        """
+        if self.graph is None:
+            return None
+        sentence = EdgeReader(graph=self.graph, hops=GRAPH_HOPS).read(question, "")
+        return sentence if sentence != "I don't know." else None
+
+    def aggregate_for(self, question: str) -> AggregateResult | None:
+        """Plan and run a structured query, or say the question is not one."""
+        if self.graph is None:
+            return None
+        plan = plan_aggregate(question, self.graph)
+        return aggregate(self.graph, plan) if plan is not None else None
+
+    @property
+    def median_words(self) -> int:
+        sizes = sorted(c.words for c in self.chunks)
+        return sizes[len(sizes) // 2] if sizes else 0
+
+    def search(self, question: str, k: int = TOP_K) -> list[Hit]:
+        """Retrieve, and rerank when a reranker is configured.
+
+        The reranker scores against the question **as asked**, not against a
+        rewritten variant. A rewrite is a retrieval aid; relevance is judged
+        against what the user wanted. Reranking against a rewrite scores the
+        rewriter.
+        """
+        if self.reranker is None:
+            return self.retriever.search(question, k)
+        deep = self.retriever.search(question, RERANK_DEPTH)
+        return reranked_as_hits(self.reranker.rerank(question, deep, k))
+
+    def set_history(self, history: Sequence[Message]) -> None:
+        """Hand the conversation so far to a resolver, if there is one."""
+        if isinstance(self.retriever, MultiQueryRetriever):
+            self.retriever.history = list(history)
+
+    @property
+    def last_rewrite(self) -> object:
+        retriever = self.retriever
+        return retriever.last_rewrite if isinstance(retriever, MultiQueryRetriever) else None
+
+    def contributions(self, question: str, k: int = TOP_K) -> list[Contribution]:
+        """The same ranking, with each arm's share kept separate.
+
+        Empty on the single-arm path, where the question does not arise.
+        """
+        if isinstance(self.retriever, HybridRetriever):
+            return self.retriever.explain(question, k)
+        return []
+
+    def best_score(self, question: str) -> float:
+        """The gate: the best **raw** score from one arm, on its own scale.
+
+        Not the combined score. Combining normalises each arm over the list it
+        returned for this query, so the top hit lands near 1.0 whatever was
+        asked -- including a question nothing in the corpus answers. A threshold
+        on that number does not refuse anything. The threshold has to live where
+        the scale does, which is on an arm.
+        """
+        found = self.gate.search(question, 1)
+        return found[0].score if found else 0.0
+
+    def wants_an_index(self) -> bool:
+        """Whether this corpus is big enough for approximate search to pay."""
+        return len(self.chunks) >= INDEX_THRESHOLD
+
+    def summarise(self) -> str:
+        return (
+            f"{self.documents} articles, {len(self.chunks)} chunks "
+            f"({self.median_words} words median), {self.arms}, floor {self.floor:g}"
+        )
+
+
+def recorded_encoder(root: FilePath | None = None) -> Encoder | None:
+    """The committed vectors, replayed. **Not a production path.**
+
+    Four recordings, layered: Part 07's corpus and frozen fifty, Part 09's 26
+    probe questions, Part 10's rewritten queries, and Part 12's four bridge
+    documents and twenty-four questions, stacked by
+    ``RecordedEncoder(..., extra=...)``. One file per part rather than one
+    regenerated superset, so no part can silently change another's numbers.
+
+    It still covers only what somebody wrote down, so it raises on a question
+    nobody did -- which is every real one. It is here so ``--demo`` and
+    ``/catalogue`` run with no model and no network; the product itself takes
+    the live encoder or falls back to BM25.
+    """
+    stem = (root or CORPUS) / f"vectors-{BGE_SMALL.split('/')[-1]}"
+    if not stem.with_name(stem.name + ".json").is_file():
+        return None
+    layers: list[VectorStore] = []
+    for data in (PROBES.parent, PART10, DATA12):
+        layer = data / stem.name
+        if layer.with_name(layer.name + ".json").is_file():
+            layers.append(VectorStore.read(layer))
+    return RecordedEncoder(VectorStore.read(stem), extra=tuple(layers))
+
+
+def recorded_reranker(chunks: Sequence[Chunk]) -> Reranker | None:
+    """The recorded cross-encoder, rehydrated against what is indexed.
+
+    ``None`` when the recording is not there, which is not an error: the
+    reranker is off by default anyway and the product says which arms it used.
+    """
+    path = PART10 / "rerank-ms-marco-MiniLM-L-6-v2.json"
+    if not path.is_file():
+        return None
+    # v0.12 adds four documents to the corpus, so the reranker can be handed a
+    # passage Part 10 never scored -- and it raises rather than inventing one.
+    # This part records the missing pairs and stacks them; one file per part.
+    mine = DATA12 / path.name
+    extra = (mine,) if mine.is_file() else ()
+    encoder = RecordedCrossEncoder.read(path, [chunk.text for chunk in chunks], extra=extra)
+    return Reranker(encoder, depth=RERANK_DEPTH)
+
+
+def recorded_rewriter() -> RecordedRewriter | None:
+    """The committed rewrites. **Authored, not recorded from a model.**
+
+    ``load_rewrites`` refuses a file that does not declare how it was made, so
+    the product cannot quietly report an authored ceiling as a model's number.
+    """
+    path = PART10 / "rewrites.json"
+    return load_rewrites(path) if path.is_file() else None
+
+
+def build_graph_for(
+    documents: Sequence[tuple[str, tuple[Message, ...]]],
+) -> tuple[KnowledgeGraph, Resolution, list[Triple]] | None:
+    """Extract relations from the indexed corpus and wire them into a graph.
+
+    The extractor is the **lexical** one, because that is what a product has
+    before anybody has paid for a labelling pass. Its recall on this corpus's
+    hand-read sample is 0.817, and ``/graph`` prints that number rather than
+    letting the graph look complete. A graph whose extraction quality is unknown
+    is a store whose counts are unknown, and it will answer anyway.
+
+    The aliases come from the committed fixture, because they are the part of
+    entity resolution no rule can derive: that "the Scottish Highlands" and "the
+    Scottish Highlands and Islands" are one destination is a fact about the
+    world. Without the file the graph still builds; the join through that
+    destination just does not happen, which is the honest failure.
+    """
+    if not documents:
+        return None
+    extractor = PatternExtractor()
+    triples: list[Triple] = []
+    for doc_id, blocks in documents:
+        triples.extend(extractor.extract(doc_id, document_text(blocks)))  # type: ignore[arg-type]
+    if not triples:
+        return None
+    names: dict[str, str] = {}
+    if TRIPLES.is_file():
+        payload = json.loads(TRIPLES.read_text(encoding="utf-8"))
+        names = {str(k): str(v) for k, v in payload.get("aliases", {}).items()}
+    graph, resolution = build_graph(triples, aliases=names)
+    return graph, resolution, triples
+
+
+def build_knowledge_base(
+    root: FilePath | None = None,
+    *,
+    encoder: Encoder | None = None,
+    fuse: bool = True,
+    rewriter: Rewriter | None = None,
+    reranker: Reranker | None = None,
+) -> KnowledgeBase | None:
+    """Ingest, chunk and index the corpus. ``None`` when it is not there.
+
+    **Which retriever depends on what is installed**, and the product says which
+    it used rather than hiding it:
+
+    * with ``fastembed``, both arms: the dense encoder and BM25, combined. 0.980
+      recall on the frozen fifty against 0.940 and 0.860 for the arms alone.
+      This is the production path.
+    * without it, BM25 alone -- 0.860 on the same eval set, no model, no
+      download, and able to encode a question nobody recorded.
+
+    The gate is the dense arm on the first path and BM25 on the second, and the
+    two floors are on scales that have nothing to do with each other. Neither is
+    a probability. See :data:`DENSE_FLOOR` and :data:`BM25_FLOOR`.
+
+    That last clause is the reason the recorded vectors cannot serve this. They
+    cover the corpus and the fifty frozen questions, which is everything the
+    *bake-off* needs and nothing an interactive product needs: real users ask
+    questions nobody wrote down. Recording makes a measurement reproducible; it
+    does not make a product.
+
+    A missing corpus is not an error either: the product still works as v0.6
+    did, on documents you load by hand.
+    """
+    data = root or CORPUS
+    corpus = data / "corpus"
+    if not corpus.is_dir():
+        return None
+    paths = sorted(corpus.glob("*.md"))
+    # v0.12 adds four documents whose relations span each other, and it adds
+    # them **into** the corpus rather than beside it. Part 09's rule: a failure
+    # demonstrated on a corpus of three documents is a property of the corpus
+    # size, and so is a success.
+    if BRIDGE.is_dir():
+        paths += sorted(BRIDGE.glob("*.md"))
+    documents: list[tuple[str, tuple[Message, ...]]] = []
+    for path in paths:
+        document = ingest(path)
+        documents.append((path.stem, document.blocks))  # type: ignore[arg-type]
+    if not documents:
+        return None
+    policy = ChunkPolicy(target_words=70, prepend_heading=True)
+    chunks = chunk_corpus(documents, CHUNKERS[CHUNKER], policy)  # type: ignore[arg-type]
+    retriever: Retriever
+    gate: Retriever
+    dense = encoder or (fastembed_encoder(BGE_SMALL) if fastembed_available() else None)
+    if dense is not None:
+        gate = DenseRetriever(dense)
+        # v0.11: the weighted sum by default and rank fusion behind a flag,
+        # which is the reverse of v0.10. Scored on rank rather than on presence
+        # at k, RRF costs 0.087 of MRR with an interval that excludes zero. See
+        # FUSE_BY_DEFAULT. /fuse switches it and /regress prices the switch.
+        retriever = (
+            MultiQueryRetriever(
+                arms=(gate, Bm25Retriever()),
+                rewriter=IdentityRewriter(),
+                depth=RETRIEVAL_DEPTH,
+            )
+            if fuse
+            else HybridRetriever(gate, Bm25Retriever(), weight=HYBRID_WEIGHT, depth=RETRIEVAL_DEPTH)
+        )
+        floor, name = DENSE_FLOOR, dense.name
+        arms = f"{'rrf' if fuse else f'w={HYBRID_WEIGHT:g}'}({name} + bm25)"
+    else:
+        gate = retriever = Bm25Retriever()
+        floor, name = BM25_FLOOR, "bm25"
+        arms = "bm25 only (install fastembed for the hybrid path)"
+    if rewriter is not None and isinstance(retriever, MultiQueryRetriever):
+        retriever.rewriter = rewriter
+        arms = f"{arms} + {rewriter.name}"
+    retriever.index(chunks)
+    if reranker is not None:
+        arms = f"{arms} + {reranker.name}@{RERANK_DEPTH}"
+    built = build_graph_for(documents)
+    graph = resolution = None
+    graph_arm = None
+    triples: tuple[Triple, ...] = ()
+    summaries: tuple[CommunitySummary, ...] = ()
+    router: Router | None = None
+    if built is not None:
+        graph, resolution, found = built
+        triples = tuple(found)
+        graph_arm = GraphRetriever(graph=graph, hops=GRAPH_HOPS)
+        graph_arm.index(chunks)
+        communities = refine(graph, louvain(graph, seed=0))
+        summaries = tuple(
+            summarise_communities(graph, communities, ExtractiveSummariser(), min_size=2)
+        )
+        router = HeuristicRouter(graph=graph, hops=GRAPH_HOPS)
+    return KnowledgeBase(
+        tuple(chunks),
+        retriever,
+        gate,
+        len(documents),
+        floor,
+        name,
+        arms,
+        reranker=reranker,
+        rewriter=rewriter,
+        graph=graph,
+        resolution=resolution,
+        triples=triples,
+        graph_arm=graph_arm,
+        summaries=summaries,
+        router=router,
+    )
+
+
+def _default_meter() -> CostMeter:
+    configured = get_settings().budget.limit_usd
+    return CostMeter(limit_usd=configured if configured is not None else DEFAULT_LIMIT_USD)
+
+
+# --- the frozen prefix -------------------------------------------------------
+# Everything here is a module constant on purpose. A system prompt built at
+# request time from a template, a date or a user id is a prefix that changes
+# every request, and no cache_control marker anywhere recovers from that.
+
+SYSTEM = (
+    "You are a support agent for an online electronics retailer. Answer in at "
+    "most three sentences. Confirm the order id before promising anything. "
+    "Never invent a delivery date. Use a tool when one applies; answer "
+    "directly when none does."
+)
+
+
+class LookupOrderArgs(BaseModel):
+    order_id: str = Field(description="The order identifier, e.g. ORD-4417.")
+
+
+class ConvertTemperatureArgs(BaseModel):
+    value: float = Field(description="The numeric temperature to convert.")
+    from_unit: Literal["celsius", "fahrenheit"] = Field(
+        description="The unit the value is currently in."
+    )
+
+
+_TOOLS: list[ToolSpec] = [
+    ToolSpec.from_model(
+        "lookup_order",
+        "Use to read the current status of one order, given its order id. Do "
+        "not use it to change an order or to contact the customer.",
+        LookupOrderArgs,
+    ),
+    ToolSpec.from_model(
+        "convert_temperature",
+        "Use when the user asks to convert a temperature between Celsius and "
+        "Fahrenheit. Do not use it for any other kind of unit conversion.",
+        ConvertTemperatureArgs,
+    ),
+]
+
+TOOLS: list[ToolSpec] = sorted(_TOOLS, key=lambda t: t.name)
+"""Sorted, and that is load-bearing.
+
+Tools render at position 0, before the system prompt. Two requests that offer
+the same tools in a different order share no prefix at all, so a tool list built
+from a `set` or a dict iteration silently caches nothing.
+"""
+
+ARGUMENT_MODELS: dict[str, type[BaseModel]] = {
+    "lookup_order": LookupOrderArgs,
+    "convert_temperature": ConvertTemperatureArgs,
+}
+
+
+def run_tool(call: ToolCall) -> str:
+    """Execute a tool call. Failures come back as data, with a hint (v0.4)."""
+    model = ARGUMENT_MODELS.get(call.name)
+    if model is None:
+        return json.dumps(
+            {"error": f"no tool named {call.name!r}", "retry_hint": "use one of the listed tools"}
+        )
+    try:
+        args = validate_tool_call(call, model)
+    except ValidationError as exc:
+        return json.dumps(
+            {
+                "error": "arguments failed validation",
+                "detail": describe_errors(exc),
+                "retry_hint": "call the tool again with arguments matching its schema",
+            }
+        )
+    if isinstance(args, LookupOrderArgs):
+        return json.dumps({"order_id": args.order_id, "status": "in transit", "eta_days": 2})
+    if isinstance(args, ConvertTemperatureArgs):
+        if args.from_unit == "celsius":
+            return json.dumps({"value": round(args.value * 9 / 5 + 32, 2), "unit": "fahrenheit"})
+        return json.dumps({"value": round((args.value - 32) * 5 / 9, 2), "unit": "celsius"})
+    return json.dumps({"error": "unreachable"})
+
+
+# --- startup checks ----------------------------------------------------------
+
+
+class UnstablePrefix(FsllmError):
+    """The prefix would not cache, so saying it is cached would be a lie."""
+
+
+def check_prefix(tools: list[ToolSpec], *, model: str, path: Path) -> str | None:
+    """Refuse a prefix that cannot cache, or explain why caching is off.
+
+    Returns a note to print when caching is unavailable rather than broken --
+    the local path has no cache at all, and a short prefix is under the model's
+    floor. Neither is an error; both are worth saying out loud, because a
+    session that claims to be caching and is not is the failure this part is
+    about.
+
+    Raises:
+        UnstablePrefix: The tool list is unsorted, which is a real defect.
+    """
+    names = [t.name for t in tools]
+    if names != sorted(names):
+        raise UnstablePrefix(
+            "the tool list is not sorted by name.\n"
+            "  Tools render at position 0, so any reordering between requests\n"
+            "  invalidates the entire cache -- silently, with a 0% hit rate as\n"
+            "  the only symptom. Sort them once, at import."
+        )
+    if path is not Path.FRONTIER:
+        return f"caching: unavailable on the {path.value} path"
+
+    prefix = count_tokens([], system=SYSTEM, tools=tools, model=model, path=path)
+    minimum = spec_for(model, path=path.value).cache_min_tokens
+    if prefix.tokens < minimum:
+        return (
+            f"caching: off -- the prefix is {prefix} against {model}'s "
+            f"{minimum}-token floor, so a marker would be ignored silently"
+        )
+    return None
+
+
+# --- the session -------------------------------------------------------------
+
+
+@dataclass
+class ChatSession:
+    """A conversation that measures itself before it speaks."""
+
+    system: str = SYSTEM
+    tools: list[ToolSpec] = field(default_factory=lambda: list(TOOLS))
+    policy: ContextPolicy = field(
+        default_factory=lambda: ContextPolicy(
+            limit_tokens=8192, reserve_output=1024, keep_first=4, keep_last=6
+        )
+    )
+    cache: CachePolicy | None = field(default_factory=CachePolicy)
+    max_tokens: int = 300
+    meter: CostMeter = field(default_factory=_default_meter)
+    history: list[Message] = field(default_factory=list)
+    archived: list[Message] = field(default_factory=list)
+    completions: list[Completion] = field(default_factory=list)
+    last_tools: list[str] = field(default_factory=list)
+    last_trim: str | None = None
+    turns_since_trim: int = 0
+
+    # Stage 2 starts here: the context stops being only the conversation.
+    documents: list[Document] = field(default_factory=list)
+    ingest_cost_usd: float = 0.0
+    knowledge: KnowledgeBase | None = None
+    last_hits: list[Hit] = field(default_factory=list)
+    last_refusal: str | None = None
+    last_question: str = ""
+    last_answer: str = ""
+    last_context: str = ""
+    last_retrieved: bool = False
+    last_support: Support | None = None
+    last_citations: object | None = None
+    # v0.13: the loop's own settings, and the last run it produced.
+    dialect: str = "native"
+    agent_steps: int = 6
+    last_run: AgentRun | None = None
+    # v0.15: the supervisor at the step boundary, and whether it is armed.
+    supervised: bool = True
+    last_guard: Guard | None = None
+    last_pattern: PatternRun | None = None
+    last_ledger: Ledger | None = None
+    # v0.18: the last pair of runs `/delegate` produced, and the dialect it used.
+    last_team: dict[str, TeamRun] = field(default_factory=dict)
+    packet_dialect: str = "labelled"
+    # v0.12: which arm answered, and the evidence that arm produced.
+    last_route: str = "vector"
+    last_walk: Walk | None = None
+    last_relation: str | None = None
+    last_aggregate: AggregateResult | None = None
+    flags: dict[str, bool] = field(
+        default_factory=lambda: {
+            "fuse": FUSE_BY_DEFAULT,
+            "rewrite": True,
+            "rerank": RERANK_BY_DEFAULT,
+            "route": GRAPH_BY_DEFAULT is not None,
+        }
+    )
+    recordings: dict[str, list[str]] = field(default_factory=dict)
+    """Transcriptions for the OCR rung. Empty means the ladder has no top rung.
+
+    This session's OCR rung is a **recording** shipped beside the two scanned
+    fixtures, so the whole product runs offline. In production the same slot
+    takes Docling with ``do_ocr=True`` or a vision model; what does not change
+    is that the rung costs 2.4 cents a page and the ladder only climbs to it
+    when the gate says the cheaper rungs failed.
+    """
+
+    def document_message(self) -> Message | None:
+        """The loaded documents, as one turn that sits after the cached prefix.
+
+        Rebuilt every request rather than appended to ``history``, for two
+        reasons: it must not be trimmed away by a policy that knows nothing
+        about it, and it must not drift out of order with the conversation.
+        """
+        if not self.documents:
+            return None
+        parts = [
+            DOC_HEADER.format(name=FilePath(d.source).name, rung=d.extractor, pages=d.pages)
+            + "\n"
+            + d.text()
+            for d in self.documents
+        ]
+        return Message("user", "\n\n".join(parts))
+
+    def retrieved_message(self) -> Message | None:
+        """The chunks retrieved for this turn, as one turn after the prefix.
+
+        Rebuilt per question, and deliberately *not* appended to the history: a
+        turn's evidence is not part of the conversation, and leaving it in makes
+        the window grow by k chunks every turn for no benefit.
+        """
+        if not self.last_hits:
+            return None
+        parts = [
+            f"[{hit.chunk.doc_id}#{hit.chunk.ordinal}] {hit.chunk.text}" for hit in self.last_hits
+        ]
+        # v0.12: when the graph arm answered, the *relation* goes in beside the
+        # passages. This is not decoration. A join's answer sentence is the
+        # sentence in the retrieved context least like the question -- it is
+        # about the far end of an edge and the question names the near end -- so
+        # a model reading only the passages makes the same mistake the
+        # extractive reader makes, and picks the wrong row. The walk knows which
+        # row applied because it arrived along one.
+        if self.last_relation:
+            parts.append(f"[relation] {self.last_relation}")
+        return Message(
+            "user",
+            "Use only the following extracts from the knowledge base. Cite the "
+            "bracketed id of any extract you rely on.\n\n" + "\n\n".join(parts),
+        )
+
+    def prompt(self) -> list[Message]:
+        """Exactly what would go on the wire: documents, evidence, conversation."""
+        head = [m for m in (self.document_message(), self.retrieved_message()) if m]
+        return [*head, *self.history]
+
+    @property
+    def document_tokens(self) -> int:
+        """What the loaded documents take out of the window."""
+        document = self.document_message()
+        if document is None:
+            return 0
+        return count_tokens([document], path=get_settings().path).tokens
+
+    @property
+    def tokens(self) -> int:
+        """What the next request would cost in prompt tokens."""
+        return count_tokens(
+            self.prompt(), system=self.system, tools=self.tools, path=get_settings().path
+        ).tokens
+
+    def history_policy(self) -> ContextPolicy:
+        """The trimming policy, with the documents' share of the window removed.
+
+        A document is not free. It comes out of the same window the
+        conversation lives in, so loading one makes the history smaller rather
+        than making the window bigger, and the trim cadence finds out on the
+        next turn.
+        """
+        if not self.documents:
+            return self.policy
+        return replace(
+            self.policy, limit_tokens=max(2048, self.policy.limit_tokens - self.document_tokens)
+        )
+
+    def load(self, path: str, *, force: bool = False) -> str:
+        """Ingest a file into the session. Refuses rather than degrading.
+
+        Two refusals, and both are the point of this version:
+
+        * a document the ladder could not resolve is **not context**. Loading it
+          would let the product answer from OCR garbage, confidently, with a
+          citation;
+        * a document that does not fit is **not loadable**, because the only
+          strategy v0.6 has is to send all of it. That is the ceiling Part 07
+          removes.
+        """
+        try:
+            document = ingest(path, recordings=self.recordings or None)
+        except ExtractError as exc:
+            return f"cannot read {path}: {exc}"
+        self.ingest_cost_usd = round(self.ingest_cost_usd + document.cost_usd, 6)
+
+        if not document.ok and not force:
+            return (
+                f"refused: {why(document)}\n"
+                "    An extraction the gate could not resolve is not an exception and\n"
+                "    it is not context either. Load it with /load <path> --force if you\n"
+                "    mean to, and know what you are indexing."
+            )
+
+        before = self.tokens
+        self.documents.append(document)
+        after = self.tokens
+        budget = self.policy.prompt_budget
+        if after > budget:
+            self.documents.pop()
+            return (
+                f"refused: {FilePath(document.source).name} is {after - before} tokens and "
+                f"only {max(0, budget - before)} are free.\n"
+                "    v0.6 sends the whole document every turn, so this is a hard\n"
+                "    ceiling rather than a tuning problem. Part 07 chunks it and\n"
+                "    Part 08 retrieves only the part that matters."
+            )
+        return (
+            f"loaded {FilePath(document.source).name} [{document.format}] via "
+            f"{document.extractor}: {document.pages} page(s), "
+            f"{after - before} tokens, ${document.cost_usd:.4f} to read"
+        )
+
+    def _maybe_trim(self) -> None:
+        """Trim on a cadence, and only when the prompt is genuinely close.
+
+        Two conditions, both needed. The headroom check stops us trimming a
+        session that does not need it; the cadence check stops us trimming every
+        turn once it does, because every trim is a cache write.
+        """
+        self.turns_since_trim += 1
+        crowded = self.tokens > self.policy.prompt_budget * HEADROOM
+        if not crowded:
+            return
+        if self.turns_since_trim < TRIM_EVERY and self.tokens <= self.policy.prompt_budget:
+            return
+
+        try:
+            fitted = fit(self.history, self.history_policy(), system=self.system, tools=self.tools)
+        except ConfigError as exc:
+            self.last_trim = f"cannot trim: {exc}"
+            return
+        if not fitted.trimmed:
+            return
+        # Archive rather than discard. A dropped turn is only gone if you throw
+        # it away, and Part 22 turns this list into durable memory.
+        self.archived.extend(fitted.dropped)
+        self.history = fitted.messages
+        self.turns_since_trim = 0
+        self.last_trim = fitted.summarise()
+
+    def retrieve(self, question: str) -> str | None:
+        """Find evidence for a question, or say why there is none.
+
+        Returns a refusal message when nothing clears :data:`SCORE_FLOOR`. That
+        is the behaviour Part 05's capstone said it was missing: "I do not know,
+        but here is where to look" is a better answer than a fluent one built
+        from the closest article that happened to be about something else.
+        """
+        self.last_hits = []
+        self.last_refusal = None
+        self.last_retrieved = False
+        self.last_route = "vector"
+        self.last_walk = None
+        self.last_relation = None
+        self.last_aggregate = None
+        if self.knowledge is None:
+            return None
+        # v0.9's gate. v0.8 reached the encoder for every turn including
+        # "thanks", which cost a scan and put five irrelevant chunks in front of
+        # a model that was answering a greeting. This is the cheapest test there
+        # is -- a content word outside the greeting vocabulary -- and its error
+        # rate in both directions is printed by /gate rather than assumed.
+        if not query_bearing(question):
+            return None
+        self.last_retrieved = True
+        # v0.12: the routing decision, before anything is retrieved. Three arms,
+        # and the third one does not retrieve at all. The router is a classifier
+        # and /route prints both of its error rates rather than its accuracy,
+        # which on a set that is three-quarters ordinary lookups is a number
+        # about the set.
+        if self.flags.get("route", True) and self.knowledge.router is not None:
+            self.last_route = self.knowledge.router.route(question)
+        if self.last_route == "aggregate":
+            self.last_aggregate = self.knowledge.aggregate_for(question)
+            if self.last_aggregate is not None:
+                self.last_relation = "; ".join(self.last_aggregate.sentences[:4])
+                return None
+            # A plan that would not bind is not an aggregate. Fall back rather
+            # than answering a question nobody asked with every row in the store.
+            self.last_route = "vector"
+        if self.last_route == "graph":
+            hits, walk = self.knowledge.graph_search(question)
+            self.last_walk = walk
+            self.last_relation = self.knowledge.answer_relation(question)
+            if hits:
+                self.last_hits = list(hits)
+                return None
+            # A walk that linked nothing returns nothing, which is worse than a
+            # bad ranking. Fall back to the arm that was there before.
+            self.last_route = "vector"
+        # v0.10: the resolver needs the turns before this one. A Retriever takes
+        # only a query, so the session owns the history and hands it over.
+        self.knowledge.set_history([m for m in self.history if m.role == "user"][:-1])
+        floor = self.knowledge.floor
+        best = self.knowledge.best_score(question)
+        hits = self.knowledge.search(question)
+        if not hits or best < floor:
+            nearby = ", ".join(sorted({h.chunk.doc_id for h in hits[:3]})) or "nothing"
+            self.last_refusal = (
+                f"nothing scored above the {floor:g} floor for that (best was "
+                f"{best:.2f}). Closest articles: {nearby}."
+            )
+            return self.last_refusal
+        # v0.7 also dropped the tail of the list, at 80% of the same floor. That
+        # cannot survive the move to a combined score: the hits are ranked on a
+        # per-query normalised scale, so `score >= floor * 0.8` compares a number
+        # in [0, 1] against a cosine threshold and would cut every chunk or none.
+        # The gate above is the threshold; below it there is no answer, and above
+        # it the k best are the k best.
+        self.last_hits = list(hits)
+        return None
+
+    def context_text(self) -> str:
+        """The retrieved passages as one block, which is what the check reads."""
+        return "\n\n".join(hit.chunk.text for hit in self.last_hits)
+
+    def ask(self, prompt: str) -> Completion:
+        self.history.append(Message("user", prompt))
+        self.last_tools = []
+        self.last_trim = None
+        self.last_question = prompt
+        self.retrieve(prompt)
+        self.last_context = self.context_text()
+        self._maybe_trim()
+
+        for hop in range(MAX_TOOL_HOPS + 1):
+            completion = llm_call(
+                self.prompt(),
+                system=self.system,
+                tools=self.tools,
+                cache=self.cache,
+                max_tokens=self.max_tokens,
+                meter=self.meter,
+                tag=f"capstone/v0.13/{'tool' if hop else 'ask'}",
+            )
+            self.completions.append(completion)
+            if not completion.tool_calls:
+                self.history.append(Message("assistant", completion.text))
+                self.last_answer = completion.text
+                self.last_support = supported(completion.text, self.last_context)
+                # v0.10: a citation is checked against the passage it names,
+                # not against the whole prompt. See /cite.
+                self.last_citations = verify(
+                    completion.text, assemble(self.last_hits, budget_chars=99_000).passages
+                )
+                return completion
+
+            self.history.append(
+                Message("assistant", completion.text, tool_calls=completion.tool_calls)
+            )
+            for call in completion.tool_calls:
+                self.last_tools.append(call.name)
+                self.history.append(tool_result(call, run_tool(call)))
+
+        note = f"(stopped after {MAX_TOOL_HOPS} tool calls without an answer)"
+        self.history.append(Message("assistant", note))
+        return replace(completion, text=note)
+
+    @property
+    def user_turns(self) -> int:
+        return sum(1 for m in self.history if m.role == "user")
+
+    def context_line(self) -> str:
+        used = self.tokens
+        budget = self.policy.prompt_budget
+        bar = "#" * int(20 * min(1.0, used / budget)) + "." * (
+            20 - int(20 * min(1.0, used / budget))
+        )
+        documents = (
+            f", {len(self.documents)} doc(s) using {self.document_tokens}" if self.documents else ""
+        )
+        if self.last_hits:
+            documents += f", {len(self.last_hits)} chunk(s) retrieved"
+        return (
+            f"context [{bar}] {used}/{budget} tokens "
+            f"({len(self.history)} live, {len(self.archived)} archived{documents})"
+        )
+
+    def support_line(self) -> str | None:
+        """A warning when the answer said something the context did not.
+
+        ``None`` when there is nothing to say -- which includes the abstention.
+        A product that prints "grounded" for an answer with no figures and no
+        names has taught its user to trust a check that did not run.
+        """
+        check = self.last_support
+        if check is None or check.abstained or not check.unsupported:
+            return None
+        return (
+            f"unsupported: {', '.join(check.unsupported)} "
+            f"({check.checked - len(check.unsupported)}/{check.checked} claims traced to "
+            "the retrieved text). The check reads figures and names only."
+        )
+
+    def blame(self, fact: str = "") -> str:
+        """Put the last answer on Part 09's ladder.
+
+        Without a ``fact`` only the bottom of the ladder is decidable: whether
+        retrieval ran, and whether the answer's claims are in the context. The
+        rungs above it -- is it in the corpus, did the chunker keep it, did
+        top-k return it -- all need to know what the answer *should* have been,
+        and live traffic does not come with that. The command reports the
+        asymmetry instead of inventing a diagnosis for it.
+        """
+        if not self.last_question:
+            return "nothing asked yet"
+        lines = [f"last turn: {self.last_question!r}"]
+        lines.append(
+            f"    gate: {'retrieved' if self.last_retrieved else 'did not retrieve'} "
+            f"({len(self.last_hits)} chunk(s), {len(self.last_context)} chars)"
+        )
+        check = self.last_support
+        if check is None:
+            lines.append("    grounding: no answer recorded")
+        elif check.abstained:
+            lines.append("    grounding: abstained -- no figures or names to check")
+        else:
+            lines.append(
+                f"    grounding: {check.share:.0%} of {check.checked} claim(s) in the context"
+                + (f", missing {', '.join(check.unsupported)}" if check.unsupported else "")
+            )
+        if not fact:
+            lines.append("    the other five rungs need to know what the answer should have")
+            lines.append(
+                "    been. Say what you expected -- /blame 14.00 -- to run the whole ladder."
+            )
+            return "\n".join(lines)
+
+        corpus = "\n".join(c.text for c in self.knowledge.chunks) if self.knowledge else ""
+        chunks = self.knowledge.chunks if self.knowledge else ()
+        evidence = Evidence(
+            retrieved=self.last_retrieved,
+            query_bearing=query_bearing(self.last_question),
+            in_corpus=fact_in(corpus, fact),
+            chunk_holds_answer=any(fact_in(c.text, fact) for c in chunks),
+            retrieved_holds_answer=any(fact_in(h.chunk.text, fact) for h in self.last_hits),
+            fact_in_context=fact_in(self.last_context, fact),
+            fact_in_answer=fact_in(self.last_answer, fact),
+            support=1.0 if check is None or check.abstained else check.share,
+        )
+        failure = triage(evidence)
+        if failure is None:
+            lines.append(f"    ladder: no failure -- {fact!r} reached the answer")
+            return "\n".join(lines)
+        lines.append(f"    ladder: {failure.id} ({failure.stage})")
+        lines.append(f"        {failure.summary}")
+        lines.append(f"        tell: {failure.tell}")
+        lines.append(f"        fix:  {failure.fix}")
+        lines.append("    note: chunk_holds_answer here is the fact alone, because a live")
+        lines.append("    turn has no gold span. The offline check in /catalogue has both.")
+        return "\n".join(lines)
+
+    def cache_line(self) -> str:
+        if not self.completions:
+            return "cache: nothing to report yet"
+        if self.completions[0].path != "frontier":
+            return f"cache: not available on the {self.completions[0].path} path"
+        return "cache: " + report(self.completions).summarise()
+
+
+# --- the loop ----------------------------------------------------------------
+
+
+def load_probes() -> list[dict[str, object]]:
+    """Part 09's 26 labelled turns, or an empty list when the file is missing."""
+    if not PROBES.is_file():
+        return []
+    payload = json.loads(PROBES.read_text(encoding="utf-8"))
+    return [dict(probe) for probe in payload["probes"]]
+
+
+def run_catalogue(session: ChatSession) -> str:
+    """Every committed probe through this build, tallied by stage.
+
+    This is the shape a retrieval regression check should have. "Recall fell two
+    points" tells you to worry; "three failures moved from generation into
+    chunking" tells you which commit to look at.
+
+    Two things it deliberately does not do.
+
+    It skips the probes written against Part 09's engineered failure corpus,
+    which is not part of this product's knowledge base. Reporting them as
+    ``unanswerable`` would be correct and useless -- of course a document you
+    did not index cannot answer.
+
+    It does not call a model. The "answer" is the assembled context, so the two
+    generation rungs are unreachable here and always read zero. What this
+    measures is therefore the **ceiling**: whether the pipeline put the answer
+    in front of the model at all. That is the half you can check on every
+    commit for nothing, and the half that no amount of prompting recovers.
+    """
+    if session.knowledge is None:
+        return "no knowledge base loaded"
+    probes = load_probes()
+    if not probes:
+        return f"no probe set at {PROBES}"
+    corpus = "\n".join(c.text for c in session.knowledge.chunks)
+    verdicts = []
+    for probe in probes:
+        if probe["group"] == "edge" or probe["corpus"] != "shared":
+            continue
+        question, fact = str(probe["question"]), str(probe["fact"])
+        retrieved = query_bearing(question)
+        hits = session.knowledge.search(question) if retrieved else []
+        context = "\n\n".join(h.chunk.text for h in hits)
+        answer = context if fact_in(context, fact) else ""
+        verdicts.append(
+            triage(
+                Evidence(
+                    retrieved=retrieved,
+                    query_bearing=retrieved,
+                    in_corpus=fact_in(corpus, fact),
+                    chunk_holds_answer=any(fact_in(c.text, fact) for c in session.knowledge.chunks),
+                    retrieved_holds_answer=any(fact_in(h.chunk.text, fact) for h in hits),
+                    fact_in_context=fact_in(context, fact),
+                    fact_in_answer=fact_in(answer, fact),
+                )
+            )
+        )
+    counted = tally(verdicts)
+    lines = [f"{counted.total} probes through this build:", ""]
+    lines += ["    " + row for row in counted.table().splitlines()]
+    lines.append("")
+    lines.append(f"    {counted.correct} of {counted.total} put the answer in the prompt. The two")
+    lines.append("    generation rows are zero because no model ran: this is the ceiling,")
+    lines.append("    not the score. A count that moves between rows is a regression you")
+    lines.append("    can act on; a recall point is not.")
+    return "\n".join(lines)
+
+
+def score_gate(session: ChatSession) -> str:
+    """The gate's two error rates against the labelled turns."""
+    probes = load_probes()
+    if not probes:
+        return f"no probe set at {PROBES}"
+    missed = [p for p in probes if p["should_retrieve"] and not query_bearing(str(p["question"]))]
+    needless = [p for p in probes if not p["should_retrieve"] and query_bearing(str(p["question"]))]
+    lines = [f"retrieval gate, against {len(probes)} labelled turns:"]
+    lines.append(f"    refused a real question : {len(missed)}")
+    lines += [f"        {p['pid']}  {p['question']!r}" for p in missed]
+    lines.append(f"    retrieved needlessly    : {len(needless)}")
+    lines += [f"        {p['pid']}  {p['question']!r}" for p in needless]
+    lines.append("    A gate is a classifier. The cheap error is a wasted scan; the")
+    lines.append("    expensive one is a refused question, which is worse than the")
+    lines.append("    failure the gate was added to prevent. Both numbers ship.")
+    return "\n".join(lines)
+
+
+def rebuild(session: ChatSession, **flags: object) -> str:
+    """Rebuild the knowledge base with one flag changed.
+
+    Rebuilding rather than mutating, because the arms, the gate's floor and the
+    label the product reports are all decided at build time. A toggle that left
+    the label saying something else would be worse than no toggle.
+    """
+    current = dict(session.flags)
+    current.update({k: bool(v) for k, v in flags.items()})
+    session.flags = current
+    rewriter = recorded_rewriter() if current["rewrite"] else None
+    built = build_knowledge_base(
+        encoder=recorded_encoder(),
+        fuse=current["fuse"],
+        rewriter=rewriter if isinstance(rewriter, Rewriter) else None,
+    )
+    if built is None:
+        return "no corpus to rebuild"
+    if current["rerank"]:
+        reranker = recorded_reranker(built.chunks)
+        if reranker is None:
+            return "no cross-encoder recording; reranking stays off"
+        built = replace(built, reranker=reranker)
+    session.knowledge = built
+    return f"rebuilt: {built.summarise()}"
+
+
+def run_ablation(session: ChatSession) -> str:
+    """Part 09's probes through every combination of the flags.
+
+    The command that stops an upgrade being shipped on reputation. It scores
+    context sufficiency -- did the answer reach the prompt -- rather than
+    calling a model twenty-two times per row, so what it measures is the
+    ceiling. That is the half you can check on every commit for nothing.
+    """
+    probes = [p for p in load_probes() if p["group"] not in ("edge",) and p["corpus"] == "shared"]
+    if not probes:
+        return f"no probe set at {PROBES}"
+    rows: list[str] = [f"{'configuration':26} {'ok':>4} {'of':>4}"]
+    saved = dict(session.flags)
+    for fuse in (False, True):
+        for rewrite in (False, True):
+            for rerank in (False, True):
+                note = rebuild(session, fuse=fuse, rewrite=rewrite, rerank=rerank)
+                if note.startswith("no "):
+                    continue
+                base = session.knowledge
+                assert base is not None
+                found = 0
+                for probe in probes:
+                    question, fact = str(probe["question"]), str(probe["fact"])
+                    if not query_bearing(question):
+                        found += 1
+                        continue
+                    base.set_history([])
+                    context = "\n\n".join(h.chunk.text for h in base.search(question))
+                    found += fact_in(context, fact)
+                label = (
+                    "+".join(
+                        name
+                        for name, on in (("fuse", fuse), ("rewrite", rewrite), ("rerank", rerank))
+                        if on
+                    )
+                    or "none"
+                )
+                rows.append(f"{label:26} {found:>4} {len(probes):>4}")
+    rebuild(session, **saved)
+    rows.append("")
+    rows.append("    Every row is the same corpus and the same questions. A number")
+    rows.append("    that does not move is a technique that did not pay *here*, at")
+    rows.append("    this size -- which is a fact about 145 chunks, not about the")
+    rows.append("    technique. That is why none of it is deleted.")
+    return "\n".join(rows)
+
+
+# --- v0.11: measuring the thing you are running ------------------------------
+
+
+def corpus_hash() -> str:
+    """What the frozen corpus hashes to right now."""
+    return corpus_fingerprint(sorted((CORPUS / "corpus").glob("*.md")))
+
+
+def load_evaluation() -> tuple[object, Judgments] | str:
+    """The frozen eval set and the graded judgments, or why they cannot be used.
+
+    Verification is not a formality. A judgment is a character offset into a
+    document; scored against a corpus whose text has moved, every grade below is
+    about a different sentence and the report is confident nonsense. So the gate
+    is here, before anything is computed, and it returns a sentence rather than
+    raising -- a chat command that crashes is a chat command people stop running.
+    """
+    if not EVALSET.is_file() or not QRELS.is_file():
+        return f"no frozen eval set at {EVALSET} or judgments at {QRELS}"
+    cases = load_evalset(EVALSET)
+    judged = load_judgments(QRELS)
+    here = corpus_hash()
+    try:
+        cases.verify(here)
+        judged.verify(here)
+    except ConfigError as error:
+        return f"refusing to report: {str(error).splitlines()[0]}\n    Run /audit."
+    return cases, judged
+
+
+def run_eval(session: ChatSession) -> str:
+    """Score the configuration you are running, with its settings beside it.
+
+    Not a fixed arm and not a recorded run: whichever retriever this session
+    actually built, with whichever flags are on. That is the point -- the number
+    has to describe the product, or it describes an experiment nobody shipped.
+    """
+    base = session.knowledge
+    if base is None:
+        return "no knowledge base"
+    loaded = load_evaluation()
+    if isinstance(loaded, str):
+        return loaded
+    cases, judged = loaded
+    base.set_history([])
+    rankings = {case.qid: base.search(case.question, EVAL_K) for case in cases.cases}  # type: ignore[attr-defined]
+    result = score_run(base.arms, rankings, judged, list(base.chunks), k=EVAL_K)
+    lines = [table([result]), ""]
+    lines.append(f"    {len(cases)} questions, eval set {cases.fingerprint[:12]}…")  # type: ignore[attr-defined]
+    lines.append("    hit rate is what Parts 07 to 10 called recall: one gold span per")
+    lines.append("    question, so at grade 3 the two coincide. nDCG reads the whole")
+    lines.append("    ranking, which is why it separates arms this many questions cannot.")
+    lines.append("    Quote k, the threshold and the gain with the number or it is not")
+    lines.append("    reproducible. /regress compares it against the stored baseline.")
+    return "\n".join(lines)
+
+
+def run_regress(session: ChatSession) -> str:
+    """This configuration against the stored baseline, with an interval.
+
+    **It does not name a winner without one.** Part 10 shipped five upgrades and
+    four of them moved nothing; the difference between "moved nothing" and "we
+    could not tell" is the interval, and a table without one has picked a winner
+    by coin toss and written it down as a finding.
+    """
+    base = session.knowledge
+    if base is None:
+        return "no knowledge base"
+    if not BASELINE.is_file():
+        return f"no baseline at {BASELINE.name} -- /eval, then save one"
+    stored = json.loads(BASELINE.read_text(encoding="utf-8"))
+    loaded = load_evaluation()
+    if isinstance(loaded, str):
+        return loaded
+    cases, judged = loaded
+    if str(stored.get("judgments")) != judged.fingerprint:
+        return (
+            "refusing to compare: the baseline was measured against judgment set "
+            f"{str(stored.get('judgments'))[:12]}… and this is {judged.fingerprint[:12]}…. "
+            "Two fingerprints are two experiments."
+        )
+    base.set_history([])
+    rankings = {case.qid: base.search(case.question, EVAL_K) for case in cases.cases}  # type: ignore[attr-defined]
+    result = score_run(base.arms, rankings, judged, list(base.chunks), k=EVAL_K)
+    lines = [f"baseline: {stored['arm']}", f"current : {result.arm}", ""]
+    for metric, binary in (("hit", True), ("ndcg", False)):
+        recorded = stored["per_query"].get(metric)
+        if recorded is None or len(recorded) != result.queries:
+            lines.append(f"  {metric:5} baseline has no comparable column")
+            continue
+        verdict = compare("baseline", recorded, "current", result.column(metric), binary=binary)
+        lines.append(f"  {metric:5} {verdict.summarise()}")
+    lines.append("")
+    lines.append("    'inside the noise' is a result. It means this eval set cannot")
+    lines.append("    separate the two, not that they are the same -- and shipping the")
+    lines.append("    cheaper of two arms a measurement cannot separate is the whole")
+    lines.append("    return on having run it.")
+    return "\n".join(lines)
+
+
+def save_baseline(session: ChatSession) -> str:
+    """Freeze the current configuration as what future runs are compared against."""
+    base = session.knowledge
+    if base is None:
+        return "no knowledge base"
+    loaded = load_evaluation()
+    if isinstance(loaded, str):
+        return loaded
+    cases, judged = loaded
+    base.set_history([])
+    rankings = {case.qid: base.search(case.question, EVAL_K) for case in cases.cases}  # type: ignore[attr-defined]
+    result = score_run(base.arms, rankings, judged, list(base.chunks), k=EVAL_K)
+    BASELINE.write_text(
+        json.dumps(
+            {
+                "note": (
+                    "Frozen by `/regress save`. The committed one is v0.10's shipped "
+                    "configuration, so /regress on this one reports what v0.11 changed "
+                    "and how sure it is. Re-freeze deliberately: a baseline that moves "
+                    "with every commit is not a baseline."
+                ),
+                "arm": result.arm,
+                "k": result.k,
+                "threshold": result.threshold,
+                "exponential": result.exponential,
+                "judgments": judged.fingerprint,
+                "evalset": cases.fingerprint,  # type: ignore[attr-defined]
+                "corpus_sha256": corpus_hash(),
+                "hit_rate": result.hit_rate,
+                "ndcg": result.ndcg,
+                "per_query": {
+                    "hit": list(result.column("hit")),
+                    "ndcg": list(result.column("ndcg")),
+                },
+            },
+            indent=1,
+        )
+        + "\n",
+        encoding="utf-8",
+    )
+    return f"baseline saved: {result.arm} hit {result.hit_rate:.3f} ndcg {result.ndcg:.3f}"
+
+
+def offline_judge() -> Judge:
+    """The judge available with no key and no model, and it is not a good one."""
+    return SubstringJudge()
+
+
+def judge_last(session: ChatSession) -> str:
+    """Grade the last answer, and say what graded it.
+
+    Two dimensions, never collapsed. *Correct* asks whether the answer states
+    the fact; *grounded* asks whether the passages shown support it. An answer
+    can be right and ungrounded -- the model knew it without the corpus, and
+    will be wrong the next time it does not.
+    """
+    if not session.last_answer:
+        return "nothing answered yet"
+    reference = ""
+    if EVALSET.is_file():
+        for case in load_evalset(EVALSET).cases:
+            if case.question.strip().lower() == session.last_question.strip().lower():
+                reference = case.answer
+                break
+    case_ = AnswerCase(
+        aid="live",
+        qid="live",
+        question=session.last_question,
+        answer=session.last_answer,
+        reference=reference or session.last_answer,
+        context=session.last_context,
+        category="live",
+        correct=0,
+        grounded=0,
+    )
+    settings = get_settings()
+    judge: Judge = (
+        ModelJudge(model=settings.model)
+        if Path(settings.path) is not Path.FAKE
+        else offline_judge()
+    )
+    try:
+        verdict: Verdict = judge.judge(case_)
+    except FsllmError as error:
+        return f"the judge failed and is not defaulting to a verdict: {error}"
+    lines = [
+        f"judge: {judge.name}",
+        f"  correct  {verdict.correct}  ({CORRECTNESS[verdict.correct]})",
+        f"  grounded {verdict.grounded}  ({GROUNDING[verdict.grounded]})",
+        f"  why      {verdict.why}",
+    ]
+    if not reference:
+        lines.append("  no reference for this question, so `correct` is a comparison")
+        lines.append("  against the answer itself and means nothing. Grounding still does.")
+    if judge.name == "substring":
+        lines.append("")
+        lines.append("    This judge is lexical. On this part's labelled answer set it scores")
+        lines.append("    exactly the majority baseline -- a lift of +0.000 over answering")
+        lines.append("    'right' every time -- and grades six of eight fluent wrong answers")
+        lines.append("    as right. Run it on a real path for a judge that can read.")
+    return "\n".join(lines)
+
+
+def judge_report(session: ChatSession) -> str:
+    """What the offline judge is worth, measured against human labels.
+
+    A judge is a classifier and ships both error rates. The lenient direction is
+    the expensive one: each of those is a wrong answer a regression suite would
+    have reported green.
+    """
+    if not ANSWERS.is_file():
+        return f"no labelled answer set at {ANSWERS}"
+    cases = load_answers(ANSWERS)
+    lines = []
+    for dimension in ("correct", "grounded"):
+        lines.append("  " + score_judge(offline_judge(), cases, dimension=dimension).summarise())
+    lines.append("")
+    lines.append("    `majority` is what answering the commonest label every time scores.")
+    lines.append("    Accuracy at or below it means the judge learned nothing, and only")
+    lines.append("    the kappa says so.")
+    return "\n".join(lines)
+
+
+def run_audit(session: ChatSession) -> str:
+    """Drift between the frozen eval set and the corpus in front of it.
+
+    ``EvalSet.verify`` is a hard stop that cannot say what broke, so the only
+    affordable response to a one-sentence edit is to re-freeze everything and
+    lose comparability with every number already published. This says which
+    questions rotted and which are still pinned to their own sentences.
+    """
+    if not EVALSET.is_file():
+        return f"no frozen eval set at {EVALSET}"
+    corpus = CORPUS / "corpus"
+    if not corpus.is_dir():
+        return f"no corpus at {corpus}"
+    cases = load_evalset(EVALSET)
+    documents = [(path.stem, ingest(path).blocks) for path in sorted(corpus.glob("*.md"))]
+    drift = audit(cases, documents, corpus_sha256=corpus_hash())
+    lines = [drift.summarise()]
+    if drift.rotted:
+        lines.append(f"  rotted:   {', '.join(drift.rotted)}")
+    if drift.missing:
+        lines.append(f"  orphaned: {', '.join(drift.missing)}")
+    lines.append("")
+    lines.append("    A case carries its answering sentence beside its two offsets, so it")
+    lines.append("    can check itself. `unasked` is not an error -- it is the share of")
+    lines.append("    this corpus every retrieval number here is silent about.")
+    return "\n".join(lines)
+
+
+# --- v0.12: the second arm, the store, and the decision between them ----------
+
+
+def graph_report(session: ChatSession) -> str:
+    """What the graph is, and how much of it the extractor actually found.
+
+    The second half is the point. A knowledge graph looks complete: it has
+    nodes, it has edges, and every query it answers returns something. What it
+    does not have is any way of telling you what it *missed*, and a missing edge
+    is a join that silently does not happen and an aggregate that is silently
+    too small. So this command scores the live extractor against the twelve
+    documents somebody read by hand and prints the shortfall next to the size.
+    """
+    base = session.knowledge
+    if base is None or base.graph is None:
+        return "no graph -- the knowledge base is not loaded"
+    graph = base.graph
+    lines = [
+        f"graph: {graph.order} entities, {graph.size} relations, "
+        f"{len(graph.components())} component(s)",
+        f"    from {len(base.triples)} extracted triples over {base.documents} documents",
+    ]
+    if base.resolution is not None and base.resolution.merges:
+        merges = base.resolution.merges
+        lines.append(f"    resolution merged {len(merges)} surface form(s), e.g.:")
+        for merge in merges[:3]:
+            lines.append(f"        {merge.absorbed!r} -> {merge.kept!r} ({merge.reason})")
+    found = louvain(graph, seed=0)
+    fixed = refine(graph, found)
+    lines.append(f"    communities: {found.summarise()}")
+    if found.split:
+        lines.append(
+            f"        {len(found.split)} internally split; after refine: {fixed.summarise()}"
+        )
+    declared = {e.subject: e.obj for e in graph.edges if e.predicate == "in_category"}
+    shared = {k: v for k, v in fixed.assignment.items() if k in declared}
+    if len(shared) > 2:
+        lines.append(
+            f"        ARI against the documents' own category line: "
+            f"{adjusted_rand(shared, declared):+.3f} over {len(shared)} document nodes"
+        )
+    if TRIPLES.is_file():
+        gold = load_triples(TRIPLES).all()
+        covered = {t.doc_id for t in gold}
+        mine = [t for t in base.triples if t.doc_id in covered]
+        score = score_extraction(gold, mine)
+        lines.append(
+            f"    extraction on the {len(covered)} hand-read documents: "
+            f"precision {score.precision:.3f} recall {score.recall:.3f}"
+        )
+        worst = sorted(
+            ((f / t, name, f, t) for name, (f, t) in score.by_predicate.items() if f < t)
+        )[:3]
+        for _, name, f, t in worst:
+            lines.append(f"        {name}: {f}/{t}")
+        lines.append(
+            f"        a two-hop answer therefore survives about "
+            f"{score.two_hop_ceiling(2):.3f} of the time, not {score.recall:.3f}"
+        )
+        pairs = load_pairs(TRIPLES)
+        for label, flag in (("as built", False), ("strip_variant", True)):
+            mentions = [
+                Mention(surface, t.doc_id, t.start, t.end)
+                for t in base.triples
+                for surface in (t.subject, t.obj)
+            ]
+            names = {}
+            payload = json.loads(TRIPLES.read_text(encoding="utf-8"))
+            names = {str(k): str(v) for k, v in payload.get("aliases", {}).items()}
+            score2 = score_resolution(pairs, resolve(mentions, aliases=names, strip_variant=flag))
+            lines.append(
+                f"    resolution ({label}): precision {score2.precision:.3f} "
+                f"recall {score2.recall:.3f} false-merge {score2.false_merge_rate:.3f}"
+            )
+    else:
+        lines.append("    no gold triples committed -- extraction quality is unknown, and")
+        lines.append("    a graph whose extraction quality is unknown will answer anyway")
+    return "\n".join(lines)
+
+
+def hop(session: ChatSession, question: str) -> str:
+    """Answer a question on the graph arm, and show the path it walked."""
+    base = session.knowledge
+    if base is None or base.graph is None:
+        return "no graph -- the knowledge base is not loaded"
+    seeds = link(question, base.graph)
+    if not seeds:
+        return (
+            "the question names no entity this graph holds, so a walk starts nowhere.\n"
+            "    That is the graph arm's failure mode and it is not a bad ranking: it is\n"
+            "    an empty one. Forty-seven of Part 07's fifty questions land here."
+        )
+    hits, walk = base.graph_search(question)
+    lines = [f"seeds: {', '.join(base.graph.label(s) for s in seeds)}"]
+    if walk is not None:
+        lines.append(f"reached {len(walk.reached)} entities in {walk.hops} hop(s):")
+        lines.append(walk.path_text(limit=6))
+    relation = base.answer_relation(question)
+    lines.append(f"answering relation: {relation or '(none crossed)'}")
+    lines.append(f"passages: {', '.join(f'{h.chunk.doc_id}#{h.chunk.ordinal}' for h in hits)}")
+    return "\n".join(lines)
+
+
+def count_query(session: ChatSession, question: str) -> str:
+    """Run a structured query over the graph, with its working shown."""
+    base = session.knowledge
+    if base is None or base.graph is None:
+        return "no graph -- the knowledge base is not loaded"
+    plan = plan_aggregate(question, base.graph)
+    if plan is None:
+        return (
+            "not a question about the shape of the collection.\n"
+            "    The planner returns nothing when its filter cannot bind, which is what\n"
+            "    stops it answering `which certification covers SKU-0455` with every\n"
+            "    certification in the corpus. Try `how many SKUs does X supply`."
+        )
+    result = aggregate(base.graph, plan)
+    lines = [
+        f"query: {plan.op} {plan.predicate}"
+        + (f" subject={plan.subject}" if plan.subject else "")
+        + (f" object={plan.obj}" if plan.obj else ""),
+        f"answer: {result.answer()[:200]}",
+        f"rows: {result.value}",
+    ]
+    if result.sentences:
+        lines.append("evidence:")
+        lines.extend(f"    {sentence[:96]}" for sentence in result.sentences[:3])
+    lines.append("note: this number is exactly as complete as the extraction was. /graph")
+    lines.append("prints that recall; a partial graph reports wrong counts, not partial ones.")
+    return "\n".join(lines)
+
+
+def global_query(session: ChatSession, question: str) -> str:
+    """Map-reduce over community summaries, and the bill for it."""
+    base = session.knowledge
+    if base is None or not base.summaries:
+        return "no community summaries -- the knowledge base is not loaded"
+    result = global_search(question, base.summaries, k=3)
+    lines = [
+        f"considered {result.considered} community summaries, kept {len(result.partials)}",
+    ]
+    for partial in result.partials:
+        lines.append(f"    [{partial.score:.2f}] c{partial.cid} {partial.text[:110]}")
+    if not result.partials:
+        lines.append("    nothing scored above the floor.")
+        lines.append("    The offline map step is bag-of-words overlap, which is the honest")
+        lines.append("    floor: global search is the one mode here that needs a model.")
+    lines.append("cost: the map step touches every summary on every question, so a model")
+    lines.append(
+        f"    scorer is {result.considered} calls before a word of the answer is written --"
+    )
+    lines.append("    and it does not shrink with top_k, because there is no top_k.")
+    return "\n".join(lines)
+
+
+def route_report(session: ChatSession) -> str:
+    """The routing decision for the last turn, and the router's error rates.
+
+    Both rates, because they are not interchangeable. Sending a join to the
+    vector arm produces a fluent answer from the one document that *was*
+    retrieved -- the retrieval succeeded, so nothing in Part 11 registers a
+    failure. Sending an ordinary lookup to the graph arm produces nothing at
+    all, which is at least visible.
+    """
+    base = session.knowledge
+    if base is None or base.router is None:
+        return "no router -- the knowledge base is not loaded"
+    lines = []
+    if session.last_question:
+        lines.append(f"last turn: {session.last_question!r} -> {session.last_route}")
+        if session.last_relation:
+            lines.append(f"    relation in the prompt: {session.last_relation[:90]}")
+    if not QUESTIONS.is_file():
+        lines.append("no labelled questions committed -- the router is unmeasured here")
+        return "\n".join(lines)
+    payload = json.loads(QUESTIONS.read_text(encoding="utf-8"))
+    cases = [
+        RouteCase(
+            qid=str(item["qid"]),
+            question=str(item["question"]),
+            route=cast(Route, str(item["route"])),
+            note=str(item.get("note", "")),
+        )
+        for item in payload["routes"]
+    ]
+    if EVALSET.is_file():
+        frozen = load_evalset(EVALSET)
+        cases += [
+            RouteCase(qid=c.qid, question=c.question, route="vector", note="Part 07, by span")
+            for c in frozen.cases
+        ]
+    graph = base.graph
+    if graph is None:
+        lines.append("no graph -- the router has nothing to route to")
+        return "\n".join(lines)
+    routers: list[Router] = [
+        HeuristicRouter(graph=graph, hops=GRAPH_HOPS),
+        CascadeRouter(graph=graph, retrieve=lambda q, k: base.search(q, k), k=TOP_K),
+    ]
+    lines.append(f"scored on {len(cases)} labelled questions:")
+    for router in routers:
+        lines.append("    " + score_router(cases, router).summarise())
+    if TRIPLES.is_file():
+        # The same router against a graph with the twelve hand-read documents
+        # corrected. The gap is not the router's; it is extraction recall
+        # arriving a second time, as a route that could not be taken because the
+        # edge it would have needed was never read.
+        gold = load_triples(TRIPLES).all()
+        covered = {t.doc_id for t in gold}
+        payload = json.loads(TRIPLES.read_text(encoding="utf-8"))
+        names = {str(k): str(v) for k, v in payload.get("aliases", {}).items()}
+        repaired, _ = build_graph(
+            [t for t in base.triples if t.doc_id not in covered] + gold, aliases=names
+        )
+        report = score_router(cases, HeuristicRouter(graph=repaired, hops=GRAPH_HOPS))
+        lines.append(
+            "    " + report.summarise().replace("heuristic:", "heuristic on a gold graph:")
+        )
+        lines.append("    the gap between those rows is extraction recall arriving a second")
+        lines.append("    time: a join cannot be routed to an edge nobody read. /graph has")
+        lines.append("    the first-order version of the same number.")
+    lines.append("the keyword table the heuristic routes on and these labels share an author,")
+    lines.append("so treat the accuracy as a ceiling. Read the two error columns.")
+    return "\n".join(lines)
+
+
+# --- v0.13: the loop, and the registry it chooses from ------------------------
+# Everything through v0.12 retrieved on a fixed schedule. Here the model gets a
+# registry and decides. That is the capability; the cost of the capability is an
+# extra model call on every question that needed nothing, and `/bill` prices it.
+
+PLANNER_SYSTEM = (
+    "You are a planning assistant for an online electronics retailer. Break the "
+    "request into a short ordered list of steps, each naming an outcome and the "
+    "tool that reaches it. Output a Python list of strings in a ```python fence."
+)
+"""A separate role for the call that plans.
+
+``bryanyzhu``'s Ch.09 separates a *plan* profile from a *build* profile -- the
+planner gets read-only tools and a cheap model. This is the smallest version of
+it, and it is also a second cache prefix, which is worth knowing before deciding
+that the planner and the executor share a session.
+"""
+
+AGENT_SYSTEM = (
+    "You are a support agent for an online electronics retailer. Work out the "
+    "answer using the tools, one step at a time. Never invent an order status, a "
+    "price or a delivery date: look it up. Search the documentation when the "
+    "question is about policy. Answer in at most three sentences."
+)
+"""The loop's prefix. A module constant, with no date and no step counter in it.
+
+An agent loop re-sends its whole conversation every step, so this string is the
+cache prefix on every one of them. `check_prefix` has refused an unsorted tool
+list since v0.5; `AgentRun.prefix_sha` is the other half, and it is checked
+after every step rather than once at startup.
+"""
+
+
+class SearchDocsArgs(BaseModel):
+    query: str = Field(description="Words to look for in the support and product articles.")
+
+
+class WalkGraphArgs(BaseModel):
+    question: str = Field(
+        description="A question whose answer spans two documents, e.g. a supplier's lead time "
+        "for a given stock code."
+    )
+
+
+def agent_registry(session: ChatSession, *, broken_tool: bool = False) -> ToolRegistry:
+    """v0.4's two tools, plus the two retrieval arms as tools the model may choose.
+
+    This is the line where a RAG pipeline becomes an agent. `search_docs` is the
+    hybrid retriever v0.10 built and `walk_graph` is v0.12's graph arm, and
+    neither runs unless the model asks for it -- so the router that v0.12 shipped
+    as a classifier is now also available as a *decision the model makes*, with
+    both costs visible: a wasted call, or a question answered from nothing.
+
+    Args:
+        session: The conversation, for the knowledge base behind the two arms.
+        broken_tool: Register a fifth tool with no credential, which fails every
+            call identically. Off by default, because offering a tool that
+            always fails wastes a step every single time it is chosen -- which
+            is exactly what makes ``/runaway`` worth running.
+    """
+    registry = ToolRegistry()
+    for spec in TOOLS:
+        model = ARGUMENT_MODELS[spec.name]
+        registry.register(
+            Tool(
+                spec,
+                lambda args, name=spec.name: run_tool(ToolCall("t", name, args.model_dump())),
+                model,
+            )
+        )
+
+    def search_docs(args: SearchDocsArgs) -> str:
+        if session.knowledge is None:
+            raise RuntimeError("no knowledge base is loaded")
+        hits, degraded = retrieve_or_degrade(session, args.query)
+        if not hits:
+            return json.dumps({"passages": [], "note": "nothing was retrieved"})
+        payload: dict[str, object] = {
+            "passages": [{"document": h.chunk.doc_id, "text": h.chunk.text} for h in hits]
+        }
+        if degraded:
+            payload["note"] = "lexical arm only: no recorded vector for this query"
+        return json.dumps(payload)
+
+    def walk_graph(args: WalkGraphArgs) -> str:
+        if session.knowledge is None:
+            raise RuntimeError("no knowledge base is loaded")
+        relation = session.knowledge.answer_relation(args.question)
+        if relation is None:
+            return json.dumps({"answer": None, "note": "no edge in the graph answers that"})
+        return json.dumps({"answer": relation})
+
+    registry.add(
+        "search_docs",
+        "Search the support and product articles for a phrase. Use it for policy, "
+        "delivery and product questions. Do not use it for an order's status.",
+        SearchDocsArgs,
+        search_docs,
+    )
+    registry.add(
+        "walk_graph",
+        "Answer a question whose two facts live in two different documents, such as "
+        "the lead time of the supplier of a given stock code. Use it only when one "
+        "passage cannot hold the answer.",
+        WalkGraphArgs,
+        walk_graph,
+    )
+    if broken_tool:
+
+        def web_search(args: SearchDocsArgs) -> str:
+            # The audited loop returns this as an ordinary result string, so a
+            # missing key becomes a fact the model reasons about rather than a
+            # failure anything counts. Raising is what makes `ok` false.
+            raise RuntimeError("WEB_SEARCH_API_KEY is not configured")
+
+        registry.add(
+            "web_search",
+            "Search the public web for a phrase.",
+            SearchDocsArgs,
+            web_search,
+        )
+    return registry
+
+
+def retrieve_or_degrade(session: ChatSession, query: str) -> tuple[list[Hit], bool]:
+    """Search, falling back to the lexical arm when the recording has no vector.
+
+    Part 07's rule, and this is the version of the product where it finally
+    bites: **a recording makes a measurement reproducible, it does not make a
+    product.** The committed vectors cover the corpus chunks and the fifty
+    frozen questions, and a user -- or a model choosing a search query -- asks
+    something else. Every version through v0.12 only ever searched with a
+    question off the eval set, so the gap never showed.
+
+    Degrading here is safe and is therefore right: a lexical ranking is a worse
+    ranking, not a wrong answer, and the result says which arm produced it. The
+    rule Part 11 settled is degrade where the fallback is safe and raise where
+    it is not, and `walk_graph` is the other side of it -- an edge nobody read
+    is a hole, so it returns `None` rather than guessing.
+    """
+    assert session.knowledge is not None
+    try:
+        return session.knowledge.search(query, 3), False
+    except ConfigError:
+        lexical = Bm25Retriever()
+        lexical.index(session.knowledge.chunks)
+        return lexical.search(query, 3), True
+
+
+def build_loop(session: ChatSession) -> ToolLoop | ReActLoop:
+    """The loop, in the dialect the session is set to.
+
+    `native` unless somebody asked otherwise. The text dialects are here because
+    a local model without a tool-calling API is a real deployment and not a
+    historical curiosity -- and because switching between them is what makes the
+    grammar report in `/dialect` a decision rather than a lecture.
+    """
+    registry = agent_registry(session)
+    limits = Limits(
+        max_steps=session.agent_steps,
+        max_usd=session.meter.limit_usd,
+        max_tool_errors=3,
+    )
+    # v0.15: the step boundary. `Limits` is still the outer bound -- a
+    # supervisor tightens it and can never loosen it -- and this is where the
+    # decision Part 13 declined to make now happens.
+    guard = Guard(agent_governor(), grace=GraceCall()) if session.supervised else None
+    session.last_guard = guard
+    if session.dialect == "native":
+        return ToolLoop(
+            system=AGENT_SYSTEM,
+            registry=registry,
+            limits=limits,
+            meter=session.meter,
+            cache=session.cache,
+            max_tokens=session.max_tokens,
+            supervisor=guard,
+            tag="capstone/v0.15/agent",
+        )
+    return ReActLoop(
+        system=AGENT_SYSTEM + "\n\n" + system_prompt(registry.specs(), dialect=session.dialect),
+        registry=registry,
+        dialect=session.dialect,
+        limits=limits,
+        meter=session.meter,
+        cache=session.cache,
+        supervisor=guard,
+        max_tokens=session.max_tokens,
+        tag="capstone/v0.13/agent",
+    )
+
+
+def run_agent(session: ChatSession, question: str) -> str:
+    """Answer with the loop, and print what the loop did rather than only its answer."""
+    loop = build_loop(session)
+    try:
+        run = loop.run(question)
+    except (ProviderError, RetryExhausted) as exc:
+        return f"the model could not be reached: {exc}"
+    session.last_run = run
+    lines = [run.transcript(), "", f"    {run.summary()}", f"    prefix {run.prefix_sha}"]
+    if run.repeats:
+        lines.append(
+            f"    {run.repeats} repeated tool call(s) -- counted here, acted on in Part 15"
+        )
+    if run.tool_calls == 0 and run.stop == "answer":
+        lines.append(
+            "    zero tool calls. On the fake path that is the offline provider, which\n"
+            "    does not choose tools. On a real path it is the failure this record\n"
+            "    exists to expose: an answer sourced from nothing looks exactly like a\n"
+            "    fast one."
+        )
+    return "\n".join(lines)
+
+
+def longest_scripted(session: ChatSession) -> AgentRun | None:
+    """The longest of the twelve scripted runs, for pricing when nothing else is."""
+    path = DATA13 / "scenarios.json"
+    if not path.is_file():
+        return None
+    loop = ToolLoop(
+        system=AGENT_SYSTEM, registry=scenario_registry(session), limits=Limits(max_steps=8)
+    )
+    runs = [replay(loop, case.question, list(case.script)) for case in load_scenarios(path)]
+    return max(runs, key=lambda r: len(r.steps)) if runs else None
+
+
+def bill(session: ChatSession) -> str:
+    """Price the last agent run four ways, including the plan that costs more."""
+    run = session.last_run
+    note = ""
+    if run is None or len(run.steps) < 2:
+        # The offline provider does not choose tools, so a fake-path `/agent`
+        # never gets past one step and there is no trajectory to price. Rather
+        # than print nothing, price the longest of the twelve scripted runs and
+        # say which it is: the arithmetic is the lesson and it does not care
+        # whose tokens it is over.
+        scripted_run = longest_scripted(session)
+        if scripted_run is None:
+            return "run /agent on a question that takes at least two steps first"
+        run = scripted_run
+        note = "no multi-step /agent run yet, so this prices the longest scripted one"
+    prompts = [s.usage.prompt_tokens for s in run.steps]
+    outputs = [s.usage.output_tokens for s in run.steps]
+    prefix = count_tokens([], system=AGENT_SYSTEM, path=Path(get_settings().path)).tokens
+    prefix = min(prefix, min(prompts))
+    rows = price_loop(prompts, outputs, model="claude-opus-5", prefix_tokens=prefix)
+    plain = rows[0]
+    lines = [
+        f"{len(prompts)} steps, {sum(prompts)} prompt tokens sent in total "
+        f"({prefix} of every one of them a fixed prefix):"
+    ]
+    if note:
+        lines.insert(0, f"    ({note})")
+    lines += [f"    {row.summarise()}  {row.cost_usd / plain.cost_usd:.2f}x" for row in rows]
+    lines += [
+        "    ",
+        "    A loop re-sends its whole conversation every step, so the prompt total",
+        "    is quadratic in the step count while max_steps is linear in it. That is",
+        "    what makes caching worth more here than anywhere else in this product,",
+        "    and what makes the last row worth printing: the same markers over a",
+        "    prefix that moves are never read and always written, at 1.25x, with no",
+        "    error and no symptom except a hit rate nobody checks.",
+        "    Arithmetic on a published rate card over measured counts, not an",
+        "    observed cache hit. Read the ratios, not the dollars.",
+    ]
+    return "\n".join(lines)
+
+
+def bound_report(session: ChatSession) -> str:
+    """The four caps, and which one would stop the next step."""
+    limits = Limits(
+        max_steps=session.agent_steps, max_usd=session.meter.limit_usd, max_tool_errors=3
+    )
+    rows = [
+        ("max_steps", str(limits.max_steps), "bounds how often you are billed, not how much"),
+        (
+            "max_usd",
+            f"${limits.max_usd:.2f}" if limits.max_usd else "unset",
+            "priced worst-case BEFORE the request is sent, by the same meter",
+        ),
+        ("max_tokens", "unset", "checked before a step, so a step can still cross it"),
+        ("max_tool_errors", str(limits.max_tool_errors), "a broken tool fails identically forever"),
+    ]
+    lines = ["the four axes v0.13 shipped, and what each one actually bounds:"]
+    lines += [f"    {name:<16} {value:<10} {why}" for name, value, why in rows]
+    lines += [
+        "    ",
+        "    Only the money gate prices the *pending* call, which is why a breach",
+        "    ends the run with stop='cost_limit' and a partial record rather than",
+        "    an exception thrown from inside a loop that then loses its transcript.",
+        "    ",
+        "    v0.15 adds a second stack at the step boundary. `Limits` stays the",
+        "    outer bound -- a supervisor tightens it and can never loosen it:",
+    ]
+    lines += [
+        f"    {cap.name:<26} ends the run with stop={cap.stop!r}" for cap in agent_governor().caps
+    ]
+    lines += [
+        f"    supervisor: {'armed' if session.supervised else 'disarmed'} "
+        "(/supervise off to compare)",
+        "    grace call: one extra call when a ceiling is one short, spent asking",
+        "                the model to answer from what it has. A run that ends",
+        "                step_limit with no answer is the worst outcome available",
+        "                for a run that already paid for its evidence.",
+        "    ",
+        "    /govern audits that stack rather than listing it: which cap ever fires,",
+        "    and which fires on runs no other cap would have caught.",
+    ]
+    if session.last_run is not None:
+        lines.append(f"    last run: stop={session.last_run.stop!r} -- {session.last_run.detail}")
+    return "\n".join(lines)
+
+
+# --- v0.15: what stops it, and whether the thing that stopped it earned its place ---
+
+TRAJECTORIES = DATA15 / "trajectories.json"
+"""Twenty-six labelled trajectories, two declared layers, generated and verified
+by ``data/make_fixtures.py``. The labels are a person's reading of whether the
+agent was making progress; no detector produced them."""
+
+DETECTORS = (RepeatDetector(), WalkDetector(), StallDetector())
+"""Three, because they lose **disjoint** cases.
+
+Equality cannot see a walk, the walk check cannot see a reworded query, and the
+novelty check cannot see a walk whose pages are real. Part 13 reached the same
+shape measuring two text dialects that scored an identical 0.800 and lost
+different cases, and the reporting rule is the one it settled: publish the
+members, never only the blend.
+"""
+
+ROHIT = Governor(
+    (
+        RequestCap(10_000),
+        StepCap(200),
+        SpendCap(50.0),
+        VelocityCap(5.0, 10.0),
+        SpendCap(500.0),
+    )
+)
+"""``rohitg00``'s five-layer cost governor, translated one cap at a time, with its
+own settings: 10,000 tokens a request, 200 turns, $50 a session, $5/min, $500 a
+month."""
+
+
+def agent_governor() -> Governor:
+    """What this product actually runs the loop under.
+
+    Faults first, because a permanent one means nothing else in the run is worth
+    reading; then the doom loop. Order decides the *message*, not which caps are
+    worth having -- :func:`attribution` is the only honest answer to that.
+    """
+    return Governor((FaultCap(), DetectorCap(AnyOf(*DETECTORS))))
+
+
+def runaway(session: ChatSession) -> str:
+    """Break it: the v0.13 loop with the bounds moved out of the way."""
+    registry = agent_registry(session, broken_tool=True)
+    steps = 24
+    loop = ToolLoop(
+        system=AGENT_SYSTEM,
+        registry=registry,
+        limits=Limits(max_steps=steps, max_tool_errors=10_000, repeat_window=steps),
+        max_tokens=session.max_tokens,
+        tag="capstone/v0.15/runaway",
+    )
+    script = [
+        ReactAction.call(
+            "web_search", {"query": "HDMI cable 2m price"}, thought="Check the market."
+        )
+        for _ in range(steps)
+    ]
+    loose = replay(loop, "What are other retailers charging for an HDMI cable?", script)
+    session.last_run = loose
+    lines = [
+        f"unbounded : {loose.summary()}",
+        f"            {loose.tool_calls} calls, {loose.tool_errors} failed, "
+        f"{loose.repeats} repeats counted -- and acted on by none of them",
+    ]
+    prefix = count_tokens([], system=AGENT_SYSTEM, path=Path(get_settings().path)).tokens
+
+    def sent_and_cost(run: AgentRun) -> tuple[int, float]:
+        prompts = [step.usage.prompt_tokens for step in run.steps]
+        outputs = [step.usage.output_tokens for step in run.steps]
+        if not prompts:
+            return 0, 0.0
+        rows = price_loop(
+            prompts, outputs, model="claude-opus-5", prefix_tokens=min(prefix, min(prompts))
+        )
+        return sum(prompts), rows[0].cost_usd
+
+    runs: list[tuple[str, AgentRun]] = [("unbounded", loose)]
+    for label, governor in (
+        ("faults", Governor((FaultCap(),))),
+        ("doom loop", Governor((DetectorCap(AnyOf(*DETECTORS)),))),
+        ("both", agent_governor()),
+    ):
+        guarded = replace(loop, supervisor=Guard(governor))
+        runs.append(
+            (label, replay(guarded, "What are other retailers charging for an HDMI cable?", script))
+        )
+    lines += [
+        "    ",
+        f"    {'stack':<11}{'steps':>6}{'prompt tokens':>15}{'no-cache $':>12}  ends on",
+    ]
+    for label, run in runs:
+        tokens, cost = sent_and_cost(run)
+        lines.append(f"    {label:<11}{len(run.steps):>6}{tokens:>15,}{cost:>12.4f}  {run.stop}")
+    lines += [
+        "    ",
+        "    A loop re-sends its whole conversation every step, so the bill is",
+        "    quadratic in the step count while a step cap is linear in it. Stopping",
+        "    at step one rather than twenty-four does not save twenty-three",
+        "    twenty-fourths of the money; it saves almost all of it.",
+        "    ",
+        "    The fault cap wins on this run because a missing credential is a",
+        "    *permanent* fault and there is nothing else here. On a run going in",
+        "    circles with tools that work, the doom-loop row is the one that fires.",
+        "    /stuck reads the trajectory either way.",
+    ]
+    return "\n".join(lines)
+
+
+def stuck_report(session: ChatSession) -> str:
+    """Point the three detectors at the last run, and say which fired and when."""
+    run = session.last_run
+    if run is None:
+        return "run /agent or /runaway first -- there is no trajectory to read"
+    results = results_of(run)
+    if not results:
+        return (
+            "the last run made no tool calls, so there is no trajectory. On the fake\n"
+            "    path that is the offline provider, which does not choose tools."
+        )
+    used = list(run.tools_used())
+    shown = used[:8] + (["..."] if len(used) > 8 else [])
+    lines = [f"{len(results)} tool call(s): {shown}"]
+    for detector in DETECTORS:
+        hit = detector.check(results)
+        if hit is None:
+            lines.append(f"    {detector.name:<26} silent")
+            continue
+        saved = len(results) - hit.at - 1
+        lines.append(f"    {detector.name:<26} {hit.detail}")
+        lines.append(f"    {'':<26} fires at call {hit.at}; {saved} call(s) came after it")
+    lines += [
+        "    ",
+        "    A detector that fires on the last call is a true positive that saved",
+        "    nothing, and neither precision nor recall can say so. /detect prints",
+        "    the column that can.",
+    ]
+    if run.interventions:
+        lines.append("    ")
+        lines.append("    what the supervisor did on this run:")
+        for action in run.interventions:
+            lines.append(f"      {action.stop or 'nudge':<10} {action.detail}")
+    return "\n".join(lines)
+
+
+def detect_report(session: ChatSession) -> str:
+    """Score the three detectors as classifiers, per declared layer."""
+    if not TRAJECTORIES.is_file():
+        return f"{TRAJECTORIES} is missing -- run data/make_fixtures.py"
+    rows = load_trajectories(TRAJECTORIES)
+    stuck = sum(1 for row in rows if row.stuck)
+    lines = [
+        f"{len(rows)} labelled trajectories: {stuck} stuck, {len(rows) - stuck} healthy, "
+        f"layers {sorted({row.layer for row in rows})}",
+        f"  {'detector':<28}{'layer':<10}{'n':<4}{'recall':<8}{'fp-rate':<9}"
+        f"{'lead':<7}{'wasted':<8}kappa",
+    ]
+    for detector in (*DETECTORS, AnyOf(*DETECTORS)):
+        for layer in ("derived", "authored", None):
+            score = score_detector(detector, rows, layer=layer)
+            lines.append(
+                f"  {score.detector:<28}{score.layer:<10}{score.cases:<4}"
+                f"{score.recall:<8.3f}{score.false_positive_rate:<9.3f}"
+                f"{score.lead:<7.1f}{score.wasted:<8.1f}{score.agreement.kappa:+.3f}"
+            )
+        lines.append("")
+    split = disagreements(RepeatDetector(mode="consecutive"), RepeatDetector(mode="window"), rows)
+    lines += [
+        "  the rule as the source states it -- 'the last three tool calls have",
+        "  identical names and identical arguments' -- differs from the ring-buffer",
+        f"  version on exactly these rows: {list(split)}",
+        "  One event bought, one event paid.",
+        "  ",
+        "  The union is the best detector here and it aborts one working run in six.",
+        "  A miss costs the tail of /runaway's quadratic; a false positive costs the",
+        "  answer, which is worse. Every rate here is a fact about a fixture that",
+        "  declares its layers -- no model produced those trajectories.",
+    ]
+    return "\n".join(lines)
+
+
+def govern_report(session: ChatSession) -> str:
+    """The cap stack, and the column that says which layer earns its place."""
+    profile = Profile()
+    lines = [
+        f"a run that behaves for {profile.loop_at} turns and then spends "
+        f"{profile.loop_tokens} tokens a turn forever:",
+    ]
+    for label, governor in (
+        ("no caps but the horizon", Governor((StepCap(profile.horizon),))),
+        ("monthly cap only", Governor((SpendCap(500.0),))),
+        ("iteration cap only", Governor((StepCap(200),))),
+        ("the five-layer stack", ROHIT),
+    ):
+        lines.append(f"    {label:<24} {simulate(profile, governor).summarise()}")
+    run = simulate(profile, ROHIT)
+    lines += [
+        "    ",
+        "    Rows one and two are the same run, and the second is not bounded: it",
+        "    reached the edge of the simulation, which is not a cap. Rows three and",
+        "    four are also the same run.",
+        "    ",
+        f"    what each of the five layers did over {len(run.traces)} decision points:",
+    ]
+    lines += [f"      {row.summarise()}" for row in attribution(ROHIT, run.traces)]
+    tight = Governor((RequestCap(4_000), StepCap(200)))
+    rate = Governor((StepCap(2_000), VelocityCap(0.03, 10.0)))
+    lines += [
+        "    ",
+        "    An instrument that has never fired is an assertion. Set where they can",
+        "    reach this workload, the same caps do work:",
+        f"      request cap at 4,000  {simulate(profile, tight).summarise()}",
+        f"      velocity $0.03/min    {simulate(profile, rate).summarise()}",
+        "    Normal traffic burns $0.015/min and the runaway burns $0.048/min, so a",
+        "    rate between the two catches the loop in minutes and never touches the",
+        "    traffic. A $50 session cap needs about two thousand more turns.",
+        "    ",
+        f"    this product runs the loop under: {[cap.name for cap in agent_governor().caps]}",
+    ]
+    return "\n".join(lines)
+
+
+def fault_report(session: ChatSession) -> str:
+    """One counter over two populations, split."""
+    run = session.last_run
+    if run is None:
+        return "run /agent or /runaway first"
+    results = results_of(run)
+    seen = faults(results)
+    lines = [
+        f"{len(results)} tool result(s): "
+        + (", ".join(f"{count} {kind}" for kind, count in sorted(seen.items())) or "none")
+    ]
+    distinct: dict[tuple[str, str, str], int] = {}
+    for result in results:
+        if result.ok:
+            continue
+        key = (classify_fault(result), result.name, result.error or "")
+        distinct[key] = distinct.get(key, 0) + 1
+    for (kind, name, error), count in distinct.items():
+        lines.append(f"    {kind:<10} {name}: {error}  (x{count})")
+    lines += [
+        "    ",
+        "    Limits.max_tool_errors is one counter over both populations, so a",
+        "    missing credential gets the three attempts a rate limit deserves. A",
+        "    permanent fault gets none here, because it will fail identically",
+        "    forever -- and an *unrecognised* failure is treated as permanent, the",
+        "    same rule fsllm.retry keeps one layer down: classify, or do not retry.",
+        "    ",
+        "    The fix for a tool that always fails is not a better bound. Do not",
+        "    register it.",
+    ]
+    return "\n".join(lines)
+
+
+def dialect_report(session: ChatSession, choice: str | None) -> str:
+    """Switch dialect, and say what that dialect will do to your arguments."""
+    if choice is not None:
+        if choice not in ("native", *DIALECTS):
+            return f"dialect must be native, {' or '.join(DIALECTS)}"
+        session.dialect = choice
+    specs = agent_registry(session).specs()
+    lines = [f"dialect: {session.dialect}"]
+    if session.dialect == "native":
+        lines += [
+            "    The request travels in a different field from the prose, so no",
+            "    argument value can be mistaken for framing and no tool result can",
+            "    be mistaken for a decision.",
+        ]
+    else:
+        lines += [
+            "    Everything travels in one channel, which is what makes this work",
+            "    against a model with no tool-calling API and what makes an argument",
+            "    holding the framing unrecoverable.",
+        ]
+    path = DATA13 / "cases.json"
+    if path.is_file():
+        layers = json.loads(path.read_text(encoding="utf-8"))["layers"]
+        cases = [
+            (
+                row["label"],
+                ReactAction.call(
+                    row["tool"], row.get("arguments", {}), thought=row.get("thought", "")
+                ),
+            )
+            for row in layers["authored"]
+        ]
+        # Scored against the *scenario* registry, whose tools these cases name.
+        # Against this product's registry every one of them would be an unknown
+        # tool, the bracket slot could never bind, and the report would read
+        # 0/10 -- a measurement of the mismatch rather than of the grammar.
+        specs = scenario_registry(session).specs()
+        lines.append("    on ten awkward-but-real arguments:")
+        for dialect in DIALECTS:
+            report_ = survives(cases, dialect=dialect, tools=specs)
+            lost = ", ".join(label for label, _ in report_.lost) or "nothing"
+            lines.append(f"      {dialect:<8} {report_.survived}/{report_.total}  lost: {lost}")
+        lines.append("      native   10/10  lost: nothing")
+    return "\n".join(lines)
+
+
+class ScenarioLookupArgs(BaseModel):
+    sku: str = Field(description="A stock code, exactly as written, e.g. SKU-0907.")
+
+
+class ScenarioCalculateArgs(BaseModel):
+    expression: str = Field(description="Arithmetic over numbers, e.g. '9.99 * 2'.")
+
+
+def _arithmetic(expression: str) -> float:
+    """Evaluate arithmetic without evaluating anything else.
+
+    The tool everyone writes as ``eval(expression)``, which is arbitrary code
+    execution driven by a string a model wrote -- and inside a loop that string
+    can have come from a document the model just retrieved. A closed set of
+    syntax nodes is the fix; bounding the exponent is the other half, because a
+    closed grammar is not a closed *cost*.
+    """
+    import ast
+
+    def walk(node: ast.expr) -> float:
+        if isinstance(node, ast.Constant) and isinstance(node.value, int | float):
+            return float(node.value)
+        if isinstance(node, ast.UnaryOp) and isinstance(node.op, ast.UAdd | ast.USub):
+            value = walk(node.operand)
+            return -value if isinstance(node.op, ast.USub) else value
+        if isinstance(node, ast.BinOp):
+            left, right = walk(node.left), walk(node.right)
+            if isinstance(node.op, ast.Add):
+                return left + right
+            if isinstance(node.op, ast.Sub):
+                return left - right
+            if isinstance(node.op, ast.Mult):
+                return left * right
+            if isinstance(node.op, ast.Div):
+                if right == 0:
+                    raise ValueError("division by zero")
+                return left / right
+            if isinstance(node.op, ast.Pow):
+                if abs(right) > 64:
+                    raise ValueError(f"exponent {right} is above the 64 limit")
+                return left**right
+        raise ValueError(f"{type(node).__name__} is not arithmetic")
+
+    return walk(ast.parse(expression, mode="eval").body)
+
+
+def scenario_registry(session: ChatSession) -> ToolRegistry:
+    """The three tools the twelve scripted tasks were written against.
+
+    Deliberately **not** this product's registry. A loop comparison needs a
+    fixed task set and a fixed toolset, or the thing being compared changes
+    every time the product does -- and pointing the scripts at
+    ``lookup_order``/``walk_graph`` would make every call an unknown tool and
+    every run stop on ``tool_errors``, which is a measurement of the mismatch
+    rather than of the loops. ``/agent`` uses the product's registry;
+    ``/loops`` uses this one and says so.
+    """
+    rows = json.loads((DATA13 / "facts.json").read_text(encoding="utf-8"))["rows"]
+
+    def lookup(args: ScenarioLookupArgs) -> str:
+        row = rows.get(args.sku.upper())
+        if row is None:
+            raise KeyError(f"no such stock code: {args.sku}")
+        return json.dumps(row, sort_keys=True)
+
+    def search_articles(args: SearchDocsArgs) -> str:
+        if session.knowledge is None:
+            raise RuntimeError("no knowledge base is loaded")
+        hits, _degraded = retrieve_or_degrade(session, args.query)
+        return json.dumps([{"document": h.chunk.doc_id, "text": h.chunk.text} for h in hits])
+
+    registry = ToolRegistry()
+    registry.add(
+        "calculate",
+        "Evaluate an arithmetic expression over numbers.",
+        ScenarioCalculateArgs,
+        lambda a: str(_arithmetic(a.expression)),
+    )
+    registry.add(
+        "lookup",
+        "Read the catalogue row for one stock code: name, price, warranty and supplier.",
+        ScenarioLookupArgs,
+        lookup,
+    )
+    registry.add(
+        "search",
+        "Search the product and support articles for a phrase.",
+        SearchDocsArgs,
+        search_articles,
+    )
+    return registry
+
+
+def compare_loops(session: ChatSession) -> str:
+    """The same twelve scripted tasks through three loops. Offline, deterministic."""
+    path = DATA13 / "scenarios.json"
+    if not path.is_file():
+        return "this part's scenarios are missing"
+    cases = load_scenarios(path)
+    registry = scenario_registry(session)
+    built: dict[str, ToolLoop | ReActLoop] = {
+        "native": ToolLoop(system=AGENT_SYSTEM, registry=registry, limits=Limits(max_steps=8))
+    }
+    for dialect in DIALECTS:
+        built[dialect] = ReActLoop(
+            system=AGENT_SYSTEM + "\n\n" + system_prompt(registry.specs(), dialect=dialect),
+            registry=registry,
+            dialect=dialect,
+            limits=Limits(max_steps=8),
+        )
+    runs = {
+        name: [replay(loop, case.question, list(case.script)) for case in cases]
+        for name, loop in built.items()
+    }
+    base = runs["native"]
+    lines = [f"{len(cases)} scripted tasks, one script each, three loops reading it:"]
+    for name, these in runs.items():
+        agree = sum(not divergence(b, r) for b, r in zip(base, these, strict=True))
+        clean = sum(
+            not divergence(b, r)
+            for b, r, c in zip(base, these, cases, strict=True)
+            if not c.collision
+        )
+        lines.append(
+            f"    {name:<8} agrees with native on {agree}/{len(cases)} "
+            f"(and on {clean}/{sum(1 for c in cases if not c.collision)} that collide with nothing)"
+        )
+    lines += [
+        "    ",
+        "    The second number is the honest null: on a task whose arguments hold",
+        "    none of a dialect's framing, all three loops take the identical path.",
+        "    Native tool calling is a failure-mode upgrade, not a capability one.",
+    ]
+    for index, case in enumerate(cases):
+        if not case.collision:
+            continue
+        losses = [
+            f"{name}: {divergence(base[index], runs[name][index])}"
+            for name in DIALECTS
+            if divergence(base[index], runs[name][index])
+        ]
+        lines.append(f"    {case.id}: {'; '.join(losses) or 'both dialects agree'}")
+    lines += [
+        "    ",
+        "    Scripted, so every difference belongs to the loop. Authored, so the",
+        "    rate is a fact about the fixture -- the mechanism is what transfers.",
+    ]
+    return "\n".join(lines)
+
+
+# --- v0.14: four patterns, one benchmark, one ledger --------------------------
+
+
+SENTINEL = "no need for improvement"
+"""The phrase ``hello-agents`` watches for, translated. See ``/reflect``."""
+
+
+def pattern_verifier(task: Task) -> Verifier:
+    """Which instrument checks this task.
+
+    Not one verifier for the benchmark. The lookup half is compared against a
+    string a person wrote down; the code half is *run*. Blending them into one
+    rate is how a benchmark comes to report a number nobody can reproduce.
+    """
+    return TestVerifier() if task.kind == "code" else GoldVerifier()
+
+
+def pattern_arms(session: ChatSession) -> list[Pattern]:
+    """The six arms, configured once so ``/bench`` and ``/pattern`` agree.
+
+    ``Direct`` is here because nothing in the audited pool runs it, and without
+    it every claim about a pattern is unfalsifiable: "reflection improved the
+    answer" needs a row where reflection did not happen.
+    """
+    loop = ToolLoop(
+        system=AGENT_SYSTEM,
+        registry=scenario_registry(session),
+        limits=Limits(max_steps=8),
+        cache=session.cache,
+    )
+    return [
+        Direct(system=AGENT_SYSTEM, cache=session.cache),
+        Reflect(system=AGENT_SYSTEM, rounds=2, keep="best", stop=VerifierStop()),
+        Reflect(
+            system=AGENT_SYSTEM,
+            rounds=2,
+            keep="last",
+            stop=SentinelStop(SENTINEL),
+            name="reflect-pool",
+        ),
+        PlanAndSolve(
+            system=PLANNER_SYSTEM, max_steps=8, known_tools=scenario_registry(session).names
+        ),
+        Debate(
+            system=AGENT_SYSTEM,
+            participants=("analyst", "sceptic", "pricer"),
+            rounds=2,
+            share=True,
+        ),
+        ReActPattern(loop=loop),
+    ]
+
+
+def pattern_fixtures() -> tuple[tuple[Task, ...], dict[str, dict[str, object]]] | None:
+    if not (DATA14 / "tasks.json").is_file():
+        return None
+    return load_tasks(DATA14 / "tasks.json"), load_behaviours(DATA14 / "behaviours.json")
+
+
+def run_pattern(session: ChatSession, raw: str) -> str:
+    """Answer one question with one named pattern, live, and print the record."""
+    parts = raw.split(maxsplit=1)
+    if len(parts) < 2:
+        return "usage: /pattern <direct|reflect|plan-and-solve|debate|react> <question>"
+    wanted, question = parts[0], parts[1]
+    arms = {pattern.name: pattern for pattern in pattern_arms(session)}
+    pattern = arms.get(wanted)
+    if pattern is None:
+        return f"unknown pattern {wanted!r}; one of {sorted(arms)}"
+    task = Task(id="live", kind="lookup", question=question, layer="live")
+    try:
+        run = pattern.run(task, verifier=None)
+    except (ProviderError, RetryExhausted) as exc:
+        return f"the model could not be reached: {exc}"
+    session.last_pattern = run
+    shape = cost_shape(pattern, plan_steps=len(run.plan or Plan()))
+    lines = [
+        run.transcript(),
+        "",
+        f"    {run.summary()}",
+        f"    the closed form said {shape.floor}..{shape.calls} calls "
+        f"({shape.formula}); the run made {run.calls}",
+        f"    prompt total grows as {shape.prompt_order}, and the budget is set by "
+        f"{shape.chosen_by}",
+    ]
+    if not pattern.tools:
+        lines.append(
+            "    this pattern cannot call a tool. On a question whose answer is a\n"
+            "    number in the catalogue that is not a reasoning limitation, it is a\n"
+            "    wiring one, and no prompt fixes it."
+        )
+    return "\n".join(lines)
+
+
+def bench_report(session: ChatSession) -> str:
+    """Ten tasks, six arms, one ledger -- and which columns may be quoted."""
+    fixtures = pattern_fixtures()
+    if fixtures is None:
+        return "no benchmark found: run parts/part-14-agentic-patterns/data/make_fixtures.py"
+    tasks, behaviours = fixtures
+    ledger = Ledger(
+        measure(pattern_arms(session), tasks, behaviours, verifier_for=pattern_verifier)
+    )
+    session.last_ledger = ledger
+
+    lines: list[str] = []
+    for kind, title in (
+        ("lookup", "the arithmetic-plus-lookup half -- a gold string, and no verifier"),
+        ("code", "the code half -- hidden tests, so a check can say *wrong*"),
+    ):
+        lines.append(title)
+        lines.extend("    " + row for row in ledger.table(kind=kind).splitlines())
+        lines.append("")
+    lines += [
+        "The tools column is the one that decides whether two rows may be compared.",
+        "Three of these six patterns cannot call a tool, so on the lookup half they",
+        "are not a worse agent, they are not an agent. Read the cost columns as facts",
+        "about the patterns and the passed column as a fact about behaviours.json,",
+        "which is authored and declares itself.",
+    ]
+    return "\n".join(lines)
+
+
+def plan_report(session: ChatSession) -> str:
+    """Did the agent do what it said it would? Both halves are already on the record."""
+    ledger = session.last_ledger
+    if ledger is None:
+        ledger = Ledger(())
+        message = bench_report(session)
+        if message.startswith("no benchmark"):
+            return message
+        ledger = session.last_ledger or ledger
+    rows = [row for row in ledger.rows if row.divergence is not None]
+    if not rows:
+        return "no run in the ledger wrote a plan and called a tool"
+    lines = [
+        f"{'pattern':<16}{'task':<20}{'divergence':>11}  reading",
+        "-" * 78,
+    ]
+    for row in sorted(rows, key=lambda r: (r.pattern, r.task_id)):
+        rate = row.divergence or 0.0
+        lines.append(
+            f"{row.pattern:<16}{row.task_id:<20}{rate:>11.3f}  "
+            f"{reading(_divergence_of(rate), passed=row.passed)}"
+        )
+    exact = sum(1 for row in rows if row.divergence == 0.0)
+    lines += [
+        "",
+        f"{exact} of {len(rows)} runs did what they said.",
+        "",
+        "The two off-diagonal readings are why this is worth computing. A plan",
+        "followed exactly to a wrong answer is a planner failure and no executor",
+        "work fixes it. A plan ignored on the way to a right answer means the",
+        "planning call -- one model call on every request -- bought nothing, and",
+        "every metric that reads only the answer reports success.",
+        "",
+        "Plan-and-Solve diverges on every task it planned, because its plan names",
+        "tools its executor cannot call. Nothing in the answer reports that.",
+        "",
+        "The instrument abstains where a plan named no tool and a run called none:",
+        "that scores a flawless 0.000 and means nothing, so the ledger records None",
+        "rather than a number. A metric has a domain of validity.",
+    ]
+    return "\n".join(lines)
+
+
+def _divergence_of(rate: float) -> Divergence:
+    """A Divergence carrying just the rate, for reading a ledger row back."""
+    return Divergence(rate=rate, planned=("x",) if rate else (), actual=("x",) if rate else ())
+
+
+def reflect_report(session: ChatSession) -> str:
+    """The same loop, the same candidates, and what a verifier changes."""
+    fixtures = pattern_fixtures()
+    if fixtures is None:
+        return "no benchmark found: run parts/part-14-agentic-patterns/data/make_fixtures.py"
+    tasks, behaviours = fixtures
+    task = next((t for t in tasks if t.id.endswith("bulk-price")), None)
+    if task is None:
+        return "the bulk-price task is missing from tasks.json"
+    behaviour = behaviours[task.id]
+    verifier = TestVerifier()
+
+    lines = [f"task {task.id}, and the authored candidates scored by the hidden tests:"]
+    for index, candidate in enumerate(behaviour["candidates"]):  # type: ignore[index]
+        verdict = verifier.check(task, str(candidate["answer"]))
+        lines.append(f"    candidate {index}: {verdict.checks[0]}/{verdict.checks[1]} tests pass")
+    lines.append("")
+
+    arms = (
+        ("verifier stop, keep best", Reflect(rounds=2, keep="best", stop=VerifierStop())),
+        (
+            "sentinel stop, keep last",
+            Reflect(rounds=2, keep="last", stop=SentinelStop(SENTINEL), name="pool"),
+        ),
+        ("no stop, keep last", Reflect(rounds=2, keep="last", stop=NeverStop(), name="last")),
+        ("no stop, keep best", Reflect(rounds=2, keep="best", stop=NeverStop(), name="ratchet")),
+    )
+    for label, pattern in arms:
+        run = with_script(pattern, behaviour).run(task, verifier=verifier)
+        lines.append(
+            f"    {label:<26} {run.calls} calls  score {run.verdict.score:.2f}  ({run.stop})"
+        )
+    lines += [
+        "",
+        "The pool's row stops after two calls and ships the candidate it scored",
+        "worst, because the critic's rejection contains the phrase the loop watches",
+        "for: 'I would not say there is no need for improvement here.'",
+        "",
+        "That rule against eight labelled critic replies:",
+    ]
+    critiques = load_critiques(DATA14 / "critiques.json")
+    agreed = false_stops = missed = 0
+    for critique in critiques:
+        fired = SENTINEL in critique.text.lower()
+        agreed += int(fired == critique.converged)
+        false_stops += int(fired and not critique.converged)
+        missed += int(critique.converged and not fired)
+    lines += [
+        f"    agrees with the label on {agreed}/{len(critiques)}",
+        f"    stops on unfinished work {false_stops} time(s)  <- the expensive error",
+        f"    misses plain approval    {missed} time(s)  <- the cheap one",
+        "",
+        "A stop rule is a classifier and ships both error rates, the same as v0.9's",
+        "retrieval gate and v0.11's judge. Token boundaries do not rescue it: the",
+        "phrase really is there, standing alone, meaning the opposite. What is wrong",
+        "is asking free prose a yes-or-no question.",
+    ]
+    return "\n".join(lines)
+
+
+def team_report(session: ChatSession) -> str:
+    """A debate that is a fixed pipeline, and one that is not."""
+    fixtures = pattern_fixtures()
+    if fixtures is None:
+        return "no benchmark found: run parts/part-14-agentic-patterns/data/make_fixtures.py"
+    tasks, behaviours = fixtures
+    task = next((t for t in tasks if t.id.endswith("dock-and-arm")), tasks[0])
+    behaviour = behaviours[task.id]
+    roles = ("analyst", "sceptic", "pricer")
+
+    lines: list[str] = []
+    for share in (False, True):
+        debate = Debate(
+            system=AGENT_SYSTEM,
+            participants=roles,
+            rounds=2,
+            share=share,
+            majority=True,
+            name="debate" if share else "pipeline",
+        )
+        run = with_script(debate, behaviour).run(task, verifier=pattern_verifier(task))
+        shape = cost_shape(debate)
+        lines.append(
+            f"share={share!s:<6} {run.calls} calls ({shape.formula}), prompt "
+            f"{shape.prompt_order} -> {run.answer!r}"
+        )
+        for position in run.positions:
+            mark = "  <- changed" if position.changed else ""
+            lines.append(f"    r{position.round} {position.participant:<9} {position.claim}{mark}")
+        lines.append(f"    changed minds: {list(changed_minds(run)) or 'nobody'}")
+        lines.append("")
+
+    debate = Debate(system=AGENT_SYSTEM, participants=roles, rounds=2, share=True, majority=True)
+    moved = contributions(
+        debate,
+        task,
+        script={k: list(v) for k, v in behaviour["positions"].items()},  # type: ignore[union-attr]
+        verifier=pattern_verifier(task),
+    )
+    lines.append("contribution by ablation -- mute one participant and re-count:")
+    for role, decisive in moved.items():
+        lines.append(
+            f"    without {role:<9} {'changed the answer' if decisive else 'changed nothing'}"
+        )
+    lines += [
+        "",
+        "With no board shared, every participant is handed the identical prompt each",
+        "round, so nothing they say can be a response to anything and changed_minds",
+        "is empty by construction rather than by measurement. Six calls to produce",
+        "three claims. That is what every multi-agent implementation in the audited",
+        "pool actually is.",
+        "",
+        "And the two instruments fire on different participants: the one who changed",
+        "nobody's mind is the decisive vote. Contribution measures aggregation, not",
+        "persuasion, so it is a lower bound -- which is why both columns belong in",
+        "one table.",
+    ]
+    return "\n".join(lines)
+
+
+def _apply_command(session: ChatSession, line: str) -> str | None:
+    if not line.startswith("/"):
+        return None
+    parts = line.split(maxsplit=1)
+    name, raw = parts[0], (parts[1].strip() if len(parts) > 1 else None)
+
+    if name == "/context":
+        lines = [session.context_line()]
+        if session.archived:
+            lines.append(f"    archived: {len(session.archived)} turn(s), recoverable")
+        lines.append(f"    turns since last trim: {session.turns_since_trim}")
+        return "\n".join(lines)
+    if name == "/cache":
+        return session.cache_line()
+    if name == "/tools":
+        return "tools (sorted, so the prefix is stable):\n" + "\n".join(
+            f"    {t.name}" for t in session.tools
+        )
+    if name == "/archive":
+        if not session.archived:
+            return "nothing archived yet"
+        return "archived turns:\n" + "\n".join(
+            f"    {m.role:10} {m.content[:60]}" for m in session.archived[:8]
+        )
+    if name == "/load":
+        if raw is None:
+            return "usage: /load <path> [--force]"
+        parts = raw.split()
+        return session.load(parts[0], force="--force" in parts)
+    if name == "/kb":
+        if session.knowledge is None:
+            return "no knowledge base found -- /load a document instead"
+        return f"knowledge base: {session.knowledge.summarise()}"
+    if name == "/search":
+        if session.knowledge is None:
+            return "no knowledge base loaded"
+        if raw is None:
+            return "usage: /search <question>"
+        hits = session.knowledge.search(raw)
+        if not hits:
+            return "nothing retrieved"
+        lines = [f"top {len(hits)} for {raw!r}:"]
+        lines += [
+            f"    {h.score:.3f}  {h.chunk.doc_id}#{h.chunk.ordinal}  "
+            + " ".join(h.chunk.text.split())[:56]
+            for h in hits
+        ]
+        best = session.knowledge.best_score(raw)
+        edge = "above" if best >= session.knowledge.floor else "below"
+        lines.append(
+            f"    gate: {best:.3f} on the {session.knowledge.encoder} arm, "
+            f"{edge} the {session.knowledge.floor:g} floor"
+        )
+        return "\n".join(lines)
+    if name == "/arms":
+        if session.knowledge is None:
+            return "no knowledge base loaded"
+        if raw is None:
+            return "usage: /arms <question>"
+        found = session.knowledge.contributions(raw)
+        if not found:
+            return "one arm only -- nothing to attribute"
+        lines = [f"where each result came from, for {raw!r}:"]
+        lines += [
+            f"    {item.total:.3f}  {item.chunk.doc_id + '#' + str(item.chunk.ordinal):26} "
+            f"{item.only_from or 'both':6}  dense {item.dense:.2f} / bm25 {item.sparse:.2f}"
+            for item in found
+        ]
+        rescued = sum(1 for item in found if item.only_from)
+        lines.append(
+            f"    {rescued} of {len(found)} came from one arm alone; if that were "
+            "zero the second arm would be an expensive re-sort"
+        )
+        return "\n".join(lines)
+    if name == "/index":
+        if session.knowledge is None:
+            return "no knowledge base loaded"
+        size = len(session.knowledge.chunks)
+        verdict = "build one" if session.knowledge.wants_an_index() else "do not build one"
+        return "\n".join(
+            [
+                f"{size} chunks, searched exactly: {size} comparisons per query.",
+                f"    verdict: {verdict} (threshold {INDEX_THRESHOLD:,} chunks)",
+                "    measured: at this size the best approximate configuration saves",
+                "    a bit over half the comparisons and loses recall doing it, and",
+                "    probing every cell costs more than the flat scan it replaced.",
+                "    An index you have not measured is a recall loss you cannot see.",
+            ]
+        )
+    if name == "/docs":
+        if not session.documents:
+            return "no documents loaded -- /load <path>"
+        lines = ["loaded documents:"]
+        for document in session.documents:
+            lines.append(f"    {document.summarise()}")
+        lines.append(f"    ingestion cost so far: ${session.ingest_cost_usd:.4f}")
+        return "\n".join(lines)
+    if name == "/why":
+        if not session.documents:
+            return "no documents loaded"
+        lines = []
+        for document in session.documents:
+            lines.append(f"{FilePath(document.source).name}: {why(document)}")
+            lines.extend(f"    {a.outcome:15} {a.reason[:70]}" for a in document.attempts)
+        return "\n".join(lines)
+    if name in {"/fuse", "/rewrite", "/rerank"}:
+        flag = name[1:]
+        wanted = not session.flags[flag]
+        if raw in {"on", "off"}:
+            wanted = raw == "on"
+        return f"{flag} {'on' if wanted else 'off'} -- " + rebuild(session, **{flag: wanted})
+    if name == "/ablate":
+        return run_ablation(session)
+    if name == "/cite":
+        report = session.last_citations
+        if report is None:
+            return "nothing answered yet"
+        lines = [report.summarise()]  # type: ignore[attr-defined]
+        for claim in report.claims:  # type: ignore[attr-defined]
+            if claim.elsewhere or claim.missing:
+                lines.append(f"    {claim.text[:64]}")
+                if claim.elsewhere:
+                    lines.append(
+                        f"        in the prompt, not in {list(claim.markers)}: "
+                        f"{', '.join(claim.elsewhere)}"
+                    )
+                if claim.missing:
+                    lines.append(f"        nowhere in the prompt: {', '.join(claim.missing)}")
+        lines.append("    A citation is checked against the passage it names, not the whole")
+        lines.append("    prompt. v0.9 did the latter and passed a figure lifted from")
+        lines.append("    an unrelated passage. It reads figures and names only.")
+        return "\n".join(lines)
+    if name == "/blame":
+        return session.blame(raw or "")
+    if name == "/catalogue":
+        return run_catalogue(session)
+    if name == "/gate":
+        return score_gate(session)
+    if name == "/eval":
+        return run_eval(session)
+    if name == "/regress":
+        if raw == "save":
+            return save_baseline(session)
+        return run_regress(session)
+    if name == "/judge":
+        if raw == "report":
+            return judge_report(session)
+        return judge_last(session)
+    if name == "/audit":
+        return run_audit(session)
+    if name == "/agent":
+        if raw is None:
+            return "usage: /agent <question>"
+        return run_agent(session, raw)
+    if name == "/loops":
+        return compare_loops(session)
+    if name == "/bill":
+        return bill(session)
+    if name == "/bound":
+        return bound_report(session)
+    if name == "/dialect":
+        return dialect_report(session, raw)
+    if name == "/runaway":
+        return runaway(session)
+    if name == "/stuck":
+        return stuck_report(session)
+    if name == "/detect":
+        return detect_report(session)
+    if name == "/govern":
+        return govern_report(session)
+    if name == "/fault":
+        return fault_report(session)
+    if name == "/supervise":
+        session.supervised = raw != "off"
+        return f"supervisor {'armed' if session.supervised else 'disarmed'}"
+    if name == "/pattern":
+        if raw is None:
+            return "usage: /pattern <direct|reflect|plan-and-solve|debate|react> <question>"
+        return run_pattern(session, raw)
+    if name == "/bench":
+        return bench_report(session)
+    if name == "/plan":
+        return plan_report(session)
+    if name == "/reflect":
+        return reflect_report(session)
+    if name == "/team":
+        return team_report(session)
+    if name == "/graph":
+        return graph_report(session)
+    if name == "/hop":
+        if raw is None:
+            return "usage: /hop <question>"
+        return hop(session, raw)
+    if name == "/count":
+        if raw is None:
+            return "usage: /count <question>"
+        return count_query(session, raw)
+    if name == "/global":
+        if raw is None:
+            return "usage: /global <question>"
+        return global_query(session, raw)
+    if name == "/route":
+        return route_report(session)
+    if name == "/flow":
+        return flow_report(session, raw)
+    if name == "/lost":
+        return lost_report(session)
+    if name == "/reduce":
+        return reduce_report(session)
+    if name == "/durable":
+        return durable_report(session)
+    if name == "/fork":
+        return fork_report(session)
+    if name == "/approve":
+        return approve_report(session, raw)
+    if name == "/conform":
+        return conform_report(session)
+    if name == "/port":
+        return port_report(session)
+    if name == "/contract":
+        return contract_report(session, raw)
+    if name == "/survive":
+        return survive_report(session)
+    if name == "/record":
+        return record_report(session)
+    if name == "/price":
+        return price_report(session)
+    if name == "/ship":
+        return ship_report(session)
+    if name == "/topology":
+        return topology_report(session)
+    if name == "/packet":
+        return packet_report(session, raw)
+    if name == "/delegate":
+        if raw is None:
+            return "usage: /delegate <question>"
+        return delegate(session, raw)
+    if name == "/tax":
+        return tax_report(session)
+    if name == "/rollup":
+        return rollup_report(session)
+    if name == "/earn":
+        return earn_report(session)
+    if name == "/trim":
+        before = session.tokens
+        session.turns_since_trim = TRIM_EVERY
+        session._maybe_trim()
+        return session.last_trim or f"nothing to trim ({before} tokens)"
+    if raw is None:
+        return f"unknown command {name}"
+    return f"unknown command {name}"
+
+
+# ---------------------------------------------------------------------------
+# v0.17 -- the lint knows where the tools are going
+# ---------------------------------------------------------------------------
+
+PROBE_TOOL_NAMES = ("show_todos", "plan_steps", "complete_task")
+
+
+def _ports() -> dict[str, PortObservation] | None:
+    """The recording, or None when this copy has been moved away from its data."""
+    path = DATA17 / "contracts.json"
+    if not path.exists():
+        return None
+    return load_port_observations(path)
+
+
+def _our_described_parameters(tools: Sequence[ToolSpec]) -> int:
+    """How many of our own arguments carry a description the model can read."""
+    return sum(
+        1
+        for spec in tools
+        for value in (spec.parameters.get("properties") or {}).values()
+        if isinstance(value, dict) and value.get("description")
+    )
+
+
+def _drops_every_description(observed: PortObservation) -> bool:
+    """Does this runtime drop parameter descriptions on *every* tool it is given?
+
+    Checked across all three probe tools rather than inferred from one, because
+    the whole point of generalising to our own tools is that the behaviour is a
+    property of the runtime's docstring parser and not of any particular
+    docstring. If a runtime dropped descriptions on one tool and kept them on
+    another, this would return False and the lint would say nothing about it.
+    """
+    seen = False
+    for name in PROBE_TOOL_NAMES:
+        derived = observed.contract(name)
+        want = port_authored(name)
+        if derived is None or not want.params:
+            continue
+        # `port_dropped` sorts; the authored params are in declaration order, and
+        # `complete_task` is (task_id, result), which does not sort to itself.
+        # Comparing the two directly reported that nothing drops anything.
+        if port_dropped(want, derived) != tuple(sorted(p.name for p in want.params)):
+            return False
+        seen = True
+    return seen
+
+
+def survive_note(tools: Sequence[ToolSpec]) -> str:
+    """One banner line: where our tools would arrive intact. v0.17's increment."""
+    observed = _ports()
+    if observed is None:
+        return "ports: no contract recording found -- /survive is unavailable"
+    described = _our_described_parameters(tools)
+    losing = sorted(name for name, o in observed.items() if _drops_every_description(o))
+    clean = port_portable(
+        port_authored("plan_steps"),
+        [c for name in PORT_RUNTIMES if (c := observed[name].contract("plan_steps")) is not None],
+    )
+    return (
+        f"ports: our {len(tools)} tools carry {described} parameter description(s); "
+        f"{len(losing)} of {len(observed)} runtimes would send none of them "
+        f"({', '.join(losing)})\n"
+        f"       lossless on: {', '.join(clean)}"
+    )
+
+
+def port_report(session: ChatSession) -> str:
+    """``/port`` -- eight runtimes, the identical three functions, eight contracts."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    lines = [
+        "the same three Python functions, with the same docstrings, handed to each:",
+        f"  {'runtime':<18} {'version':<9} {'kept':>7} {'rate':>6}  losses",
+    ]
+    for name in PORT_RUNTIMES:
+        rows = [
+            port_fidelity(port_authored(t), c)
+            for t in PROBE_TOOL_NAMES
+            if (c := observed[name].contract(t)) is not None
+        ]
+        kept, total = sum(r.kept for r in rows), sum(r.total for r in rows)
+        kinds = sorted({item.kind for r in rows for item in r.losses})
+        lines.append(
+            f"  {name:<18} {observed[name].version:<9} {kept:>3}/{total:<3} "
+            f"{kept / total:>6.3f}  {', '.join(kinds) or '--'}"
+        )
+    lines += [
+        "",
+        "Two rows can score the same and lose different things, which is why the",
+        "losses are printed and not only the rate. No model produced any of this:",
+        "what a runtime makes of your tool is settled before the first token.",
+    ]
+    return "\n".join(lines)
+
+
+def contract_report(session: ChatSession, raw: str | None) -> str:
+    """``/contract <tool>`` -- one tool, eight ways."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    tool = (raw or "plan_steps").strip()
+    if tool not in PROBE_TOOL_NAMES:
+        return f"usage: /contract <{' | '.join(PROBE_TOOL_NAMES)}>"
+    want = port_authored(tool)
+    lines = [f"{tool}: what each runtime will actually send", ""]
+    for name in PORT_RUNTIMES:
+        derived = observed[name].contract(tool)
+        if derived is None:
+            continue
+        shown = derived.description.replace("\n", "\\n").replace("    ", " ")
+        lines.append(f"  {name}")
+        lines.append(f"    description  {shown[:62].rstrip(chr(92))}...")
+        lines.append(
+            f"    dropped      {port_dropped(want, derived) or '()'}"
+            f"   leaks={port_leaks(derived)}   closed={derived.closed}"
+        )
+    lines += [
+        "",
+        "Three treatments of the description: keep the summary, rewrap it with",
+        "structure, or paste the raw docstring in. The third takes the parameter",
+        "descriptions with it -- the information is not lost, it is moved out of",
+        "the field the provider renders beside each argument.",
+    ]
+    return "\n".join(lines)
+
+
+def survive_report(session: ChatSession) -> str:
+    """``/survive`` -- Part 04's tool lint, with the deployment target in it."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    lines = ["our tools, and what each runtime would do to them:", ""]
+    for spec in session.tools:
+        described = [
+            key
+            for key, value in (spec.parameters.get("properties") or {}).items()
+            if isinstance(value, dict) and value.get("description")
+        ]
+        lines.append(f"  {spec.name}: {len(described)} described argument(s) {described}")
+    lines.append("")
+    for name in PORT_RUNTIMES:
+        derived = observed[name].contract("plan_steps")
+        if derived is None:
+            continue
+        complaints: list[str] = []
+        if _drops_every_description(observed[name]):
+            complaints.append("drops every parameter description")
+        if port_leaks(derived):
+            complaints.append("pastes docstring sections into the description")
+        if not derived.closed:
+            complaints.append("leaves the schema open")
+        lines.append(f"  {name:<18} {'; '.join(complaints) or 'sends what you wrote'}")
+    lines += [
+        "",
+        "Measured on three tools, not one, because the claim being generalised to",
+        "*our* tools is that the behaviour belongs to the runtime's docstring",
+        "parser rather than to any particular docstring. A runtime that kept some",
+        "descriptions and dropped others would not appear in the first column.",
+    ]
+    return "\n".join(lines)
+
+
+def record_report(session: ChatSession) -> str:
+    """``/record`` -- how many of v0.13's nine numbers survive the port."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    lines = ["the run record, per runtime:", ""]
+    gaps: list[set[str]] = []
+    for name in PORT_RUNTIMES:
+        surface = observed[name].surface
+        if surface is None:
+            continue
+        missing = port_absent(surface)
+        if name != "none":
+            gaps.append(set(missing))
+        lines.append(f"  {name:<18} {9 - len(missing)}/9  missing: {', '.join(missing) or '--'}")
+    everywhere = sorted(set.intersection(*gaps)) if gaps else []
+    lines += [
+        "",
+        f"  absent from every third-party runtime: {', '.join(everywhere)}",
+        "",
+        "Those are the three v0.15's detectors and v0.13's fault classifier read.",
+        "Not hidden -- absent. /runaway, /stuck and /fault have nothing to work",
+        "from on any of them, which is a bigger fact about a port than any",
+        "feature matrix in the landscape carries.",
+    ]
+    return "\n".join(lines)
+
+
+def price_report(session: ChatSession) -> str:
+    """``/price`` -- what a port costs to install, and what it costs per step."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    lines = ["installed once:", ""]
+    footprint_path = DATA17 / "footprint.json"
+    if footprint_path.exists():
+        raw = json.loads(footprint_path.read_text(encoding="utf-8"))
+        rows = sorted(raw["footprints"], key=lambda r: int(r["size_mb"]))
+        for row in rows:
+            extra = ", ".join(row["inference_runtime"])
+            lines.append(
+                f"  {row['runtime']:<16} {row['wheels']:>4} wheels {row['size_mb']:>4} MB  {extra}"
+            )
+        lines.append(
+            f"  {'together':<16} {sum(int(r['wheels']) for r in rows):>4} wheels "
+            f"{sum(int(r['size_mb']) for r in rows):>4} MB"
+        )
+        lines.append("  langgraph, for scale:   36 wheels   53 MB  (an extra CI installs)")
+    costs = {n: port_prefix_chars(list(observed[n].contracts)) for n in PORT_RUNTIMES}
+    lines += ["", "paid on every single step:", ""]
+    for name, chars in sorted(costs.items(), key=lambda kv: kv[1]):
+        lines.append(f"  {name:<18} {chars:>6} chars of tool block")
+    ours = port_prefix_chars(
+        [
+            PortContract.from_schema(t.name, t.description, t.parameters, runtime="ours")
+            for t in session.tools
+        ]
+    )
+    lines += [
+        f"  {'(our own tools)':<18} {ours:>6} chars, for scale",
+        "",
+        f"x{max(costs.values()) / min(costs.values()):.2f} between cheapest and dearest for the "
+        "identical three functions.",
+        "A loop re-sends its whole conversation every step, so v0.13 measured that",
+        "total as quadratic in the step count.",
+    ]
+    return "\n".join(lines)
+
+
+def ship_report(session: ChatSession) -> str:
+    """``/ship`` -- the decision, with its three bars in the open."""
+    observed = _ports()
+    if observed is None:
+        return f"no contract recording under {DATA17}"
+    lines = [
+        "three bars, all measured:",
+        "  1. it sends the contract you wrote",
+        "  2. it checks an argument against the schema it published",
+        "  3. a tool failure reaches the model as data it can read",
+        "",
+    ]
+    chosen: list[str] = []
+    for name in PORT_RUNTIMES:
+        o = observed[name]
+        derived = o.contract("plan_steps")
+        why: list[str] = []
+        if derived is None or port_losses(port_authored("plan_steps"), derived):
+            why.append("loses part of the contract")
+        if o.bad_argument is None or port_handling(o.bad_argument) == "executed":
+            why.append("does not check arguments")
+        if o.failing_tool is None or port_on_failure(o.failing_tool) != "returned":
+            why.append("throws tool failures away from the model")
+        if not why:
+            chosen.append(name)
+        lines.append(f"  {name:<18} {'SHIP' if not why else '   .'}  {'; '.join(why)}")
+    lines += [
+        "",
+        f"  {len(chosen)} of {len(observed)}: {', '.join(chosen)}",
+        "",
+        "Not a ranking -- a decision with its criteria written down. Someone who",
+        "needs a durable checkpointer more than a closed schema should get a",
+        "different list, and should be able to say which line they changed.",
+        "This product stays where it is, and now it can say why.",
+    ]
+    return "\n".join(lines)
+
+
+# ---------------------------------------------------------------------------
+# v0.16 -- the research step as a state graph
+# ---------------------------------------------------------------------------
+
+RESEARCH_TOPIC = "retrieval evaluation"
+
+
+class ResearchState(TypedDict):
+    """The research step's state. ``findings`` is written by two nodes.
+
+    Exactly one word of this schema decides whether both findings survive. It is
+    the annotation on ``findings``, and the audited production schema in the pool
+    gives eleven keys one reducer between them.
+    """
+
+    topic: list
+    findings: list
+    log: Annotated[list, _op_add]
+
+
+def _research(*, parallel: bool, reduced: bool, checkpointer: object = None) -> object:
+    schema = schema_of(ResearchState)
+    if reduced:
+        schema = PregelSchema({**schema.channels, "findings": PregelChannel("findings", add, list)})
+    g = PregelGraph(schema)
+    g.add_node(
+        "search",
+        lambda s: {"findings": [f"search: 3 papers on {s['topic'][0]}"], "log": ["search"]},
+    )
+    g.add_node(
+        "browse",
+        lambda s: {"findings": [f"browse: 2 posts on {s['topic'][0]}"], "log": ["browse"]},
+    )
+    g.add_node("write", lambda s: {"log": [f"write({len(s['findings'])} findings)"]})
+    if parallel:
+        g.add_edge(PREGEL_START, "search")
+        g.add_edge(PREGEL_START, "browse")
+        g.add_edge("search", "write")
+        g.add_edge("browse", "write")
+    else:
+        g.add_edge(PREGEL_START, "search")
+        g.add_edge("search", "browse")
+        g.add_edge("browse", "write")
+    g.add_edge("write", PREGEL_END)
+    return g.compile(checkpointer=checkpointer)
+
+
+def _research_input() -> dict[str, object]:
+    return {"topic": [RESEARCH_TOPIC], "findings": [], "log": []}
+
+
+def flow_report(session: ChatSession, topic: str | None = None) -> str:
+    """Run the research graph and print every superstep, plus what it threw away."""
+    del session
+    subject = topic or RESEARCH_TOPIC
+    state = {"topic": [subject], "findings": [], "log": []}
+    out: list[str] = [f"research graph on {subject!r}, findings has no reducer"]
+    trace = _research(parallel=False, reduced=False).invoke(
+        state, limits=GraphLimits(max_supersteps=12, max_tasks=64)
+    )
+    for step in trace.supersteps:
+        who = ", ".join(t.node for t in step.tasks)
+        out.append(f"  superstep {step.index}: {who}  ({len(step.writes)} write(s))")
+    out.append(f"  stop={trace.stop}  shape={shape(trace)}  tasks={trace.width}")
+    out.append(f"  findings kept: {len(trace.values['findings'])} of 2")
+    out.append(f"  {trace.summary()}")
+    losses = lost_writes(trace)
+    if losses:
+        out.append("  discarded, with nothing anywhere reporting it:")
+        out.extend(f"    {loss.describe()}" for loss in losses)
+    return "\n".join(out)
+
+
+def lost_report(session: ChatSession) -> str:
+    """One schema, two topologies: the loud failure and the silent one."""
+    del session
+    out: list[str] = ["the same unreduced `findings: list`, wired two ways"]
+    try:
+        _research(parallel=True, reduced=False).invoke(_research_input())
+        out.append("  parallel   : no error (unexpected)")
+    except InvalidUpdate as exc:
+        out.append(f"  parallel   : InvalidUpdate -- {exc}")
+    trace = _research(parallel=False, reduced=False).invoke(_research_input())
+    out.append(f"  sequential : stop={trace.stop}, and the writer saw 1 finding of 2")
+    out.append(f"               findings = {trace.values['findings']}")
+    out.append(f"               lost     = {len(lost_writes(trace))}, reported by nothing")
+    fixed = _research(parallel=False, reduced=True).invoke(_research_input())
+    out.append("  with a reducer on `findings`:")
+    out.append(f"               findings = {len(fixed.values['findings'])} of 2, lost = 0")
+    out.append("")
+    out.append("The defect is in the schema. The topology decides whether it raises")
+    out.append("or answers wrongly, and the topology is a much later decision.")
+    return "\n".join(out)
+
+
+def reduce_report(session: ChatSession) -> str:
+    """Which reducer, and whether a rename can move its answer."""
+    del session
+    out: list[str] = ["writes combine in node-NAME order, not declaration order:"]
+    for first, second in (("browse", "search"), ("zoom", "search")):
+        g = PregelGraph(PregelSchema.of(seq=PregelChannel("seq", add, list)))
+        g.add_node(first, lambda s: {"seq": ["B"]})
+        g.add_node(second, lambda s: {"seq": ["S"]})
+        g.add_edge(PREGEL_START, first)
+        g.add_edge(PREGEL_START, second)
+        g.add_edge(first, PREGEL_END)
+        g.add_edge(second, PREGEL_END)
+        got = g.compile().invoke({"seq": []}).values["seq"]
+        out.append(f"  {first + ' + ' + second:<20} -> {got}   ({first} declared first)")
+    out.append("  one rename, in a file nobody touched, and the list is reversed.")
+    out.append("")
+    out.append("so: does the reducer care?")
+    writes = [["a"], ["b"], ["a"]]
+    for name, reducer in (
+        ("add", add),
+        ("add_unique", add_unique),
+        ("union", union),
+    ):
+        verdict = "order-sensitive" if order_sensitive(reducer, writes, []) else "stable"
+        out.append(f"  {name:<12} {verdict}")
+    out.append("  dedup is not commutativity: add_unique keeps first arrival.")
+    facts = _graph_facts()
+    if facts:
+        out.append("")
+        out.append(f"measured on langgraph {facts['version']}, {facts['order_runs']} runs each:")
+        out.append(
+            f"  execution orders: {facts['distinct_execution_orders_plain']} with no "
+            f"checkpointer, {facts['distinct_execution_orders_durable']} with one"
+        )
+        out.append(f"  reduced values  : {facts['distinct_reduced_values']}, either way")
+        out.append("  durability moves the order your nodes RUN in, never the state.")
+    return "\n".join(out)
+
+
+def durable_report(session: ChatSession) -> str:
+    """Write a thread to disk, then read it back with an object that never saw it."""
+    del session
+    import tempfile
+
+    with tempfile.TemporaryDirectory() as tmp:
+        path = FilePath(tmp) / "thread.jsonl"
+        graph = _research(parallel=False, reduced=True, checkpointer=FileCheckpointer(path))
+        graph.invoke(_research_input(), thread="research-1")
+        lines = len(path.read_text(encoding="utf-8").splitlines())
+        reopened = FileCheckpointer(path)  # a different process, in effect
+        out = [f"wrote {lines} checkpoints to {path.name}", "after a restart:"]
+        for cp in pregel_history(reopened, "research-1"):
+            out.append(f"  step {cp.step}  next={cp.next!s:<12} log={cp.values['log']}")
+        out.append(f"a MemoryCheckpointer would have had: {MemoryCheckpointer().get('research-1')}")
+    facts = _graph_facts()
+    if facts:
+        out.append("")
+        out.append(
+            f"langgraph {facts['version']} ships a durable checkpointer: "
+            f"{facts['durable_checkpointer_in_the_box']}"
+        )
+        out.append(f"a checkpoint holds: {', '.join(facts['checkpoint_fields'])}")
+        out.append("  -- channels, and nothing else. See /bill for what that costs.")
+    return "\n".join(out)
+
+
+def fork_report(session: ChatSession) -> str:
+    """Rewinding is a move, not a copy."""
+    del session
+    saver = MemoryCheckpointer()
+    graph = _research(parallel=False, reduced=True, checkpointer=saver)
+    graph.invoke(_research_input(), thread="research-2")
+    leaf = pregel_history(saver, "research-2")[0]
+    earlier = next(c for c in pregel_history(saver, "research-2") if c.step == 1)
+    forked = pregel_fork(saver, "research-2", earlier.id, {"topic": ["something else"]})
+    head = saver.get("research-2")
+    return "\n".join(
+        [
+            f"the run left {len(pregel_history(saver, 'research-2')) - 1} checkpoints",
+            f"rewound to step {earlier.step} and changed `topic`",
+            f"  fork's parent is that checkpoint: {forked.parent == earlier.id}",
+            f"  the thread's head is now  : topic={head.values['topic']} log={head.values['log']}",
+            f"  the original leaf still reads: log={saver.get('research-2', leaf.id).values['log']}",
+            "",
+            "update_state does not branch beside the old leaf -- it MOVES THE HEAD.",
+            "The leaf is still in history and reachable by id, and every call that",
+            "asks the thread for its current state now gets the fork instead.",
+            "Two live branches need two threads.",
+        ]
+    )
+
+
+def approve_report(session: ChatSession, plan: str | None = None) -> str:
+    """A human in the middle, written with interrupt() inside an ordinary node."""
+    del session
+    subject = plan or "delete 4 stale documents from the index"
+    effects: list[str] = []
+
+    class Approval(TypedDict):
+        plan: list
+        approved: Annotated[list, _op_add]
+        log: Annotated[list, _op_add]
+
+    def draft(state: object) -> dict[str, object]:
+        effects.append(f"draft: prepared {subject!r}")
+        return {"plan": [subject], "log": ["draft"]}
+
+    def review(state: object) -> dict[str, object]:
+        effects.append("review: NOTIFIED THE REVIEWER (the side effect)")
+        answer = pregel_interrupt({"plan": state["plan"], "question": "approve?"})
+        effects.append("review: recorded the decision")
+        return {"approved": [answer], "log": ["review"]}
+
+    def apply_(state: object) -> dict[str, object]:
+        effects.append("apply: did the work")
+        return {"log": ["apply"]}
+
+    g = PregelGraph(Approval)
+    g.add_node("draft", draft)
+    g.add_node("review", review)
+    g.add_node("apply", apply_)
+    g.add_edge(PREGEL_START, "draft")
+    g.add_edge("draft", "review")
+    g.add_edge("review", "apply")
+    g.add_edge("apply", PREGEL_END)
+    graph = g.compile(checkpointer=MemoryCheckpointer())
+
+    first = graph.invoke({"plan": [], "approved": [], "log": []}, thread="approve-1")
+    out = [
+        f"stop={first.stop} -- the graph is asking: {first.interrupt}",
+        f"  state so far: log={first.values['log']}  (review's writes were discarded)",
+    ]
+    second = graph.invoke(PregelCommand(resume="yes"), thread="approve-1")
+    out.append(f"resumed -> log={second.values['log']}  approved={second.values['approved']}")
+    out.append("")
+    out.append("what the node bodies actually did:")
+    out.extend(f"  {line}" for line in effects)
+    out.append("")
+    out.append(f"replays across the thread: {dict(pregel_replays(first, second))}")
+    out.append("The line above interrupt() ran twice. The channel writes did not")
+    out.append("double -- the interrupted task's writes were thrown away and re-made.")
+    out.append("Your reducer is safe. Your notification is not.")
+    return "\n".join(out)
+
+
+def conform_report(session: ChatSession) -> str:
+    """Our arithmetic against the recording of what LangGraph actually did."""
+    del session
+    specs_path = DATA16 / "specs.json"
+    obs_path = DATA16 / "observations.json"
+    if not specs_path.exists() or not obs_path.exists():
+        return f"no graph fixture found under {DATA16}"
+    specs = {sp.name: sp for sp in load_specs(specs_path)}
+    observations = load_observations(obs_path)
+    traces: dict[str, object] = {}
+    refused: list[str] = []
+    for name, spec in specs.items():
+        graph = as_spec(spec, checkpointer=MemoryCheckpointer())
+        limits = GraphLimits(max_supersteps=25)
+        try:
+            first = graph.invoke(dict(spec.inputs), limits=limits, thread=name)
+        except InvalidUpdate:
+            refused.append(name)
+            continue
+        if first.interrupted and spec.resume is not None:
+            traces[name] = (
+                first,
+                graph.invoke(PregelCommand(resume=spec.resume), limits=limits, thread=name),
+            )
+        else:
+            traces[name] = (first,)
+    report = conformance(traces, observations)
+    version = next(iter(observations.values())).version
+    out = [f"ten graphs, run here and recorded on langgraph {version}"]
+    out.append(report.render())
+    if refused:
+        out.append(f"refused by both runtimes (InvalidUpdate): {', '.join(sorted(refused))}")
+    differing = report.differing()
+    out.append("")
+    if differing:
+        out.append(f"{len(differing)} disagreement(s) -- which is the output worth reading:")
+        out.extend(f"  {a.describe()}" for a in differing)
+    else:
+        out.append("no disagreements. A model of a framework that matched it everywhere")
+        out.append("would either be the framework or be untested, so the check runs in")
+        out.append("CI against the installed library as well as against the recording.")
+    return "\n".join(out)
+
+
+def _graph_facts() -> dict[str, object] | None:
+    path = DATA16 / "facts.json"
+    if not path.exists():
+        return None
+    raw = json.loads(path.read_text(encoding="utf-8"))
+    return raw if raw.get("source") == "recorded" else None
+
+
+def run(session: ChatSession) -> int:
+    settings = get_settings()
+    try:
+        note = check_prefix(session.tools, model=settings.model, path=Path(settings.path))
+    except UnstablePrefix as exc:
+        print(f"{exc}", file=sys.stderr)
+        return 1
+    if note:
+        session.cache = None
+    if not session.recordings:
+        session.recordings = load_recordings()
+    if session.knowledge is None:
+        session.knowledge = build_knowledge_base()
+
+    print(f"path={settings.path.value}  model={settings.model}")
+    limit = session.meter.limit_usd
+    print(f"budget=${limit:.2f}" if limit else "budget=unlimited")
+    print(f"window={session.policy.limit_tokens}  prompt budget={session.policy.prompt_budget}")
+    print(note or f"caching: tools + system, {(session.cache or CachePolicy()).ttl} TTL")
+    if session.recordings:
+        print(
+            f"ingest: text layer -> layout -> OCR "
+            f"({len(session.recordings)} recorded transcription(s) available)"
+        )
+    print(
+        f"kb: {session.knowledge.summarise()}"
+        if session.knowledge
+        else "kb: none found -- /load a document instead"
+    )
+    print(survive_note(session.tools))
+    print(delegate_note())
+    print("/topology  /packet [dialect]  /delegate <q>  /tax  /rollup  /earn")
+    print("/port  /contract [tool]  /survive  /record  /price  /ship")
+    print("/flow [topic]  /lost  /reduce  /durable  /fork  /approve [plan]  /conform")
+    print("/pattern <name> <q>  /bench  /plan  /reflect  /team")
+    print("/agent <q>  /loops  /bill  /bound  /dialect [native|bracket|json]")
+    print("/runaway  /stuck  /detect  /govern  /fault  /supervise [on|off]")
+    print("/graph  /hop <q>  /count <q>  /global <q>  /route")
+    print("/eval  /regress [save]  /judge [report]  /audit  /ablate  /cite")
+    print("/fuse  /rewrite  /rerank  /search  /arms  /blame  /catalogue  /gate")
+    print("/kb  /load  /docs  /why  /index  /context  /cache  /tools  /trim")
+    print("ctrl-d\n")
+
+    code = 0
+    while True:
+        try:
+            line = input("you> ").strip()
+        except (EOFError, KeyboardInterrupt):
+            print()
+            break
+        if not line:
+            continue
+        if line in {"quit", "exit"}:
+            break
+
+        message = _apply_command(session, line)
+        if message is not None:
+            print(f"   {message}\n")
+            continue
+
+        try:
+            completion = session.ask(line)
+        except BudgetExceeded as exc:
+            print(f"\nbudget reached: {exc}", file=sys.stderr)
+            code = 1
+            break
+        except RetryExhausted as exc:
+            print(f"\nprovider unavailable after retries: {exc.last_error}", file=sys.stderr)
+            code = 1
+            break
+        except ProviderError as exc:
+            print(f"\nrequest rejected: {exc}", file=sys.stderr)
+            code = 1
+            break
+        except FsllmError as exc:
+            print(f"\n{exc}", file=sys.stderr)
+            code = 1
+            break
+
+        print(f"\n{completion.text}\n")
+        warning = session.support_line()
+        if warning:
+            print(f"   {warning}")
+        if session.last_refusal:
+            print(f"   no evidence: {session.last_refusal}")
+        for hit in session.last_hits:
+            print(f"   cited: {hit.chunk.doc_id}#{hit.chunk.ordinal} ({hit.score:.3f})")
+        if session.last_trim:
+            print(f"   trimmed: {session.last_trim}")
+        used = f"   tools: {', '.join(session.last_tools)}" if session.last_tools else ""
+        print(f"   {completion.summary()}{used}")
+        print(f"   {session.context_line()}")
+        print(f"   session: {session.meter.summary()}\n")
+
+    print(f"\n{session.user_turns} turns | {session.meter.summary()}")
+    print(session.context_line())
+    print(session.cache_line())
+    # Two budgets, reported separately. Ingestion is paid once per document and
+    # model calls are paid every turn, so a single total hides which one is the
+    # problem -- and on a corpus it is usually ingestion.
+    print(f"ingestion: ${session.ingest_cost_usd:.4f} over {len(session.documents)} document(s)")
+    if session.knowledge:
+        whole = sum(len(c.text.split()) for c in session.knowledge.chunks)
+        print(
+            f"retrieval: free, two arms, and it put about "
+            f"{TOP_K * session.knowledge.median_words} "
+            f"words in each prompt instead of the corpus's {whole:,}"
+        )
+    return code
+
+
+def demo_questions() -> dict[str, str]:
+    """Questions taken from Part 07's frozen eval set, not written here.
+
+    The demo runs on the **recorded** encoder, and the recording covers exactly
+    the committed chunks and those fifty questions. Picking the questions out of
+    the file rather than retyping them means a changed eval set fails loudly here
+    instead of raising a missing-vector error three screens later.
+    """
+    cases = json.loads((CORPUS / "evalset.json").read_text(encoding="utf-8"))["cases"]
+    found: dict[tuple[str, str], str] = {}
+    for case in cases:
+        found.setdefault((case["doc_id"], case["kind"]), case["question"])
+    return {
+        "answerable": found[("returns-window", "lexical")],
+        "business": found[("returns-business", "lexical")],
+        "paraphrase": found[("returns-window", "paraphrase")],
+    }
+
+
+def demo() -> None:
+    """Show the machinery without a model. Run with ``--demo``."""
+    session = ChatSession()
+    rebuild(session)
+    assert session.knowledge is not None, "the corpus is missing"
+    base = session.knowledge
+    asked = demo_questions()
+    question = asked["answerable"]
+
+    print(
+        "v0.15 decides for itself whether to look anything up, keeps a record\n"
+        "of what that decision cost, and now decides when to stop trying.\n"
+    )
+    print(f"1. built once at startup: {base.summarise()}\n")
+
+    print("2. a question the knowledge base can answer")
+    print(f"   {question!r}")
+    session.retrieve(question)
+    for hit in session.last_hits:
+        print(f"     {hit.score:.3f}  {hit.chunk.doc_id}#{hit.chunk.ordinal}")
+    print()
+
+    print("3. the near-duplicate trap: the same question for a business account")
+    print(f"   {asked['business']!r}")
+    session.retrieve(asked["business"])
+    for hit in session.last_hits[:3]:
+        print(f"     {hit.score:.3f}  {hit.chunk.doc_id}#{hit.chunk.ordinal}")
+    print("   Consumer and business returns say similar things with different")
+    print("   numbers. Retrieving the wrong one answers fluently and wrongly.\n")
+
+    print("4. which arm found what")
+    for item in base.contributions(asked["paraphrase"]):
+        print(
+            f"     {item.total:.3f}  {item.chunk.doc_id + '#' + str(item.chunk.ordinal):26} "
+            f"{item.only_from or 'both':6}  dense {item.dense:.2f} / bm25 {item.sparse:.2f}"
+        )
+    print("   On the frozen fifty, about a third of what the combined list")
+    print("   returns was found by one arm and missed by the other. That is the")
+    print("   measurement saying the second arm earns its keep rather than")
+    print("   re-sorting the first one's results.\n")
+
+    print("5. why the refusal gate had to move off the ranking")
+    print(f"   {'combined':>9} {'gate':>7}   question")
+    for name in ("answerable", "business", "paraphrase"):
+        top = base.search(asked[name], 1)
+        print(f"   {top[0].score:>9.3f} {base.best_score(asked[name]):>7.3f}   {asked[name][:44]}")
+    print("\n   The combined column barely moves. Min-max puts each arm's best")
+    print("   hit at 1.0, so the combined top is pinned between the weight and")
+    print("   1.0 whatever was asked -- including a question the corpus cannot")
+    print("   answer. A number that does not move is not a threshold. The gate")
+    print("   column is a raw cosine, it moves with the question, and that is")
+    print("   where the floor can live.\n")
+
+    print("6. and a question nothing in the corpus answers")
+    # On the lexical arm, because the recording holds no vector for a question
+    # nobody wrote down -- which is exactly why a recording is not a product.
+    lexical = ChatSession(knowledge=build_knowledge_base(fuse=False))
+    unknown = "what is the airspeed velocity of an unladen swallow?"
+    refusal = lexical.retrieve(unknown)
+    print(f"   {unknown!r}  (on the {lexical.knowledge.encoder if lexical.knowledge else '?'} arm)")
+    for line in (refusal or "").splitlines():
+        print(f"   {line}")
+    print("   Still the sentence Part 05's capstone said it could not say -- and")
+    print("   still said on a scale that means something.\n")
+
+    print("7. what retrieval put in the prompt")
+    session.retrieve(question)
+    retrieved = session.retrieved_message()
+    corpus_words = sum(len(c.text.split()) for c in base.chunks)
+    window_words = session.policy.prompt_budget * 4 // 6
+    used = len((retrieved.content if retrieved else "").split())
+    print(f"   the whole corpus            {corpus_words:>6,} words")
+    print(f"   what the window holds       {window_words:>6,} words")
+    print(f"   what v0.11 sends per turn   {used:>6,} words")
+    print("\n   Unchanged from v0.7: retrieval is what makes the corpus fit. What")
+    print("   v0.9 changed is *whether* it happens at all.\n")
+
+    print("8. and whether to put an index under it")
+    for line in (_apply_command(session, "/index") or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("9. the gate, unchanged from v0.9: what v0.8 retrieved for")
+    for turn in ("hello", "thanks, that's great", question):
+        session.retrieve(turn)
+        state = f"{len(session.last_hits)} chunk(s)" if session.last_retrieved else "no retrieval"
+        print(f"   {state:14}  {turn[:52]!r}")
+    print()
+    for line in (score_gate(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("10. the grounding check, on an answer nobody wrote")
+    session.retrieve(question)
+    session.last_context = session.context_text()
+    invented = "Returns are accepted for 45 days and refunded through Klarna."
+    check = supported(invented, session.last_context)
+    print(f"   answer:      {invented}")
+    print(f"   checked:     {check.checked} claim(s), {check.share:.0%} traced to the context")
+    print(f"   unsupported: {', '.join(check.unsupported)}")
+    print("   It reads figures and names and nothing else, and it abstains rather")
+    print("   than passing when there is neither. A fluent, wrong, entirely")
+    print("   qualitative answer still gets through -- that is Part 11's.\n")
+
+    print("11. the catalogue, as a regression check")
+    for line in (run_catalogue(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("12. the citation check, on the answer the reader just produced")
+    # A question whose answer carries a figure: the check reads figures and
+    # names, so a purely qualitative sentence would abstain and demonstrate
+    # nothing. That abstention is correct behaviour, and it is Part 09's point
+    # rather than this one's.
+    numeric = next(
+        (
+            str(probe["question"])
+            for probe in load_probes()
+            if probe["corpus"] == "shared" and any(c.isdigit() for c in str(probe["fact"]))
+        ),
+        question,
+    )
+    session.retrieve(numeric)
+    built = assemble(session.last_hits, budget_chars=99_000)
+    cited = CitingReader().read(numeric, built.text)
+    report = verify(cited, built.passages)
+    print(f"   Q: {numeric}")
+    print(f"   A: {cited[:96]}")
+    print(f"   {report.summarise()}")
+    moved = cited.replace("[1]", "[2]") if "[1]" in cited else cited.replace("[2]", "[1]")
+    print(
+        f"   the same answer citing a different passage: {verify(moved, built.passages).summarise()}"
+    )
+    print("   v0.9 asked whether a claim was anywhere in the prompt, so it scored")
+    print("   the second line as correct. Locality is what a citation buys.\n")
+
+    print("13. the ablation: every flag, the same probes")
+    for line in (run_ablation(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("14. v0.11: the configuration you are running, scored")
+    for line in (run_eval(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("15. against v0.10's shipped configuration, with an interval")
+    for line in (run_regress(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("16. what the offline judge is actually worth")
+    for line in (judge_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("17. and the judge on the answer this session produced")
+    session.retrieve(question)
+    session.last_question = question
+    session.last_context = session.context_text()
+    session.last_answer = "You have thirty days from delivery to return an unused item."
+    for line in (judge_last(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("18. the eval set against the corpus in front of it")
+    for line in (run_audit(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("19. and it still refuses a document it could not read")
+    data = FilePath(__file__).resolve().parents[2] / "part-06-ingestion" / "data"
+    if (data / "receipt-01.pdf").is_file():
+        for line in session.load(str(data / "receipt-01.pdf")).splitlines():
+            print(f"   {line}")
+    else:
+        print("   (Part 06's fixtures are not here; that check lives there)")
+
+    print("20. v0.12: the graph, and how much of it is missing")
+    for line in (graph_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    join = "What is the replacement lead time on SKU-0907?"
+    print("21. the join a vector index cannot make")
+    print(f"   Q: {join}")
+    context = "\n\n".join(h.chunk.text for h in base.search(join))
+    print(f"   hybrid, similarity reader: {ExtractiveReader().read(join, context)[:78]}")
+    hits, _ = base.graph_search(join)
+    walked = "\n\n".join(h.chunk.text for h in hits)
+    print(f"   graph,  similarity reader: {ExtractiveReader().read(join, walked)[:78]}")
+    print(f"   graph,  edge reader:       {base.answer_relation(join)}")
+    print("   ")
+    print("       Every one of those three read the answer text. A reader that ranks")
+    print("       sentences by similarity to the question returns the near end of the")
+    print("       edge, because that is the end the question named. v0.12 puts the")
+    print("       relation in the prompt beside the passages for exactly this reason.")
+    print()
+
+    print("22. and the path it walked to get there")
+    for line in (hop(session, join) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("23. the question that is not in any passage at all")
+    for question in (
+        "How many SKUs does Corvin Electronics supply?",
+        "How many SKUs does Meridian Components supply?",
+    ):
+        print(f"   Q: {question}")
+        for line in (count_query(session, question) or "").splitlines()[:3]:
+            print(f"      {line}")
+    print("   ")
+    print("       The second answer is wrong and confident: three of Meridian's five")
+    print("       `supplies` edges were never extracted, so the filter binds and the")
+    print("       count runs. A partial graph does not report partial counts.")
+    print()
+
+    print("24. the router, which is the actual product")
+    for line in (route_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("25. v0.13: the pipeline became a loop, and the loop keeps a record")
+    for line in (run_agent(session, "Is order ORD-4417 on its way?") or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("26. the measurement that does not need a model")
+    for line in (compare_loops(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("27. what the dialect you picked will do to your arguments")
+    for line in (dialect_report(session, None) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("28. what a loop costs, and the plan that costs more than no cache")
+    for line in (bill(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("29. the four axes, and the one that prices the pending call")
+    for line in (bound_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("30. v0.14: four patterns, ten tasks, one ledger")
+    for line in (bench_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("31. what a verifier changes about reflection")
+    for line in (reflect_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("32. the plan, and what actually happened")
+    for line in (plan_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("33. a debate that is a pipeline, and one that is not")
+    for line in (team_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("34. break it: the loop with nothing that can see what is wrong")
+    for line in (runaway(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("35. what the three detectors make of that trajectory")
+    for line in (stuck_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("36. and what they are worth, as classifiers, on a labelled set")
+    for line in (detect_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("37. five layers, and the column that says which of them fires")
+    for line in (govern_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("38. one counter over two populations")
+    for line in (fault_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("39. the research step as a graph, and what it threw away")
+    for line in (flow_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("40. one schema, two topologies: the loud failure and the silent one")
+    for line in (lost_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("41. the order writes combine in, and whether the reducer cares")
+    for line in (reduce_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("42. durable means it survives the process that wrote it")
+    for line in (durable_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("43. rewinding is a move, not a copy")
+    for line in (fork_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("44. a human in the middle, and the replay that comes with one")
+    for line in (approve_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("45. our arithmetic against what LangGraph actually did")
+    for line in (conform_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("46. what each arrangement costs, before any of them runs")
+    for line in (topology_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("47. what a delegation loses on its way out, with no model in it")
+    for line in (packet_report(session, None) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("48. one question, one agent and two teams")
+    for line in (delegate(session, "how long is the returns window") or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("49. what the org chart charged, and which boundary charged it")
+    for line in (tax_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("50. every member's numbers, instead of one total")
+    for line in (rollup_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+    print("51. did the supervisor earn its keep")
+    for line in (earn_report(session) or "").splitlines():
+        print(f"   {line}")
+    print()
+
+
+# ---------------------------------------------------------------------------
+# v0.18 -- the org chart is priced before it is drawn
+# ---------------------------------------------------------------------------
+
+SPECIALISTS: tuple[tuple[str, str, str], ...] = (
+    ("orders", "Look up the order this request names.", "lookup_order"),
+    ("docs", "Find the support or product article that applies.", "search_docs"),
+    ("links", "Answer across two documents, such as a supplier's lead time.", "walk_graph"),
+    ("units", "Convert the units this request needs.", "convert_temperature"),
+)
+"""One specialist per tool this product already has.
+
+Their union is exactly the solo agent's registry, which is the condition that
+makes the comparison about topology rather than about wiring. v0.14 measured what
+happens otherwise: three of four patterns scoring 0/5 on lookup tasks because
+they could not call a tool at all, which is a wiring fact that reads as a
+reasoning one.
+"""
+
+COORDINATOR = "coordinator"
+
+SPECIALIST_PROMPT = (
+    "You are the {name} specialist for an online electronics retailer. {role} "
+    "Use only the tools you were given. Answer with the fact and nothing else."
+)
+
+
+def team_members(session: ChatSession) -> tuple[Member, ...]:
+    """The four specialists, each scoped to one tool, each with its own loop."""
+    registry = agent_registry(session)
+    out: list[Member] = []
+    for name, role, tool in SPECIALISTS:
+        if tool not in registry:
+            continue
+        system = SPECIALIST_PROMPT.format(name=name, role=role)
+        out.append(
+            Member(
+                name=name,
+                role=role,
+                tools=(tool,),
+                system=system,
+                loop=ToolLoop(system=system, registry=registry.subset((tool,))),
+            )
+        )
+    return tuple(out)
+
+
+def team_supervisor(session: ChatSession) -> Member:
+    system = (
+        "You coordinate specialists for an online electronics retailer. Name the "
+        f"specialists this request needs, in order, from: "
+        f"{', '.join(name for name, _r, _t in SPECIALISTS)}. Name nobody else."
+    )
+    return Member(
+        name=COORDINATOR,
+        role="Decide which specialists this request needs.",
+        tools=(),
+        system=system,
+        loop=ToolLoop(system=system, registry=ToolRegistry()),
+    )
+
+
+def topologies(session: ChatSession) -> dict[str, Topology]:
+    """The four shapes this product could be arranged in, over one registry."""
+    registry = agent_registry(session)
+    members = team_members(session)
+    limits = Limits(max_steps=session.agent_steps)
+    shared: dict[str, object] = {
+        "members": members,
+        "registry": registry,
+        "limits": limits,
+        "dialect": session.packet_dialect,
+    }
+    solo_loop = ToolLoop(
+        system=AGENT_SYSTEM,
+        registry=registry,
+        limits=limits,
+        cache=session.cache,
+        max_tokens=session.max_tokens,
+        meter=session.meter,
+        tag="team",
+    )
+    return {
+        "solo": Solo(loop=solo_loop),
+        "pipeline": Pipeline(**shared),  # type: ignore[arg-type]
+        "delegated": Delegated(supervisor=team_supervisor(session), **shared),  # type: ignore[arg-type]
+        "blackboard": Blackboard(rounds=1, **shared),  # type: ignore[arg-type]
+    }
+
+
+def _sample_packet(session: ChatSession) -> Packet:
+    """One packet this product would actually send, for the banner and `/packet`."""
+    members = team_members(session)
+    team = Pipeline(members=members, registry=agent_registry(session), limits=Limits(max_steps=4))
+    return team.packet_for(
+        members[0],
+        "the customer's dock arrived damaged",
+        ["the order shipped on Tuesday", "the customer is a business account"],
+    )
+
+
+def delegate_note() -> str:
+    """One banner line: what this product's own delegation would lose.
+
+    v0.18's increment, and it is on the banner for the same reason v0.17's
+    ``survive_note`` is: the answer is settled before the first token, so there
+    is no excuse for finding it out later.
+    """
+    missing = structural("prose")
+    total = len(PACKET_FIELDS)
+    return (
+        f"delegation: a packet has {total} fields; the prose boundary the pool ships "
+        f"has a slot for {total - len(missing)} of them\n"
+        f"       /packet to see what each dialect keeps, /topology for what each shape costs"
+    )
+
+
+def topology_report(session: ChatSession) -> str:
+    """``/topology`` -- the four shapes, priced before any of them runs."""
+    arms = topologies(session)
+    lines = [
+        "what each arrangement costs, as a closed form, before a token is spent:",
+        "",
+    ]
+    for arm in arms.values():
+        shape = team_shape(arm, delegations=len(team_members(session)))
+        lines.append(f"  {shape.summarise()}")
+    lines += [
+        "",
+        f"  every arm reaches {list(team_tools(team_members(session)))}, which is the",
+        "  condition that makes this a comparison of topology rather than of wiring.",
+        "",
+        "  `prefixes` is the column a single-agent cost model does not have. A prefix",
+        "  sits at the front of every request and a loop re-sends its whole",
+        "  conversation every step, so it is paid on every step of every member's.",
+        "  v0.13 priced a stable prefix at 0.76x of no cache and an unstable one at",
+        "  1.24x -- dearer than not caching -- and a team has this many to keep",
+        "  byte-stable rather than one.",
+        "",
+        "  Only `delegated` has its budget set by the model: the delegation count is",
+        "  the output of the supervisor's own first call. Capping it does not bound",
+        "  the work, it truncates the list, and the supervisor answers from whichever",
+        "  specialists it reached first. v0.14's Plan-and-Solve finding, one level up.",
+    ]
+    return "\n".join(lines)
+
+
+def packet_report(session: ChatSession, raw: str | None) -> str:
+    """``/packet [dialect]`` -- what the delegation boundary keeps, with no model in it."""
+    wanted = (raw or "").strip().lower()
+    if wanted and wanted not in PACKET_DIALECTS:
+        return f"usage: /packet [{' | '.join(PACKET_DIALECTS)}]"
+    if wanted:
+        session.packet_dialect = wanted
+    packet = _sample_packet(session)
+    lines = [
+        f"one packet this product would send ({len(packet.populated)} of 9 fields populated):",
+        "",
+    ]
+    for line in render(packet, dialect="labelled").splitlines():
+        lines.append(f"    {line}")
+    lines += ["", f"  {'dialect':<10}{'no slot for':>12}  {'kept':>7}  losses"]
+    for dialect in PACKET_DIALECTS:
+        got = packet_round_trip(packet, dialect=dialect)
+        score = packet_fidelity(packet, got, dialect=dialect)
+        kinds = sorted({item.kind for item in packet_losses(packet, got)})
+        mark = "*" if dialect == session.packet_dialect else " "
+        lines.append(
+            f" {mark}{dialect:<10}{len(structural(dialect)):>12}  "
+            f"{score.kept:>3}/{score.total:<3}  {', '.join(kinds) or '--'}"
+        )
+    lines += [
+        "",
+        "  A field the format has *no slot for* cannot be rescued by writing the",
+        "  delegation more carefully. A field it does have can be lost when the",
+        "  content runs into the framing, and that one is an escaping bug.",
+        "",
+        f"  This session delegates in `{session.packet_dialect}`. /packet <dialect> to change it.",
+    ]
+    return "\n".join(lines)
+
+
+def delegate(session: ChatSession, question: str) -> str:
+    """``/delegate <q>`` -- the same question as one agent, as a chain and as a team.
+
+    Three arms rather than two, because the delegated one can legitimately
+    decline to delegate: a coordinator that names no specialist routes to
+    **nobody**, which is visible here as a zero and is the right behaviour.
+    Falling back to "everybody" would turn a routing failure into a pipeline and
+    hide it in the cost column -- v0.12's rule that a partial answer must be
+    visible rather than a confident wrong one.
+    """
+    arms = topologies(session)
+    task = Task(id="live", kind="lookup", question=question)
+    rows: list[str] = [
+        f"{'arm':<12}{'bound':>11}{'agents':>7}{'calls':>7}{'prefix':>7}"
+        f"{'tokens':>8}{'lost':>6}  answer"
+    ]
+    session.last_team.clear()
+    for name in ("solo", "pipeline", "delegated"):
+        try:
+            run = arms[name].run(task)
+        except BudgetExceeded as exc:
+            rows.append(f"{name:<12} stopped: {exc}")
+            break
+        session.last_team[name] = run
+        lost = sum(len(item.losses) for item in run.delegations)
+        rows.append(
+            f"{name:<12}{run.bound:>11}{run.agents:>7}{run.calls:>7}{run.prefixes:>7}"
+            f"{run.usage.total_tokens:>8}{lost:>6}  {run.answer[:36]}"
+        )
+    team = session.last_team.get("delegated")
+    if team is not None and not team.delegations:
+        rows += [
+            "",
+            "  The coordinator named no specialist, so nothing was delegated and the",
+            "  answer above is the coordinator's own. That is a routing failure and it",
+            "  is *supposed* to be a zero in the agents column: a supervisor that fans",
+            "  out to everybody when it cannot choose is a pipeline wearing a router's",
+            "  name, and the cost column would never say so.",
+        ]
+    rows += [
+        "",
+        "  Same tools, same model, same step cap -- and the bound column says the cap",
+        "  meant different things on each row. /tax for what the crossings cost,",
+        "  /rollup for who spent it, /earn for the verdict.",
+    ]
+    return "\n".join(rows)
+
+
+def tax_report(session: ChatSession) -> str:
+    """``/tax`` -- what the org chart charged, split by the boundary that charged it."""
+    if not session.last_team:
+        return "nothing to price yet -- /delegate <question> first"
+    lines = [
+        f"{'arm':<12}{'prefix':>9}{'restated':>10}{'reports':>9}{'interpret':>11}{'=':>9}",
+    ]
+    for name, run in session.last_team.items():
+        tax = context_tax(run)
+        lines.append(
+            f"{name:<12}{tax.prefix:>9}{tax.restated:>10}{tax.reports:>9}"
+            f"{tax.interpretation:>11}{tax.total:>9}"
+        )
+    lines += [
+        "",
+        "  The solo row is zero by construction rather than by measurement: there is",
+        "  one prefix, no packet and no report, so there is nothing to attribute.",
+        "  That is the comparison -- the tax is the definition of what the extra",
+        "  agents cost, and the baseline's is empty.",
+        "",
+        "  `prefix` and `restated` are structural: they are what having more than one",
+        "  agent means, and what a worker not sharing your conversation costs.",
+        "  `reports` and `interpret` are what a result contract is for.",
+    ]
+    busiest = max(session.last_team.values(), key=lambda run: run.agents)
+    if busiest.agents > 1:
+        lines += ["", prefix_report(busiest)]
+    return "\n".join(lines)
+
+
+def rollup_report(session: ChatSession) -> str:
+    """``/rollup`` -- every member's nine numbers, instead of one total."""
+    run = session.last_team.get("delegated")
+    if run is not None and not run.delegations:
+        run = session.last_team.get("pipeline", run)
+    if run is None:
+        return "nothing to roll up yet -- /delegate <question> first"
+    seen = visibility(run)
+    lines = [seen.table(), ""]
+    lines.append(f"  rolled up: {list(seen.rolled_up)}")
+    lines.append(f"  opaque:    {list(seen.opaque) or 'nothing -- the run keeps every member'}")
+    hit = stuck_member(run, RepeatDetector(threshold=2, window=session.agent_steps))
+    lines.append(
+        f"  stuck:     {hit[0] + ' -- ' + hit[1].summarise() if hit else 'nobody is repeating'}"
+    )
+    verdicts = {c.member: classify_return(c.report, c.sent) for c in run.delegations}
+    if verdicts:
+        lines.append(f"  returns:   {verdicts}")
+    lines += [
+        "",
+        "  The team total is the number every framework reports. The *name* is the",
+        "  one you can act on, and it exists only because the run keeps each",
+        "  member's record instead of flattening them into a sum. v0.17 measured",
+        "  tool_errors, parse_errors and repeats as absent from all seven",
+        "  third-party runtimes -- not hidden, absent -- so porting this org chart",
+        "  keeps the diagram and loses every detector v0.15 shipped.",
+    ]
+    return "\n".join(lines)
+
+
+def earn_report(session: ChatSession) -> str:
+    """``/earn`` -- did the supervisor buy anything, and what is the caveat?"""
+    solo_run = session.last_team.get("solo")
+    if solo_run is None or len(session.last_team) < 2:
+        return "nothing to compare yet -- /delegate <question> first"
+    verifier = GoldVerifier()
+    task = Task(id="live", kind="lookup", question=solo_run.question, gold=solo_run.answer)
+    ledger = TeamLedger(
+        tuple(run.row(task, verifier.check(task, run.answer)) for run in session.last_team.values())
+    )
+    lines = [ledger.table(), ""]
+    for name in session.last_team:
+        if name == "solo":
+            continue
+        for line in earns_its_keep(ledger, "solo", name).splitlines():
+            lines.append(f"  {line}")
+        lines.append("")
+    lines += [
+        "",
+        "  The accuracy column here is one question graded against the solo agent's",
+        "  own answer, which is a comparison of the two arms and not a measurement",
+        "  of either. The cost columns are arithmetic. Part 18's chapter keeps those",
+        "  two kinds of number in separate columns and so should any report of this.",
+    ]
+    return "\n".join(lines)
+
+
+def main(argv: list[str] | None = None) -> int:
+    args = argv if argv is not None else sys.argv[1:]
+    if "--demo" in args:
+        demo()
+        return 0
+    return run(ChatSession())
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

@@ -1,0 +1,96 @@
+{
+  "generator": "parts/part-18-multi-agent/data/make_fixtures.py",
+  "layers": {
+    "authored": [
+      {
+        "gold": "thirty",
+        "id": "t-policy-window",
+        "kind": "lookup",
+        "label": "one article, one specialist, nothing to join",
+        "needs": [
+          "search"
+        ],
+        "question": "A customer wants to send back an unused dock. How many days do they have?"
+      },
+      {
+        "gold": "keep",
+        "id": "t-policy-small",
+        "kind": "lookup",
+        "label": "the answer is a policy exception, not a number",
+        "needs": [
+          "search"
+        ],
+        "question": "A customer wants to return a cable that cost under twenty pounds. Do they have to post it back?"
+      },
+      {
+        "gold": "BS-6218",
+        "id": "t-cert",
+        "kind": "lookup",
+        "label": "a join whose far end is a code rather than a quantity",
+        "needs": [
+          "lookup",
+          "supplier"
+        ],
+        "question": "An auditor asks which certification covers the supplier of SKU-3382."
+      }
+    ],
+    "derived": [
+      {
+        "gold": "nine",
+        "id": "t-join-sku-0907",
+        "kind": "lookup",
+        "label": "two hops: SKU-0907 -> Meridian Components -> lead time",
+        "needs": [
+          "lookup",
+          "supplier"
+        ],
+        "question": "SKU-0907 is faulty and needs replacing. How many working days does its supplier quote?"
+      },
+      {
+        "gold": "eleven",
+        "id": "t-join-sku-1140",
+        "kind": "lookup",
+        "label": "two hops: SKU-1140 -> Halloway Precision -> lead time",
+        "needs": [
+          "lookup",
+          "supplier"
+        ],
+        "question": "SKU-1140 is faulty and needs replacing. How many working days does its supplier quote?"
+      },
+      {
+        "gold": "fifteen",
+        "id": "t-join-sku-2201",
+        "kind": "lookup",
+        "label": "two hops: SKU-2201 -> Corvin Electronics -> lead time",
+        "needs": [
+          "lookup",
+          "supplier"
+        ],
+        "question": "SKU-2201 is faulty and needs replacing. How many working days does its supplier quote?"
+      },
+      {
+        "gold": "38.97",
+        "id": "t-total-sku-0909",
+        "kind": "lookup",
+        "label": "two hops: SKU-0909 -> price -> arithmetic",
+        "needs": [
+          "lookup",
+          "calculate"
+        ],
+        "question": "A customer ordered three of SKU-0909. What is the line total?"
+      },
+      {
+        "gold": "52.47",
+        "id": "t-total-sku-0908",
+        "kind": "lookup",
+        "label": "two hops: SKU-0908 -> price -> arithmetic",
+        "needs": [
+          "lookup",
+          "calculate"
+        ],
+        "question": "A customer ordered three of SKU-0908. What is the line total?"
+      }
+    ]
+  },
+  "source": "derived+authored"
+}
