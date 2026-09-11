@@ -1,0 +1,86 @@
+{
+ "source": "authored",
+ "note": "Graph memory's write path, in a conversation vocabulary. Part 12's PREDICATES are about a product catalogue and none of them appears here; the structure transfers and the vocabulary does not.",
+ "predicates": [
+  "is_named",
+  "sized_at",
+  "located_in",
+  "prefers",
+  "budget_of",
+  "contact_is",
+  "requires",
+  "limited_by"
+ ],
+ "relations": [
+  {
+   "subject": "the user",
+   "predicate": "is_named",
+   "object": "Priya Raghunathan",
+   "turn": 0,
+   "sentence": "Morning. I'm Priya Raghunathan and I've just taken over procurement here."
+  },
+  {
+   "subject": "the user",
+   "predicate": "located_in",
+   "object": "Doncaster office",
+   "turn": 4,
+   "sentence": "The site is our Doncaster office, not the London one."
+  },
+  {
+   "subject": "the floor",
+   "predicate": "sized_at",
+   "object": "47 positions",
+   "turn": 10,
+   "sentence": "Headcount on that floor is 47 people."
+  },
+  {
+   "subject": "the user",
+   "predicate": "prefers",
+   "object": "Marlingford Freight",
+   "turn": 16,
+   "sentence": "Use Marlingford Freight as the courier for everything on this project."
+  },
+  {
+   "subject": "the fit-out",
+   "predicate": "budget_of",
+   "object": "18,400 pounds",
+   "turn": 24,
+   "sentence": "The approved ceiling for the whole fit-out is 18,400 pounds."
+  },
+  {
+   "subject": "purchase orders",
+   "predicate": "contact_is",
+   "object": "Devereux",
+   "turn": 34,
+   "sentence": "Purchase orders go to Devereux in finance for sign-off."
+  },
+  {
+   "subject": "the delivery bay",
+   "predicate": "limited_by",
+   "object": "15:30",
+   "turn": 46,
+   "sentence": "The delivery bay closes at 15:30 every weekday."
+  },
+  {
+   "subject": "structural items",
+   "predicate": "requires",
+   "object": "BS-4419",
+   "turn": 56,
+   "sentence": "Everything structural must carry BS-4419 certification."
+  },
+  {
+   "subject": "the user",
+   "predicate": "prefers",
+   "object": "Westbrook Logistics",
+   "turn": 64,
+   "sentence": "Switch the courier to Westbrook Logistics from now on."
+  },
+  {
+   "subject": "the loading dock",
+   "predicate": "limited_by",
+   "object": "1.12 metres",
+   "turn": 74,
+   "sentence": "The loading dock has a height limit of 1.12 metres."
+  }
+ ]
+}

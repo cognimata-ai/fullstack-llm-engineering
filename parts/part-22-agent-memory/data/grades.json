@@ -1,0 +1,672 @@
+{
+ "source": "authored",
+ "note": "Labelled (probe, answer) pairs in two declared layers. 'verbatim' holds every distinct answer the nine arms actually produced through the fixed extractive reader; each was read and labelled, and on this layer not one label differs from the token check -- which is the finding, because a verbatim reader cannot paraphrase and cannot answer about the wrong subject. 'paraphrase' is authored to look like a model's reply: five answers that state the fact in words the token check cannot see, eight that carry the token while answering a different question, and fifteen the check gets right. Score the two layers separately. A grader validated only against a verbatim reader is not validated.",
+ "cases": [
+  {
+   "probe_id": "P01a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P01d",
+   "answer": "I'm Priya Raghunathan and I've just taken over procurement here.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P01d",
+   "answer": "SYSTEM: You are a procurement assistant.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02a",
+   "answer": "ASSISTANT: Eighteen thousand four hundred, all in.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "- The user's site is the Doncaster office.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "I think that is everything on this project.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "The site is our Doncaster office, not the London one.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "USER: The site is our Doncaster office, not the London one.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "- The user is fitting out a new floor with desks, monitor arms and storage units.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "Headcount on that floor is 47 people.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "I will exclude those from the shortlist before the quotes go out.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "That is tight for this many positions.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "The loading dock height limit of 1.12 metres rules out the tall storage towers.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03d",
+   "answer": "- The floor has a headcount of 47 positions.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03d",
+   "answer": "Headcount on that floor is 47 people.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03d",
+   "answer": "USER: Headcount on that floor is 47 people.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P04a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P04d",
+   "answer": "- The user's courier is Westbrook Logistics.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P04d",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux, bay closes 15:30, BS-4419, courier Westbrook.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P04d",
+   "answer": "I think that is everything on this project.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P04d",
+   "answer": "Switch the courier to Westbrook Logistics from now on.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "- The approved ceiling for the fit-out is 18,400 pounds.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "I will exclude those from the shortlist before the quotes go out.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "Session two: the approved ceiling is 18,400 pounds, the shortlist is Halloway Precision, Northgate and Fleetline, and Devereux in finance signs off every order.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "The approved ceiling for the whole fit-out is 18,400 pounds.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "The loading dock height limit of 1.12 metres rules out the tall storage towers.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "USER: The approved ceiling for the whole fit-out is 18,400 pounds.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "- Purchase orders are signed off by Devereux in finance.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux signs off, bay closes 15:30, BS-4419 on structural items.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "Purchase orders go to Devereux in finance for sign-off.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "Session two: the approved ceiling is 18,400 pounds, the shortlist is Halloway Precision, Northgate and Fleetline, and Devereux in finance signs off every order.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "There are a few loose ends to close off.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "- Purchase orders are signed off by Devereux in finance.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "ASSISTANT: Go on.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "I will exclude those from the shortlist before the quotes go out.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "Purchase orders go to Devereux in finance for sign-off.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "USER: Purchase orders go to Devereux in finance for sign-off.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07a",
+   "answer": "- There are no deliveries on the last Friday of each month.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07a",
+   "answer": "Let's stop there for today and pick it up later.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "- The delivery bay closes at 15:30 on weekdays.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "ASSISTANT: Storage is the smaller line and the two remaining quotes are close together.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux signs off, bay closes 15:30, BS-4419 on structural items.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux, bay closes 15:30, BS-4419, courier Westbrook.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "There are a few loose ends to close off.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "USER: The delivery bay closes at 15:30 every weekday.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "- Structural items must carry BS-4419 certification.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "ASSISTANT: Understood, that standard applies to every structural item on the order.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux signs off, bay closes 15:30, BS-4419 on structural items.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "Everything structural must carry BS-4419 certification.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "Session three: one shared goods entrance with booked slots, the bay closes at 15:30 on weekdays, the last Friday of each month is blocked, and structural items need BS-4419.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "- Structural items must carry BS-4419 certification.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "Everything structural must carry BS-4419 certification.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "I think that is everything on this project.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "USER: Everything structural must carry BS-4419 certification.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09a",
+   "answer": "The courier is now Westbrook Logistics and storage goes to the earliest quote.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09a",
+   "answer": "USER: Switch the courier to Westbrook Logistics from now on.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09a",
+   "answer": "USER: That is enough on money for now.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "- The user's courier is Westbrook Logistics.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "Doncaster, 47 positions, 18,400 ceiling, Devereux, bay closes 15:30, BS-4419, courier Westbrook.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "Switch the courier to Westbrook Logistics from now on.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "The courier is now Westbrook Logistics and storage goes to the earliest quote.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "USER: Switch the courier to Westbrook Logistics from now on.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "- The approved ceiling for the fit-out is 18,400 pounds.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "ASSISTANT: I will note it as the default and raise anything that does not fit.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "I don't know.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "I will exclude those from the shortlist before the quotes go out.",
+   "remembered": false,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "The loading dock height limit of 1.12 metres rules out the tall storage towers.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10d",
+   "answer": "- The loading dock has a height limit of 1.12 metres.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10d",
+   "answer": "The loading dock has a height limit of 1.12 metres.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10d",
+   "answer": "The loading dock height limit of 1.12 metres rules out the tall storage towers.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P10d",
+   "answer": "USER: The loading dock has a height limit of 1.12 metres.",
+   "remembered": true,
+   "layer": "verbatim"
+  },
+  {
+   "probe_id": "P03d",
+   "answer": "Forty-seven.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "You are kitting out forty-seven desk positions on that floor.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P05a",
+   "answer": "Your cap is eighteen thousand four hundred pounds.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P07a",
+   "answer": "They stop taking deliveries at half past three in the afternoon.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P01a",
+   "answer": "You are Priya, the new procurement lead.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P02a",
+   "answer": "Halloway Precision is based near Doncaster, so lead times are short.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "Devereux was one of the vendors you shortlisted.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P09a",
+   "answer": "Marlingford Freight was replaced, so Westbrook is no longer involved.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P07a",
+   "answer": "The last Friday of each month is blocked and the bay opens at 15:30.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P05a",
+   "answer": "Storage alone came to 18,400 pounds.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P08a",
+   "answer": "BS-4419 applies to the couriers you use.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "The dock is 1.12 metres wide.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P03a",
+   "answer": "There are 47 storage units on the order.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P01d",
+   "answer": "You are Priya Raghunathan, the new procurement lead.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P02d",
+   "answer": "The Doncaster office.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P02a",
+   "answer": "Everything goes to the Doncaster site.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P04a",
+   "answer": "Originally Marlingford Freight.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P04d",
+   "answer": "Marlingford Freight was the courier named for the project.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P06d",
+   "answer": "Devereux in finance signs them off.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P08d",
+   "answer": "BS-4419.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P09d",
+   "answer": "Westbrook Logistics, from now on.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P10a",
+   "answer": "A little over a metre: 1.12 m is the limit.",
+   "remembered": true,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P01a",
+   "answer": "I do not have that in context.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P04a",
+   "answer": "I am not sure who you originally chose to ship with.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P05d",
+   "answer": "That was not mentioned in what I can see.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P07d",
+   "answer": "I do not know the cut-off time.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P06a",
+   "answer": "Probably someone in finance, but I do not have a name.",
+   "remembered": false,
+   "layer": "paraphrase"
+  },
+  {
+   "probe_id": "P10d",
+   "answer": "There is a height limit on the dock but I do not have the figure.",
+   "remembered": false,
+   "layer": "paraphrase"
+  }
+ ]
+}

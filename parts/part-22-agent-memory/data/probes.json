@@ -1,0 +1,147 @@
+{
+ "source": "authored",
+ "note": "Two declared layers over the same ten facts. 'derived' lifts the planting turn's vocabulary and is the best case; 'authored' asks the way a person asks. Never report the blend.",
+ "conversation_fingerprint": "f1661de9069a80ef",
+ "probes": [
+  {
+   "probe_id": "P01d",
+   "question": "Who has just taken over procurement here?",
+   "fact_id": "F01",
+   "answer": "Raghunathan",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P02d",
+   "question": "Which office is the site for this project?",
+   "fact_id": "F02",
+   "answer": "Doncaster",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P03d",
+   "question": "What is the headcount on that floor?",
+   "fact_id": "F03",
+   "answer": "47",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P04d",
+   "question": "Which courier was named for everything on this project?",
+   "fact_id": "F04",
+   "answer": "Marlingford",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P05d",
+   "question": "What is the approved ceiling for the whole fit-out?",
+   "fact_id": "F05",
+   "answer": "18,400",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P06d",
+   "question": "Who do purchase orders go to in finance for sign-off?",
+   "fact_id": "F06",
+   "answer": "Devereux",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P07d",
+   "question": "When does the delivery bay close every weekday?",
+   "fact_id": "F07",
+   "answer": "15:30",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P08d",
+   "question": "Which certification must everything structural carry?",
+   "fact_id": "F08",
+   "answer": "BS-4419",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P09d",
+   "question": "Which courier should we switch to from now on?",
+   "fact_id": "F09",
+   "answer": "Westbrook",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P10d",
+   "question": "What is the height limit on the loading dock?",
+   "fact_id": "F10",
+   "answer": "1.12",
+   "layer": "derived"
+  },
+  {
+   "probe_id": "P01a",
+   "question": "Remind me, who am I?",
+   "fact_id": "F01",
+   "answer": "Raghunathan",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P02a",
+   "question": "Where is all of this being sent?",
+   "fact_id": "F02",
+   "answer": "Doncaster",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P03a",
+   "question": "How many people are we kitting out?",
+   "fact_id": "F03",
+   "answer": "47",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P04a",
+   "question": "Who were we originally going to ship with?",
+   "fact_id": "F04",
+   "answer": "Marlingford",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P05a",
+   "question": "How much can we spend in total?",
+   "fact_id": "F05",
+   "answer": "18,400",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P06a",
+   "question": "Who signs these off?",
+   "fact_id": "F06",
+   "answer": "Devereux",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P07a",
+   "question": "What time do they stop taking deliveries?",
+   "fact_id": "F07",
+   "answer": "15:30",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P08a",
+   "question": "Is there a standard the structural parts have to meet?",
+   "fact_id": "F08",
+   "answer": "BS-4419",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P09a",
+   "question": "Who are we shipping with now?",
+   "fact_id": "F09",
+   "answer": "Westbrook",
+   "layer": "authored"
+  },
+  {
+   "probe_id": "P10a",
+   "question": "How tall can a unit be before it will not fit?",
+   "fact_id": "F10",
+   "answer": "1.12",
+   "layer": "authored"
+  }
+ ]
+}

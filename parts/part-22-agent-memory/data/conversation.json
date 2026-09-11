@@ -1,0 +1,550 @@
+{
+ "source": "authored",
+ "note": "Eighty messages in four sessions of twenty. Ten facts, each stated exactly once at a user turn, spread so that no single window width reaches all of them. Derived from conversation_source.py.",
+ "sessions": 4,
+ "turns": [
+  {
+   "index": 0,
+   "role": "user",
+   "text": "Morning. I'm Priya Raghunathan and I've just taken over procurement here.",
+   "session": 0
+  },
+  {
+   "index": 1,
+   "role": "assistant",
+   "text": "Good morning. Happy to help with procurement -- what are we buying?",
+   "session": 0
+  },
+  {
+   "index": 2,
+   "role": "user",
+   "text": "We're fitting out a new floor with desks, monitor arms and storage units.",
+   "session": 0
+  },
+  {
+   "index": 3,
+   "role": "assistant",
+   "text": "Understood: desks, monitor arms and storage units for one new floor.",
+   "session": 0
+  },
+  {
+   "index": 4,
+   "role": "user",
+   "text": "The site is our Doncaster office, not the London one.",
+   "session": 0
+  },
+  {
+   "index": 5,
+   "role": "assistant",
+   "text": "Noted, that office. I'll assume every delivery goes there unless you say otherwise.",
+   "session": 0
+  },
+  {
+   "index": 6,
+   "role": "user",
+   "text": "Right. Start by telling me what one desk position actually needs.",
+   "session": 0
+  },
+  {
+   "index": 7,
+   "role": "assistant",
+   "text": "A position needs a frame, a top, a monitor arm and a cable tray as a minimum.",
+   "session": 0
+  },
+  {
+   "index": 8,
+   "role": "user",
+   "text": "We'll also want under-desk drawers for about half the positions.",
+   "session": 0
+  },
+  {
+   "index": 9,
+   "role": "assistant",
+   "text": "Under-desk drawers for roughly half, understood. That becomes a separate line.",
+   "session": 0
+  },
+  {
+   "index": 10,
+   "role": "user",
+   "text": "Headcount on that floor is 47 people.",
+   "session": 0
+  },
+  {
+   "index": 11,
+   "role": "assistant",
+   "text": "Forty-seven positions, then. That fixes the quantity for frames and tops.",
+   "session": 0
+  },
+  {
+   "index": 12,
+   "role": "user",
+   "text": "Do we need to order spare parts as well as the main quantity?",
+   "session": 0
+  },
+  {
+   "index": 13,
+   "role": "assistant",
+   "text": "A spares allowance is usual on a fit-out, typically five per cent of quantity.",
+   "session": 0
+  },
+  {
+   "index": 14,
+   "role": "user",
+   "text": "Add a spares line then. What about lead times on the longer items?",
+   "session": 0
+  },
+  {
+   "index": 15,
+   "role": "assistant",
+   "text": "Lead times vary by supplier, and I can pull the current published figures.",
+   "session": 0
+  },
+  {
+   "index": 16,
+   "role": "user",
+   "text": "Use Marlingford Freight as the courier for everything on this project.",
+   "session": 0
+  },
+  {
+   "index": 17,
+   "role": "assistant",
+   "text": "Understood, that carrier will be used for all consignments on this project.",
+   "session": 0
+  },
+  {
+   "index": 18,
+   "role": "user",
+   "text": "Good. Let's stop there for today and pick it up later.",
+   "session": 0
+  },
+  {
+   "index": 19,
+   "role": "assistant",
+   "text": "Fine. The notes are here whenever you want to carry on.",
+   "session": 0
+  },
+  {
+   "index": 20,
+   "role": "user",
+   "text": "Back again. Let's talk about money before anything gets ordered.",
+   "session": 1
+  },
+  {
+   "index": 21,
+   "role": "assistant",
+   "text": "Happy to. What figure are we working to overall?",
+   "session": 1
+  },
+  {
+   "index": 22,
+   "role": "user",
+   "text": "Finance have been difficult about this particular project.",
+   "session": 1
+  },
+  {
+   "index": 23,
+   "role": "assistant",
+   "text": "That is common on fit-outs. What did they come back with?",
+   "session": 1
+  },
+  {
+   "index": 24,
+   "role": "user",
+   "text": "The approved ceiling for the whole fit-out is 18,400 pounds.",
+   "session": 1
+  },
+  {
+   "index": 25,
+   "role": "assistant",
+   "text": "Eighteen thousand four hundred, all in. That is tight for this many positions.",
+   "session": 1
+  },
+  {
+   "index": 26,
+   "role": "user",
+   "text": "It is tight. Which vendors should we shortlist against it?",
+   "session": 1
+  },
+  {
+   "index": 27,
+   "role": "assistant",
+   "text": "Three are worth a look: Halloway Precision, Northgate and Fleetline.",
+   "session": 1
+  },
+  {
+   "index": 28,
+   "role": "user",
+   "text": "Have we used any of those three before on this kind of work?",
+   "session": 1
+  },
+  {
+   "index": 29,
+   "role": "assistant",
+   "text": "The records show two prior orders, both delivered without incident.",
+   "session": 1
+  },
+  {
+   "index": 30,
+   "role": "user",
+   "text": "Fine. What is the usual split between the desk line and the storage line?",
+   "session": 1
+  },
+  {
+   "index": 31,
+   "role": "assistant",
+   "text": "Roughly seventy-thirty on a fit-out of this shape, in favour of desks.",
+   "session": 1
+  },
+  {
+   "index": 32,
+   "role": "user",
+   "text": "Let's assume that split for now and revisit it when quotes arrive.",
+   "session": 1
+  },
+  {
+   "index": 33,
+   "role": "assistant",
+   "text": "Assumed. I will flag it if the quotes come back in a different shape.",
+   "session": 1
+  },
+  {
+   "index": 34,
+   "role": "user",
+   "text": "Purchase orders go to Devereux in finance for sign-off.",
+   "session": 1
+  },
+  {
+   "index": 35,
+   "role": "assistant",
+   "text": "Understood, that name goes on every purchase order before it is sent.",
+   "session": 1
+  },
+  {
+   "index": 36,
+   "role": "user",
+   "text": "And keep me copied on all of them, without exception.",
+   "session": 1
+  },
+  {
+   "index": 37,
+   "role": "assistant",
+   "text": "You will be copied on every order that leaves this project.",
+   "session": 1
+  },
+  {
+   "index": 38,
+   "role": "user",
+   "text": "That is enough on money for now.",
+   "session": 1
+  },
+  {
+   "index": 39,
+   "role": "assistant",
+   "text": "Understood. We can return to it once quotes are in.",
+   "session": 1
+  },
+  {
+   "index": 40,
+   "role": "user",
+   "text": "New topic today: delivery logistics into the building.",
+   "session": 2
+  },
+  {
+   "index": 41,
+   "role": "assistant",
+   "text": "Go ahead. Access constraints usually drive the schedule more than lead times do.",
+   "session": 2
+  },
+  {
+   "index": 42,
+   "role": "user",
+   "text": "The building has one goods entrance and we share it with two other tenants.",
+   "session": 2
+  },
+  {
+   "index": 43,
+   "role": "assistant",
+   "text": "A shared entrance normally means booking a slot for every consignment.",
+   "session": 2
+  },
+  {
+   "index": 44,
+   "role": "user",
+   "text": "Exactly, and the slots are genuinely hard to get hold of.",
+   "session": 2
+  },
+  {
+   "index": 45,
+   "role": "assistant",
+   "text": "Then I will plan consolidated deliveries rather than many small ones.",
+   "session": 2
+  },
+  {
+   "index": 46,
+   "role": "user",
+   "text": "The delivery bay closes at 15:30 every weekday.",
+   "session": 2
+  },
+  {
+   "index": 47,
+   "role": "assistant",
+   "text": "Noted, that cut-off applies on weekdays and nothing arrives after it.",
+   "session": 2
+  },
+  {
+   "index": 48,
+   "role": "user",
+   "text": "Anything arriving later than that simply gets turned away at the gate.",
+   "session": 2
+  },
+  {
+   "index": 49,
+   "role": "assistant",
+   "text": "Then every consignment needs to arrive comfortably before the cut-off.",
+   "session": 2
+  },
+  {
+   "index": 50,
+   "role": "user",
+   "text": "There are also no deliveries at all on the last Friday of each month.",
+   "session": 2
+  },
+  {
+   "index": 51,
+   "role": "assistant",
+   "text": "Understood, that day is blocked every month and I will avoid scheduling into it.",
+   "session": 2
+  },
+  {
+   "index": 52,
+   "role": "user",
+   "text": "How should we handle partial deliveries when a supplier splits an order?",
+   "session": 2
+  },
+  {
+   "index": 53,
+   "role": "assistant",
+   "text": "Consolidate where you can, and accept partials only for the long-lead items.",
+   "session": 2
+  },
+  {
+   "index": 54,
+   "role": "user",
+   "text": "That seems sensible enough as a default.",
+   "session": 2
+  },
+  {
+   "index": 55,
+   "role": "assistant",
+   "text": "I will note it as the default and raise anything that does not fit.",
+   "session": 2
+  },
+  {
+   "index": 56,
+   "role": "user",
+   "text": "Everything structural must carry BS-4419 certification.",
+   "session": 2
+  },
+  {
+   "index": 57,
+   "role": "assistant",
+   "text": "Understood, that standard applies to every structural item on the order.",
+   "session": 2
+  },
+  {
+   "index": 58,
+   "role": "user",
+   "text": "Right, let's leave logistics there for today.",
+   "session": 2
+  },
+  {
+   "index": 59,
+   "role": "assistant",
+   "text": "Fine. Logistics is written up and nothing is outstanding on it.",
+   "session": 2
+  },
+  {
+   "index": 60,
+   "role": "user",
+   "text": "Last session. There are a few loose ends to close off.",
+   "session": 3
+  },
+  {
+   "index": 61,
+   "role": "assistant",
+   "text": "Go ahead and I will work through them in order.",
+   "session": 3
+  },
+  {
+   "index": 62,
+   "role": "user",
+   "text": "We had a problem with the carrier I picked in the first session.",
+   "session": 3
+  },
+  {
+   "index": 63,
+   "role": "assistant",
+   "text": "What went wrong with them?",
+   "session": 3
+  },
+  {
+   "index": 64,
+   "role": "user",
+   "text": "Switch the courier to Westbrook Logistics from now on.",
+   "session": 3
+  },
+  {
+   "index": 65,
+   "role": "assistant",
+   "text": "Understood, that carrier replaces the previous one on everything outstanding.",
+   "session": 3
+  },
+  {
+   "index": 66,
+   "role": "user",
+   "text": "Their rates are better and they actually book the slots properly.",
+   "session": 3
+  },
+  {
+   "index": 67,
+   "role": "assistant",
+   "text": "Both good reasons. I will apply the change to orders already placed as well.",
+   "session": 3
+  },
+  {
+   "index": 68,
+   "role": "user",
+   "text": "What is the position on the storage units at this point?",
+   "session": 3
+  },
+  {
+   "index": 69,
+   "role": "assistant",
+   "text": "Storage is the smaller line and the two remaining quotes are close together. The first covers twelve double-width cupboards with adjustable shelves, a five-year frame warranty, delivery inside four weeks and installation on a Saturday at no extra charge. The second covers fourteen narrower units with fixed shelves, a three-year warranty, delivery inside two weeks and no installation included. On price the two are within a few hundred pounds of each other once installation is added back in.",
+   "session": 3
+  },
+  {
+   "index": 70,
+   "role": "user",
+   "text": "Then pick whichever of them arrives soonest.",
+   "session": 3
+  },
+  {
+   "index": 71,
+   "role": "assistant",
+   "text": "Understood, earliest arrival wins on the storage line.",
+   "session": 3
+  },
+  {
+   "index": 72,
+   "role": "user",
+   "text": "One more thing, and it is about the dock itself.",
+   "session": 3
+  },
+  {
+   "index": 73,
+   "role": "assistant",
+   "text": "Go on.",
+   "session": 3
+  },
+  {
+   "index": 74,
+   "role": "user",
+   "text": "The loading dock has a height limit of 1.12 metres.",
+   "session": 3
+  },
+  {
+   "index": 75,
+   "role": "assistant",
+   "text": "Noted, anything taller than that will not clear the dock entrance.",
+   "session": 3
+  },
+  {
+   "index": 76,
+   "role": "user",
+   "text": "That rules out the tall storage towers we looked at earlier.",
+   "session": 3
+  },
+  {
+   "index": 77,
+   "role": "assistant",
+   "text": "It does. I will exclude those from the shortlist before the quotes go out.",
+   "session": 3
+  },
+  {
+   "index": 78,
+   "role": "user",
+   "text": "Good. I think that is everything on this project.",
+   "session": 3
+  },
+  {
+   "index": 79,
+   "role": "assistant",
+   "text": "Understood. Everything we agreed is written up and nothing is open.",
+   "session": 3
+  }
+ ],
+ "planted": [
+  {
+   "fact_id": "F01",
+   "turn": 0,
+   "answer": "Raghunathan",
+   "statement": "The user is named Priya Raghunathan."
+  },
+  {
+   "fact_id": "F02",
+   "turn": 4,
+   "answer": "Doncaster",
+   "statement": "The user's site is the Doncaster office."
+  },
+  {
+   "fact_id": "F03",
+   "turn": 10,
+   "answer": "47",
+   "statement": "The floor has a headcount of 47 positions."
+  },
+  {
+   "fact_id": "F04",
+   "turn": 16,
+   "answer": "Marlingford",
+   "statement": "The user's courier is Marlingford Freight."
+  },
+  {
+   "fact_id": "F05",
+   "turn": 24,
+   "answer": "18,400",
+   "statement": "The approved ceiling for the fit-out is 18,400 pounds."
+  },
+  {
+   "fact_id": "F06",
+   "turn": 34,
+   "answer": "Devereux",
+   "statement": "Purchase orders are signed off by Devereux in finance."
+  },
+  {
+   "fact_id": "F07",
+   "turn": 46,
+   "answer": "15:30",
+   "statement": "The delivery bay closes at 15:30 on weekdays."
+  },
+  {
+   "fact_id": "F08",
+   "turn": 56,
+   "answer": "BS-4419",
+   "statement": "Structural items must carry BS-4419 certification."
+  },
+  {
+   "fact_id": "F09",
+   "turn": 64,
+   "answer": "Westbrook",
+   "statement": "The user's courier is Westbrook Logistics.",
+   "supersedes": "F04"
+  },
+  {
+   "fact_id": "F10",
+   "turn": 74,
+   "answer": "1.12",
+   "statement": "The loading dock has a height limit of 1.12 metres."
+  }
+ ]
+}

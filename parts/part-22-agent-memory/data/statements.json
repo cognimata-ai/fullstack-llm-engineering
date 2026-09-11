@@ -1,0 +1,54 @@
+{
+ "source": "authored",
+ "note": "Perfect extraction, keyed by turn index. Held perfect so that what the semantic store's measurement shows is the store and not the extractor; extraction quality is Part 12's measurement.",
+ "statements": {
+  "0": [
+   "The user is named Priya Raghunathan."
+  ],
+  "2": [
+   "The user is fitting out a new floor with desks, monitor arms and storage units."
+  ],
+  "4": [
+   "The user's site is the Doncaster office."
+  ],
+  "8": [
+   "The user wants under-desk drawers for about half the positions."
+  ],
+  "10": [
+   "The floor has a headcount of 47 positions."
+  ],
+  "16": [
+   "The user's courier is Marlingford Freight."
+  ],
+  "24": [
+   "The approved ceiling for the fit-out is 18,400 pounds."
+  ],
+  "34": [
+   "Purchase orders are signed off by Devereux in finance."
+  ],
+  "36": [
+   "The user wants to be copied on every purchase order."
+  ],
+  "42": [
+   "The building has one shared goods entrance."
+  ],
+  "46": [
+   "The delivery bay closes at 15:30 on weekdays."
+  ],
+  "50": [
+   "There are no deliveries on the last Friday of each month."
+  ],
+  "56": [
+   "Structural items must carry BS-4419 certification."
+  ],
+  "64": [
+   "The user's courier is Westbrook Logistics."
+  ],
+  "70": [
+   "Storage goes to whichever quote arrives soonest."
+  ],
+  "74": [
+   "The loading dock has a height limit of 1.12 metres."
+  ]
+ }
+}

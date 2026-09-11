@@ -1,0 +1,20 @@
+{
+ "source": "authored",
+ "note": "Cumulative rolling summaries keyed by folded span, plus one per session for the episodic store. A summariser is a generative call, so these are authored and every number computed with them is a ceiling.",
+ "summaries": {
+  "0-7": "Priya Raghunathan, the new procurement lead, is fitting out one floor at the Doncaster office with desks, monitor arms and storage. A position needs a frame, a top, a monitor arm and a cable tray.",
+  "8-15": "Raghunathan is fitting out one Doncaster floor: 47 positions, drawers on about half of them, five per cent spares. Lead times on the longer items are still to be confirmed.",
+  "16-23": "Raghunathan's Doncaster fit-out covers 47 positions with Marlingford Freight as the courier. Budget talks have started and finance have been difficult.",
+  "24-31": "Raghunathan's Doncaster fit-out: 47 positions, a ceiling of 18,400 pounds, courier Marlingford. The shortlist is Halloway Precision, Northgate and Fleetline.",
+  "32-39": "Doncaster fit-out, 47 positions, ceiling 18,400 pounds, seventy-thirty desks to storage. Orders go to Devereux for sign-off with the user copied on all of them.",
+  "40-47": "Doncaster fit-out, 47 positions, ceiling 18,400 pounds, Devereux signs off. One shared goods entrance, slots must be booked, and the bay closes at 15:30 on weekdays.",
+  "48-55": "Doncaster, 47 positions, an 18,400 pound ceiling, Devereux signs off, bay closes 15:30. Late arrivals are turned away, the last Friday is blocked, and partials are accepted only for long-lead items.",
+  "56-63": "Doncaster, 47 positions, 18,400 ceiling, Devereux signs off, bay closes 15:30. Structural items need BS-4419, and a problem has come up with the chosen carrier.",
+  "64-71": "Doncaster, 47 positions, 18,400 ceiling, Devereux signs off, bay closes 15:30, BS-4419 on structural items. The courier is now Westbrook Logistics and storage goes to the earliest quote.",
+  "72-79": "Doncaster, 47 positions, 18,400 ceiling, Devereux, bay closes 15:30, BS-4419, courier Westbrook. The loading dock height limit of 1.12 metres rules out the tall storage towers.",
+  "0-19": "Session one: Priya Raghunathan, the new procurement lead, scoped a Doncaster fit-out of 47 positions with drawers on about half, five per cent spares, and Marlingford Freight as the courier.",
+  "20-39": "Session two: the approved ceiling is 18,400 pounds, the shortlist is Halloway Precision, Northgate and Fleetline, and Devereux in finance signs off every order.",
+  "40-59": "Session three: one shared goods entrance with booked slots, the bay closes at 15:30 on weekdays, the last Friday of each month is blocked, and structural items need BS-4419.",
+  "60-79": "Session four: the courier changed to Westbrook Logistics, storage goes to the earliest quote, and the loading dock height limit of 1.12 metres rules out the tall towers."
+ }
+}
