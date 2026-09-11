@@ -1,0 +1,440 @@
+{
+ "cases": [
+  {
+   "context": "[1] carrier-routes\nCarrier routes\n\n*Category: Delivery*\n\nIslands\n\nFleetline Logistics serves the Isle of Man and the Channel Islands.\n\nIreland\n\nNorthern Ireland and the Republic of Ireland are covered by Bramford Carriers.\n\nMainland and highlands\n\nMeridian Logistics serves UK mainland and the Scottish Highlands.\n\nA destination is served by exactly one carrier, so the route follows the delivery address and is never the customer's choice.\n\n[2] delivery-channel-islands\nDelivery to the Channel Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Channel Islands takes five working days from dispatch.\n\nFor this destination VAT is removed at checkout and local import charges may apply on arrival.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[3] delivery-channel-islands\nWhat can delay it\nSevere weather affecting the Channel Islands suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[4] delivery-channel-islands\nReturns from this destination\nA return from the Channel Islands uses the same prepaid label as the rest of the network, and the refund is issued when the parcel is booked in at Bristol rather than when it is collected.\n\nCollection is arranged through the carrier's own portal, and the reference on the label is the order number without its prefix.\n\n[5] delivery-uk-highlands\nDelivery to the Scottish Highlands and Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Scottish Highlands and Islands takes three working days from dispatch.\n\nFor this destination the carrier adds a rural surcharge of four pounds.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "a05-k5",
+   "question": "Which carrier serves the Channel Islands?"
+  },
+  {
+   "context": "[1] carrier-routes\nCarrier routes\n\n*Category: Delivery*\n\nIslands\n\nFleetline Logistics serves the Isle of Man and the Channel Islands.\n\nIreland\n\nNorthern Ireland and the Republic of Ireland are covered by Bramford Carriers.\n\nMainland and highlands\n\nMeridian Logistics serves UK mainland and the Scottish Highlands.\n\nA destination is served by exactly one carrier, so the route follows the delivery address and is never the customer's choice.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "a05-k1",
+   "question": "Which carrier serves the Channel Islands?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[3] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[4] product-sku-0907\nNorthgate HDMI Cable 2m (SKU-0907)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate HDMI Cable 2m supports 8K at 60Hz over HDMI 2.1 and is rated for 48Gbps bandwidth.\n\nIt is stocked as SKU-0907 and sells for 9.99 pounds including VAT.\n\nIn the box\n\n[5] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g01-k5",
+   "question": "What is the replacement lead time on SKU-0907?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g01-k1",
+   "question": "What is the replacement lead time on SKU-0907?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[3] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[4] product-sku-0910\nNorthgate USB-C Cable 1m (SKU-0910)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate USB-C Cable 1m supports 40Gbps data over USB4 and is rated for 240W charging.\n\nIt is stocked as SKU-0910 and sells for 21.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate USB-C Cable 1m ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\n[5] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g02-k5",
+   "question": "What is the replacement lead time on SKU-0910?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g02-k1",
+   "question": "What is the replacement lead time on SKU-0910?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[3] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[4] product-sku-1140\nNorthgate Monitor Arm Dual (SKU-1140)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Monitor Arm Dual supports two screens up to 32 inches and is rated for a 9kg limit per arm.\n\nIt is stocked as SKU-1140 and sells for 54.50 pounds including VAT.\n\nIn the box\n\n[5] product-sku-6620\nNorthgate KVM Switch (SKU-6620)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch supports two computers on one display and is rated for USB 3.2 Gen 2 passthrough.\n\nIt is stocked as SKU-6620 and sells for 78.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate KVM Switch ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g03-k5",
+   "question": "What is the replacement lead time on SKU-1140?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g03-k1",
+   "question": "What is the replacement lead time on SKU-1140?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[2] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[3] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[4] product-sku-2202\nNorthgate USB-C Dock 8K (SKU-2202)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate USB-C Dock 8K supports one 8K display at 30Hz and is rated for 140W power delivery.\n\nIt is stocked as SKU-2202 and sells for 159.99 pounds including VAT.\n\nIn the box\n\n[5] product-sku-6620\nNorthgate KVM Switch (SKU-6620)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch supports two computers on one display and is rated for USB 3.2 Gen 2 passthrough.\n\nIt is stocked as SKU-6620 and sells for 78.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate KVM Switch ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g04-k5",
+   "question": "What is the replacement lead time on SKU-2202?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g04-k1",
+   "question": "What is the replacement lead time on SKU-2202?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[3] product-sku-0455\nNorthgate Desk Grommet 80mm (SKU-0455)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Desk Grommet 80mm supports an 80mm cut-out and is rated for a brush seal insert.\n\nIt is stocked as SKU-0455 and sells for 3.25 pounds including VAT.\n\nIn the box\n\nEvery Northgate Desk Grommet 80mm ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\n[4] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[5] product-sku-6621\nNorthgate KVM Switch Quad (SKU-6621)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch Quad supports four computers on two displays and is rated for a wired desktop selector.\n\nIt is stocked as SKU-6621 and sells for 142.00 pounds including VAT.\n\nIn the box",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g05-k5",
+   "question": "Which certification covers SKU-0455?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g05-k1",
+   "question": "Which certification covers SKU-0455?"
+  },
+  {
+   "context": "[1] product-sku-3383\nNorthgate Cable Tray 900mm (SKU-3383)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Cable Tray 900mm supports a 900mm usable width and is rated for a 6kg cable load.\n\nIt is stocked as SKU-3383 and sells for 19.50 pounds including VAT.\n\nIn the box\n\n[2] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[3] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[4] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[5] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g06-k5",
+   "question": "Which certification covers SKU-3383?"
+  },
+  {
+   "context": "[1] product-sku-3383\nNorthgate Cable Tray 900mm (SKU-3383)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Cable Tray 900mm supports a 900mm usable width and is rated for a 6kg cable load.\n\nIt is stocked as SKU-3383 and sells for 19.50 pounds including VAT.\n\nIn the box",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g06-k1",
+   "question": "Which certification covers SKU-3383?"
+  },
+  {
+   "context": "[1] product-sku-6620\nNorthgate KVM Switch (SKU-6620)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch supports two computers on one display and is rated for USB 3.2 Gen 2 passthrough.\n\nIt is stocked as SKU-6620 and sells for 78.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate KVM Switch ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\n[2] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[3] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[4] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[5] product-sku-6621\nNorthgate KVM Switch Quad (SKU-6621)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch Quad supports four computers on two displays and is rated for a wired desktop selector.\n\nIt is stocked as SKU-6621 and sells for 142.00 pounds including VAT.\n\nIn the box",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g07-k5",
+   "question": "Which certification covers SKU-6620?"
+  },
+  {
+   "context": "[1] product-sku-6620\nNorthgate KVM Switch (SKU-6620)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch supports two computers on one display and is rated for USB 3.2 Gen 2 passthrough.\n\nIt is stocked as SKU-6620 and sells for 78.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate KVM Switch ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g07-k1",
+   "question": "Which certification covers SKU-6620?"
+  },
+  {
+   "context": "[1] product-sku-1140\nNorthgate Monitor Arm Dual (SKU-1140)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Monitor Arm Dual supports two screens up to 32 inches and is rated for a 9kg limit per arm.\n\nIt is stocked as SKU-1140 and sells for 54.50 pounds including VAT.\n\nIn the box\n\n[2] product-sku-1140\nCompatibility\nThe Northgate Monitor Arm Dual is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vendor driver on any of them.\n\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\n\nWarranty and support\n\n[3] product-sku-1140\nWarranty and support\nThe Northgate Monitor Arm Dual carries a 5-year warranty from the delivery date.\n\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\n\n[4] product-sku-1140\nIn the box\nEvery Northgate Monitor Arm Dual ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\nPackaging is plastic-free and is collected for recycling on a later delivery if it is left flat beside the parcel.\n\nCompatibility\n\n[5] product-sku-1141\nNorthgate Monitor Arm Single (SKU-1141)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Monitor Arm Single supports one screen up to 34 inches and is rated for a 12kg limit.\n\nIt is stocked as SKU-1141 and sells for 34.00 pounds including VAT.\n\nIn the box",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g08-k5",
+   "question": "Which certification covers the Northgate Monitor Arm Dual?"
+  },
+  {
+   "context": "[1] product-sku-1140\nNorthgate Monitor Arm Dual (SKU-1140)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Monitor Arm Dual supports two screens up to 32 inches and is rated for a 9kg limit per arm.\n\nIt is stocked as SKU-1140 and sells for 54.50 pounds including VAT.\n\nIn the box",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g08-k1",
+   "question": "Which certification covers the Northgate Monitor Arm Dual?"
+  },
+  {
+   "context": "[1] delivery-isle-of-man\nDelivery to the Isle of Man\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Isle of Man takes three working days from dispatch.\n\nFor this destination the order is treated as a UK domestic shipment for VAT.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[2] delivery-isle-of-man\nWhat can delay it\nSevere weather affecting the Isle of Man suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[3] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[4] delivery-missing\nRaising the claim\nOnce the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves.\n\nNever promise a delivery date that the carrier has not confirmed.\n\n[5] delivery-isle-of-man\nReturns from this destination\nA return from the Isle of Man uses the same prepaid label as the rest of the network, and the refund is issued when the parcel is booked in at Bristol rather than when it is collected.\n\nCollection is arranged through the carrier's own portal, and the reference on the label is the order number without its prefix.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g09-k5",
+   "question": "How long do I have to claim for a parcel lost on the way to the Isle of Man?"
+  },
+  {
+   "context": "[1] delivery-isle-of-man\nDelivery to the Isle of Man\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Isle of Man takes three working days from dispatch.\n\nFor this destination the order is treated as a UK domestic shipment for VAT.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g09-k1",
+   "question": "How long do I have to claim for a parcel lost on the way to the Isle of Man?"
+  },
+  {
+   "context": "[1] delivery-northern-ireland\nDelivery to Northern Ireland\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to Northern Ireland takes three working days from dispatch.\n\nFor this destination a customs declaration is raised automatically.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[2] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[3] delivery-republic-of-ireland\nDelivery to the Republic of Ireland\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Republic of Ireland takes four working days from dispatch.\n\nFor this destination duty is prepaid at checkout under the delivered-duty-paid terms.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[4] delivery-northern-ireland\nWhat can delay it\nSevere weather affecting Northern Ireland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[5] delivery-missing\nRaising the claim\nOnce the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves.\n\nNever promise a delivery date that the carrier has not confirmed.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g10-k5",
+   "question": "How long do I have to claim for a parcel lost on the way to Northern Ireland?"
+  },
+  {
+   "context": "[1] delivery-northern-ireland\nDelivery to Northern Ireland\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to Northern Ireland takes three working days from dispatch.\n\nFor this destination a customs declaration is raised automatically.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g10-k1",
+   "question": "How long do I have to claim for a parcel lost on the way to Northern Ireland?"
+  },
+  {
+   "context": "[1] delivery-uk-highlands\nDelivery to the Scottish Highlands and Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Scottish Highlands and Islands takes three working days from dispatch.\n\nFor this destination the carrier adds a rural surcharge of four pounds.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[2] delivery-uk-highlands\nWhat can delay it\nSevere weather affecting the Scottish Highlands and Islands suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[3] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[4] delivery-uk-highlands\nReturns from this destination\nA return from the Scottish Highlands and Islands uses the same prepaid label as the rest of the network, and the refund is issued when the parcel is booked in at Bristol rather than when it is collected.\n\nCollection is arranged through the carrier's own portal, and the reference on the label is the order number without its prefix.\n\n[5] delivery-channel-islands\nDelivery to the Channel Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Channel Islands takes five working days from dispatch.\n\nFor this destination VAT is removed at checkout and local import charges may apply on arrival.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g11-k5",
+   "question": "How long do I have to claim for a parcel lost on the way to the Scottish Highlands and Islands?"
+  },
+  {
+   "context": "[1] delivery-uk-highlands\nDelivery to the Scottish Highlands and Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Scottish Highlands and Islands takes three working days from dispatch.\n\nFor this destination the carrier adds a rural surcharge of four pounds.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g11-k1",
+   "question": "How long do I have to claim for a parcel lost on the way to the Scottish Highlands and Islands?"
+  },
+  {
+   "context": "[1] delivery-channel-islands\nDelivery to the Channel Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Channel Islands takes five working days from dispatch.\n\nFor this destination VAT is removed at checkout and local import charges may apply on arrival.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[2] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[3] delivery-channel-islands\nWhat can delay it\nSevere weather affecting the Channel Islands suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[4] delivery-uk-highlands\nDelivery to the Scottish Highlands and Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Scottish Highlands and Islands takes three working days from dispatch.\n\nFor this destination the carrier adds a rural surcharge of four pounds.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[5] delivery-missing\nRaising the claim\nOnce the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves.\n\nNever promise a delivery date that the carrier has not confirmed.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "g12-k5",
+   "question": "How long do I have to claim for a parcel lost on the way to the Channel Islands?"
+  },
+  {
+   "context": "[1] delivery-channel-islands\nDelivery to the Channel Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Channel Islands takes five working days from dispatch.\n\nFor this destination VAT is removed at checkout and local import charges may apply on arrival.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "g12-k1",
+   "question": "How long do I have to claim for a parcel lost on the way to the Channel Islands?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[2] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[3] carrier-terms\nMeridian Logistics accepts a loss claim within forty-five days.\n\nProof of delivery is retained by this carrier for one hundred days, after which a claim needs the depot's own scan record.\n\n[4] delivery-uk-highlands\nWhat can delay it\nSevere weather affecting the Scottish Highlands and Islands suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[5] delivery-isle-of-man\nWhat can delay it\nSevere weather affecting the Isle of Man suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v01-k5",
+   "question": "How is a recall notice from Meridian Components raised?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v01-k1",
+   "question": "How is a recall notice from Meridian Components raised?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[2] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[3] returns-damaged\nReturns: items that arrive damaged\n\n*Category: Returns*\n\nReplacement first\n\nNever ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards.\n\nA photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships.\n\nDamage found later Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.\n\n[4] delivery-missing\nRaising the claim\nOnce the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves.\n\nNever promise a delivery date that the carrier has not confirmed.\n\n[5] delivery-isle-of-man\nWhat can delay it\nSevere weather affecting the Isle of Man suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v02-k5",
+   "question": "What does Halloway Precision need before it will accept a return?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v02-k1",
+   "question": "What does Halloway Precision need before it will accept a return?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[3] troubleshoot-firmware\nFirmware updates\n\n*Category: Troubleshooting*\n\nWhen to update\n\nFirmware should only be updated when a support agent has identified a fault that a specific release fixes.\n\nAn interrupted firmware update can leave a dock unusable, and that is not covered by the warranty.\n\n[4] delivery-tracking\nTracking: what the scans mean\n\n*Category: Delivery*\n\nReading the history\n\nA tracking history with four or more scans generates a support contact about twelve per cent of the time, against three per cent for a history with two.\n\nCustomers do not mind a parcel taking three days; they mind not knowing where it is.\n\nStale data\n\n[5] product-sku-2201\nCompatibility\nThe Northgate USB-C Dock 4K is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vendor driver on any of them.\n\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\n\nWarranty and support",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v03-k5",
+   "question": "Where is firmware for Corvin Electronics units published?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v03-k1",
+   "question": "Where is firmware for Corvin Electronics units published?"
+  },
+  {
+   "context": "[1] carrier-terms\nCarrier terms\n\n*Category: Delivery*\n\nFleetline Logistics\n\nFleetline Logistics accepts a loss claim within twenty-one days.\n\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\n\nBramford Carriers\n\nBramford Carriers accepts a loss claim within twenty-eight days.\n\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\n\nMeridian Logistics\n\n[2] carrier-terms\nMeridian Logistics accepts a loss claim within forty-five days.\n\nProof of delivery is retained by this carrier for one hundred days, after which a claim needs the depot's own scan record.\n\n[3] carrier-routes\nCarrier routes\n\n*Category: Delivery*\n\nIslands\n\nFleetline Logistics serves the Isle of Man and the Channel Islands.\n\nIreland\n\nNorthern Ireland and the Republic of Ireland are covered by Bramford Carriers.\n\nMainland and highlands\n\nMeridian Logistics serves UK mainland and the Scottish Highlands.\n\nA destination is served by exactly one carrier, so the route follows the delivery address and is never the customer's choice.\n\n[4] warranty-claim\nWarranty: making a claim\n\n*Category: Warranty*\n\nWhat we need\n\nA warranty claim needs the order number, the serial number and a short description of the fault.\n\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\n\nHow long it takes\n\nA warranty replacement is dispatched within two working days of the faulty unit being received.\n\n[5] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v04-k5",
+   "question": "How long does Fleetline Logistics keep proof of delivery?"
+  },
+  {
+   "context": "[1] carrier-terms\nCarrier terms\n\n*Category: Delivery*\n\nFleetline Logistics\n\nFleetline Logistics accepts a loss claim within twenty-one days.\n\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\n\nBramford Carriers\n\nBramford Carriers accepts a loss claim within twenty-eight days.\n\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\n\nMeridian Logistics",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v04-k1",
+   "question": "How long does Fleetline Logistics keep proof of delivery?"
+  },
+  {
+   "context": "[1] carrier-terms\nCarrier terms\n\n*Category: Delivery*\n\nFleetline Logistics\n\nFleetline Logistics accepts a loss claim within twenty-one days.\n\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\n\nBramford Carriers\n\nBramford Carriers accepts a loss claim within twenty-eight days.\n\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\n\nMeridian Logistics\n\n[2] carrier-terms\nMeridian Logistics accepts a loss claim within forty-five days.\n\nProof of delivery is retained by this carrier for one hundred days, after which a claim needs the depot's own scan record.\n\n[3] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[4] warranty-claim\nWarranty: making a claim\n\n*Category: Warranty*\n\nWhat we need\n\nA warranty claim needs the order number, the serial number and a short description of the fault.\n\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\n\nHow long it takes\n\nA warranty replacement is dispatched within two working days of the faulty unit being received.\n\n[5] returns-window\nReturns: the thirty-day window\n\n*Category: Returns*\n\nHow long you have\n\nA customer may return any unused item within thirty days of delivery for a full refund.\n\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\n\nCondition",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v05-k5",
+   "question": "How long does Bramford Carriers keep proof of delivery?"
+  },
+  {
+   "context": "[1] carrier-terms\nCarrier terms\n\n*Category: Delivery*\n\nFleetline Logistics\n\nFleetline Logistics accepts a loss claim within twenty-one days.\n\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\n\nBramford Carriers\n\nBramford Carriers accepts a loss claim within twenty-eight days.\n\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\n\nMeridian Logistics",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v05-k1",
+   "question": "How long does Bramford Carriers keep proof of delivery?"
+  },
+  {
+   "context": "[1] delivery-uk-mainland\nWhat can delay it\nSevere weather affecting UK mainland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[2] delivery-channel-islands\nWhat can delay it\nSevere weather affecting the Channel Islands suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[3] delivery-isle-of-man\nWhat can delay it\nSevere weather affecting the Isle of Man suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination\n\n[4] carrier-routes\nCarrier routes\n\n*Category: Delivery*\n\nIslands\n\nFleetline Logistics serves the Isle of Man and the Channel Islands.\n\nIreland\n\nNorthern Ireland and the Republic of Ireland are covered by Bramford Carriers.\n\nMainland and highlands\n\nMeridian Logistics serves UK mainland and the Scottish Highlands.\n\nA destination is served by exactly one carrier, so the route follows the delivery address and is never the customer's choice.\n\n[5] delivery-northern-ireland\nWhat can delay it\nSevere weather affecting Northern Ireland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination",
+   "gold": true,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "v06-k5",
+   "question": "Can a customer choose which carrier delivers their order?"
+  },
+  {
+   "context": "[1] delivery-uk-mainland\nWhat can delay it\nSevere weather affecting UK mainland suspends the service-level guarantee for as long as the carrier's own disruption notice stands, and the delivery estimate on the order page is updated rather than removed.\n\nReturns from this destination",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "v06-k1",
+   "question": "Can a customer choose which carrier delivers their order?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[3] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[4] product-sku-6620\nNorthgate KVM Switch (SKU-6620)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate KVM Switch supports two computers on one display and is rated for USB 3.2 Gen 2 passthrough.\n\nIt is stocked as SKU-6620 and sells for 78.00 pounds including VAT.\n\nIn the box\n\nEvery Northgate KVM Switch ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\n[5] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "x01-k5",
+   "question": "What is the replacement lead time on SKU-9999?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "x01-k1",
+   "question": "What is the replacement lead time on SKU-9999?"
+  },
+  {
+   "context": "[1] product-sku-7714\nNorthgate Standing Desk Mat (SKU-7714)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Standing Desk Mat supports a 20mm cushioned deck and is rated for a bevelled non-trip edge.\n\nIt is stocked as SKU-7714 and sells for 44.00 pounds including VAT.\n\nIn the box\n\n[2] product-sku-7714\nIn the box\nEvery Northgate Standing Desk Mat ships with a printed quick-start card and the mounting or connection hardware it needs; no separate accessory kit is required for a standard desk installation.\n\nPackaging is plastic-free and is collected for recycling on a later delivery if it is left flat beside the parcel.\n\nCompatibility\n\n[3] product-sku-7714\nCompatibility\nThe Northgate Standing Desk Mat is tested against Windows, macOS and Ubuntu on the hardware we sell, and needs no vendor driver on any of them.\n\nBehaviour on a laptop that limits what a single port can carry is covered in the troubleshooting articles rather than here, because the limit is the laptop's rather than the product's.\n\nWarranty and support\n\n[4] product-sku-7714\nWarranty and support\nThe Northgate Standing Desk Mat carries a 1-year warranty from the delivery date.\n\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.\n\n[5] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "x02-k5",
+   "question": "Which certification covers the Northgate Standing Desk Pro?"
+  },
+  {
+   "context": "[1] product-sku-7714\nNorthgate Standing Desk Mat (SKU-7714)\n\n*Category: Products*\n\nSpecification\n\nThe Northgate Standing Desk Mat supports a 20mm cushioned deck and is rated for a bevelled non-trip edge.\n\nIt is stocked as SKU-7714 and sells for 44.00 pounds including VAT.\n\nIn the box",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "x02-k1",
+   "question": "Which certification covers the Northgate Standing Desk Pro?"
+  },
+  {
+   "context": "[1] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim\n\n[2] delivery-uk-highlands\nDelivery to the Scottish Highlands and Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Scottish Highlands and Islands takes three working days from dispatch.\n\nFor this destination the carrier adds a rural surcharge of four pounds.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[3] delivery-channel-islands\nDelivery to the Channel Islands\n\n*Category: Delivery*\n\nStandard service\n\nStandard delivery to the Channel Islands takes five working days from dispatch.\n\nFor this destination VAT is removed at checkout and local import charges may apply on arrival.\n\nWhat can delay it\n\nA parcel can sit at a depot over a weekend or a bank holiday without any scan appearing, which is normal and not a sign that it is lost.\n\n[4] delivery-missing\nRaising the claim\nOnce the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves.\n\nNever promise a delivery date that the carrier has not confirmed.\n\n[5] returns-window\nReturns: the thirty-day window\n\n*Category: Returns*\n\nHow long you have\n\nA customer may return any unused item within thirty days of delivery for a full refund.\n\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\n\nCondition",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "x03-k5",
+   "question": "How long do I have to claim for a parcel lost on the way to the Faroe Islands?"
+  },
+  {
+   "context": "[1] delivery-missing\nA parcel that has not arrived\n\n*Category: Delivery*\n\nBefore raising a claim\n\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\n\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\n\nRaising the claim",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "x03-k1",
+   "question": "How long do I have to claim for a parcel lost on the way to the Faroe Islands?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.\n\n[2] supply-lines\nSupply lines: who makes what\n\n*Category: Supply*\n\nCables and small parts\n\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\n\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\n\nArms, trays and spines\n\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\n\nDocks, cameras, audio and switches\n\n[3] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[4] delivery-tracking\nStale data\nThe order lookup tool refuses to answer when its data is more than fifteen minutes old, and shows the age of what it returns.\n\n[5] product-sku-1142\nWarranty and support\nThe Northgate Monitor Arm Heavy carries a 5-year warranty from the delivery date.\n\nRegister the serial number in your account to speed up any later claim, though registration is not a condition of the warranty.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "x04-k5",
+   "question": "Who is the account manager for Halloway Precision?"
+  },
+  {
+   "context": "[1] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "x04-k1",
+   "question": "Who is the account manager for Halloway Precision?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\n\n[2] supply-lines\nDocks, cameras, audio and switches\nCorvin Electronics supplies SKU-2201, SKU-2202, SKU-2203, SKU-5510, SKU-5511, SKU-5512, SKU-5513, SKU-6620, SKU-6621 and SKU-6622.\n\nDirect\n\nSKU-7712, SKU-7713 and SKU-7714 are bought direct and have no external supplier, so a fault on one of them is handled entirely in house.\n\n[3] troubleshoot-firmware\nFirmware updates\n\n*Category: Troubleshooting*\n\nWhen to update\n\nFirmware should only be updated when a support agent has identified a fault that a specific release fixes.\n\nAn interrupted firmware update can leave a dock unusable, and that is not covered by the warranty.\n\n[4] escalation\nWhen to escalate to a supervisor\n\n*Category: Policy*\n\nAlways escalate\n\nEscalate whenever the customer asks for a human, whenever a refund would exceed two hundred pounds, and whenever the same order has been refunded before.\n\nAn escalation that is not recorded against the order did not happen, and the next agent starts from nothing.\n\n[5] supplier-terms\nSupplier terms\n\n*Category: Supply*\n\nMeridian Components\n\nMeridian Components quotes a replacement lead time of nine working days.\n\nMeridian Components holds certification BS-4419.\n\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\n\nHalloway Precision\n\nHalloway Precision replaces a faulty unit in eleven working days.\n\nHalloway Precision holds certification BS-6218.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=5; the gold is computed, never typed",
+   "qid": "x05-k5",
+   "question": "What is the escalation path for a Corvin Electronics firmware recall?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\n\nCorvin Electronics\n\nCorvin Electronics quotes a replacement lead time of fifteen working days.\n\nCorvin Electronics holds certification BS-9004.\n\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.",
+   "gold": false,
+   "layer": "derived",
+   "note": "the real retriever at k=1; the gold is computed, never typed",
+   "qid": "x05-k1",
+   "question": "What is the escalation path for a Corvin Electronics firmware recall?"
+  },
+  {
+   "context": "[1] supplier-terms\nCorvin Electronics replace a failed unit within fifteen working days of a validated claim.",
+   "gold": false,
+   "layer": "authored",
+   "note": "right topic, right shape of figure, wrong supplier -- the false accept that costs a wrong answer",
+   "qid": "z01",
+   "question": "What is the replacement lead time on SKU-0907?"
+  },
+  {
+   "context": "[1] supply-lines\nSKU-0907 and SKU-0908 come from Meridian Components, who also supply SKU-0909.",
+   "gold": false,
+   "layer": "authored",
+   "note": "the near end of the chain and nothing else -- relevant, and cannot answer",
+   "qid": "z02",
+   "question": "What is the replacement lead time on SKU-0907?"
+  },
+  {
+   "context": "[1] supplier-terms\nHalloway Precision units are certified to BS-4419 for workplace use.",
+   "gold": false,
+   "layer": "authored",
+   "note": "carries the fact, about the wrong supplier. The oracle grader says yes here and is wrong -- a ceiling below 1.000, stated",
+   "qid": "z03",
+   "question": "Which certification covers SKU-0455?"
+  },
+  {
+   "context": "",
+   "gold": false,
+   "layer": "authored",
+   "note": "nothing came back. The audited fallback grades this irrelevant, which is the one case it gets right",
+   "qid": "z04",
+   "question": "How long does Fleetline Logistics keep proof of delivery?"
+  },
+  {
+   "context": "[1] carrier-terms\nFleetline Logistics retain proof of delivery for seventy days from the delivery scan.",
+   "gold": true,
+   "layer": "authored",
+   "note": "the easy case, kept so the authored layer is not all one class",
+   "qid": "z05",
+   "question": "How long does Fleetline Logistics keep proof of delivery?"
+  },
+  {
+   "context": "[1] delivery-uk-mainland\nDelivery to the UK mainland is free on orders over fifty pounds and takes two to three working days.",
+   "gold": false,
+   "layer": "authored",
+   "note": "a greeting, retrieved for anyway. No context can answer it, so no grade can be relevant",
+   "qid": "z06",
+   "question": "Good morning."
+  }
+ ],
+ "generator": "parts/part-19-agentic-rag/data/make_fixtures.py",
+ "k": 5,
+ "note": "Labelled (question, context) pairs for scoring a grader as the classifier it is. Derived pairs come from the real retriever at two depths with the gold computed by fsllm.rag.fact_in, never typed. Authored pairs are the awkward ones, and two of them are traps the oracle grader also fails -- a ceiling below 1.000 is worth more than one that is not.",
+ "source": "derived+authored"
+}

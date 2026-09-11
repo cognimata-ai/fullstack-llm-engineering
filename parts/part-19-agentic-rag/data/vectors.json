@@ -1,0 +1,10 @@
+{
+  "recorded": true,
+  "note": "Queries only: Part 19 adds no documents. The twelve authored second-hop queries, the five absent probes, the six turns that need no retrieval and the two questions the grading set asks about. Layered as RecordedEncoder(part07, extra=(part12, part19)). Regenerate after any change to the authored constants in make_fixtures.py.",
+  "model": "BAAI/bge-small-en-v1.5",
+  "texts": 20,
+  "layers_over": [
+    "parts/part-07-chunking-embeddings/data/vectors-bge-small-en-v1.5",
+    "parts/part-12-graph-rag/data/vectors-bge-small-en-v1.5"
+  ]
+}

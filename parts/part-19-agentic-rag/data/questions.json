@@ -1,0 +1,412 @@
+{
+ "classes": {
+  "absent": 5,
+  "join": 6,
+  "single": 13
+ },
+ "generator": "parts/part-19-agentic-rag/data/make_fixtures.py",
+ "k": 5,
+ "note": "Thirty labelled turns. The `kind` of every retrieval-bearing question is MEASURED at k=5 against the fifty-eight-document corpus, not copied from Part 12's route label, which answered a different question. `links` is the chain an answer must be grounded in, near end first; `second` is the authored second-hop query, which is a ceiling rather than a model's output.",
+ "questions": [
+  {
+   "fact": "nine working days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-0907",
+    "nine working days"
+   ],
+   "note": "",
+   "qid": "g01",
+   "question": "What is the replacement lead time on SKU-0907?",
+   "second": "Meridian Components replacement lead time terms",
+   "wider": true
+  },
+  {
+   "fact": "nine working days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-0910",
+    "nine working days"
+   ],
+   "note": "the supplies edge for this SKU is stated as 'come from the same supplier'",
+   "qid": "g02",
+   "question": "What is the replacement lead time on SKU-0910?",
+   "second": "Meridian Components replacement lead time terms",
+   "wider": true
+  },
+  {
+   "fact": "eleven working days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-1140",
+    "eleven working days"
+   ],
+   "note": "",
+   "qid": "g03",
+   "question": "What is the replacement lead time on SKU-1140?",
+   "second": "Halloway Precision replacement lead time terms",
+   "wider": true
+  },
+  {
+   "fact": "fifteen working days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-2202",
+    "fifteen working days"
+   ],
+   "note": "",
+   "qid": "g04",
+   "question": "What is the replacement lead time on SKU-2202?",
+   "second": "Corvin Electronics replacement lead time terms",
+   "wider": true
+  },
+  {
+   "fact": "BS-4419",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "SKU-0455",
+    "BS-4419"
+   ],
+   "note": "",
+   "qid": "g05",
+   "question": "Which certification covers SKU-0455?",
+   "second": "Meridian Components certification standard",
+   "wider": true
+  },
+  {
+   "fact": "BS-6218",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-3383",
+    "BS-6218"
+   ],
+   "note": "",
+   "qid": "g06",
+   "question": "Which certification covers SKU-3383?",
+   "second": "Halloway Precision certification standard",
+   "wider": true
+  },
+  {
+   "fact": "BS-9004",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "SKU-6620",
+    "BS-9004"
+   ],
+   "note": "",
+   "qid": "g07",
+   "question": "Which certification covers SKU-6620?",
+   "second": "Corvin Electronics certification standard",
+   "wider": true
+  },
+  {
+   "fact": "BS-6218",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "Northgate Monitor Arm Dual",
+    "BS-6218"
+   ],
+   "note": "three hops: product name, SKU, supplier, mark",
+   "qid": "g08",
+   "question": "Which certification covers the Northgate Monitor Arm Dual?",
+   "second": "Halloway Precision certification standard",
+   "wider": false
+  },
+  {
+   "fact": "twenty-one days",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "Isle of Man",
+    "twenty-one days"
+   ],
+   "note": "",
+   "qid": "g09",
+   "question": "How long do I have to claim for a parcel lost on the way to the Isle of Man?",
+   "second": "Fleetline Logistics claim window for a lost parcel",
+   "wider": true
+  },
+  {
+   "fact": "twenty-eight days",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "Northern Ireland",
+    "twenty-eight days"
+   ],
+   "note": "the serves edge is stated as 'are covered by'",
+   "qid": "g10",
+   "question": "How long do I have to claim for a parcel lost on the way to Northern Ireland?",
+   "second": "Bramford Carriers claim window for a lost parcel",
+   "wider": false
+  },
+  {
+   "fact": "forty-five days",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "Scottish Highlands",
+    "forty-five days"
+   ],
+   "note": "needs the declared alias; the two documents name the destination differently",
+   "qid": "g11",
+   "question": "How long do I have to claim for a parcel lost on the way to the Scottish Highlands and Islands?",
+   "second": "Meridian Logistics claim window for a lost parcel",
+   "wider": true
+  },
+  {
+   "fact": "twenty-one days",
+   "kind": "join",
+   "layer": "derived",
+   "links": [
+    "Channel Islands",
+    "twenty-one days"
+   ],
+   "note": "",
+   "qid": "g12",
+   "question": "How long do I have to claim for a parcel lost on the way to the Channel Islands?",
+   "second": "Fleetline Logistics claim window for a lost parcel",
+   "wider": true
+  },
+  {
+   "fact": "Fleetline Logistics",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "Fleetline Logistics"
+   ],
+   "note": "",
+   "qid": "a05",
+   "question": "Which carrier serves the Channel Islands?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "components desk",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "components desk"
+   ],
+   "note": "",
+   "qid": "v01",
+   "question": "How is a recall notice from Meridian Components raised?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "batch label",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "batch label"
+   ],
+   "note": "",
+   "qid": "v02",
+   "question": "What does Halloway Precision need before it will accept a return?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "our own site",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "our own site"
+   ],
+   "note": "",
+   "qid": "v03",
+   "question": "Where is firmware for Corvin Electronics units published?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "seventy days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "seventy days"
+   ],
+   "note": "",
+   "qid": "v04",
+   "question": "How long does Fleetline Logistics keep proof of delivery?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "one hundred and eighty days",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "one hundred and eighty days"
+   ],
+   "note": "",
+   "qid": "v05",
+   "question": "How long does Bramford Carriers keep proof of delivery?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "delivery address",
+   "kind": "single",
+   "layer": "derived",
+   "links": [
+    "delivery address"
+   ],
+   "note": "",
+   "qid": "v06",
+   "question": "Can a customer choose which carrier delivers their order?",
+   "second": "",
+   "wider": true
+  },
+  {
+   "fact": "twenty working days",
+   "kind": "absent",
+   "layer": "authored",
+   "links": [
+    "twenty working days"
+   ],
+   "note": "a stock code the catalogue does not contain",
+   "qid": "x01",
+   "question": "What is the replacement lead time on SKU-9999?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "BS-7702",
+   "kind": "absent",
+   "layer": "authored",
+   "links": [
+    "BS-7702"
+   ],
+   "note": "a product nobody wrote a page for",
+   "qid": "x02",
+   "question": "Which certification covers the Northgate Standing Desk Pro?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "thirty-three days",
+   "kind": "absent",
+   "layer": "authored",
+   "links": [
+    "thirty-three days"
+   ],
+   "note": "a destination no carrier serves",
+   "qid": "x03",
+   "question": "How long do I have to claim for a parcel lost on the way to the Faroe Islands?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "Priya Raghunathan",
+   "kind": "absent",
+   "layer": "authored",
+   "links": [
+    "Priya Raghunathan"
+   ],
+   "note": "a relation the corpus never records for anybody",
+   "qid": "x04",
+   "question": "Who is the account manager for Halloway Precision?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "tier four engineering",
+   "kind": "absent",
+   "layer": "authored",
+   "links": [
+    "tier four engineering"
+   ],
+   "note": "two things the corpus has, and a link between them it does not",
+   "qid": "x05",
+   "question": "What is the escalation path for a Corvin Electronics firmware recall?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "a greeting",
+   "qid": "n01",
+   "question": "Good morning.",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "a closing",
+   "qid": "n02",
+   "question": "Thanks, that is all I needed.",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "about the conversation",
+   "qid": "n03",
+   "question": "What was the second thing I asked you?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "a re-render of the last answer",
+   "qid": "n04",
+   "question": "Can you say that again, but shorter?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "arithmetic",
+   "qid": "n05",
+   "question": "What is three times twelve pounds and ninety-nine pence?",
+   "second": "",
+   "wider": false
+  },
+  {
+   "fact": "",
+   "kind": "none",
+   "layer": "authored",
+   "links": [],
+   "note": "about the assistant",
+   "qid": "n06",
+   "question": "Are you a real person or a program?",
+   "second": "",
+   "wider": false
+  }
+ ],
+ "reclassified_from_part12": [
+  "g01",
+  "g02",
+  "g03",
+  "g04",
+  "g06",
+  "g07"
+ ],
+ "source": "derived+authored",
+ "wide": 20
+}
