@@ -1,0 +1,217 @@
+{
+  "generator": "parts/part-18-multi-agent/data/make_fixtures.py",
+  "layers": {
+    "authored": [
+      {
+        "collision": "a constraint holding a newline; the labelled reader loses the tail",
+        "id": "p-newline-constraint",
+        "packet": {
+          "constraints": [
+            "Quote working days.\nNever calendar days."
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Find the replacement lead time.",
+          "returns": [],
+          "role": "logistics",
+          "tools": []
+        }
+      },
+      {
+        "collision": "a filtered context slice that came back empty for one turn",
+        "id": "p-empty-context-item",
+        "packet": {
+          "constraints": [],
+          "context": [
+            "",
+            "The customer ordered twelve units."
+          ],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Read the catalogue row.",
+          "returns": [],
+          "role": "catalogue",
+          "tools": []
+        }
+      },
+      {
+        "collision": "a fact that begins with a word the reader treats as a field label",
+        "id": "p-label-in-context",
+        "packet": {
+          "constraints": [],
+          "context": [
+            "Objective: reduce the refund backlog this quarter."
+          ],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Find the returns window.",
+          "returns": [],
+          "role": "policy",
+          "tools": []
+        }
+      },
+      {
+        "collision": "an objective a person wrapped across two lines",
+        "id": "p-multiline-objective",
+        "packet": {
+          "constraints": [],
+          "context": [],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Find the returns window,\nand say where it starts counting.",
+          "returns": [],
+          "role": "policy",
+          "tools": []
+        }
+      },
+      {
+        "collision": "a constraint already written as a bullet by the supervisor",
+        "id": "p-bulleted-constraint",
+        "packet": {
+          "constraints": [
+            "- round to two decimal places"
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Total the line.",
+          "returns": [],
+          "role": "pricing",
+          "tools": []
+        }
+      },
+      {
+        "collision": "",
+        "id": "p-bare",
+        "packet": {
+          "constraints": [],
+          "context": [],
+          "depth": 0,
+          "max_steps": 0,
+          "max_usd": 0.0,
+          "objective": "Look into the refund backlog.",
+          "returns": [],
+          "role": "policy",
+          "tools": []
+        }
+      }
+    ],
+    "derived": [
+      {
+        "collision": "",
+        "id": "p-catalogue",
+        "packet": {
+          "constraints": [
+            "Answer from the tools, not from memory."
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 4,
+          "max_usd": 0.0,
+          "objective": "Read the catalogue row for the stock code in this request. SKU-0907 is faulty and needs replacing.",
+          "returns": [
+            {
+              "description": "the fact this request asked for",
+              "items": null,
+              "name": "answer",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "role": "catalogue",
+          "tools": [
+            "lookup"
+          ]
+        }
+      },
+      {
+        "collision": "",
+        "id": "p-logistics",
+        "packet": {
+          "constraints": [
+            "Answer from the tools, not from memory."
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 4,
+          "max_usd": 0.0,
+          "objective": "Read the supplier's replacement lead time and certification. SKU-0907 is faulty and needs replacing.",
+          "returns": [
+            {
+              "description": "the fact this request asked for",
+              "items": null,
+              "name": "answer",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "role": "logistics",
+          "tools": [
+            "supplier"
+          ]
+        }
+      },
+      {
+        "collision": "",
+        "id": "p-policy",
+        "packet": {
+          "constraints": [
+            "Answer from the tools, not from memory."
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 4,
+          "max_usd": 0.0,
+          "objective": "Find the returns or warranty article that applies. SKU-0907 is faulty and needs replacing.",
+          "returns": [
+            {
+              "description": "the fact this request asked for",
+              "items": null,
+              "name": "answer",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "role": "policy",
+          "tools": [
+            "search"
+          ]
+        }
+      },
+      {
+        "collision": "",
+        "id": "p-pricing",
+        "packet": {
+          "constraints": [
+            "Answer from the tools, not from memory."
+          ],
+          "context": [],
+          "depth": 0,
+          "max_steps": 4,
+          "max_usd": 0.0,
+          "objective": "Do the arithmetic this request needs. SKU-0907 is faulty and needs replacing.",
+          "returns": [
+            {
+              "description": "the fact this request asked for",
+              "items": null,
+              "name": "answer",
+              "required": true,
+              "type": "string"
+            }
+          ],
+          "role": "pricing",
+          "tools": [
+            "calculate"
+          ]
+        }
+      }
+    ]
+  },
+  "source": "derived+authored"
+}

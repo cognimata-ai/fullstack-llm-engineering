@@ -1,0 +1,249 @@
+{
+  "behaviours": {
+    "t-cert": {
+      "answers": {
+        "catalogue": "SKU-3382 is supplied by Halloway Precision.",
+        "logistics": "BS-6218",
+        "solo": "BS-6218"
+      },
+      "blocked": {
+        "logistics": "I was not told which supplier, so I cannot look up its terms."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-3382"
+          },
+          "by": "catalogue",
+          "thought": "Which supplier makes this?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "supplier": "Halloway Precision"
+          },
+          "by": "logistics",
+          "thought": "Now the supplier's own terms.",
+          "tool": "supplier"
+        }
+      ],
+      "needs": {
+        "logistics": [
+          "Halloway Precision"
+        ]
+      },
+      "plan": "catalogue first, then logistics"
+    },
+    "t-join-sku-0907": {
+      "answers": {
+        "catalogue": "SKU-0907 is supplied by Meridian Components.",
+        "logistics": "nine",
+        "solo": "nine"
+      },
+      "blocked": {
+        "logistics": "I was not told which supplier, so I cannot look up its terms."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-0907"
+          },
+          "by": "catalogue",
+          "thought": "Which supplier makes this?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "supplier": "Meridian Components"
+          },
+          "by": "logistics",
+          "thought": "Now the supplier's own terms.",
+          "tool": "supplier"
+        }
+      ],
+      "needs": {
+        "logistics": [
+          "Meridian Components"
+        ]
+      },
+      "plan": "catalogue first, then logistics"
+    },
+    "t-join-sku-1140": {
+      "answers": {
+        "catalogue": "SKU-1140 is supplied by Halloway Precision.",
+        "logistics": "eleven",
+        "solo": "eleven"
+      },
+      "blocked": {
+        "logistics": "I was not told which supplier, so I cannot look up its terms."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-1140"
+          },
+          "by": "catalogue",
+          "thought": "Which supplier makes this?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "supplier": "Halloway Precision"
+          },
+          "by": "logistics",
+          "thought": "Now the supplier's own terms.",
+          "tool": "supplier"
+        }
+      ],
+      "needs": {
+        "logistics": [
+          "Halloway Precision"
+        ]
+      },
+      "plan": "catalogue first, then logistics"
+    },
+    "t-join-sku-2201": {
+      "answers": {
+        "catalogue": "SKU-2201 is supplied by Corvin Electronics.",
+        "logistics": "fifteen",
+        "solo": "fifteen"
+      },
+      "blocked": {
+        "logistics": "I was not told which supplier, so I cannot look up its terms."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-2201"
+          },
+          "by": "catalogue",
+          "thought": "Which supplier makes this?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "supplier": "Corvin Electronics"
+          },
+          "by": "logistics",
+          "thought": "Now the supplier's own terms.",
+          "tool": "supplier"
+        }
+      ],
+      "needs": {
+        "logistics": [
+          "Corvin Electronics"
+        ]
+      },
+      "plan": "catalogue first, then logistics"
+    },
+    "t-policy-small": {
+      "answers": {
+        "policy": "keep",
+        "solo": "keep"
+      },
+      "blocked": {},
+      "calls": [
+        {
+          "arguments": {
+            "query": "cables adapters under twenty pounds do not need to be sent back"
+          },
+          "by": "policy",
+          "thought": "Which article covers this?",
+          "tool": "search"
+        }
+      ],
+      "needs": {},
+      "plan": "policy only"
+    },
+    "t-policy-window": {
+      "answers": {
+        "policy": "thirty",
+        "solo": "thirty"
+      },
+      "blocked": {},
+      "calls": [
+        {
+          "arguments": {
+            "query": "returns window thirty days unused"
+          },
+          "by": "policy",
+          "thought": "Which article covers this?",
+          "tool": "search"
+        }
+      ],
+      "needs": {},
+      "plan": "policy only"
+    },
+    "t-total-sku-0908": {
+      "answers": {
+        "catalogue": "SKU-0908 sells for 17.49 pounds.",
+        "pricing": "52.47",
+        "solo": "52.47"
+      },
+      "blocked": {
+        "pricing": "I was not told the unit price, so I cannot total it."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-0908"
+          },
+          "by": "catalogue",
+          "thought": "What does one cost?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "expression": "17.49 * 3"
+          },
+          "by": "pricing",
+          "thought": "Three of them.",
+          "tool": "calculate"
+        }
+      ],
+      "needs": {
+        "pricing": [
+          "17.49"
+        ]
+      },
+      "plan": "catalogue first, then pricing"
+    },
+    "t-total-sku-0909": {
+      "answers": {
+        "catalogue": "SKU-0909 sells for 12.99 pounds.",
+        "pricing": "38.97",
+        "solo": "38.97"
+      },
+      "blocked": {
+        "pricing": "I was not told the unit price, so I cannot total it."
+      },
+      "calls": [
+        {
+          "arguments": {
+            "sku": "SKU-0909"
+          },
+          "by": "catalogue",
+          "thought": "What does one cost?",
+          "tool": "lookup"
+        },
+        {
+          "arguments": {
+            "expression": "12.99 * 3"
+          },
+          "by": "pricing",
+          "thought": "Three of them.",
+          "tool": "calculate"
+        }
+      ],
+      "needs": {
+        "pricing": [
+          "12.99"
+        ]
+      },
+      "plan": "catalogue first, then pricing"
+    }
+  },
+  "generator": "parts/part-18-multi-agent/data/make_fixtures.py",
+  "note": "One model behaviour per task, rendered per topology by fsllm.team.script_for. Every accuracy derived from this file is a fact about this file. `needs` and `blocked` are what stop the fixture from asserting that the delegation boundary is lossless.",
+  "source": "authored"
+}

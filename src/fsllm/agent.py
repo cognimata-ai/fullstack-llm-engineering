@@ -235,6 +235,28 @@ class ToolRegistry:
         """Register a tool from a Pydantic model of its arguments."""
         self.register(Tool(ToolSpec.from_model(name, description, args), run, args))
 
+    def subset(self, names: Sequence[str]) -> ToolRegistry:
+        """A registry holding only ``names``, in the order given.
+
+        What a specialist's allowlist is: bryanyzhu's delegation lesson lists a
+        tighter tool set as one of the four reasons to delegate at all, and it
+        is the one that is checkable before anything runs. Refusing an unknown
+        name here means a specialist pointed at a tool nobody registered fails
+        at construction rather than on its first useful step, having already
+        been paid for.
+
+        Raises:
+            ConfigError: A name is not in this registry.
+        """
+        missing = tuple(name for name in names if name not in self._tools)
+        if missing:
+            raise ConfigError(
+                f"{list(missing)} is not in this registry, which holds {list(self.names)}"
+            )
+        return ToolRegistry(
+            [self._tools[name] for name in names], max_result_chars=self.max_result_chars
+        )
+
     def __contains__(self, name: object) -> bool:
         return name in self._tools
 

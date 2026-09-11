@@ -1,0 +1,22 @@
+{
+  "from": "supplier-terms.md of Part 12's four bridge documents",
+  "generator": "parts/part-18-multi-agent/data/make_fixtures.py",
+  "normalise": {
+    "Meridian Components Ltd": "Meridian Components"
+  },
+  "rows": {
+    "Corvin Electronics": {
+      "certification": "BS-9004",
+      "lead_time_working_days": "fifteen"
+    },
+    "Halloway Precision": {
+      "certification": "BS-6218",
+      "lead_time_working_days": "eleven"
+    },
+    "Meridian Components": {
+      "certification": "BS-4419",
+      "lead_time_working_days": "nine"
+    }
+  },
+  "source": "derived"
+}
