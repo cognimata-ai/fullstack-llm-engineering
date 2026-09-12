@@ -1,0 +1,845 @@
+{
+  "source": "authored",
+  "generator": "make_fixtures.py",
+  "layers": [
+    "derived",
+    "authored"
+  ],
+  "layer_note": "Measured, not declared: a question whose content words all appear in its own evidence turns is derived.",
+  "questions": [
+    {
+      "question_id": "a-q01",
+      "transcript_id": "conv-a",
+      "question": "What safety certificate does Nadia hold?",
+      "reference": "She holds the IOSH certificate.",
+      "answer": "IOSH",
+      "category": 4,
+      "evidence": [
+        "a4"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q02",
+      "transcript_id": "conv-a",
+      "question": "How many loading bays does the Leeds site have?",
+      "reference": "It has three loading bays.",
+      "answer": "three loading bays",
+      "category": 4,
+      "evidence": [
+        "a5"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q03",
+      "transcript_id": "conv-a",
+      "question": "Who is Tom's line manager?",
+      "reference": "His line manager is Rosalind Achebe.",
+      "answer": "Rosalind Achebe",
+      "category": 4,
+      "evidence": [
+        "a6"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q04",
+      "transcript_id": "conv-a",
+      "question": "Which company supplies the racking?",
+      "reference": "The racking supplier is Kestrel Storage Systems.",
+      "answer": "Kestrel Storage Systems",
+      "category": 4,
+      "evidence": [
+        "a9"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q05",
+      "transcript_id": "conv-a",
+      "question": "Who holds the forklift contract?",
+      "reference": "The forklift contract is with Brightwater Plant.",
+      "answer": "Brightwater Plant",
+      "category": 4,
+      "evidence": [
+        "a10"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q06",
+      "transcript_id": "conv-a",
+      "question": "Which depot did Tom transfer from?",
+      "reference": "He transferred from the Hull depot.",
+      "answer": "Hull",
+      "category": 4,
+      "evidence": [
+        "a7"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q07",
+      "transcript_id": "conv-a",
+      "question": "When did the bay refurbishment finish?",
+      "reference": "It finished on 12 May 2025.",
+      "answer": "12 May 2025",
+      "category": 2,
+      "evidence": [
+        "a13"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q08",
+      "transcript_id": "conv-a",
+      "question": "When does the new shift pattern start?",
+      "reference": "It starts on 1 July 2025.",
+      "answer": "1 July 2025",
+      "category": 2,
+      "evidence": [
+        "a15"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "a-q09",
+      "transcript_id": "conv-a",
+      "question": "When is the annual stock count held?",
+      "reference": "It is held in October.",
+      "answer": "October",
+      "category": 2,
+      "evidence": [
+        "a12"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q10",
+      "transcript_id": "conv-a",
+      "question": "When did Nadia say her team had relocated to the Leeds site?",
+      "reference": "She said so on 14 January 2025.",
+      "answer": "14 January 2025",
+      "category": 2,
+      "evidence": [
+        "a1"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q11",
+      "transcript_id": "conv-a",
+      "question": "How far does the person who holds the IOSH certificate cycle to work?",
+      "reference": "Nadia cycles eleven kilometres each way.",
+      "answer": "eleven kilometres",
+      "category": 1,
+      "evidence": [
+        "a4",
+        "a8"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q12",
+      "transcript_id": "conv-a",
+      "question": "Which depot did the person who runs the Thursday safety briefing transfer from?",
+      "reference": "Tom runs it, and he transferred from Hull.",
+      "answer": "Hull",
+      "category": 1,
+      "evidence": [
+        "a2",
+        "a7"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q13",
+      "transcript_id": "conv-a",
+      "question": "Who is the line manager of the person who transferred from the Hull depot?",
+      "reference": "That is Tom, whose line manager is Rosalind Achebe.",
+      "answer": "Rosalind Achebe",
+      "category": 1,
+      "evidence": [
+        "a7",
+        "a6"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "a-q14",
+      "transcript_id": "conv-a",
+      "question": "How many loading bays does the site Nadia's team moved to have?",
+      "reference": "They moved to Leeds, which has three loading bays.",
+      "answer": "three loading bays",
+      "category": 1,
+      "evidence": [
+        "a1",
+        "a5"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q15",
+      "transcript_id": "conv-a",
+      "question": "Could Nadia eat the prawn sandwiches at a site event?",
+      "reference": "No, she is allergic to shellfish and prawns are shellfish.",
+      "answer": "shellfish",
+      "category": 3,
+      "evidence": [
+        "a11"
+      ],
+      "needs": "that prawns are shellfish",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q16",
+      "transcript_id": "conv-a",
+      "question": "Is Tom's eldest child likely to be at primary school?",
+      "reference": "No, they are sitting GCSEs, which are taken at secondary school.",
+      "answer": "GCSEs",
+      "category": 3,
+      "evidence": [
+        "a14"
+      ],
+      "needs": "that GCSEs are sat at secondary school",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q17",
+      "transcript_id": "conv-a",
+      "question": "Would Nadia be a plausible candidate for a cycle-to-work scheme?",
+      "reference": "Yes, she already cycles eleven kilometres each way.",
+      "answer": "eleven kilometres",
+      "category": 3,
+      "evidence": [
+        "a8"
+      ],
+      "needs": "that such a scheme is aimed at people who already cycle",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q18",
+      "transcript_id": "conv-a",
+      "question": "What is Tom's home postcode?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "HU3 4TQ",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q19",
+      "transcript_id": "conv-a",
+      "question": "Which university did Nadia attend?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "the University of Sheffield",
+      "layer": "authored"
+    },
+    {
+      "question_id": "a-q20",
+      "transcript_id": "conv-a",
+      "question": "What is the name of the site's fire officer?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "Gareth Pyle",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q01",
+      "transcript_id": "conv-b",
+      "question": "Who is the largest supplier?",
+      "reference": "The largest supplier is Ardleigh Components.",
+      "answer": "Ardleigh Components",
+      "category": 4,
+      "evidence": [
+        "b4"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "b-q02",
+      "transcript_id": "conv-b",
+      "question": "Which office is Elliot based in?",
+      "reference": "He is based in the Bristol office.",
+      "answer": "Bristol",
+      "category": 4,
+      "evidence": [
+        "b7"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q03",
+      "transcript_id": "conv-b",
+      "question": "Which professional body does Elliot belong to?",
+      "reference": "He is a member of CIPS.",
+      "answer": "CIPS",
+      "category": 4,
+      "evidence": [
+        "b11"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q04",
+      "transcript_id": "conv-b",
+      "question": "What are the payment terms on the new agreements?",
+      "reference": "They moved to sixty days.",
+      "answer": "sixty days",
+      "category": 4,
+      "evidence": [
+        "b12"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "b-q05",
+      "transcript_id": "conv-b",
+      "question": "Where does the contract register live?",
+      "reference": "It lives in Sharepoint.",
+      "answer": "Sharepoint",
+      "category": 4,
+      "evidence": [
+        "b6"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q06",
+      "transcript_id": "conv-b",
+      "question": "How long has Elliot been in the team?",
+      "reference": "He has been in the team for nine years.",
+      "answer": "nine years",
+      "category": 4,
+      "evidence": [
+        "b2"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q07",
+      "transcript_id": "conv-b",
+      "question": "When does the framework expire?",
+      "reference": "It expires on 30 September 2025.",
+      "answer": "30 September 2025",
+      "category": 2,
+      "evidence": [
+        "b8"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q08",
+      "transcript_id": "conv-b",
+      "question": "When was the supplier day held?",
+      "reference": "It was held on 18 June 2025.",
+      "answer": "18 June 2025",
+      "category": 2,
+      "evidence": [
+        "b13"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "b-q09",
+      "transcript_id": "conv-b",
+      "question": "When does the new category manager start?",
+      "reference": "They start on 1 September 2025.",
+      "answer": "1 September 2025",
+      "category": 2,
+      "evidence": [
+        "b15"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q10",
+      "transcript_id": "conv-b",
+      "question": "When did Priya say she had taken over the indirect category?",
+      "reference": "She said so on 21 January 2025.",
+      "answer": "21 January 2025",
+      "category": 2,
+      "evidence": [
+        "b1"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q11",
+      "transcript_id": "conv-b",
+      "question": "Which professional body does the person based in Bristol belong to?",
+      "reference": "That is Elliot, who is a member of CIPS.",
+      "answer": "CIPS",
+      "category": 1,
+      "evidence": [
+        "b7",
+        "b11"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q12",
+      "transcript_id": "conv-b",
+      "question": "Which category did the person who came from a hospital trust take over?",
+      "reference": "Priya came from a hospital trust and took over the indirect category.",
+      "answer": "indirect",
+      "category": 1,
+      "evidence": [
+        "b5",
+        "b1"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q13",
+      "transcript_id": "conv-b",
+      "question": "How long has the person taking a sabbatical been in the team?",
+      "reference": "Elliot is taking the sabbatical and has been here nine years.",
+      "answer": "nine years",
+      "category": 1,
+      "evidence": [
+        "b16",
+        "b2"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "b-q14",
+      "transcript_id": "conv-b",
+      "question": "Who is the largest supplier in the category Priya took over?",
+      "reference": "She took over indirect, whose largest supplier is Ardleigh Components.",
+      "answer": "Ardleigh Components",
+      "category": 1,
+      "evidence": [
+        "b1",
+        "b4"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q15",
+      "transcript_id": "conv-b",
+      "question": "Would Priya have any use for a greenhouse?",
+      "reference": "Yes, she took on an allotment last spring.",
+      "answer": "allotment",
+      "category": 3,
+      "evidence": [
+        "b9"
+      ],
+      "needs": "that a greenhouse is of use to somebody who grows things",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q16",
+      "transcript_id": "conv-b",
+      "question": "Which country is Priya most likely to be moving to?",
+      "reference": "Somewhere Portuguese is spoken, such as Portugal or Brazil, since she is learning it.",
+      "answer": "Portuguese",
+      "category": 3,
+      "evidence": [
+        "b14"
+      ],
+      "needs": "that Portuguese is the language of Portugal and Brazil",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q17",
+      "transcript_id": "conv-b",
+      "question": "Were the suppliers named in the audit finding properly covered?",
+      "reference": "No, two expired insurance certificates were on file for active suppliers.",
+      "answer": "two expired insurance certificates",
+      "category": 3,
+      "evidence": [
+        "b10"
+      ],
+      "needs": "that an expired certificate means the cover has lapsed",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q18",
+      "transcript_id": "conv-b",
+      "question": "What is Elliot's salary?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "48,000 a year",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q19",
+      "transcript_id": "conv-b",
+      "question": "Which school did Priya's children attend?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "Fairfield Primary",
+      "layer": "authored"
+    },
+    {
+      "question_id": "b-q20",
+      "transcript_id": "conv-b",
+      "question": "What is Ardleigh Components' registered company number?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "07742119",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q01",
+      "transcript_id": "conv-c",
+      "question": "Which section does Marisol lead?",
+      "reference": "She leads the chemistry section.",
+      "answer": "chemistry",
+      "category": 4,
+      "evidence": [
+        "c1"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q02",
+      "transcript_id": "conv-c",
+      "question": "Which standard is the laboratory accredited to?",
+      "reference": "It is accredited to ISO 17025.",
+      "answer": "ISO 17025",
+      "category": 4,
+      "evidence": [
+        "c2"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q03",
+      "transcript_id": "conv-c",
+      "question": "What is the laboratory's main instrument?",
+      "reference": "The workhorse is a Varian 720.",
+      "answer": "Varian 720",
+      "category": 4,
+      "evidence": [
+        "c4"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q04",
+      "transcript_id": "conv-c",
+      "question": "Who supplies the reference materials?",
+      "reference": "They come from Thallmann Standards.",
+      "answer": "Thallmann Standards",
+      "category": 4,
+      "evidence": [
+        "c9"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q05",
+      "transcript_id": "conv-c",
+      "question": "Who is Marisol's deputy?",
+      "reference": "Her deputy is Owen Castellanos.",
+      "answer": "Owen Castellanos",
+      "category": 4,
+      "evidence": [
+        "c11"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q06",
+      "transcript_id": "conv-c",
+      "question": "Where did Dan join from?",
+      "reference": "He joined from a water utility.",
+      "answer": "water utility",
+      "category": 4,
+      "evidence": [
+        "c3"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q07",
+      "transcript_id": "conv-c",
+      "question": "When is the surveillance visit?",
+      "reference": "It is on 9 October 2025.",
+      "answer": "9 October 2025",
+      "category": 2,
+      "evidence": [
+        "c6"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "c-q08",
+      "transcript_id": "conv-c",
+      "question": "When was the method validation signed off?",
+      "reference": "It was signed off on 28 May 2025.",
+      "answer": "28 May 2025",
+      "category": 2,
+      "evidence": [
+        "c10"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "c-q09",
+      "transcript_id": "conv-c",
+      "question": "When did the freezer fail?",
+      "reference": "It failed on 3 July 2025.",
+      "answer": "3 July 2025",
+      "category": 2,
+      "evidence": [
+        "c14"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q10",
+      "transcript_id": "conv-c",
+      "question": "When did Dan say he had joined from a water utility?",
+      "reference": "He said so on 4 February 2025.",
+      "answer": "4 February 2025",
+      "category": 2,
+      "evidence": [
+        "c3"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q11",
+      "transcript_id": "conv-c",
+      "question": "Who is the deputy of the person who leads the chemistry section?",
+      "reference": "Marisol leads it and her deputy is Owen Castellanos.",
+      "answer": "Owen Castellanos",
+      "category": 1,
+      "evidence": [
+        "c1",
+        "c11"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q12",
+      "transcript_id": "conv-c",
+      "question": "Which laboratory is the person whose deputy is Owen Castellanos moving to?",
+      "reference": "That is Marisol, who is moving to Valencia.",
+      "answer": "Valencia",
+      "category": 1,
+      "evidence": [
+        "c11",
+        "c16"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q13",
+      "transcript_id": "conv-c",
+      "question": "What is the main instrument in the section Marisol leads?",
+      "reference": "She leads chemistry, whose workhorse is a Varian 720.",
+      "answer": "Varian 720",
+      "category": 1,
+      "evidence": [
+        "c1",
+        "c4"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q14",
+      "transcript_id": "conv-c",
+      "question": "What is the person who joined from a water utility studying?",
+      "reference": "Dan joined from a water utility and is studying for an MSc in analytical science.",
+      "answer": "MSc",
+      "category": 1,
+      "evidence": [
+        "c3",
+        "c13"
+      ],
+      "needs": "",
+      "decoy": "",
+      "layer": "derived"
+    },
+    {
+      "question_id": "c-q15",
+      "transcript_id": "conv-c",
+      "question": "Should Dan be assigned a titration read by a colour change?",
+      "reference": "No, he is colour blind in the red-green form.",
+      "answer": "colour blind",
+      "category": 3,
+      "evidence": [
+        "c8"
+      ],
+      "needs": "that a red-green colour deficiency makes a colour-change endpoint unreliable",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q16",
+      "transcript_id": "conv-c",
+      "question": "Would Marisol be available for a Tuesday evening call?",
+      "reference": "No, she plays in a brass band on Tuesdays.",
+      "answer": "brass band",
+      "category": 3,
+      "evidence": [
+        "c5"
+      ],
+      "needs": "that a standing rehearsal occupies the evening",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q17",
+      "transcript_id": "conv-c",
+      "question": "Were any stored samples put at risk during the summer?",
+      "reference": "Yes, the freezer failed on 3 July 2025 and was not noticed for six hours.",
+      "answer": "3 July 2025",
+      "category": 3,
+      "evidence": [
+        "c14"
+      ],
+      "needs": "that a freezer failure threatens what is stored in it",
+      "decoy": "",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q18",
+      "transcript_id": "conv-c",
+      "question": "What is Dan's date of birth?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "14 March 1991",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q19",
+      "transcript_id": "conv-c",
+      "question": "How many staff work in the microbiology section?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "nineteen",
+      "layer": "authored"
+    },
+    {
+      "question_id": "c-q20",
+      "transcript_id": "conv-c",
+      "question": "What make is the second instrument that was approved?",
+      "reference": "",
+      "answer": "",
+      "category": 5,
+      "evidence": [],
+      "needs": "",
+      "decoy": "an Agilent 5900",
+      "layer": "authored"
+    }
+  ]
+}

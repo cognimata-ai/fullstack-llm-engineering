@@ -1,0 +1,2831 @@
+{
+  "source": "authored",
+  "generator": "make_fixtures.py",
+  "note": "Authored for this curriculum. LoCoMo itself is CC BY-NC 4.0 and is not redistributable here; fsllm.longmem.read_locomo reads a reader's own download. This corpus shares LoCoMo's shape and none of its text.",
+  "header": "[Session {n} -- {date}]",
+  "transcripts": [
+    {
+      "transcript_id": "conv-a",
+      "speaker_a": "Nadia",
+      "speaker_b": "Tom",
+      "sessions": [
+        {
+          "index": 0,
+          "date": "2025-01-14",
+          "long_date": "14 January 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 0,
+              "speaker": "Nadia",
+              "text": "Morning Tom. First proper week back and it already feels like March.",
+              "fact_id": null
+            },
+            {
+              "index": 1,
+              "speaker": "Nadia",
+              "text": "My whole team relocated to the Leeds site over the break, so I am learning a new building as well as a new year.",
+              "fact_id": "a1"
+            },
+            {
+              "index": 2,
+              "speaker": "Tom",
+              "text": "That explains the boxes. It is a better building than the last one, whatever anybody tells you.",
+              "fact_id": null
+            },
+            {
+              "index": 3,
+              "speaker": "Nadia",
+              "text": "Did the contractor's revised schedule ever land?",
+              "fact_id": null
+            },
+            {
+              "index": 4,
+              "speaker": "Tom",
+              "text": "It came through late Friday. I have not opened it yet.",
+              "fact_id": null
+            },
+            {
+              "index": 5,
+              "speaker": "Nadia",
+              "text": "How are the agency staff settling in?",
+              "fact_id": null
+            },
+            {
+              "index": 6,
+              "speaker": "Tom",
+              "text": "Better than last intake. Two of them already know the racking system.",
+              "fact_id": null
+            },
+            {
+              "index": 7,
+              "speaker": "Tom",
+              "text": "One thing worth knowing before you settle in: I run the safety briefing every Thursday, and attendance is not optional.",
+              "fact_id": "a2"
+            },
+            {
+              "index": 8,
+              "speaker": "Nadia",
+              "text": "Understood. I will put it in the calendar as a recurring commitment rather than a maybe.",
+              "fact_id": null
+            },
+            {
+              "index": 9,
+              "speaker": "Nadia",
+              "text": "Anything from the insurers this week?",
+              "fact_id": null
+            },
+            {
+              "index": 10,
+              "speaker": "Tom",
+              "text": "A holding reply. They want the incident log before they commit.",
+              "fact_id": null
+            },
+            {
+              "index": 11,
+              "speaker": "Nadia",
+              "text": "Is the barrier on the east side still sticking?",
+              "fact_id": null
+            },
+            {
+              "index": 12,
+              "speaker": "Tom",
+              "text": "Intermittently. Maintenance say it is the actuator rather than the sensor.",
+              "fact_id": null
+            },
+            {
+              "index": 13,
+              "speaker": "Tom",
+              "text": "The site runs two shifts, one starting at six in the morning and the other at two in the afternoon.",
+              "fact_id": "a3"
+            },
+            {
+              "index": 14,
+              "speaker": "Nadia",
+              "text": "That is simpler than the three we ran where I was before, at least on paper.",
+              "fact_id": null
+            },
+            {
+              "index": 15,
+              "speaker": "Nadia",
+              "text": "Have you had a chance to look at the rota?",
+              "fact_id": null
+            },
+            {
+              "index": 16,
+              "speaker": "Tom",
+              "text": "Only the first half. It gets messy once the night cover starts.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "date": "2025-02-11",
+          "long_date": "11 February 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 17,
+              "speaker": "Nadia",
+              "text": "I have been meaning to ask what qualifications people here are expected to hold.",
+              "fact_id": null
+            },
+            {
+              "index": 18,
+              "speaker": "Nadia",
+              "text": "For my part I hold the IOSH certificate, which I finished the year before I moved across.",
+              "fact_id": "a4"
+            },
+            {
+              "index": 19,
+              "speaker": "Tom",
+              "text": "That is more than most of us have. It will be useful when the audit comes round.",
+              "fact_id": null
+            },
+            {
+              "index": 20,
+              "speaker": "Nadia",
+              "text": "Did anyone chase the racking inspection?",
+              "fact_id": null
+            },
+            {
+              "index": 21,
+              "speaker": "Tom",
+              "text": "I did. They offered a slot but it clashes with the stock count.",
+              "fact_id": null
+            },
+            {
+              "index": 22,
+              "speaker": "Nadia",
+              "text": "What did the floor walk turn up?",
+              "fact_id": null
+            },
+            {
+              "index": 23,
+              "speaker": "Tom",
+              "text": "Two pallets stored above the marked line and a blocked extinguisher.",
+              "fact_id": null
+            },
+            {
+              "index": 24,
+              "speaker": "Tom",
+              "text": "Physically we are not badly off here: the site has three loading bays, which is one more than my last place had.",
+              "fact_id": "a5"
+            },
+            {
+              "index": 25,
+              "speaker": "Nadia",
+              "text": "Three makes a real difference when two consignments arrive inside the same hour.",
+              "fact_id": null
+            },
+            {
+              "index": 26,
+              "speaker": "Nadia",
+              "text": "Are we still short on pump trucks?",
+              "fact_id": null
+            },
+            {
+              "index": 27,
+              "speaker": "Tom",
+              "text": "One down. The hire replacement arrives on Tuesday.",
+              "fact_id": null
+            },
+            {
+              "index": 28,
+              "speaker": "Nadia",
+              "text": "How did the toolbox talk go?",
+              "fact_id": null
+            },
+            {
+              "index": 29,
+              "speaker": "Tom",
+              "text": "Well attended. People actually asked questions this time.",
+              "fact_id": null
+            },
+            {
+              "index": 30,
+              "speaker": "Tom",
+              "text": "If you need anything escalated, my line manager is Rosalind Achebe and she answers email faster than the phone.",
+              "fact_id": "a6"
+            },
+            {
+              "index": 31,
+              "speaker": "Nadia",
+              "text": "Noted. I would rather ask you first and escalate only when it genuinely will not move.",
+              "fact_id": null
+            },
+            {
+              "index": 32,
+              "speaker": "Nadia",
+              "text": "Has the new signage gone up yet?",
+              "fact_id": null
+            },
+            {
+              "index": 33,
+              "speaker": "Tom",
+              "text": "Half of it. The rest is waiting on the fire officer's sign-off.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "date": "2025-03-18",
+          "long_date": "18 March 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 34,
+              "speaker": "Tom",
+              "text": "You asked last time how I ended up here rather than somewhere nearer home.",
+              "fact_id": null
+            },
+            {
+              "index": 35,
+              "speaker": "Tom",
+              "text": "I transferred from the Hull depot, which closed its night operation and made half of us surplus overnight.",
+              "fact_id": "a7"
+            },
+            {
+              "index": 36,
+              "speaker": "Nadia",
+              "text": "That is a hard way to end up somewhere. It does explain how well you know the racking.",
+              "fact_id": null
+            },
+            {
+              "index": 37,
+              "speaker": "Nadia",
+              "text": "Any movement on the drainage complaint?",
+              "fact_id": null
+            },
+            {
+              "index": 38,
+              "speaker": "Tom",
+              "text": "The survey is booked. Nothing will happen before it.",
+              "fact_id": null
+            },
+            {
+              "index": 39,
+              "speaker": "Nadia",
+              "text": "Did the temperature logger get fixed?",
+              "fact_id": null
+            },
+            {
+              "index": 40,
+              "speaker": "Tom",
+              "text": "Replaced, not fixed. The old one had been drifting for months.",
+              "fact_id": null
+            },
+            {
+              "index": 41,
+              "speaker": "Nadia",
+              "text": "I cycle eleven kilometres each way, which is why I am never here before quarter past eight.",
+              "fact_id": "a8"
+            },
+            {
+              "index": 42,
+              "speaker": "Tom",
+              "text": "In this weather that is commitment rather than transport. There is a dryer in the plant room.",
+              "fact_id": null
+            },
+            {
+              "index": 43,
+              "speaker": "Nadia",
+              "text": "Is the yard marking still legible?",
+              "fact_id": null
+            },
+            {
+              "index": 44,
+              "speaker": "Tom",
+              "text": "Barely. It needs repainting before the winter.",
+              "fact_id": null
+            },
+            {
+              "index": 45,
+              "speaker": "Nadia",
+              "text": "What is the story with the gate intercom?",
+              "fact_id": null
+            },
+            {
+              "index": 46,
+              "speaker": "Tom",
+              "text": "It works, but nobody can hear it over the reversing alarms.",
+              "fact_id": null
+            },
+            {
+              "index": 47,
+              "speaker": "Tom",
+              "text": "While we are on the building, the racking supplier is Kestrel Storage Systems and they hold the drawings.",
+              "fact_id": "a9"
+            },
+            {
+              "index": 48,
+              "speaker": "Nadia",
+              "text": "Good to know. I would rather ask them than measure a beam myself and be wrong.",
+              "fact_id": null
+            },
+            {
+              "index": 49,
+              "speaker": "Nadia",
+              "text": "Did you get anywhere with the overtime budget?",
+              "fact_id": null
+            },
+            {
+              "index": 50,
+              "speaker": "Tom",
+              "text": "I made the case. Finance want it broken down by shift first.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "date": "2025-04-22",
+          "long_date": "22 April 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 51,
+              "speaker": "Nadia",
+              "text": "The plant maintenance question came up again in the management meeting yesterday.",
+              "fact_id": null
+            },
+            {
+              "index": 52,
+              "speaker": "Tom",
+              "text": "The forklift contract is with Brightwater Plant and it covers servicing but not operator training.",
+              "fact_id": "a10"
+            },
+            {
+              "index": 53,
+              "speaker": "Nadia",
+              "text": "That gap is worth raising. Training is the expensive half and it always gets forgotten.",
+              "fact_id": null
+            },
+            {
+              "index": 54,
+              "speaker": "Nadia",
+              "text": "How is the stock count looking?",
+              "fact_id": null
+            },
+            {
+              "index": 55,
+              "speaker": "Tom",
+              "text": "Ahead of schedule, which makes me suspicious rather than pleased.",
+              "fact_id": null
+            },
+            {
+              "index": 56,
+              "speaker": "Nadia",
+              "text": "Anything to flag before the audit?",
+              "fact_id": null
+            },
+            {
+              "index": 57,
+              "speaker": "Tom",
+              "text": "The lifting register. Two entries are missing a signature.",
+              "fact_id": null
+            },
+            {
+              "index": 58,
+              "speaker": "Nadia",
+              "text": "Before anybody organises the summer social, I should say that I am allergic to shellfish and it is a serious one.",
+              "fact_id": "a11"
+            },
+            {
+              "index": 59,
+              "speaker": "Tom",
+              "text": "I will make sure that reaches whoever books the catering, not just whoever attends.",
+              "fact_id": null
+            },
+            {
+              "index": 60,
+              "speaker": "Nadia",
+              "text": "Have the new hi-vis jackets arrived?",
+              "fact_id": null
+            },
+            {
+              "index": 61,
+              "speaker": "Tom",
+              "text": "They have, in entirely the wrong sizes.",
+              "fact_id": null
+            },
+            {
+              "index": 62,
+              "speaker": "Nadia",
+              "text": "Is the loading schedule holding up?",
+              "fact_id": null
+            },
+            {
+              "index": 63,
+              "speaker": "Tom",
+              "text": "Just about. One late collection would undo it.",
+              "fact_id": null
+            },
+            {
+              "index": 64,
+              "speaker": "Tom",
+              "text": "Diary note for you: the annual stock count is in October and it swallows most of a fortnight.",
+              "fact_id": "a12"
+            },
+            {
+              "index": 65,
+              "speaker": "Nadia",
+              "text": "Then I will not plan anything ambitious that month. Thank you for the warning.",
+              "fact_id": null
+            },
+            {
+              "index": 66,
+              "speaker": "Nadia",
+              "text": "Did the training provider confirm dates?",
+              "fact_id": null
+            },
+            {
+              "index": 67,
+              "speaker": "Tom",
+              "text": "Two options, both in a week I am already committed.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "date": "2025-05-20",
+          "long_date": "20 May 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 68,
+              "speaker": "Tom",
+              "text": "The building work is done, finally, and the dust has mostly settled with it.",
+              "fact_id": null
+            },
+            {
+              "index": 69,
+              "speaker": "Tom",
+              "text": "The bay refurbishment finished on 12 May 2025, three weeks later than the contractor promised.",
+              "fact_id": "a13"
+            },
+            {
+              "index": 70,
+              "speaker": "Nadia",
+              "text": "Three weeks is not bad by the standards of the last job I watched run over.",
+              "fact_id": null
+            },
+            {
+              "index": 71,
+              "speaker": "Nadia",
+              "text": "What happened with the damaged consignment?",
+              "fact_id": null
+            },
+            {
+              "index": 72,
+              "speaker": "Tom",
+              "text": "Photographed, logged and rejected at the gate. Cleanly handled.",
+              "fact_id": null
+            },
+            {
+              "index": 73,
+              "speaker": "Nadia",
+              "text": "Are we ready for the fire drill?",
+              "fact_id": null
+            },
+            {
+              "index": 74,
+              "speaker": "Tom",
+              "text": "The muster points are marked. The wardens list needs updating.",
+              "fact_id": null
+            },
+            {
+              "index": 75,
+              "speaker": "Tom",
+              "text": "On a personal note I will be distracted for a fortnight, because my eldest is sitting GCSEs this summer.",
+              "fact_id": "a14"
+            },
+            {
+              "index": 76,
+              "speaker": "Nadia",
+              "text": "Then take the distraction. There is nothing here that cannot wait an afternoon.",
+              "fact_id": null
+            },
+            {
+              "index": 77,
+              "speaker": "Nadia",
+              "text": "How is the apprentice getting on?",
+              "fact_id": null
+            },
+            {
+              "index": 78,
+              "speaker": "Tom",
+              "text": "Genuinely good. Asks the right questions and writes things down.",
+              "fact_id": null
+            },
+            {
+              "index": 79,
+              "speaker": "Nadia",
+              "text": "Did the waste contract get renewed?",
+              "fact_id": null
+            },
+            {
+              "index": 80,
+              "speaker": "Tom",
+              "text": "Not yet. The new rates are worse and I am pushing back.",
+              "fact_id": null
+            },
+            {
+              "index": 81,
+              "speaker": "Tom",
+              "text": "I appreciate that. The revision timetable on our kitchen wall is more detailed than our rota.",
+              "fact_id": null
+            },
+            {
+              "index": 82,
+              "speaker": "Nadia",
+              "text": "That is usually a good sign. It is the households with no timetable that worry me.",
+              "fact_id": null
+            },
+            {
+              "index": 83,
+              "speaker": "Nadia",
+              "text": "Anything on the noise complaint from next door?",
+              "fact_id": null
+            },
+            {
+              "index": 84,
+              "speaker": "Tom",
+              "text": "One letter. I have suggested we move the early collections later.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "date": "2025-06-17",
+          "long_date": "17 June 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 85,
+              "speaker": "Nadia",
+              "text": "The shift consultation closed on Friday and the outcome is better than I feared.",
+              "fact_id": null
+            },
+            {
+              "index": 86,
+              "speaker": "Nadia",
+              "text": "The new shift pattern starts on 1 July 2025, and the early start moves back by half an hour.",
+              "fact_id": "a15"
+            },
+            {
+              "index": 87,
+              "speaker": "Tom",
+              "text": "Half an hour will matter more to the people driving in than anyone realises.",
+              "fact_id": null
+            },
+            {
+              "index": 88,
+              "speaker": "Nadia",
+              "text": "Is the racking repair finished?",
+              "fact_id": null
+            },
+            {
+              "index": 89,
+              "speaker": "Tom",
+              "text": "Two bays done, one to go. They ran out of the right beams.",
+              "fact_id": null
+            },
+            {
+              "index": 90,
+              "speaker": "Nadia",
+              "text": "Did you sort the visitor badges?",
+              "fact_id": null
+            },
+            {
+              "index": 91,
+              "speaker": "Tom",
+              "text": "New batch printed. The old ones did not scan reliably.",
+              "fact_id": null
+            },
+            {
+              "index": 92,
+              "speaker": "Nadia",
+              "text": "Unrelated, but I am finally replacing my diesel van, which has become more expensive than it is worth.",
+              "fact_id": "a16"
+            },
+            {
+              "index": 93,
+              "speaker": "Tom",
+              "text": "Given how rarely you drive it, that sounds like a decision that made itself.",
+              "fact_id": null
+            },
+            {
+              "index": 94,
+              "speaker": "Nadia",
+              "text": "How is the forklift charging bay holding up?",
+              "fact_id": null
+            },
+            {
+              "index": 95,
+              "speaker": "Tom",
+              "text": "Fine, though we are one charger short at shift change.",
+              "fact_id": null
+            },
+            {
+              "index": 96,
+              "speaker": "Nadia",
+              "text": "Any luck with the mezzanine plans?",
+              "fact_id": null
+            },
+            {
+              "index": 97,
+              "speaker": "Tom",
+              "text": "The drawings are with building control. It is a waiting game.",
+              "fact_id": null
+            },
+            {
+              "index": 98,
+              "speaker": "Nadia",
+              "text": "It did. I will miss having somewhere to put a bike when it rains, and nothing else.",
+              "fact_id": null
+            },
+            {
+              "index": 99,
+              "speaker": "Tom",
+              "text": "That is the most measured goodbye to a vehicle I have ever heard.",
+              "fact_id": null
+            },
+            {
+              "index": 100,
+              "speaker": "Nadia",
+              "text": "Did the spill kit audit get done?",
+              "fact_id": null
+            },
+            {
+              "index": 101,
+              "speaker": "Tom",
+              "text": "Done. Three kits had been raided for the absorbent granules.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "date": "2025-07-15",
+          "long_date": "15 July 2025",
+          "topic": "work",
+          "turns": [
+            {
+              "index": 102,
+              "speaker": "Tom",
+              "text": "Two weeks into the new pattern and the early gate queue has genuinely gone, which was the whole argument for it.",
+              "fact_id": null
+            },
+            {
+              "index": 103,
+              "speaker": "Nadia",
+              "text": "It has. What I did not expect is that the handover between shifts got easier rather than harder.",
+              "fact_id": null
+            },
+            {
+              "index": 104,
+              "speaker": "Nadia",
+              "text": "Did the new starter's induction get booked?",
+              "fact_id": null
+            },
+            {
+              "index": 105,
+              "speaker": "Tom",
+              "text": "Booked for the first Monday. I have asked for the long version, not the short one.",
+              "fact_id": null
+            },
+            {
+              "index": 106,
+              "speaker": "Nadia",
+              "text": "Is the pedestrian route still blocked by the skip?",
+              "fact_id": null
+            },
+            {
+              "index": 107,
+              "speaker": "Tom",
+              "text": "It is, and the skip company keep promising a collection that never arrives.",
+              "fact_id": null
+            },
+            {
+              "index": 108,
+              "speaker": "Tom",
+              "text": "The drivers noticed first. One of them told me he has stopped setting an alarm for the second attempt at the barrier.",
+              "fact_id": null
+            },
+            {
+              "index": 109,
+              "speaker": "Nadia",
+              "text": "That is the kind of feedback that never appears in a consultation response and matters more than the ones that do.",
+              "fact_id": null
+            },
+            {
+              "index": 110,
+              "speaker": "Nadia",
+              "text": "Any feedback on the revised loading schedule?",
+              "fact_id": null
+            },
+            {
+              "index": 111,
+              "speaker": "Tom",
+              "text": "Two drivers said it is tighter and one said it is finally sensible.",
+              "fact_id": null
+            },
+            {
+              "index": 112,
+              "speaker": "Nadia",
+              "text": "Has the lighting in the outer yard been looked at?",
+              "fact_id": null
+            },
+            {
+              "index": 113,
+              "speaker": "Tom",
+              "text": "Surveyed. Half the columns need rewiring rather than relamping.",
+              "fact_id": null
+            },
+            {
+              "index": 114,
+              "speaker": "Tom",
+              "text": "I have written the change up properly, with the before and after figures, so that it survives whoever replaces either of us.",
+              "fact_id": null
+            },
+            {
+              "index": 115,
+              "speaker": "Nadia",
+              "text": "Good. Most of what we know about this building is undocumented and one resignation away from being lost.",
+              "fact_id": null
+            },
+            {
+              "index": 116,
+              "speaker": "Nadia",
+              "text": "Did the hand-arm vibration assessment happen?",
+              "fact_id": null
+            },
+            {
+              "index": 117,
+              "speaker": "Tom",
+              "text": "It did. Two tools came out well over and have been withdrawn.",
+              "fact_id": null
+            },
+            {
+              "index": 118,
+              "speaker": "Nadia",
+              "text": "Is the site still short of trained first aiders?",
+              "fact_id": null
+            },
+            {
+              "index": 119,
+              "speaker": "Tom",
+              "text": "One short of the assessed number, and the course is oversubscribed.",
+              "fact_id": null
+            },
+            {
+              "index": 120,
+              "speaker": "Tom",
+              "text": "On that cheerful note, I am going to go and look at the drainage survey that has been sitting in my inbox since May.",
+              "fact_id": null
+            },
+            {
+              "index": 121,
+              "speaker": "Nadia",
+              "text": "Enjoy. I will be reconciling the overtime figures, which is somehow the less appealing of the two.",
+              "fact_id": null
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "a1",
+          "session": 0,
+          "turn": 1,
+          "answer": "Leeds",
+          "start": 31,
+          "end": 36,
+          "happened": "2025-01-14"
+        },
+        {
+          "fact_id": "a2",
+          "session": 0,
+          "turn": 7,
+          "answer": "Thursday",
+          "start": 78,
+          "end": 86,
+          "happened": "2025-01-14"
+        },
+        {
+          "fact_id": "a3",
+          "session": 0,
+          "turn": 13,
+          "answer": "two shifts",
+          "start": 14,
+          "end": 24,
+          "happened": "2025-01-14"
+        },
+        {
+          "fact_id": "a4",
+          "session": 1,
+          "turn": 18,
+          "answer": "IOSH",
+          "start": 23,
+          "end": 27,
+          "happened": "2025-02-11"
+        },
+        {
+          "fact_id": "a5",
+          "session": 1,
+          "turn": 24,
+          "answer": "three loading bays",
+          "start": 51,
+          "end": 69,
+          "happened": "2025-02-11"
+        },
+        {
+          "fact_id": "a6",
+          "session": 1,
+          "turn": 30,
+          "answer": "Rosalind Achebe",
+          "start": 51,
+          "end": 66,
+          "happened": "2025-02-11"
+        },
+        {
+          "fact_id": "a7",
+          "session": 2,
+          "turn": 35,
+          "answer": "Hull",
+          "start": 23,
+          "end": 27,
+          "happened": "2025-03-18"
+        },
+        {
+          "fact_id": "a8",
+          "session": 2,
+          "turn": 41,
+          "answer": "eleven kilometres",
+          "start": 8,
+          "end": 25,
+          "happened": "2025-03-18"
+        },
+        {
+          "fact_id": "a9",
+          "session": 2,
+          "turn": 47,
+          "answer": "Kestrel Storage Systems",
+          "start": 54,
+          "end": 77,
+          "happened": "2025-03-18"
+        },
+        {
+          "fact_id": "a10",
+          "session": 3,
+          "turn": 52,
+          "answer": "Brightwater Plant",
+          "start": 30,
+          "end": 47,
+          "happened": "2025-04-22"
+        },
+        {
+          "fact_id": "a11",
+          "session": 3,
+          "turn": 58,
+          "answer": "shellfish",
+          "start": 79,
+          "end": 88,
+          "happened": "2025-04-22"
+        },
+        {
+          "fact_id": "a12",
+          "session": 3,
+          "turn": 64,
+          "answer": "October",
+          "start": 49,
+          "end": 56,
+          "happened": "2025-04-22"
+        },
+        {
+          "fact_id": "a13",
+          "session": 4,
+          "turn": 69,
+          "answer": "12 May 2025",
+          "start": 34,
+          "end": 45,
+          "happened": "2025-05-12"
+        },
+        {
+          "fact_id": "a14",
+          "session": 4,
+          "turn": 75,
+          "answer": "GCSEs",
+          "start": 86,
+          "end": 91,
+          "happened": "2025-05-20"
+        },
+        {
+          "fact_id": "a15",
+          "session": 5,
+          "turn": 86,
+          "answer": "1 July 2025",
+          "start": 32,
+          "end": 43,
+          "happened": "2025-07-01"
+        },
+        {
+          "fact_id": "a16",
+          "session": 5,
+          "turn": 92,
+          "answer": "diesel van",
+          "start": 41,
+          "end": 51,
+          "happened": "2025-06-17"
+        }
+      ]
+    },
+    {
+      "transcript_id": "conv-b",
+      "speaker_a": "Priya",
+      "speaker_b": "Elliot",
+      "sessions": [
+        {
+          "index": 0,
+          "date": "2025-01-21",
+          "long_date": "21 January 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 0,
+              "speaker": "Elliot",
+              "text": "Welcome aboard properly. The first fortnight is mostly finding out who actually decides things.",
+              "fact_id": null
+            },
+            {
+              "index": 1,
+              "speaker": "Priya",
+              "text": "Thank you. I have taken over the indirect category, which I gather nobody has owned end to end for a while.",
+              "fact_id": "b1"
+            },
+            {
+              "index": 2,
+              "speaker": "Elliot",
+              "text": "Nobody has, and it shows. There is a great deal of spend sitting outside any agreement.",
+              "fact_id": null
+            },
+            {
+              "index": 3,
+              "speaker": "Priya",
+              "text": "Did the quotes come back in the shape you expected?",
+              "fact_id": null
+            },
+            {
+              "index": 4,
+              "speaker": "Elliot",
+              "text": "Two did. The third quoted for a different specification entirely.",
+              "fact_id": null
+            },
+            {
+              "index": 5,
+              "speaker": "Priya",
+              "text": "Has the framework agreement been signed off?",
+              "fact_id": null
+            },
+            {
+              "index": 6,
+              "speaker": "Elliot",
+              "text": "Legal have it. They are asking about the termination clause.",
+              "fact_id": null
+            },
+            {
+              "index": 7,
+              "speaker": "Elliot",
+              "text": "For context on how long that has been true, I have been in this team for nine years and it was true when I arrived.",
+              "fact_id": "b2"
+            },
+            {
+              "index": 8,
+              "speaker": "Priya",
+              "text": "Nine is long enough to know where every body is buried, which is exactly what I need.",
+              "fact_id": null
+            },
+            {
+              "index": 9,
+              "speaker": "Priya",
+              "text": "Any progress on the supplier questionnaire?",
+              "fact_id": null
+            },
+            {
+              "index": 10,
+              "speaker": "Elliot",
+              "text": "Half returned. The ones I most wanted are the ones still missing.",
+              "fact_id": null
+            },
+            {
+              "index": 11,
+              "speaker": "Priya",
+              "text": "Did the site visit go ahead?",
+              "fact_id": null
+            },
+            {
+              "index": 12,
+              "speaker": "Elliot",
+              "text": "It did. Their warehouse is a good deal tidier than their paperwork.",
+              "fact_id": null
+            },
+            {
+              "index": 13,
+              "speaker": "Priya",
+              "text": "The figure I was given at interview is that the team places around 14 million a year, which I want to verify.",
+              "fact_id": "b3"
+            },
+            {
+              "index": 14,
+              "speaker": "Elliot",
+              "text": "Verify it. The number people quote and the number the ledger holds are rarely the same.",
+              "fact_id": null
+            },
+            {
+              "index": 15,
+              "speaker": "Priya",
+              "text": "What did the rebate reconciliation show?",
+              "fact_id": null
+            },
+            {
+              "index": 16,
+              "speaker": "Elliot",
+              "text": "We are owed for two quarters and nobody had noticed.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "date": "2025-02-25",
+          "long_date": "25 February 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 17,
+              "speaker": "Priya",
+              "text": "I have been through the top twenty by value and one name dominates everything.",
+              "fact_id": null
+            },
+            {
+              "index": 18,
+              "speaker": "Elliot",
+              "text": "That will be Ardleigh Components, which is our largest supplier by some distance and has been for years.",
+              "fact_id": "b4"
+            },
+            {
+              "index": 19,
+              "speaker": "Priya",
+              "text": "Concentration like that is a risk and an opportunity at the same time.",
+              "fact_id": null
+            },
+            {
+              "index": 20,
+              "speaker": "Priya",
+              "text": "Is the catalogue upload working now?",
+              "fact_id": null
+            },
+            {
+              "index": 21,
+              "speaker": "Elliot",
+              "text": "After a fashion. The units of measure keep reverting.",
+              "fact_id": null
+            },
+            {
+              "index": 22,
+              "speaker": "Priya",
+              "text": "Have you managed to speak to their account manager?",
+              "fact_id": null
+            },
+            {
+              "index": 23,
+              "speaker": "Elliot",
+              "text": "Briefly. He is new and inherited a fairly hostile file.",
+              "fact_id": null
+            },
+            {
+              "index": 24,
+              "speaker": "Priya",
+              "text": "I came here from a hospital trust, where single-supplier concentration was the thing we were audited on hardest.",
+              "fact_id": "b5"
+            },
+            {
+              "index": 25,
+              "speaker": "Elliot",
+              "text": "Then you will find our governance relaxed by comparison, and not in a good way.",
+              "fact_id": null
+            },
+            {
+              "index": 26,
+              "speaker": "Priya",
+              "text": "Did the delivery performance report land?",
+              "fact_id": null
+            },
+            {
+              "index": 27,
+              "speaker": "Elliot",
+              "text": "It did, and it flatters them. The window they measure against is generous.",
+              "fact_id": null
+            },
+            {
+              "index": 28,
+              "speaker": "Priya",
+              "text": "Anything from the sustainability team?",
+              "fact_id": null
+            },
+            {
+              "index": 29,
+              "speaker": "Elliot",
+              "text": "They want packaging data from every supplier by the quarter end.",
+              "fact_id": null
+            },
+            {
+              "index": 30,
+              "speaker": "Elliot",
+              "text": "Practical matter: the contract register lives in Sharepoint, and the version people email around is always stale.",
+              "fact_id": "b6"
+            },
+            {
+              "index": 31,
+              "speaker": "Priya",
+              "text": "I will work from the live one and say so loudly every time somebody sends me a copy.",
+              "fact_id": null
+            },
+            {
+              "index": 32,
+              "speaker": "Priya",
+              "text": "Is the purchase order backlog clearing?",
+              "fact_id": null
+            },
+            {
+              "index": 33,
+              "speaker": "Elliot",
+              "text": "Slowly. Most of it is one requester who will not use the system.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "date": "2025-04-08",
+          "long_date": "8 April 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 34,
+              "speaker": "Priya",
+              "text": "We keep missing each other in the office, which I now understand is geography rather than luck.",
+              "fact_id": null
+            },
+            {
+              "index": 35,
+              "speaker": "Elliot",
+              "text": "It is geography. I am based in the Bristol office and only come up for the monthly review.",
+              "fact_id": "b7"
+            },
+            {
+              "index": 36,
+              "speaker": "Priya",
+              "text": "That is worth knowing before I book anything that assumes you are down the corridor.",
+              "fact_id": null
+            },
+            {
+              "index": 37,
+              "speaker": "Priya",
+              "text": "Did the price increase letter arrive?",
+              "fact_id": null
+            },
+            {
+              "index": 38,
+              "speaker": "Elliot",
+              "text": "Three of them, all citing the same index.",
+              "fact_id": null
+            },
+            {
+              "index": 39,
+              "speaker": "Priya",
+              "text": "How did the negotiation actually go?",
+              "fact_id": null
+            },
+            {
+              "index": 40,
+              "speaker": "Elliot",
+              "text": "Better than I expected. We held the rate and gained a week on payment.",
+              "fact_id": null
+            },
+            {
+              "index": 41,
+              "speaker": "Elliot",
+              "text": "Put this in your diary in red: the framework expires on 30 September 2025 and renewing it takes four months.",
+              "fact_id": "b8"
+            },
+            {
+              "index": 42,
+              "speaker": "Priya",
+              "text": "Four months from September means starting in May, which is alarmingly soon.",
+              "fact_id": null
+            },
+            {
+              "index": 43,
+              "speaker": "Priya",
+              "text": "Has the contract register been updated?",
+              "fact_id": null
+            },
+            {
+              "index": 44,
+              "speaker": "Elliot",
+              "text": "Up to date as of Friday, which is a first.",
+              "fact_id": null
+            },
+            {
+              "index": 45,
+              "speaker": "Priya",
+              "text": "Any joy with the single-source waiver?",
+              "fact_id": null
+            },
+            {
+              "index": 46,
+              "speaker": "Elliot",
+              "text": "Approved, with a note that it will not be approved again.",
+              "fact_id": null
+            },
+            {
+              "index": 47,
+              "speaker": "Priya",
+              "text": "I will make the time. Weekends are already spoken for, since I took on an allotment last spring.",
+              "fact_id": "b9"
+            },
+            {
+              "index": 48,
+              "speaker": "Elliot",
+              "text": "Then you will understand deadlines that do not negotiate, which is most of this job.",
+              "fact_id": null
+            },
+            {
+              "index": 49,
+              "speaker": "Priya",
+              "text": "Did the invoice mismatch get resolved?",
+              "fact_id": null
+            },
+            {
+              "index": 50,
+              "speaker": "Elliot",
+              "text": "Their line was right and ours was wrong, which was humbling.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "date": "2025-05-13",
+          "long_date": "13 May 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 51,
+              "speaker": "Priya",
+              "text": "The internal audit report landed and it is shorter and sharper than I expected.",
+              "fact_id": null
+            },
+            {
+              "index": 52,
+              "speaker": "Priya",
+              "text": "Their headline finding is that two expired insurance certificates were still on file for active suppliers.",
+              "fact_id": "b10"
+            },
+            {
+              "index": 53,
+              "speaker": "Elliot",
+              "text": "That is the finding that repeats every cycle, and every cycle we promise a calendar.",
+              "fact_id": null
+            },
+            {
+              "index": 54,
+              "speaker": "Priya",
+              "text": "Is the tender timetable still realistic?",
+              "fact_id": null
+            },
+            {
+              "index": 55,
+              "speaker": "Elliot",
+              "text": "Only if the specification stops changing.",
+              "fact_id": null
+            },
+            {
+              "index": 56,
+              "speaker": "Priya",
+              "text": "What came out of the category review?",
+              "fact_id": null
+            },
+            {
+              "index": 57,
+              "speaker": "Elliot",
+              "text": "Two contracts we had forgotten we were paying for.",
+              "fact_id": null
+            },
+            {
+              "index": 58,
+              "speaker": "Elliot",
+              "text": "For what it is worth, I am a member of CIPS and their guidance on this is unambiguous.",
+              "fact_id": "b11"
+            },
+            {
+              "index": 59,
+              "speaker": "Priya",
+              "text": "Then let us quote it directly in the response rather than paraphrasing it badly.",
+              "fact_id": null
+            },
+            {
+              "index": 60,
+              "speaker": "Priya",
+              "text": "Have the new payment terms landed anywhere?",
+              "fact_id": null
+            },
+            {
+              "index": 61,
+              "speaker": "Elliot",
+              "text": "With the smaller suppliers, badly. I expected that.",
+              "fact_id": null
+            },
+            {
+              "index": 62,
+              "speaker": "Priya",
+              "text": "Did the spend analysis get anywhere?",
+              "fact_id": null
+            },
+            {
+              "index": 63,
+              "speaker": "Elliot",
+              "text": "It did. A quarter of the spend sits outside any agreement.",
+              "fact_id": null
+            },
+            {
+              "index": 64,
+              "speaker": "Priya",
+              "text": "One change we did win: payment terms moved to sixty days across the new agreements.",
+              "fact_id": "b12"
+            },
+            {
+              "index": 65,
+              "speaker": "Elliot",
+              "text": "The larger suppliers will absorb that. The small ones will not, and will tell us so.",
+              "fact_id": null
+            },
+            {
+              "index": 66,
+              "speaker": "Priya",
+              "text": "Is the approval workflow still broken?",
+              "fact_id": null
+            },
+            {
+              "index": 67,
+              "speaker": "Elliot",
+              "text": "Fixed, then broken again by a change nobody announced.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "date": "2025-06-24",
+          "long_date": "24 June 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 68,
+              "speaker": "Elliot",
+              "text": "That went considerably better than the one we ran two years ago, which cleared the room.",
+              "fact_id": null
+            },
+            {
+              "index": 69,
+              "speaker": "Priya",
+              "text": "It did. The supplier day was held on 18 June 2025 and three separate suppliers raised the same complaint.",
+              "fact_id": "b13"
+            },
+            {
+              "index": 70,
+              "speaker": "Elliot",
+              "text": "When three of them independently say the same thing, it is our process rather than their excuse.",
+              "fact_id": null
+            },
+            {
+              "index": 71,
+              "speaker": "Priya",
+              "text": "Any news on the warehouse relocation?",
+              "fact_id": null
+            },
+            {
+              "index": 72,
+              "speaker": "Elliot",
+              "text": "Confirmed in principle, unfunded in practice.",
+              "fact_id": null
+            },
+            {
+              "index": 73,
+              "speaker": "Priya",
+              "text": "Did you review the insurance certificates?",
+              "fact_id": null
+            },
+            {
+              "index": 74,
+              "speaker": "Elliot",
+              "text": "Two expired last month and both suppliers are still delivering.",
+              "fact_id": null
+            },
+            {
+              "index": 75,
+              "speaker": "Priya",
+              "text": "On my own plans, I have started learning Portuguese, because we are hoping to move within a couple of years.",
+              "fact_id": "b14"
+            },
+            {
+              "index": 76,
+              "speaker": "Elliot",
+              "text": "That is a long runway. It also explains the textbook I keep seeing on your desk.",
+              "fact_id": null
+            },
+            {
+              "index": 77,
+              "speaker": "Priya",
+              "text": "How is the onboarding of the new vendor going?",
+              "fact_id": null
+            },
+            {
+              "index": 78,
+              "speaker": "Elliot",
+              "text": "Painless, which makes me wonder what we have missed.",
+              "fact_id": null
+            },
+            {
+              "index": 79,
+              "speaker": "Priya",
+              "text": "Has the savings figure been agreed with finance?",
+              "fact_id": null
+            },
+            {
+              "index": 80,
+              "speaker": "Elliot",
+              "text": "Not yet. We disagree about what counts as a saving.",
+              "fact_id": null
+            },
+            {
+              "index": 81,
+              "speaker": "Priya",
+              "text": "It is slow going. Verbs first, confidence much later, according to everyone who has done it.",
+              "fact_id": null
+            },
+            {
+              "index": 82,
+              "speaker": "Elliot",
+              "text": "That matches every language anybody in this office has ever attempted.",
+              "fact_id": null
+            },
+            {
+              "index": 83,
+              "speaker": "Priya",
+              "text": "Did the quality complaint get logged properly?",
+              "fact_id": null
+            },
+            {
+              "index": 84,
+              "speaker": "Elliot",
+              "text": "Logged, photographed and acknowledged within the day.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "date": "2025-08-05",
+          "long_date": "5 August 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 85,
+              "speaker": "Priya",
+              "text": "Two pieces of news, and they are going to land on the same fortnight.",
+              "fact_id": null
+            },
+            {
+              "index": 86,
+              "speaker": "Priya",
+              "text": "The new category manager starts on 1 September 2025, which gives us four weeks to write anything down.",
+              "fact_id": "b15"
+            },
+            {
+              "index": 87,
+              "speaker": "Elliot",
+              "text": "Four weeks is enough if we are honest about what is undocumented rather than tidy about it.",
+              "fact_id": null
+            },
+            {
+              "index": 88,
+              "speaker": "Priya",
+              "text": "Is the demand forecast any better this quarter?",
+              "fact_id": null
+            },
+            {
+              "index": 89,
+              "speaker": "Elliot",
+              "text": "Marginally. It is still a spreadsheet somebody guesses into.",
+              "fact_id": null
+            },
+            {
+              "index": 90,
+              "speaker": "Priya",
+              "text": "Anything on the export paperwork question?",
+              "fact_id": null
+            },
+            {
+              "index": 91,
+              "speaker": "Elliot",
+              "text": "Resolved. It needed a different commodity code.",
+              "fact_id": null
+            },
+            {
+              "index": 92,
+              "speaker": "Elliot",
+              "text": "The other piece is mine: I am taking a sabbatical from November, which has been approved for three months.",
+              "fact_id": "b16"
+            },
+            {
+              "index": 93,
+              "speaker": "Priya",
+              "text": "Then the handover matters twice over, and I would rather do it slowly than twice.",
+              "fact_id": null
+            },
+            {
+              "index": 94,
+              "speaker": "Priya",
+              "text": "Did the framework mini-competition run?",
+              "fact_id": null
+            },
+            {
+              "index": 95,
+              "speaker": "Elliot",
+              "text": "It ran. Two bidders, which is not really a competition.",
+              "fact_id": null
+            },
+            {
+              "index": 96,
+              "speaker": "Priya",
+              "text": "How did the supplier day go?",
+              "fact_id": null
+            },
+            {
+              "index": 97,
+              "speaker": "Elliot",
+              "text": "Useful. Three of them raised the same problem independently.",
+              "fact_id": null
+            },
+            {
+              "index": 98,
+              "speaker": "Elliot",
+              "text": "Agreed. I will start writing the things I only know because I was here when they happened.",
+              "fact_id": null
+            },
+            {
+              "index": 99,
+              "speaker": "Priya",
+              "text": "Those are the only parts worth writing. The rest is in the system already.",
+              "fact_id": null
+            },
+            {
+              "index": 100,
+              "speaker": "Priya",
+              "text": "Is the contract renewal calendar set up?",
+              "fact_id": null
+            },
+            {
+              "index": 101,
+              "speaker": "Elliot",
+              "text": "Set up and already ignored by two people.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "date": "2025-09-16",
+          "long_date": "16 September 2025",
+          "topic": "procurement",
+          "turns": [
+            {
+              "index": 102,
+              "speaker": "Priya",
+              "text": "The handover notes came to eleven pages, which felt excessive until I read them back and found three gaps.",
+              "fact_id": null
+            },
+            {
+              "index": 103,
+              "speaker": "Elliot",
+              "text": "Eleven is about right. The ones that come to two pages are the ones that cost somebody six months.",
+              "fact_id": null
+            },
+            {
+              "index": 104,
+              "speaker": "Priya",
+              "text": "Did the consolidated invoice trial work?",
+              "fact_id": null
+            },
+            {
+              "index": 105,
+              "speaker": "Elliot",
+              "text": "It halved the queries, which nobody predicted and everybody now claims to have.",
+              "fact_id": null
+            },
+            {
+              "index": 106,
+              "speaker": "Priya",
+              "text": "Has the supplier scorecard been agreed?",
+              "fact_id": null
+            },
+            {
+              "index": 107,
+              "speaker": "Elliot",
+              "text": "Agreed in principle, argued over in every particular.",
+              "fact_id": null
+            },
+            {
+              "index": 108,
+              "speaker": "Priya",
+              "text": "What I could not write down is the judgement about which suppliers will answer the phone in a crisis and which will not.",
+              "fact_id": null
+            },
+            {
+              "index": 109,
+              "speaker": "Elliot",
+              "text": "That is the part nobody can write down, and it is most of what a long stint here buys you.",
+              "fact_id": null
+            },
+            {
+              "index": 110,
+              "speaker": "Priya",
+              "text": "Any progress on the tail spend problem?",
+              "fact_id": null
+            },
+            {
+              "index": 111,
+              "speaker": "Elliot",
+              "text": "A little. Two catalogues went live and the requesters are actually using them.",
+              "fact_id": null
+            },
+            {
+              "index": 112,
+              "speaker": "Priya",
+              "text": "Did the benchmarking exercise finish?",
+              "fact_id": null
+            },
+            {
+              "index": 113,
+              "speaker": "Elliot",
+              "text": "It finished and it is uncomfortable reading on two of the four categories.",
+              "fact_id": null
+            },
+            {
+              "index": 114,
+              "speaker": "Priya",
+              "text": "I have at least recorded who to ring rather than email, which is a crude version of the same knowledge.",
+              "fact_id": null
+            },
+            {
+              "index": 115,
+              "speaker": "Elliot",
+              "text": "Crude and useful. It will save the new arrival a fortnight of learning it the expensive way.",
+              "fact_id": null
+            },
+            {
+              "index": 116,
+              "speaker": "Priya",
+              "text": "Is the escalation route documented anywhere?",
+              "fact_id": null
+            },
+            {
+              "index": 117,
+              "speaker": "Elliot",
+              "text": "In three places, all different, which is the same as nowhere.",
+              "fact_id": null
+            },
+            {
+              "index": 118,
+              "speaker": "Priya",
+              "text": "Did the legal review of the template close?",
+              "fact_id": null
+            },
+            {
+              "index": 119,
+              "speaker": "Elliot",
+              "text": "Closed, with one clause we will have to explain to every supplier.",
+              "fact_id": null
+            },
+            {
+              "index": 120,
+              "speaker": "Priya",
+              "text": "Then I think we are as ready as we are going to be, which is not the same as ready.",
+              "fact_id": null
+            },
+            {
+              "index": 121,
+              "speaker": "Elliot",
+              "text": "It never is. I will be reachable, within reason, and I will regret saying so.",
+              "fact_id": null
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "b1",
+          "session": 0,
+          "turn": 1,
+          "answer": "indirect",
+          "start": 33,
+          "end": 41,
+          "happened": "2025-01-21"
+        },
+        {
+          "fact_id": "b2",
+          "session": 0,
+          "turn": 7,
+          "answer": "nine years",
+          "start": 73,
+          "end": 83,
+          "happened": "2025-01-21"
+        },
+        {
+          "fact_id": "b3",
+          "session": 0,
+          "turn": 13,
+          "answer": "14 million",
+          "start": 67,
+          "end": 77,
+          "happened": "2025-01-21"
+        },
+        {
+          "fact_id": "b4",
+          "session": 1,
+          "turn": 18,
+          "answer": "Ardleigh Components",
+          "start": 13,
+          "end": 32,
+          "happened": "2025-02-25"
+        },
+        {
+          "fact_id": "b5",
+          "session": 1,
+          "turn": 24,
+          "answer": "hospital trust",
+          "start": 19,
+          "end": 33,
+          "happened": "2025-02-25"
+        },
+        {
+          "fact_id": "b6",
+          "session": 1,
+          "turn": 30,
+          "answer": "Sharepoint",
+          "start": 49,
+          "end": 59,
+          "happened": "2025-02-25"
+        },
+        {
+          "fact_id": "b7",
+          "session": 2,
+          "turn": 35,
+          "answer": "Bristol",
+          "start": 35,
+          "end": 42,
+          "happened": "2025-04-08"
+        },
+        {
+          "fact_id": "b8",
+          "session": 2,
+          "turn": 41,
+          "answer": "30 September 2025",
+          "start": 56,
+          "end": 73,
+          "happened": "2025-09-30"
+        },
+        {
+          "fact_id": "b9",
+          "session": 2,
+          "turn": 47,
+          "answer": "allotment",
+          "start": 74,
+          "end": 83,
+          "happened": "2025-04-08"
+        },
+        {
+          "fact_id": "b10",
+          "session": 3,
+          "turn": 52,
+          "answer": "two expired insurance certificates",
+          "start": 31,
+          "end": 65,
+          "happened": "2025-05-13"
+        },
+        {
+          "fact_id": "b11",
+          "session": 3,
+          "turn": 58,
+          "answer": "CIPS",
+          "start": 39,
+          "end": 43,
+          "happened": "2025-05-13"
+        },
+        {
+          "fact_id": "b12",
+          "session": 3,
+          "turn": 64,
+          "answer": "sixty days",
+          "start": 46,
+          "end": 56,
+          "happened": "2025-05-13"
+        },
+        {
+          "fact_id": "b13",
+          "session": 4,
+          "turn": 69,
+          "answer": "18 June 2025",
+          "start": 37,
+          "end": 49,
+          "happened": "2025-06-18"
+        },
+        {
+          "fact_id": "b14",
+          "session": 4,
+          "turn": 75,
+          "answer": "Portuguese",
+          "start": 41,
+          "end": 51,
+          "happened": "2025-06-24"
+        },
+        {
+          "fact_id": "b15",
+          "session": 5,
+          "turn": 86,
+          "answer": "1 September 2025",
+          "start": 35,
+          "end": 51,
+          "happened": "2025-09-01"
+        },
+        {
+          "fact_id": "b16",
+          "session": 5,
+          "turn": 92,
+          "answer": "November",
+          "start": 55,
+          "end": 63,
+          "happened": "2025-08-05"
+        }
+      ]
+    },
+    {
+      "transcript_id": "conv-c",
+      "speaker_a": "Marisol",
+      "speaker_b": "Dan",
+      "sessions": [
+        {
+          "index": 0,
+          "date": "2025-02-04",
+          "long_date": "4 February 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 0,
+              "speaker": "Dan",
+              "text": "I have been here a fortnight and I still could not draw the reporting lines from memory.",
+              "fact_id": null
+            },
+            {
+              "index": 1,
+              "speaker": "Marisol",
+              "text": "Then start with mine: I lead the chemistry section, and everything on the wet side comes through me.",
+              "fact_id": "c1"
+            },
+            {
+              "index": 2,
+              "speaker": "Dan",
+              "text": "That helps. I had assumed the sections were split by customer rather than by technique.",
+              "fact_id": null
+            },
+            {
+              "index": 3,
+              "speaker": "Marisol",
+              "text": "Did the overnight run finish cleanly?",
+              "fact_id": null
+            },
+            {
+              "index": 4,
+              "speaker": "Dan",
+              "text": "It did, though the last plate took an hour longer than it should.",
+              "fact_id": null
+            },
+            {
+              "index": 5,
+              "speaker": "Marisol",
+              "text": "Is the autosampler behaving itself?",
+              "fact_id": null
+            },
+            {
+              "index": 6,
+              "speaker": "Dan",
+              "text": "Since the seal was changed, yes. Before that it was drifting.",
+              "fact_id": null
+            },
+            {
+              "index": 7,
+              "speaker": "Marisol",
+              "text": "The thing that shapes almost every procedure here is that we are accredited to ISO 17025.",
+              "fact_id": "c2"
+            },
+            {
+              "index": 8,
+              "speaker": "Dan",
+              "text": "I have worked under it before, so the paperwork will not come as a shock.",
+              "fact_id": null
+            },
+            {
+              "index": 9,
+              "speaker": "Marisol",
+              "text": "Any word on the reagent order?",
+              "fact_id": null
+            },
+            {
+              "index": 10,
+              "speaker": "Dan",
+              "text": "Dispatched. The cold chain paperwork came separately, as usual.",
+              "fact_id": null
+            },
+            {
+              "index": 11,
+              "speaker": "Marisol",
+              "text": "How did the round-robin comparison come out?",
+              "fact_id": null
+            },
+            {
+              "index": 12,
+              "speaker": "Dan",
+              "text": "We are within tolerance on everything but the low standard.",
+              "fact_id": null
+            },
+            {
+              "index": 13,
+              "speaker": "Dan",
+              "text": "My background is not quite the usual route: I joined from a water utility rather than from a contract lab.",
+              "fact_id": "c3"
+            },
+            {
+              "index": 14,
+              "speaker": "Marisol",
+              "text": "That is a better background than most for the trace work, whatever anybody says about it.",
+              "fact_id": null
+            },
+            {
+              "index": 15,
+              "speaker": "Marisol",
+              "text": "Did the humidity alarm go off again?",
+              "fact_id": null
+            },
+            {
+              "index": 16,
+              "speaker": "Dan",
+              "text": "Twice overnight. The logger and the wall gauge disagree.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 1,
+          "date": "2025-03-11",
+          "long_date": "11 March 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 17,
+              "speaker": "Marisol",
+              "text": "You should know the instrument you will spend most of your life in front of.",
+              "fact_id": null
+            },
+            {
+              "index": 18,
+              "speaker": "Marisol",
+              "text": "The workhorse is a Varian 720 and it is older than some of the staff, but it is beautifully maintained.",
+              "fact_id": "c4"
+            },
+            {
+              "index": 19,
+              "speaker": "Dan",
+              "text": "Age is not the problem with those. The problem is the parts, and whether anyone still makes them.",
+              "fact_id": null
+            },
+            {
+              "index": 20,
+              "speaker": "Marisol",
+              "text": "Has the method validation been written up?",
+              "fact_id": null
+            },
+            {
+              "index": 21,
+              "speaker": "Dan",
+              "text": "Drafted. The precision section needs another operator's data.",
+              "fact_id": null
+            },
+            {
+              "index": 22,
+              "speaker": "Marisol",
+              "text": "Is the balance still out of specification?",
+              "fact_id": null
+            },
+            {
+              "index": 23,
+              "speaker": "Dan",
+              "text": "It passed this morning, which I do not entirely trust.",
+              "fact_id": null
+            },
+            {
+              "index": 24,
+              "speaker": "Marisol",
+              "text": "Do not schedule me for anything after six on a Tuesday, because I play in a brass band and they do not forgive absence.",
+              "fact_id": "c5"
+            },
+            {
+              "index": 25,
+              "speaker": "Dan",
+              "text": "Noted permanently. I will treat that evening as though it were a standing customer commitment.",
+              "fact_id": null
+            },
+            {
+              "index": 26,
+              "speaker": "Marisol",
+              "text": "Did the sample backlog clear?",
+              "fact_id": null
+            },
+            {
+              "index": 27,
+              "speaker": "Dan",
+              "text": "Mostly. What is left is everything that needs the old method.",
+              "fact_id": null
+            },
+            {
+              "index": 28,
+              "speaker": "Marisol",
+              "text": "Anything from the accreditation body?",
+              "fact_id": null
+            },
+            {
+              "index": 29,
+              "speaker": "Dan",
+              "text": "A date for the surveillance visit and a very long checklist.",
+              "fact_id": null
+            },
+            {
+              "index": 30,
+              "speaker": "Marisol",
+              "text": "The date everything else bends around is the surveillance visit on 9 October 2025.",
+              "fact_id": "c6"
+            },
+            {
+              "index": 31,
+              "speaker": "Dan",
+              "text": "Then the records need to be in order well before that, not during the week of it.",
+              "fact_id": null
+            },
+            {
+              "index": 32,
+              "speaker": "Marisol",
+              "text": "How is the new starter getting on at the bench?",
+              "fact_id": null
+            },
+            {
+              "index": 33,
+              "speaker": "Dan",
+              "text": "Careful and slow, which is the right way round.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 2,
+          "date": "2025-04-15",
+          "long_date": "15 April 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 34,
+              "speaker": "Marisol",
+              "text": "The backlog has finally turned the corner, which I was beginning to doubt.",
+              "fact_id": null
+            },
+            {
+              "index": 35,
+              "speaker": "Marisol",
+              "text": "At its worst the sample backlog peaked at 340 samples, which is roughly three weeks of capacity.",
+              "fact_id": "c7"
+            },
+            {
+              "index": 36,
+              "speaker": "Dan",
+              "text": "Three weeks is the point at which customers stop chasing and start going elsewhere.",
+              "fact_id": null
+            },
+            {
+              "index": 37,
+              "speaker": "Marisol",
+              "text": "Did the freezer alarm turn out to be real?",
+              "fact_id": null
+            },
+            {
+              "index": 38,
+              "speaker": "Dan",
+              "text": "A door left ajar. Nothing in there went out of range.",
+              "fact_id": null
+            },
+            {
+              "index": 39,
+              "speaker": "Marisol",
+              "text": "Is the data system still duplicating records?",
+              "fact_id": null
+            },
+            {
+              "index": 40,
+              "speaker": "Dan",
+              "text": "Only when two people log in on the same terminal.",
+              "fact_id": null
+            },
+            {
+              "index": 41,
+              "speaker": "Dan",
+              "text": "A practical thing you should factor in when assigning work: I am colour blind, and it is the common red-green form.",
+              "fact_id": "c8"
+            },
+            {
+              "index": 42,
+              "speaker": "Marisol",
+              "text": "That is genuinely useful to know now rather than after a disputed result.",
+              "fact_id": null
+            },
+            {
+              "index": 43,
+              "speaker": "Marisol",
+              "text": "Did the stability study get pulled forward?",
+              "fact_id": null
+            },
+            {
+              "index": 44,
+              "speaker": "Dan",
+              "text": "It did, which means the first timepoint lands in a holiday week.",
+              "fact_id": null
+            },
+            {
+              "index": 45,
+              "speaker": "Marisol",
+              "text": "Has the waste collection been rebooked?",
+              "fact_id": null
+            },
+            {
+              "index": 46,
+              "speaker": "Dan",
+              "text": "Rebooked twice. They keep sending the wrong container type.",
+              "fact_id": null
+            },
+            {
+              "index": 47,
+              "speaker": "Marisol",
+              "text": "Our reference materials come from Thallmann Standards and their certificates are the ones the assessor will read.",
+              "fact_id": "c9"
+            },
+            {
+              "index": 48,
+              "speaker": "Dan",
+              "text": "Then I will file them the day they arrive rather than the week of the visit.",
+              "fact_id": null
+            },
+            {
+              "index": 49,
+              "speaker": "Marisol",
+              "text": "Any progress on the uncertainty budget?",
+              "fact_id": null
+            },
+            {
+              "index": 50,
+              "speaker": "Dan",
+              "text": "The arithmetic is done. Explaining it is the hard part.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 3,
+          "date": "2025-06-03",
+          "long_date": "3 June 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 51,
+              "speaker": "Marisol",
+              "text": "The long piece of work we started in February is finally off my desk.",
+              "fact_id": null
+            },
+            {
+              "index": 52,
+              "speaker": "Marisol",
+              "text": "The method validation was signed off on 28 May 2025, after two rounds of comments from the technical manager.",
+              "fact_id": "c10"
+            },
+            {
+              "index": 53,
+              "speaker": "Dan",
+              "text": "Two rounds is a good outcome for a validation of that size, in my experience.",
+              "fact_id": null
+            },
+            {
+              "index": 54,
+              "speaker": "Marisol",
+              "text": "Did the proficiency test result arrive?",
+              "fact_id": null
+            },
+            {
+              "index": 55,
+              "speaker": "Dan",
+              "text": "Satisfactory on both analytes, with a note about our reporting format.",
+              "fact_id": null
+            },
+            {
+              "index": 56,
+              "speaker": "Marisol",
+              "text": "Is the fume cupboard airflow still marginal?",
+              "fact_id": null
+            },
+            {
+              "index": 57,
+              "speaker": "Dan",
+              "text": "Marginal and stable, which the engineer says is normal.",
+              "fact_id": null
+            },
+            {
+              "index": 58,
+              "speaker": "Marisol",
+              "text": "While I remember, my deputy is Owen Castellanos and he signs in my absence for anything routine.",
+              "fact_id": "c11"
+            },
+            {
+              "index": 59,
+              "speaker": "Dan",
+              "text": "Good. I would rather ask him than let something sit for a week waiting for you.",
+              "fact_id": null
+            },
+            {
+              "index": 60,
+              "speaker": "Marisol",
+              "text": "How did the customer complaint investigation end?",
+              "fact_id": null
+            },
+            {
+              "index": 61,
+              "speaker": "Dan",
+              "text": "Our result was right. Their sampling was not.",
+              "fact_id": null
+            },
+            {
+              "index": 62,
+              "speaker": "Marisol",
+              "text": "Did the calibration certificates get filed?",
+              "fact_id": null
+            },
+            {
+              "index": 63,
+              "speaker": "Dan",
+              "text": "Filed and cross-referenced. It took most of a morning.",
+              "fact_id": null
+            },
+            {
+              "index": 64,
+              "speaker": "Marisol",
+              "text": "The commitment we advertise and occasionally regret is a 24-hour turnaround for urgent samples.",
+              "fact_id": "c12"
+            },
+            {
+              "index": 65,
+              "speaker": "Dan",
+              "text": "That is only deliverable because the instrument almost never goes down unexpectedly.",
+              "fact_id": null
+            },
+            {
+              "index": 66,
+              "speaker": "Marisol",
+              "text": "Anything useful in the instrument service report?",
+              "fact_id": null
+            },
+            {
+              "index": 67,
+              "speaker": "Dan",
+              "text": "One recommendation we will act on and four we will not.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 4,
+          "date": "2025-07-22",
+          "long_date": "22 July 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 68,
+              "speaker": "Marisol",
+              "text": "You have been leaving at exactly half past five, which is unlike the rest of the section.",
+              "fact_id": null
+            },
+            {
+              "index": 69,
+              "speaker": "Dan",
+              "text": "There is a reason: I am studying part-time for an MSc in analytical science, and the lectures are on weekday evenings.",
+              "fact_id": "c13"
+            },
+            {
+              "index": 70,
+              "speaker": "Marisol",
+              "text": "Then leave at half past five and do not apologise for it to anybody here.",
+              "fact_id": null
+            },
+            {
+              "index": 71,
+              "speaker": "Marisol",
+              "text": "Is the sample receipt process still a bottleneck?",
+              "fact_id": null
+            },
+            {
+              "index": 72,
+              "speaker": "Dan",
+              "text": "Yes, and it is entirely about one label printer.",
+              "fact_id": null
+            },
+            {
+              "index": 73,
+              "speaker": "Marisol",
+              "text": "Did the training records get signed off?",
+              "fact_id": null
+            },
+            {
+              "index": 74,
+              "speaker": "Dan",
+              "text": "All but two, and both of those people are on leave.",
+              "fact_id": null
+            },
+            {
+              "index": 75,
+              "speaker": "Marisol",
+              "text": "We had our first real incident in a while: the freezer failed on 3 July 2025 and nobody noticed for six hours.",
+              "fact_id": "c14"
+            },
+            {
+              "index": 76,
+              "speaker": "Dan",
+              "text": "Six hours is the part that needs writing up, rather than the failure itself.",
+              "fact_id": null
+            },
+            {
+              "index": 77,
+              "speaker": "Marisol",
+              "text": "Has the new standard operating procedure landed?",
+              "fact_id": null
+            },
+            {
+              "index": 78,
+              "speaker": "Dan",
+              "text": "Issued. Nobody has read it, which is traditional.",
+              "fact_id": null
+            },
+            {
+              "index": 79,
+              "speaker": "Marisol",
+              "text": "Did the blank contamination clear up?",
+              "fact_id": null
+            },
+            {
+              "index": 80,
+              "speaker": "Dan",
+              "text": "It did once we changed the water. Embarrassing but simple.",
+              "fact_id": null
+            },
+            {
+              "index": 81,
+              "speaker": "Marisol",
+              "text": "That is exactly the conclusion the investigation reached, almost word for word.",
+              "fact_id": null
+            },
+            {
+              "index": 82,
+              "speaker": "Dan",
+              "text": "Then the corrective action writes itself, which makes a change.",
+              "fact_id": null
+            },
+            {
+              "index": 83,
+              "speaker": "Marisol",
+              "text": "Is the turnaround time report ready?",
+              "fact_id": null
+            },
+            {
+              "index": 84,
+              "speaker": "Dan",
+              "text": "Ready and unflattering. The median is fine and the tail is awful.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 5,
+          "date": "2025-09-09",
+          "long_date": "9 September 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 85,
+              "speaker": "Marisol",
+              "text": "The finance committee met on Thursday and for once they said yes to something.",
+              "fact_id": null
+            },
+            {
+              "index": 86,
+              "speaker": "Marisol",
+              "text": "The second instrument was approved with a budget of 96,000, which is less than we asked for and enough.",
+              "fact_id": "c15"
+            },
+            {
+              "index": 87,
+              "speaker": "Dan",
+              "text": "Enough is the only number that matters. We can specify down to it without losing anything important.",
+              "fact_id": null
+            },
+            {
+              "index": 88,
+              "speaker": "Marisol",
+              "text": "Any decision on the second instrument?",
+              "fact_id": null
+            },
+            {
+              "index": 89,
+              "speaker": "Dan",
+              "text": "Business case written. It is sitting with the finance committee.",
+              "fact_id": null
+            },
+            {
+              "index": 90,
+              "speaker": "Marisol",
+              "text": "Did the stock check of consumables happen?",
+              "fact_id": null
+            },
+            {
+              "index": 91,
+              "speaker": "Dan",
+              "text": "It happened. We have eleven years of one pipette tip size.",
+              "fact_id": null
+            },
+            {
+              "index": 92,
+              "speaker": "Marisol",
+              "text": "My own news is larger: I am moving to the Valencia laboratory in January, on a two-year posting.",
+              "fact_id": "c16"
+            },
+            {
+              "index": 93,
+              "speaker": "Dan",
+              "text": "That is a considerable change. The section will feel it more than the org chart suggests.",
+              "fact_id": null
+            },
+            {
+              "index": 94,
+              "speaker": "Marisol",
+              "text": "How was the audit of the archive?",
+              "fact_id": null
+            },
+            {
+              "index": 95,
+              "speaker": "Dan",
+              "text": "Better than expected. Two boxes were mislabelled, nothing lost.",
+              "fact_id": null
+            },
+            {
+              "index": 96,
+              "speaker": "Marisol",
+              "text": "Is the temperature mapping study finished?",
+              "fact_id": null
+            },
+            {
+              "index": 97,
+              "speaker": "Dan",
+              "text": "Field work done, report outstanding.",
+              "fact_id": null
+            },
+            {
+              "index": 98,
+              "speaker": "Marisol",
+              "text": "It will. Which is why I want the handover to start now rather than in December.",
+              "fact_id": null
+            },
+            {
+              "index": 99,
+              "speaker": "Dan",
+              "text": "Then let us begin with the things that exist only in your head.",
+              "fact_id": null
+            },
+            {
+              "index": 100,
+              "speaker": "Marisol",
+              "text": "Did the interlaboratory sample get dispatched?",
+              "fact_id": null
+            },
+            {
+              "index": 101,
+              "speaker": "Dan",
+              "text": "Dispatched Monday, tracked, and signed for at the far end.",
+              "fact_id": null
+            }
+          ]
+        },
+        {
+          "index": 6,
+          "date": "2025-10-14",
+          "long_date": "14 October 2025",
+          "topic": "laboratory",
+          "turns": [
+            {
+              "index": 102,
+              "speaker": "Marisol",
+              "text": "The assessor spent most of her time on the records rather than the bench, which is what I had told everyone would happen.",
+              "fact_id": null
+            },
+            {
+              "index": 103,
+              "speaker": "Dan",
+              "text": "It is still surprising to watch. She barely looked at an instrument and found more than any technical audit has.",
+              "fact_id": null
+            },
+            {
+              "index": 104,
+              "speaker": "Marisol",
+              "text": "Did the second analyst pass their competency check?",
+              "fact_id": null
+            },
+            {
+              "index": 105,
+              "speaker": "Dan",
+              "text": "Passed on everything except the manual dilution, which needs more practice.",
+              "fact_id": null
+            },
+            {
+              "index": 106,
+              "speaker": "Marisol",
+              "text": "Is the deionised water plant behaving?",
+              "fact_id": null
+            },
+            {
+              "index": 107,
+              "speaker": "Dan",
+              "text": "Since the cartridge change, yes. The conductivity trace is flat again.",
+              "fact_id": null
+            },
+            {
+              "index": 108,
+              "speaker": "Marisol",
+              "text": "One minor nonconformity and two observations. The nonconformity is a training record that was signed in the wrong order.",
+              "fact_id": null
+            },
+            {
+              "index": 109,
+              "speaker": "Dan",
+              "text": "That is a paperwork finding rather than a competence finding, and the distinction matters for the response.",
+              "fact_id": null
+            },
+            {
+              "index": 110,
+              "speaker": "Marisol",
+              "text": "Any decision on retiring the old method?",
+              "fact_id": null
+            },
+            {
+              "index": 111,
+              "speaker": "Dan",
+              "text": "Not while two customers still specify it by name in their contracts.",
+              "fact_id": null
+            },
+            {
+              "index": 112,
+              "speaker": "Marisol",
+              "text": "Did the out-of-specification investigation close?",
+              "fact_id": null
+            },
+            {
+              "index": 113,
+              "speaker": "Dan",
+              "text": "Closed. Root cause was the sample, which is the best outcome available.",
+              "fact_id": null
+            },
+            {
+              "index": 114,
+              "speaker": "Marisol",
+              "text": "It does, and I intend to say so plainly rather than apologise for something that was never actually wrong.",
+              "fact_id": null
+            },
+            {
+              "index": 115,
+              "speaker": "Dan",
+              "text": "Agreed. The corrective action should fix the form, not imply the person was unqualified.",
+              "fact_id": null
+            },
+            {
+              "index": 116,
+              "speaker": "Marisol",
+              "text": "Has the sample retention policy been reviewed?",
+              "fact_id": null
+            },
+            {
+              "index": 117,
+              "speaker": "Dan",
+              "text": "Reviewed and shortened, which frees an entire shelf of the archive.",
+              "fact_id": null
+            },
+            {
+              "index": 118,
+              "speaker": "Marisol",
+              "text": "Is the balance room temperature stable now?",
+              "fact_id": null
+            },
+            {
+              "index": 119,
+              "speaker": "Dan",
+              "text": "Stable since the door closer was fixed. It was never the air conditioning.",
+              "fact_id": null
+            },
+            {
+              "index": 120,
+              "speaker": "Marisol",
+              "text": "That is the first surveillance visit in four years where I have not had to promise anything I cannot deliver.",
+              "fact_id": null
+            },
+            {
+              "index": 121,
+              "speaker": "Dan",
+              "text": "Then it is worth marking. I will even accept a Tuesday evening exception to celebrate it.",
+              "fact_id": null
+            }
+          ]
+        }
+      ],
+      "facts": [
+        {
+          "fact_id": "c1",
+          "session": 0,
+          "turn": 1,
+          "answer": "chemistry",
+          "start": 33,
+          "end": 42,
+          "happened": "2025-02-04"
+        },
+        {
+          "fact_id": "c2",
+          "session": 0,
+          "turn": 7,
+          "answer": "ISO 17025",
+          "start": 79,
+          "end": 88,
+          "happened": "2025-02-04"
+        },
+        {
+          "fact_id": "c3",
+          "session": 0,
+          "turn": 13,
+          "answer": "water utility",
+          "start": 60,
+          "end": 73,
+          "happened": "2025-02-04"
+        },
+        {
+          "fact_id": "c4",
+          "session": 1,
+          "turn": 18,
+          "answer": "Varian 720",
+          "start": 19,
+          "end": 29,
+          "happened": "2025-03-11"
+        },
+        {
+          "fact_id": "c5",
+          "session": 1,
+          "turn": 24,
+          "answer": "brass band",
+          "start": 76,
+          "end": 86,
+          "happened": "2025-03-11"
+        },
+        {
+          "fact_id": "c6",
+          "session": 1,
+          "turn": 30,
+          "answer": "9 October 2025",
+          "start": 67,
+          "end": 81,
+          "happened": "2025-10-09"
+        },
+        {
+          "fact_id": "c7",
+          "session": 2,
+          "turn": 35,
+          "answer": "340",
+          "start": 42,
+          "end": 45,
+          "happened": "2025-04-15"
+        },
+        {
+          "fact_id": "c8",
+          "session": 2,
+          "turn": 41,
+          "answer": "colour blind",
+          "start": 65,
+          "end": 77,
+          "happened": "2025-04-15"
+        },
+        {
+          "fact_id": "c9",
+          "session": 2,
+          "turn": 47,
+          "answer": "Thallmann Standards",
+          "start": 34,
+          "end": 53,
+          "happened": "2025-04-15"
+        },
+        {
+          "fact_id": "c10",
+          "session": 3,
+          "turn": 52,
+          "answer": "28 May 2025",
+          "start": 40,
+          "end": 51,
+          "happened": "2025-05-28"
+        },
+        {
+          "fact_id": "c11",
+          "session": 3,
+          "turn": 58,
+          "answer": "Owen Castellanos",
+          "start": 31,
+          "end": 47,
+          "happened": "2025-06-03"
+        },
+        {
+          "fact_id": "c12",
+          "session": 3,
+          "turn": 64,
+          "answer": "24-hour",
+          "start": 57,
+          "end": 64,
+          "happened": "2025-06-03"
+        },
+        {
+          "fact_id": "c13",
+          "session": 4,
+          "turn": 69,
+          "answer": "MSc",
+          "start": 50,
+          "end": 53,
+          "happened": "2025-07-22"
+        },
+        {
+          "fact_id": "c14",
+          "session": 4,
+          "turn": 75,
+          "answer": "3 July 2025",
+          "start": 65,
+          "end": 76,
+          "happened": "2025-07-03"
+        },
+        {
+          "fact_id": "c15",
+          "session": 5,
+          "turn": 86,
+          "answer": "96,000",
+          "start": 52,
+          "end": 58,
+          "happened": "2025-09-09"
+        },
+        {
+          "fact_id": "c16",
+          "session": 5,
+          "turn": 92,
+          "answer": "Valencia",
+          "start": 42,
+          "end": 50,
+          "happened": "2025-09-09"
+        }
+      ]
+    }
+  ]
+}

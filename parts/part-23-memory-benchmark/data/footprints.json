@@ -1,0 +1,108 @@
+{
+  "source": "authored",
+  "generator": "make_footprints.py",
+  "recorded": "2026-09-12",
+  "note": "A recording of PyPI and of four installed packages at one moment. It cannot regenerate byte-identically, because the versions move; make_footprints.py re-measures and prints the drift. Everything derived from it in fsllm.bakeoff does regenerate byte-identically, which is the property that matters. Same discipline as Part 21's registry census.",
+  "method": "uv venv, uv pip install <pin>, measure the resolved wheel count and the bytes under lib/, then walk every importable submodule and collect the fields of every dataclass and pydantic model whose name matches an accounting word.",
+  "reportable": [
+    "prompt_tokens",
+    "output_tokens",
+    "cache_read_tokens",
+    "cache_write_tokens",
+    "maintenance_tokens",
+    "cost_usd",
+    "latency_ms"
+  ],
+  "frameworks": [
+    {
+      "name": "mem0",
+      "pin": "mem0ai",
+      "version": "2.0.20",
+      "wheels": 35,
+      "size_mb": 113,
+      "pulls": ["qdrant-client==1.19.0"],
+      "needs": "a vector store; the audited local configuration points at a Qdrant server on localhost:6333, which is a container the tutorial never mentions. The default configuration can use an embedded on-disk Qdrant instead -- QdrantConfig carries both `path` and `host`.",
+      "free": true,
+      "imports_clean": true,
+      "import_error": "",
+      "modules_imported": 92,
+      "modules_discovered": 141,
+      "reports": [],
+      "accounting_types": {
+        "LLMRerankerConfig": ["max_tokens"],
+        "MilvusDBConfig": ["token"]
+      },
+      "note": "The most widely used of the four and the only one whose API carries no measurement of what an operation cost. Both matches are false friends: one is a cap you set on a reranker's output, the other is a database credential. Memory.add(..., infer=True) runs an LLM extraction per call and the default is the expensive branch -- Part 17's rule."
+    },
+    {
+      "name": "letta",
+      "pin": "letta-client",
+      "version": "1.12.1",
+      "wheels": 14,
+      "size_mb": 10,
+      "pulls": [],
+      "needs": "a Letta server. The client is 10 MB; the server (`pip install letta`) resolves to 252 wheels and 596 MB and pulls onnxruntime. The number you would put in a dependency table is wrong by a factor of sixty.",
+      "free": true,
+      "imports_clean": true,
+      "import_error": "",
+      "modules_imported": 357,
+      "modules_discovered": 357,
+      "reports": [
+        "prompt_tokens",
+        "output_tokens",
+        "cache_read_tokens",
+        "cache_write_tokens",
+        "maintenance_tokens",
+        "latency_ms"
+      ],
+      "accounting_types": {
+        "LettaUsageStatistics": ["cache_write_tokens", "cached_input_tokens", "completion_tokens", "context_tokens", "prompt_tokens", "reasoning_tokens", "total_tokens"],
+        "CompactionStats": ["context_tokens_after", "context_tokens_before"],
+        "Step": ["cache_write_tokens", "cached_input_tokens", "completion_tokens", "prompt_tokens", "total_tokens"],
+        "PromptTokensDetails": ["cache_creation_tokens", "cache_read_tokens", "cached_tokens"],
+        "ProviderTrace": ["latency_ms"]
+      },
+      "note": "The richest accounting of the four by a distance, and the only one that separates a cache read from a cache write -- the distinction Part 22's whole cost finding turns on. CompactionStats(context_tokens_before, context_tokens_after) prices the maintenance call, which Part 22 recorded that no audited source does. That claim was about the notebooks and it stands; as a claim about the products it does not."
+    },
+    {
+      "name": "zep",
+      "pin": "zep-cloud",
+      "version": "3.28.0",
+      "wheels": 14,
+      "size_mb": 10,
+      "pulls": [],
+      "needs": "Zep Cloud, a hosted service. The 10 MB is a client; the memory lives on somebody else's machine behind a credit card, so the install figure is not a cost figure at all.",
+      "free": false,
+      "imports_clean": true,
+      "import_error": "",
+      "modules_imported": 169,
+      "modules_discovered": 169,
+      "reports": ["latency_ms"],
+      "accounting_types": {
+        "GraphSearchResponseMetadata": ["server_latency_ms"],
+        "PatternMetadata": ["elapsed_ms"]
+      },
+      "note": "Two accounting fields and both are stopwatches. Part 17 found the same thing in crewai's max_execution_time and the rule is unchanged: a stopwatch bounds how long you wait, not what you spend. It is also the one framework of the four that is not free, so it is the one whose bill you would most want to see."
+    },
+    {
+      "name": "graphiti",
+      "pin": "graphiti-core",
+      "version": "0.30.2",
+      "wheels": 27,
+      "size_mb": 78,
+      "pulls": ["neo4j==6.2.0"],
+      "needs": "a graph database -- Neo4j by default, FalkorDB or Kuzu behind extras.",
+      "free": true,
+      "imports_clean": false,
+      "import_error": "ModuleNotFoundError: No module named 'httpx' at graphiti_core/llm_client/client.py:23",
+      "modules_imported": 144,
+      "modules_discovered": 155,
+      "reports": ["prompt_tokens", "output_tokens"],
+      "accounting_types": {
+        "TokenUsage": ["input_tokens", "output_tokens"],
+        "PromptTokenUsage": ["total_input_tokens", "total_output_tokens"]
+      },
+      "note": "Does not import on a clean install. graphiti_core/llm_client/client.py does `import httpx`; the package's Requires-Dist never declares httpx and was relying on getting it transitively from openai. `openai>=1.91.0` now resolves to openai 2.x, which depends on httpx2 rather than httpx, and the undeclared import goes with it. Part 21's rule -- a bare lower bound is a promise about somebody else's release schedule -- with a second mechanism: an undeclared transitive dependency is a promise you did not even know you had made. The measurements above were taken with httpx installed alongside."
+    }
+  ]
+}
