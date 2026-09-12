@@ -54,13 +54,17 @@ The evidence is in the data and needs no model. Each question cites the turns
 that answer it, so the share of questions citing *more than one* is a measurable
 property of each category. On the published LoCoMo release:
 
-| cat | n | evidence | multi | derived |
-|---|---|---|---|---|
-| 1 | 282 | 3.12 | 0.98 | multi-hop |
-| 2 | 321 | 1.17 | 0.12 | temporal |
-| 3 | 96 | 2.05 | 0.49 | open-domain |
-| 4 | 841 | 1.06 | 0.05 | single-hop |
-| 5 | 446 | 0.00 | 0.00 | adversarial |
+| cat | ev/q | multi | derived |
+|---|---|---|---|
+| 1 | 3.12 | 0.98 | multi-hop |
+| 2 | 1.17 | 0.12 | temporal |
+| 3 | 2.05 | 0.49 | open-domain |
+| 4 | 1.06 | 0.05 | single-hop |
+| 5 | 0.00 | 0.00 | adversarial |
+
+The categories are not the same size — category 4 is the largest at 841
+questions and category 3 the smallest at 96 — which is its own reason to sample
+a benchmark proportionally rather than flat.
 
 Category 1 cites more than one evidence turn in 98% of its questions; category 4
 does so in 5%. The circulated mapping calls the first *single-hop* and the second
@@ -135,10 +139,10 @@ Take a prediction that is already perfect — the reference answer itself — an
 one more clause that is true and relevant. Re-score:
 
 ```
-token_f1:  1.000 -> 0.667  (-0.333)
-bleu1:     1.000 -> 0.500  (-0.500)
-rouge_l:   1.000 -> 0.667  (-0.333)
-key check: 1.000 -> 1.000  ( 0.000)
+token_f1:  1.000 -> 0.667
+bleu1:     1.000 -> 0.500
+rouge_l:   1.000 -> 0.667
+key check: 1.000 -> 1.000
 ```
 
 All three overlap metrics divide by the length of the **prediction**, so

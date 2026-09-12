@@ -49,17 +49,16 @@ REPO = HERE.parents[2]
 sys.path.insert(0, str(HERE))
 sys.path.insert(0, str(REPO / "src"))
 
-from fsllm.rag import fact_in  # noqa: E402
 from transcript_source import (  # noqa: E402
     BANKS,
     QUESTIONS,
     TRANSCRIPTS,
     Fact,
     Fill,
-    Say,
-    Session,
     Transcript,
 )
+
+from fsllm.rag import fact_in  # noqa: E402
 
 SESSION_HEADER = "[Session {n} -- {date}]"
 """How a session announces itself in the rendered transcript.
@@ -101,11 +100,12 @@ def tokens_of(text: str) -> int:
 
 
 _WORD = re.compile(r"[a-z0-9]+")
-STOP = frozenset(
+_STOP_WORDS = (
     "a an the is are was were do does did of in on at to for with and or by from "
     "what when who which how many much does did person people say said that this "
-    "there their they he she it its his her as be been being have has had any".split()
+    "there their they he she it its his her as be been being have has had any"
 )
+STOP = frozenset(_STOP_WORDS.split())
 
 
 def content_words(text: str) -> frozenset[str]:
@@ -130,7 +130,9 @@ def build(transcript: Transcript) -> dict[str, Any]:
         for beat in session.beats:
             if isinstance(beat, Fill):
                 if beat.turns % 2:
-                    raise Refused(f"{transcript.transcript_id}: Fill({beat.turns}) is not a whole number of exchanges")
+                    raise Refused(
+                        f"{transcript.transcript_id}: Fill({beat.turns}) is not a whole number of exchanges"
+                    )
                 for _ in range(beat.turns // 2):
                     if cursor >= len(bank):
                         raise Refused(
@@ -143,7 +145,9 @@ def build(transcript: Transcript) -> dict[str, Any]:
                         turns.append(
                             {
                                 "index": index,
-                                "speaker": transcript.speaker_a if who == "a" else transcript.speaker_b,
+                                "speaker": transcript.speaker_a
+                                if who == "a"
+                                else transcript.speaker_b,
                                 "text": text,
                                 "fact_id": None,
                             }
@@ -231,13 +235,18 @@ def verify(
     layers: dict[str, str] = {}
 
     # -- the corpus -------------------------------------------------------
-    results.append(check("every transcript has seven sessions", all(len(b["sessions"]) == 7 for b in built)))
+    results.append(
+        check("every transcript has seven sessions", all(len(b["sessions"]) == 7 for b in built))
+    )
     counts = {b["transcript_id"]: sum(len(s["turns"]) for s in b["sessions"]) for b in built}
     results.append(
-        check("every transcript has the same turn count", len(set(counts.values())) == 1, str(counts))
+        check(
+            "every transcript has the same turn count", len(set(counts.values())) == 1, str(counts)
+        )
     )
     contiguous = all(
-        [t["index"] for s in b["sessions"] for t in s["turns"]] == list(range(counts[b["transcript_id"]]))
+        [t["index"] for s in b["sessions"] for t in s["turns"]]
+        == list(range(counts[b["transcript_id"]]))
         for b in built
     )
     results.append(check("turn indices are contiguous from zero", contiguous))
@@ -250,10 +259,13 @@ def verify(
                 if t["text"] in seen:
                     dupes.append(f"{b['transcript_id']}:{t['index']}")
                 seen.add(t["text"])
-    results.append(check("no turn text repeats inside a transcript", not dupes, ", ".join(dupes[:4])))
+    results.append(
+        check("no turn text repeats inside a transcript", not dupes, ", ".join(dupes[:4]))
+    )
 
     increasing = all(
-        [s["date"] for s in b["sessions"]] == sorted(s["date"] for s in b["sessions"]) for b in built
+        [s["date"] for s in b["sessions"]] == sorted(s["date"] for s in b["sessions"])
+        for b in built
     )
     results.append(check("session dates strictly increase", increasing))
     speakers_ok = all(
@@ -281,21 +293,20 @@ def verify(
     span_ok: list[str] = []
     once: list[str] = []
     for tid, f in all_facts:
-        turn = next(t for s in by_id[tid]["sessions"] for t in s["turns"] if t["index"] == f["turn"])
+        turn = next(
+            t for s in by_id[tid]["sessions"] for t in s["turns"] if t["index"] == f["turn"]
+        )
         if turn["text"][f["start"] : f["end"]] != f["answer"]:
             span_ok.append(f["fact_id"])
         hits = sum(
-            1
-            for s in by_id[tid]["sessions"]
-            for t in s["turns"]
-            if fact_in(t["text"], f["answer"])
+            1 for s in by_id[tid]["sessions"] for t in s["turns"] if fact_in(t["text"], f["answer"])
         )
         if hits != 1:
             once.append(f"{f['fact_id']}x{hits}")
-    results.append(check("every fact span resolves to its own answer", not span_ok, ", ".join(span_ok)))
     results.append(
-        check("every fact is stated in exactly one turn", not once, ", ".join(once[:6]))
+        check("every fact span resolves to its own answer", not span_ok, ", ".join(span_ok))
     )
+    results.append(check("every fact is stated in exactly one turn", not once, ", ".join(once[:6])))
 
     leaked: list[str] = []
     for tid, f in all_facts:
@@ -309,7 +320,10 @@ def verify(
     qids = [q.question_id for q in questions]
     results.append(check("question ids are unique", len(qids) == len(set(qids))))
     results.append(
-        check("every question names a real transcript", all(q.transcript_id in by_id for q in questions))
+        check(
+            "every question names a real transcript",
+            all(q.transcript_id in by_id for q in questions),
+        )
     )
     known = {f["fact_id"] for _, f in all_facts}
     bad_ev = [q.question_id for q in questions if any(e not in known for e in q.evidence)]
@@ -340,10 +354,10 @@ def verify(
 
     # The two that decide whether the benchmark measures memory at all.
     leaks = [q.question_id for q in answerable if fact_in(q.question, q.answer)]
-    results.append(
-        check("no question contains its own answer", not leaks, ", ".join(leaks))
-    )
-    missing = [q.question_id for q in answerable if not fact_in(rendered[q.transcript_id], q.answer)]
+    results.append(check("no question contains its own answer", not leaks, ", ".join(leaks)))
+    missing = [
+        q.question_id for q in answerable if not fact_in(rendered[q.transcript_id], q.answer)
+    ]
     results.append(
         check(
             "every answerable question is answerable from the whole transcript",
@@ -360,7 +374,11 @@ def verify(
         if not (content_words(q.question) & content_words(rendered[q.transcript_id]))
     ]
     results.append(
-        check("every adversarial question names something in the transcript", not unrelated, ", ".join(unrelated))
+        check(
+            "every adversarial question names something in the transcript",
+            not unrelated,
+            ", ".join(unrelated),
+        )
     )
     # ... and nothing in the transcript may answer it. There is no answer string
     # to look for, so the check is that the question's own rarest content word
@@ -394,7 +412,9 @@ def verify(
     # -- the categories ---------------------------------------------------
     multi = [q for q in questions if q.category == 1]
     spans = {
-        q.question_id: len({next(f for _, f in all_facts if f["fact_id"] == e)["session"] for e in q.evidence})
+        q.question_id: len(
+            {next(f for _, f in all_facts if f["fact_id"] == e)["session"] for e in q.evidence}
+        )
         for q in multi
     }
     results.append(
@@ -413,7 +433,9 @@ def verify(
         )
     )
     temporal = [q for q in questions if q.category == 2]
-    dateish = re.compile(r"\b(20\d\d|January|February|March|April|May|June|July|August|September|October|November|December)\b")
+    dateish = re.compile(
+        r"\b(20\d\d|January|February|March|April|May|June|July|August|September|October|November|December)\b"
+    )
     results.append(
         check(
             "every temporal answer names a date",
@@ -456,18 +478,29 @@ def verify(
             for e in q.evidence
         )
         asked = content_words(q.question)
-        layers[q.question_id] = "derived" if asked and asked <= content_words(evidence_text) else "authored"
+        layers[q.question_id] = (
+            "derived" if asked and asked <= content_words(evidence_text) else "authored"
+        )
     counted = {"derived": sum(1 for v in layers.values() if v == "derived"), "authored": 0}
     counted["authored"] = len(layers) - counted["derived"]
     results.append(
-        check("both measured layers are populated", all(v > 0 for v in counted.values()), str(counted))
+        check(
+            "both measured layers are populated", all(v > 0 for v in counted.values()), str(counted)
+        )
     )
 
     stratified = {c: sum(1 for q in questions if q.category == c) for c in (1, 2, 3, 4, 5)}
     results.append(
-        check("all five categories are populated", all(v > 0 for v in stratified.values()), str(stratified))
+        check(
+            "all five categories are populated",
+            all(v > 0 for v in stratified.values()),
+            str(stratified),
+        )
     )
-    per_transcript = {b["transcript_id"]: sum(1 for q in questions if q.transcript_id == b["transcript_id"]) for b in built}
+    per_transcript = {
+        b["transcript_id"]: sum(1 for q in questions if q.transcript_id == b["transcript_id"])
+        for b in built
+    }
     results.append(
         check(
             "every transcript carries the same number of questions",
@@ -483,7 +516,9 @@ def verify(
 # --------------------------------------------------------------------------
 
 
-def payloads(built: Sequence[dict[str, Any]], layers: dict[str, str]) -> tuple[dict[str, Any], dict[str, Any]]:
+def payloads(
+    built: Sequence[dict[str, Any]], layers: dict[str, str]
+) -> tuple[dict[str, Any], dict[str, Any]]:
     transcripts = {
         "source": "authored",
         "generator": "make_fixtures.py",

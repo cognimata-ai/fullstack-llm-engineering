@@ -213,7 +213,9 @@ def test_an_empty_addition_charges_nothing(ex):
 
 def test_brevity_is_measured_against_a_perfect_prediction(ex):
     # The base is the reference scored against itself, which is 1.0 for f1.
-    assert ex.rewards_brevity(token_f1, "blue", "blue blue blue") == pytest.approx(1.0 - token_f1("blue blue blue blue", "blue"))
+    assert ex.rewards_brevity(token_f1, "blue", "blue blue blue") == pytest.approx(
+        1.0 - token_f1("blue blue blue blue", "blue")
+    )
 
 
 # --- group two: the ceiling, then the score -----------------------------------
@@ -380,7 +382,9 @@ def test_pricing_at_list_blocks_nothing(ex):
 
 def test_a_stable_prefix_is_read_back(ex):
     bill = ex.price(STABLE, OPUS_5, basis="cached")
-    assert bill.read_tokens == sum(r.hit_tokens for r in STABLE if r.hit_tokens >= OPUS_5.cache_min_tokens)
+    assert bill.read_tokens == sum(
+        r.hit_tokens for r in STABLE if r.hit_tokens >= OPUS_5.cache_min_tokens
+    )
     assert bill.blocked == 1
 
 
