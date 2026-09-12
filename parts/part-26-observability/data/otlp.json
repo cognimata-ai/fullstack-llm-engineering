@@ -1,0 +1,302 @@
+{
+  "observations": [
+    {
+      "attributes": [
+        "agent.cached=true",
+        "agent.cost_usd=0.0041",
+        "agent.run_id=\"ref\"",
+        "agent.steps=3",
+        "agent.tags=[\"a\", \"b\"]"
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "kind",
+        "name",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "fsllm",
+      "parented": false,
+      "span": "agent.run",
+      "status": "{}",
+      "version": "stdlib"
+    },
+    {
+      "attributes": [],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "fsllm",
+      "parented": true,
+      "span": "agent.step",
+      "status": "{}",
+      "version": "stdlib"
+    },
+    {
+      "attributes": [
+        "gen_ai.usage.input_tokens=1204",
+        "gen_ai.usage.output_tokens=37"
+      ],
+      "events": [
+        "model.first_token:ttft_ms=60"
+      ],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "events",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "fsllm",
+      "parented": true,
+      "span": "model.call",
+      "status": "{\"code\": \"STATUS_CODE_OK\"}",
+      "version": "stdlib"
+    },
+    {
+      "attributes": [
+        "gen_ai.tool.name=\"search\""
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "fsllm",
+      "parented": true,
+      "span": "tool.search",
+      "status": "{\"code\": \"STATUS_CODE_ERROR\", \"message\": \"index unavailable\"}",
+      "version": "stdlib"
+    },
+    {
+      "attributes": [
+        "agent.cached=true",
+        "agent.cost_usd=0.0041",
+        "agent.run_id=\"ref\"",
+        "agent.steps=3",
+        "agent.tags=[\"a\", \"b\"]"
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "otel",
+      "parented": false,
+      "span": "agent.run",
+      "status": "{}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [],
+      "events": [],
+      "fields": [
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "otel",
+      "parented": true,
+      "span": "agent.step",
+      "status": "{}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [
+        "gen_ai.usage.input_tokens=1204",
+        "gen_ai.usage.output_tokens=37"
+      ],
+      "events": [
+        "model.first_token:ttft_ms=60"
+      ],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "events",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "otel",
+      "parented": true,
+      "span": "model.call",
+      "status": "{\"code\": \"STATUS_CODE_OK\"}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [
+        "gen_ai.tool.name=\"search\""
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": true,
+      "implementation": "otel",
+      "parented": true,
+      "span": "tool.search",
+      "status": "{\"code\": \"STATUS_CODE_ERROR\", \"message\": \"index unavailable\"}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [
+        "agent.cached=true",
+        "agent.cost_usd=0.0041",
+        "agent.run_id=\"ref\"",
+        "agent.steps=3",
+        "agent.tags=[\"a\", \"b\"]"
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": false,
+      "implementation": "otel-messagetodict",
+      "parented": false,
+      "span": "agent.run",
+      "status": "{}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [],
+      "events": [],
+      "fields": [
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": false,
+      "implementation": "otel-messagetodict",
+      "parented": true,
+      "span": "agent.step",
+      "status": "{}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [
+        "gen_ai.usage.input_tokens=1204",
+        "gen_ai.usage.output_tokens=37"
+      ],
+      "events": [
+        "model.first_token:ttft_ms=60"
+      ],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "events",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": false,
+      "implementation": "otel-messagetodict",
+      "parented": true,
+      "span": "model.call",
+      "status": "{\"code\": \"STATUS_CODE_OK\"}",
+      "version": "1.44.0"
+    },
+    {
+      "attributes": [
+        "gen_ai.tool.name=\"search\""
+      ],
+      "events": [],
+      "fields": [
+        "attributes",
+        "endTimeUnixNano",
+        "flags",
+        "kind",
+        "name",
+        "parentSpanId",
+        "spanId",
+        "startTimeUnixNano",
+        "status",
+        "traceId"
+      ],
+      "hex_ids": false,
+      "implementation": "otel-messagetodict",
+      "parented": true,
+      "span": "tool.search",
+      "status": "{\"code\": \"STATUS_CODE_ERROR\", \"message\": \"index unavailable\"}",
+      "version": "1.44.0"
+    }
+  ],
+  "source": "recorded: this repository's stdlib OTLP/JSON encoder and the reference OpenTelemetry SDK's own encoder, over one span set. The third block, `otel-messagetodict`, is the SDK path WITHOUT the hex repair -- what MessageToDict produces, and what no OTLP/JSON receiver accepts."
+}
