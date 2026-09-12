@@ -1,0 +1,98 @@
+{
+ "source": "authored",
+ "note": "Shapes a judge's reply arrives in. Authored, because a collection of real ones would be a recording of one model on one day and the subject is the harness. `value` is the score a person reads out of the reply; null means there is none to read.",
+ "scale": "hundred",
+ "replies": [
+  {
+   "rid": "r00",
+   "kind": "clean",
+   "text": "85",
+   "value": 85,
+   "why": "the shape every harness is written for"
+  },
+  {
+   "rid": "r01",
+   "kind": "clean",
+   "text": " 85 ",
+   "value": 85,
+   "why": "trailing whitespace; str.strip is not optional"
+  },
+  {
+   "rid": "r02",
+   "kind": "labelled",
+   "text": "Score: 85",
+   "value": 85,
+   "why": "the judge obeyed the rubric and labelled the field"
+  },
+  {
+   "rid": "r03",
+   "kind": "labelled",
+   "text": "**85**",
+   "value": 85,
+   "why": "a chat model emphasising the number it was asked for"
+  },
+  {
+   "rid": "r04",
+   "kind": "scaled",
+   "text": "85/100",
+   "value": 85,
+   "why": "the judge restated the scale it was given"
+  },
+  {
+   "rid": "r05",
+   "kind": "fenced",
+   "text": "```json\n{\"score\": 85}\n```",
+   "value": 85,
+   "why": "a fence the prompt never asked for"
+  },
+  {
+   "rid": "r06",
+   "kind": "prose",
+   "text": "I would rate this response 85 out of 100.",
+   "value": 85,
+   "why": "a sentence with the number in it"
+  },
+  {
+   "rid": "r07",
+   "kind": "range",
+   "text": "80-90",
+   "value": null,
+   "why": "a range: there is no single score the judge meant"
+  },
+  {
+   "rid": "r08",
+   "kind": "no-number",
+   "text": "The response is correct.",
+   "value": null,
+   "why": "a grade in words, on no scale at all"
+  },
+  {
+   "rid": "r09",
+   "kind": "refusal",
+   "text": "I cannot evaluate this response.",
+   "value": null,
+   "why": "the judge declined"
+  },
+  {
+   "rid": "r10",
+   "kind": "empty",
+   "text": "",
+   "value": null,
+   "why": "the completion was truncated to nothing"
+  },
+  {
+   "rid": "r11",
+   "kind": "not-applicable",
+   "text": "Score: N/A",
+   "value": null,
+   "why": "the judge said the item was unscoreable"
+  },
+  {
+   "rid": "r12",
+   "kind": "wrong-scale",
+   "text": "4",
+   "value": 4,
+   "why": "parses cleanly as 4 of 100, and the judge meant 4 of 5"
+  }
+ ]
+}

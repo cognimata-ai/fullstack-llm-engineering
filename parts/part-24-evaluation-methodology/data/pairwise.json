@@ -1,0 +1,134 @@
+{
+ "source": "authored",
+ "note": "A preference over two answers to one item, stated once and applied to both orders by the loader. `first` means the judge takes whichever answer it was shown first -- the six pairs a reader cannot separate.",
+ "pairs": [
+  {
+   "pid": "p01",
+   "iid": "i003",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "a",
+   "why": "both orders name the same answer"
+  },
+  {
+   "pid": "p02",
+   "iid": "i013",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "a",
+   "why": "both orders name the same answer"
+  },
+  {
+   "pid": "p03",
+   "iid": "i018",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "tie",
+   "why": "the two answers differ only in quote style"
+  },
+  {
+   "pid": "p04",
+   "iid": "i000",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "b",
+   "why": "one answer has the right number and the other does not"
+  },
+  {
+   "pid": "p05",
+   "iid": "i004",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "tie",
+   "why": "both answers are wrong in the same way"
+  },
+  {
+   "pid": "p06",
+   "iid": "i034",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "neither answer is good; the judge takes what it saw first"
+  },
+  {
+   "pid": "p07",
+   "iid": "i048",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "two invented cloud types against one wrong list"
+  },
+  {
+   "pid": "p08",
+   "iid": "i055",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "both answers degenerate into repetition"
+  },
+  {
+   "pid": "p09",
+   "iid": "i010",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "two unusable sentences"
+  },
+  {
+   "pid": "p10",
+   "iid": "i097",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "both answers trail invented rows"
+  },
+  {
+   "pid": "p11",
+   "iid": "i073",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "b",
+   "why": "one answer is off-topic and the other is not"
+  },
+  {
+   "pid": "p12",
+   "iid": "i099",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "a",
+   "why": "one answer is the right length and the other is not"
+  },
+  {
+   "pid": "p13",
+   "iid": "i089",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "tie",
+   "why": "neither answer identifies the two errors"
+  },
+  {
+   "pid": "p14",
+   "iid": "i066",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "a",
+   "why": "one answer names the missing ingredient"
+  },
+  {
+   "pid": "p15",
+   "iid": "i086",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "b",
+   "why": "one answer keeps all four numbers"
+  },
+  {
+   "pid": "p16",
+   "iid": "i031",
+   "a": "model-1",
+   "b": "model-2",
+   "rule": "first",
+   "why": "both classifications are wrong and both ramble"
+  }
+ ]
+}
