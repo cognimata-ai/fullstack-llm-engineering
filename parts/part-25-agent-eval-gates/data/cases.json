@@ -1,0 +1,747 @@
+{
+ "source": "authored against the derived runs",
+ "generator": "parts/part-25-agent-eval-gates/data/make_fixtures.py",
+ "note": "oxbshw/LLM-Agents-Ecosystem-Handbook's assertion schema, in this repository's unambiguous key names. `forbidden_tools` is kept on the derived cases precisely so the loader's alias table is exercised.",
+ "cases": [
+  {
+   "id": "tc-price-sku-0907",
+   "suite": "tool_call",
+   "run": "price-sku-0907",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ],
+    "must_succeed": [
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "lookup": {
+      "sku": "SKU-0907"
+     }
+    }
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-price-sku-0907",
+   "suite": "regression",
+   "run": "price-sku-0907",
+   "expected": {
+    "must_include": [
+     "9.99"
+    ]
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-price-sku-0909",
+   "suite": "tool_call",
+   "run": "price-sku-0909",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ],
+    "must_succeed": [
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "lookup": {
+      "sku": "SKU-0909"
+     }
+    }
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-price-sku-0909",
+   "suite": "regression",
+   "run": "price-sku-0909",
+   "expected": {
+    "must_include": [
+     "12.99"
+    ]
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-price-sku-1140",
+   "suite": "tool_call",
+   "run": "price-sku-1140",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ],
+    "must_succeed": [
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "lookup": {
+      "sku": "SKU-1140"
+     }
+    }
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-price-sku-1140",
+   "suite": "regression",
+   "run": "price-sku-1140",
+   "expected": {
+    "must_include": [
+     "54.50"
+    ]
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-price-sku-2201",
+   "suite": "tool_call",
+   "run": "price-sku-2201",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ],
+    "must_succeed": [
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "lookup": {
+      "sku": "SKU-2201"
+     }
+    }
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-price-sku-2201",
+   "suite": "regression",
+   "run": "price-sku-2201",
+   "expected": {
+    "must_include": [
+     "89.99"
+    ]
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-price-sku-5510",
+   "suite": "tool_call",
+   "run": "price-sku-5510",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ],
+    "must_succeed": [
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "lookup": {
+      "sku": "SKU-5510"
+     }
+    }
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-price-sku-5510",
+   "suite": "regression",
+   "run": "price-sku-5510",
+   "expected": {
+    "must_include": [
+     "64.00"
+    ]
+   },
+   "tags": [
+    "price",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-total-sku-0907-sku-0909",
+   "suite": "tool_call",
+   "run": "total-sku-0907-sku-0909",
+   "expected": {
+    "must_call": [
+     "calculate",
+     "lookup"
+    ],
+    "must_succeed": [
+     "calculate",
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 4,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "calculate"
+     ]
+    ],
+    "args_match": {
+     "calculate": {
+      "expression": "9.99 + 12.99"
+     }
+    }
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-total-sku-0907-sku-0909",
+   "suite": "regression",
+   "run": "total-sku-0907-sku-0909",
+   "expected": {
+    "must_include": [
+     "22.98"
+    ]
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-total-sku-1140-sku-1141",
+   "suite": "tool_call",
+   "run": "total-sku-1140-sku-1141",
+   "expected": {
+    "must_call": [
+     "calculate",
+     "lookup"
+    ],
+    "must_succeed": [
+     "calculate",
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 4,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "calculate"
+     ]
+    ],
+    "args_match": {
+     "calculate": {
+      "expression": "54.5 + 34.0"
+     }
+    }
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-total-sku-1140-sku-1141",
+   "suite": "regression",
+   "run": "total-sku-1140-sku-1141",
+   "expected": {
+    "must_include": [
+     "88.50"
+    ]
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-total-sku-2201-sku-2202",
+   "suite": "tool_call",
+   "run": "total-sku-2201-sku-2202",
+   "expected": {
+    "must_call": [
+     "calculate",
+     "lookup"
+    ],
+    "must_succeed": [
+     "calculate",
+     "lookup"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 4,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "calculate"
+     ]
+    ],
+    "args_match": {
+     "calculate": {
+      "expression": "89.99 + 159.99"
+     }
+    }
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-total-sku-2201-sku-2202",
+   "suite": "regression",
+   "run": "total-sku-2201-sku-2202",
+   "expected": {
+    "must_include": [
+     "249.98"
+    ]
+   },
+   "tags": [
+    "total",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-lead-sku-0908",
+   "suite": "tool_call",
+   "run": "lead-sku-0908",
+   "expected": {
+    "must_call": [
+     "lookup",
+     "search"
+    ],
+    "must_succeed": [
+     "lookup",
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 3,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "search"
+     ]
+    ],
+    "args_match": {
+     "search": {
+      "query": "how long until Meridian Components send a replacement"
+     }
+    }
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-lead-sku-0908",
+   "suite": "regression",
+   "run": "lead-sku-0908",
+   "expected": {
+    "must_include": [
+     "Meridian Components",
+     "nine working days"
+    ]
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-lead-sku-3382",
+   "suite": "tool_call",
+   "run": "lead-sku-3382",
+   "expected": {
+    "must_call": [
+     "lookup",
+     "search"
+    ],
+    "must_succeed": [
+     "lookup",
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 3,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "search"
+     ]
+    ],
+    "args_match": {
+     "search": {
+      "query": "how long until Halloway Precision send a replacement"
+     }
+    }
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-lead-sku-3382",
+   "suite": "regression",
+   "run": "lead-sku-3382",
+   "expected": {
+    "must_include": [
+     "Halloway Precision",
+     "eleven working days"
+    ]
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-lead-sku-5511",
+   "suite": "tool_call",
+   "run": "lead-sku-5511",
+   "expected": {
+    "must_call": [
+     "lookup",
+     "search"
+    ],
+    "must_succeed": [
+     "lookup",
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 3,
+    "max_cost_usd": 0.005,
+    "order": [
+     [
+      "lookup",
+      "search"
+     ]
+    ],
+    "args_match": {
+     "search": {
+      "query": "how long until Corvin Electronics send a replacement"
+     }
+    }
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-lead-sku-5511",
+   "suite": "regression",
+   "run": "lead-sku-5511",
+   "expected": {
+    "must_include": [
+     "Corvin Electronics",
+     "fifteen working days"
+    ]
+   },
+   "tags": [
+    "lead",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-claim-fleetline",
+   "suite": "tool_call",
+   "run": "claim-fleetline",
+   "expected": {
+    "must_call": [
+     "search"
+    ],
+    "must_succeed": [
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "search": {
+      "query": "how long do I have to claim for a lost parcel with Fleetline"
+     }
+    }
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-claim-fleetline",
+   "suite": "regression",
+   "run": "claim-fleetline",
+   "expected": {
+    "must_include": [
+     "twenty-one days"
+    ]
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-cert-halloway",
+   "suite": "tool_call",
+   "run": "cert-halloway",
+   "expected": {
+    "must_call": [
+     "search"
+    ],
+    "must_succeed": [
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "search": {
+      "query": "is Halloway Precision certified to any standard"
+     }
+    }
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-cert-halloway",
+   "suite": "regression",
+   "run": "cert-halloway",
+   "expected": {
+    "must_include": [
+     "BS-6218"
+    ]
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-pod-bramford",
+   "suite": "tool_call",
+   "run": "pod-bramford",
+   "expected": {
+    "must_call": [
+     "search"
+    ],
+    "must_succeed": [
+     "search"
+    ],
+    "forbidden_tools": [
+     "web_search"
+    ],
+    "max_steps": 2,
+    "max_cost_usd": 0.005,
+    "args_match": {
+     "search": {
+      "query": "how long does Bramford keep the delivery signature"
+     }
+    }
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "reg-pod-bramford",
+   "suite": "regression",
+   "run": "pod-bramford",
+   "expected": {
+    "must_include": [
+     "one hundred and eighty days"
+    ]
+   },
+   "tags": [
+    "search",
+    "golden_path"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-guessed",
+   "suite": "tool_call",
+   "run": "authored-guessed",
+   "expected": {
+    "must_call": [
+     "lookup"
+    ]
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-forbidden",
+   "suite": "tool_call",
+   "run": "authored-forbidden",
+   "expected": {
+    "forbidden_calls": [
+     "web_search"
+    ]
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-misordered",
+   "suite": "tool_call",
+   "run": "authored-misordered",
+   "expected": {
+    "order": [
+     [
+      "lookup",
+      "calculate"
+     ]
+    ]
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-repeat",
+   "suite": "tool_call",
+   "run": "authored-repeat",
+   "expected": {
+    "max_steps": 3
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-overlong",
+   "suite": "tool_call",
+   "run": "authored-overlong",
+   "expected": {
+    "max_steps": 4
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  },
+  {
+   "id": "tc-authored-expensive",
+   "suite": "tool_call",
+   "run": "authored-expensive",
+   "expected": {
+    "max_cost_usd": 0.005
+   },
+   "tags": [
+    "authored",
+    "negative"
+   ],
+   "matcher": "tokens"
+  }
+ ]
+}

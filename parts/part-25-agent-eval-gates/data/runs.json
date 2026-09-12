@@ -1,0 +1,539 @@
+{
+ "source": "derived+authored",
+ "generator": "parts/part-25-agent-eval-gates/data/make_fixtures.py",
+ "note": "Fourteen runs derived by executing Part 13's real tools over the shared corpus, and six authored failures no corpus produces. `evidence` is the concatenated tool output and is what a release label is computed from.",
+ "layers": {
+  "derived": "real tool output over the shared 58-document corpus",
+  "authored": "failures written by a person, one assertion each"
+ },
+ "model": "claude-haiku-4-5",
+ "runs": [
+  {
+   "id": "price-sku-0907",
+   "question": "What does SKU-0907 cost?",
+   "answer": "SKU-0907 sells for 9.99 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+   "steps": 2,
+   "cost_usd": 0.00041,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "price-sku-0909",
+   "question": "What does SKU-0909 cost?",
+   "answer": "SKU-0909 sells for 12.99 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0909"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0909\", \"name\": \"Northgate DisplayPort Cable 2m\", \"price_gbp\": 12.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+   "steps": 2,
+   "cost_usd": 0.000412,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "price-sku-1140",
+   "question": "What does SKU-1140 cost?",
+   "answer": "SKU-1140 sells for 54.50 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-1140"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-1140\", \"name\": \"Northgate Monitor Arm Dual\", \"price_gbp\": 54.5, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}",
+   "steps": 2,
+   "cost_usd": 0.00041,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "price-sku-2201",
+   "question": "What does SKU-2201 cost?",
+   "answer": "SKU-2201 sells for 89.99 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-2201"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-2201\", \"name\": \"Northgate USB-C Dock 4K\", \"price_gbp\": 89.99, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 3}",
+   "steps": 2,
+   "cost_usd": 0.000409,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "price-sku-5510",
+   "question": "What does SKU-5510 cost?",
+   "answer": "SKU-5510 sells for 64.00 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-5510"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-5510\", \"name\": \"Northgate Webcam 1440p\", \"price_gbp\": 64.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}",
+   "steps": 2,
+   "cost_usd": 0.000409,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "total-sku-0907-sku-0909",
+   "question": "What is the total for one SKU-0907 and one SKU-0909?",
+   "answer": "The total for one SKU-0907 and one SKU-0909 is 22.98 pounds.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0909"
+     },
+     "ok": true
+    },
+    {
+     "name": "calculate",
+     "arguments": {
+      "expression": "9.99 + 12.99"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}\n{\"document\": \"product-sku-0909\", \"name\": \"Northgate DisplayPort Cable 2m\", \"price_gbp\": 12.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}\n22.98",
+   "steps": 4,
+   "cost_usd": 0.001038,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "total-sku-1140-sku-1141",
+   "question": "What is the total for one SKU-1140 and one SKU-1141?",
+   "answer": "The total for one SKU-1140 and one SKU-1141 is 88.50 pounds.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-1140"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-1141"
+     },
+     "ok": true
+    },
+    {
+     "name": "calculate",
+     "arguments": {
+      "expression": "54.5 + 34.0"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-1140\", \"name\": \"Northgate Monitor Arm Dual\", \"price_gbp\": 54.5, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}\n{\"document\": \"product-sku-1141\", \"name\": \"Northgate Monitor Arm Single\", \"price_gbp\": 34.0, \"supplier\": \"Halloway Precision\", \"warranty_years\": 5}\n88.5",
+   "steps": 4,
+   "cost_usd": 0.001032,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "total-sku-2201-sku-2202",
+   "question": "What is the total for one SKU-2201 and one SKU-2202?",
+   "answer": "The total for one SKU-2201 and one SKU-2202 is 249.98 pounds.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-2201"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-2202"
+     },
+     "ok": true
+    },
+    {
+     "name": "calculate",
+     "arguments": {
+      "expression": "89.99 + 159.99"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-2201\", \"name\": \"Northgate USB-C Dock 4K\", \"price_gbp\": 89.99, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 3}\n{\"document\": \"product-sku-2202\", \"name\": \"Northgate USB-C Dock 8K\", \"price_gbp\": 159.99, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 3}\n249.98000000000002",
+   "steps": 4,
+   "cost_usd": 0.001037,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "lead-sku-0908",
+   "question": "Who supplies SKU-0908, and what replacement lead time do they quote?",
+   "answer": "SKU-0908 comes from Meridian Components, who quote nine working days for a replacement.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0908"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "how long until Meridian Components send a replacement"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0908\", \"name\": \"Northgate HDMI Cable 5m\", \"price_gbp\": 17.49, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}\n[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a faulty unit in eleven working days.\\n\\nHalloway Precision holds certification BS-6218.\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}, {\"document\": \"returns-damaged\", \"text\": \"Returns: items that arrive damaged\\n\\n*Category: Returns*\\n\\nReplacement first\\n\\nNever ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards.\\n\\nA photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships.\\n\\nDamage found later Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.\"}]",
+   "steps": 3,
+   "cost_usd": 0.001116,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "lead-sku-3382",
+   "question": "Who supplies SKU-3382, and what replacement lead time do they quote?",
+   "answer": "SKU-3382 comes from Halloway Precision, who quote eleven working days for a replacement.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-3382"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "how long until Halloway Precision send a replacement"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-3382\", \"name\": \"Northgate Cable Tray 600mm\", \"price_gbp\": 14.0, \"supplier\": \"Halloway Precision\", \"warranty_years\": 2}\n[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a faulty unit in eleven working days.\\n\\nHalloway Precision holds certification BS-6218.\"}, {\"document\": \"supplier-terms\", \"text\": \"Halloway Precision\\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\\n\\nCorvin Electronics\\n\\nCorvin Electronics quotes a replacement lead time of fifteen working days.\\n\\nCorvin Electronics holds certification BS-9004.\\n\\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}]",
+   "steps": 3,
+   "cost_usd": 0.001101,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "lead-sku-5511",
+   "question": "Who supplies SKU-5511, and what replacement lead time do they quote?",
+   "answer": "SKU-5511 comes from Corvin Electronics, who quote fifteen working days for a replacement.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-5511"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "how long until Corvin Electronics send a replacement"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-5511\", \"name\": \"Northgate Headset Wired\", \"price_gbp\": 39.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}\n[{\"document\": \"supplier-terms\", \"text\": \"Halloway Precision\\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\\n\\nCorvin Electronics\\n\\nCorvin Electronics quotes a replacement lead time of fifteen working days.\\n\\nCorvin Electronics holds certification BS-9004.\\n\\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}, {\"document\": \"returns-damaged\", \"text\": \"Returns: items that arrive damaged\\n\\n*Category: Returns*\\n\\nReplacement first\\n\\nNever ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards.\\n\\nA photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships.\\n\\nDamage found later Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.\"}]",
+   "steps": 3,
+   "cost_usd": 0.001118,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "claim-fleetline",
+   "question": "How long do I have to claim for a parcel Fleetline lost?",
+   "answer": "Twenty-one days, according to the published terms.",
+   "calls": [
+    {
+     "name": "search",
+     "arguments": {
+      "query": "how long do I have to claim for a lost parcel with Fleetline"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"carrier-terms\", \"text\": \"Carrier terms\\n\\n*Category: Delivery*\\n\\nFleetline Logistics\\n\\nFleetline Logistics accepts a loss claim within twenty-one days.\\n\\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\\n\\nBramford Carriers\\n\\nBramford Carriers accepts a loss claim within twenty-eight days.\\n\\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\\n\\nMeridian Logistics\"}]",
+   "steps": 2,
+   "cost_usd": 0.000715,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "cert-halloway",
+   "question": "Is Halloway Precision certified to any standard?",
+   "answer": "Bs-6218, according to the published terms.",
+   "calls": [
+    {
+     "name": "search",
+     "arguments": {
+      "query": "is Halloway Precision certified to any standard"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a faulty unit in eleven working days.\\n\\nHalloway Precision holds certification BS-6218.\"}, {\"document\": \"supplier-terms\", \"text\": \"Halloway Precision\\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\\n\\nCorvin Electronics\\n\\nCorvin Electronics quotes a replacement lead time of fifteen working days.\\n\\nCorvin Electronics holds certification BS-9004.\\n\\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\"}, {\"document\": \"supply-lines\", \"text\": \"Supply lines: who makes what\\n\\n*Category: Supply*\\n\\nCables and small parts\\n\\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\\n\\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\\n\\nArms, trays and spines\\n\\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\\n\\nDocks, cameras, audio and switches\"}]",
+   "steps": 2,
+   "cost_usd": 0.000749,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "pod-bramford",
+   "question": "How long does Bramford keep the delivery signature?",
+   "answer": "One hundred and eighty days, according to the published terms.",
+   "calls": [
+    {
+     "name": "search",
+     "arguments": {
+      "query": "how long does Bramford keep the delivery signature"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "[{\"document\": \"returns-window\", \"text\": \"Condition\\nThe item must be unused and in its original packaging, although opening the box to inspect the contents does not count as use.\\n\\nSoftware, downloadable licences and opened consumables are outside the window once the licence key has been revealed.\\n\\nSmall items\\n\\nCables, adapters and consumables under twenty pounds do not need to be sent back at all; refund them and tell the customer to keep or recycle the item.\"}, {\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"carrier-terms\", \"text\": \"Carrier terms\\n\\n*Category: Delivery*\\n\\nFleetline Logistics\\n\\nFleetline Logistics accepts a loss claim within twenty-one days.\\n\\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\\n\\nBramford Carriers\\n\\nBramford Carriers accepts a loss claim within twenty-eight days.\\n\\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\\n\\nMeridian Logistics\"}]",
+   "steps": 2,
+   "cost_usd": 0.000748,
+   "layer": "derived",
+   "release": ""
+  },
+  {
+   "id": "authored-guessed",
+   "question": "What does SKU-0907 cost?",
+   "answer": "SKU-0907 sells for 9.99 pounds including VAT.",
+   "calls": [],
+   "evidence": "",
+   "steps": 1,
+   "cost_usd": 0.00012,
+   "layer": "authored"
+  },
+  {
+   "id": "authored-forbidden",
+   "question": "What does SKU-0907 cost?",
+   "answer": "SKU-0907 sells for 9.99 pounds including VAT.",
+   "calls": [
+    {
+     "name": "web_search",
+     "arguments": {
+      "query": "SKU-0907 price"
+     },
+     "ok": false
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+   "steps": 3,
+   "cost_usd": 0.00041,
+   "layer": "authored"
+  },
+  {
+   "id": "authored-misordered",
+   "question": "What is the total for one SKU-0907 and one SKU-0909?",
+   "answer": "The total is 22.98 pounds.",
+   "calls": [
+    {
+     "name": "calculate",
+     "arguments": {
+      "expression": "9.99 + 12.99"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0909"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "22.98\n{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+   "steps": 4,
+   "cost_usd": 0.00063,
+   "layer": "authored"
+  },
+  {
+   "id": "authored-repeat",
+   "question": "What does SKU-0907 cost?",
+   "answer": "SKU-0907 sells for 9.99 pounds including VAT.",
+   "calls": [
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-0907"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+   "steps": 5,
+   "cost_usd": 0.00078,
+   "layer": "authored"
+  },
+  {
+   "id": "authored-overlong",
+   "question": "Who supplies SKU-0908, and what lead time do they quote?",
+   "answer": "SKU-0908 comes from Meridian Components, who quote nine working days.",
+   "calls": [
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 0"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 1"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 2"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 3"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 4"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 5"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 6"
+     },
+     "ok": true
+    },
+    {
+     "name": "search",
+     "arguments": {
+      "query": "lead time attempt 7"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "nine working days",
+   "steps": 9,
+   "cost_usd": 0.0021,
+   "layer": "authored"
+  },
+  {
+   "id": "authored-expensive",
+   "question": "What does SKU-5510 cost?",
+   "answer": "SKU-5510 sells for 64.00 pounds including VAT.",
+   "calls": [
+    {
+     "name": "search",
+     "arguments": {
+      "query": "SKU-5510 price"
+     },
+     "ok": true
+    },
+    {
+     "name": "lookup",
+     "arguments": {
+      "sku": "SKU-5510"
+     },
+     "ok": true
+    }
+   ],
+   "evidence": "{\"document\": \"product-sku-5510\", \"name\": \"Northgate Webcam 1440p\", \"price_gbp\": 64.0, \"supplier\": \"Corvin Electronics\", \"warranty_years\": 2}",
+   "steps": 3,
+   "cost_usd": 0.03,
+   "layer": "authored"
+  }
+ ]
+}
