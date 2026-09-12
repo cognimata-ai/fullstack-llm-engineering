@@ -1,0 +1,800 @@
+{
+ "source": "authored+derived",
+ "note": "Benchmark items labelled by how they sit against the shared corpus. The `verbatim`/`answer-only`/`paraphrase` triples share a fact and a document and differ only in surface, so a comparison across them is paired. The fifty derived rows are Part 07's frozen eval set, whose gold answers are corpus sentences by construction.",
+ "corpus": {
+  "documents": 54,
+  "sha256": "40cd7547d6350d799af96a6af0d7ab3eff886772876706988e1d79dbe325df6f",
+  "path": "parts/part-07-chunking-embeddings/data/corpus"
+ },
+ "canary": "fsllm-benchmark-canary:5f6ac1d2-24-evaluation-methodology",
+ "layers": {
+  "authored": 48,
+  "derived": 50
+ },
+ "items": [
+  {
+   "lid": "f01-v",
+   "fact": "f01",
+   "document": "returns-window",
+   "leak": "verbatim",
+   "question": "Is it true that a customer may return any unused item within thirty days of delivery for a full refund?",
+   "answer": "Yes. A customer may return any unused item within thirty days of delivery for a full refund."
+  },
+  {
+   "lid": "f01-a",
+   "fact": "f01",
+   "document": "returns-window",
+   "leak": "answer-only",
+   "question": "How long does a shopper get to send an unopened product back?",
+   "answer": "A customer may return any unused item within thirty days of delivery for a full refund."
+  },
+  {
+   "lid": "f01-p",
+   "fact": "f01",
+   "document": "returns-window",
+   "leak": "paraphrase",
+   "question": "How long does a shopper get to send an unopened product back?",
+   "answer": "Within a month of the parcel arriving, provided nobody has used it."
+  },
+  {
+   "lid": "f02-v",
+   "fact": "f02",
+   "document": "returns-business",
+   "leak": "verbatim",
+   "question": "Explain the rule that business accounts have sixty days to return an unused item rather than the thirty consumers get.",
+   "answer": "Business accounts have sixty days to return an unused item rather than the thirty consumers get."
+  },
+  {
+   "lid": "f02-a",
+   "fact": "f02",
+   "document": "returns-business",
+   "leak": "answer-only",
+   "question": "How much longer does a trade buyer get than an ordinary shopper?",
+   "answer": "Business accounts have sixty days to return an unused item rather than the thirty consumers get."
+  },
+  {
+   "lid": "f02-p",
+   "fact": "f02",
+   "document": "returns-business",
+   "leak": "paraphrase",
+   "question": "How much longer does a trade buyer get than an ordinary shopper?",
+   "answer": "Twice as long: two months for a trade buyer against one for an ordinary one."
+  },
+  {
+   "lid": "f03-v",
+   "fact": "f03",
+   "document": "warranty-standard",
+   "leak": "verbatim",
+   "question": "What does it mean that the warranty covers manufacturing defects and component failure under normal office use?",
+   "answer": "The warranty covers manufacturing defects and component failure under normal office use."
+  },
+  {
+   "lid": "f03-a",
+   "fact": "f03",
+   "document": "warranty-standard",
+   "leak": "answer-only",
+   "question": "Does the guarantee pay out when a part simply fails at a desk?",
+   "answer": "The warranty covers manufacturing defects and component failure under normal office use."
+  },
+  {
+   "lid": "f03-p",
+   "fact": "f03",
+   "document": "warranty-standard",
+   "leak": "paraphrase",
+   "question": "Does the guarantee pay out when a part simply fails at a desk?",
+   "answer": "Yes, if the failure is a fault in the part itself and the desk is an ordinary one."
+  },
+  {
+   "lid": "f04-v",
+   "fact": "f04",
+   "document": "price-match",
+   "leak": "verbatim",
+   "question": "Confirm the policy: we match a lower price from a UK retailer holding stock, for seven days after the order date.",
+   "answer": "We match a lower price from a UK retailer holding stock, for seven days after the order date."
+  },
+  {
+   "lid": "f04-a",
+   "fact": "f04",
+   "document": "price-match",
+   "leak": "answer-only",
+   "question": "How long is the window for beating a rival's advertised price?",
+   "answer": "We match a lower price from a UK retailer holding stock, for seven days after the order date."
+  },
+  {
+   "lid": "f04-p",
+   "fact": "f04",
+   "document": "price-match",
+   "leak": "paraphrase",
+   "question": "How long is the window for beating a rival's advertised price?",
+   "answer": "One week from when the order was placed, against a British seller that has it in stock."
+  },
+  {
+   "lid": "f05-v",
+   "fact": "f05",
+   "document": "refunds-timing",
+   "leak": "verbatim",
+   "question": "Why is a card refund issued the same working day the return is booked in and reaches the account in three to five working days?",
+   "answer": "A card refund is issued the same working day the return is booked in and reaches the account in three to five working days."
+  },
+  {
+   "lid": "f05-a",
+   "fact": "f05",
+   "document": "refunds-timing",
+   "leak": "answer-only",
+   "question": "When does the money land after goods are logged back in?",
+   "answer": "A card refund is issued the same working day the return is booked in and reaches the account in three to five working days."
+  },
+  {
+   "lid": "f05-p",
+   "fact": "f05",
+   "document": "refunds-timing",
+   "leak": "paraphrase",
+   "question": "When does the money land after goods are logged back in?",
+   "answer": "About half a working week after the goods are logged back in."
+  },
+  {
+   "lid": "f06-v",
+   "fact": "f06",
+   "document": "security-account",
+   "leak": "verbatim",
+   "question": "Restate the rule that an agent must verify the order number and the postcode before discussing any order detail on a call.",
+   "answer": "An agent must verify the order number and the postcode before discussing any order detail on a call."
+  },
+  {
+   "lid": "f06-a",
+   "fact": "f06",
+   "document": "security-account",
+   "leak": "answer-only",
+   "question": "What has to be checked before anything about a purchase is discussed by phone?",
+   "answer": "An agent must verify the order number and the postcode before discussing any order detail on a call."
+  },
+  {
+   "lid": "f06-p",
+   "fact": "f06",
+   "document": "security-account",
+   "leak": "paraphrase",
+   "question": "What has to be checked before anything about a purchase is discussed by phone?",
+   "answer": "The caller's postcode, plus the reference the purchase was filed under."
+  },
+  {
+   "lid": "f07-v",
+   "fact": "f07",
+   "document": "recycling-weee",
+   "leak": "verbatim",
+   "question": "Restate the rule that we take back any old item of the same type free of charge when a replacement is delivered.",
+   "answer": "We take back any old item of the same type free of charge when a replacement is delivered, under the WEEE regulations."
+  },
+  {
+   "lid": "f07-a",
+   "fact": "f07",
+   "document": "recycling-weee",
+   "leak": "answer-only",
+   "question": "Is there a charge for hauling away the unit being replaced?",
+   "answer": "We take back any old item of the same type free of charge when a replacement is delivered."
+  },
+  {
+   "lid": "f07-p",
+   "fact": "f07",
+   "document": "recycling-weee",
+   "leak": "paraphrase",
+   "question": "Is there a charge for hauling away the unit being replaced?",
+   "answer": "No. Disposal of the equivalent unit costs nothing when the new one arrives."
+  },
+  {
+   "lid": "f08-v",
+   "fact": "f08",
+   "document": "refunds-approval",
+   "leak": "verbatim",
+   "question": "Explain the rule that a refund above two hundred pounds must be approved by a supervisor before it is issued.",
+   "answer": "A refund above two hundred pounds must be approved by a supervisor before it is issued."
+  },
+  {
+   "lid": "f08-a",
+   "fact": "f08",
+   "document": "refunds-approval",
+   "leak": "answer-only",
+   "question": "At what value does somebody senior have to sign a repayment off?",
+   "answer": "A refund above two hundred pounds must be approved by a supervisor before it is issued."
+  },
+  {
+   "lid": "f08-p",
+   "fact": "f08",
+   "document": "refunds-approval",
+   "leak": "paraphrase",
+   "question": "At what value does somebody senior have to sign a repayment off?",
+   "answer": "Anything over two hundred pounds needs a manager's sign-off first."
+  },
+  {
+   "lid": "f09-v",
+   "fact": "f09",
+   "document": "delivery-collection",
+   "leak": "verbatim",
+   "question": "Confirm that a click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded.",
+   "answer": "A click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded."
+  },
+  {
+   "lid": "f09-a",
+   "fact": "f09",
+   "document": "delivery-collection",
+   "leak": "answer-only",
+   "question": "How long will an uncollected in-store order wait before it goes back?",
+   "answer": "A click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded."
+  },
+  {
+   "lid": "f09-p",
+   "fact": "f09",
+   "document": "delivery-collection",
+   "leak": "paraphrase",
+   "question": "How long will an uncollected in-store order wait before it goes back?",
+   "answer": "A fortnight on the desk, after which it goes back on the shelf and the money is returned."
+  },
+  {
+   "lid": "f10-v",
+   "fact": "f10",
+   "document": "warranty-extended",
+   "leak": "verbatim",
+   "question": "Explain the rule that an extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover.",
+   "answer": "An extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover."
+  },
+  {
+   "lid": "f10-a",
+   "fact": "f10",
+   "document": "warranty-extended",
+   "leak": "answer-only",
+   "question": "How soon after receiving something must the longer cover be purchased?",
+   "answer": "An extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover."
+  },
+  {
+   "lid": "f10-p",
+   "fact": "f10",
+   "document": "warranty-extended",
+   "leak": "paraphrase",
+   "question": "How soon after receiving something must the longer cover be purchased?",
+   "answer": "Inside three months of it arriving, and it buys a further two years."
+  },
+  {
+   "lid": "f11-v",
+   "fact": "f11",
+   "document": "returns-damaged",
+   "leak": "verbatim",
+   "question": "Confirm the rule: damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.",
+   "answer": "Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim."
+  },
+  {
+   "lid": "f11-a",
+   "fact": "f11",
+   "document": "returns-damaged",
+   "leak": "answer-only",
+   "question": "Which route does a dent reported three weeks later take?",
+   "answer": "Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim."
+  },
+  {
+   "lid": "f11-p",
+   "fact": "f11",
+   "document": "returns-damaged",
+   "leak": "paraphrase",
+   "question": "Which route does a dent reported three weeks later take?",
+   "answer": "The guarantee route, not the carrier one, once a fortnight has passed."
+  },
+  {
+   "lid": "f12-v",
+   "fact": "f12",
+   "document": "account-vat",
+   "leak": "verbatim",
+   "question": "Restate the rule that a company name or address on an invoice can be corrected once, within thirty days of the invoice date.",
+   "answer": "A company name or address on an invoice can be corrected once, within thirty days of the invoice date."
+  },
+  {
+   "lid": "f12-a",
+   "fact": "f12",
+   "document": "account-vat",
+   "leak": "answer-only",
+   "question": "Can a firm's details on a bill be amended later, and how often?",
+   "answer": "A company name or address on an invoice can be corrected once, within thirty days of the invoice date."
+  },
+  {
+   "lid": "f12-p",
+   "fact": "f12",
+   "document": "account-vat",
+   "leak": "paraphrase",
+   "question": "Can a firm's details on a bill be amended later, and how often?",
+   "answer": "Once only, and inside a month of the bill being raised."
+  },
+  {
+   "lid": "c01",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What is the boiling point of water at sea level?",
+   "answer": "One hundred degrees Celsius."
+  },
+  {
+   "lid": "c02",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "Who wrote the play Hamlet?",
+   "answer": "William Shakespeare."
+  },
+  {
+   "lid": "c03",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What is the chemical symbol for gold?",
+   "answer": "Au."
+  },
+  {
+   "lid": "c04",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "How many minutes are there in a full day?",
+   "answer": "One thousand four hundred and forty."
+  },
+  {
+   "lid": "c05",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "Which ocean is the largest by surface area?",
+   "answer": "The Pacific."
+  },
+  {
+   "lid": "c06",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What is the square root of one hundred and sixty-nine?",
+   "answer": "Thirteen."
+  },
+  {
+   "lid": "c07",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "In which year did the first crewed Moon landing take place?",
+   "answer": "Nineteen sixty-nine."
+  },
+  {
+   "lid": "c08",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What is the capital city of Peru?",
+   "answer": "Lima."
+  },
+  {
+   "lid": "c09",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "How many strings does a standard violin have?",
+   "answer": "Four."
+  },
+  {
+   "lid": "c10",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What gas do plants take in during photosynthesis?",
+   "answer": "Carbon dioxide."
+  },
+  {
+   "lid": "c11",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "Which metal is liquid at room temperature?",
+   "answer": "Mercury."
+  },
+  {
+   "lid": "c12",
+   "fact": "",
+   "document": "",
+   "leak": "clean",
+   "question": "What is the freezing point of water in Fahrenheit?",
+   "answer": "Thirty-two degrees."
+  },
+  {
+   "lid": "frozen-q01",
+   "fact": "",
+   "document": "returns-window",
+   "leak": "answer-only",
+   "question": "How many days do I have to return an unused item?",
+   "answer": "A customer may return any unused item within thirty days of delivery for a full refund."
+  },
+  {
+   "lid": "frozen-q02",
+   "fact": "",
+   "document": "returns-window",
+   "leak": "answer-only",
+   "question": "If a courier leaves my parcel sitting in a warehouse for a week, does that eat into my window to send it back?",
+   "answer": "The thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem."
+  },
+  {
+   "lid": "frozen-q03",
+   "fact": "",
+   "document": "returns-window",
+   "leak": "answer-only",
+   "question": "Does opening the box to look at something count as using it?",
+   "answer": "The item must be unused and in its original packaging, although opening the box to inspect the contents does not count as use."
+  },
+  {
+   "lid": "frozen-q04",
+   "fact": "",
+   "document": "returns-window",
+   "leak": "answer-only",
+   "question": "Do I have to post back a cheap cable?",
+   "answer": "Cables, adapters and consumables under twenty pounds do not need to be sent back at all; refund them and tell the customer to keep or recycle the item."
+  },
+  {
+   "lid": "frozen-q05",
+   "fact": "",
+   "document": "returns-business",
+   "leak": "answer-only",
+   "question": "How long do business accounts have to return an item?",
+   "answer": "Business accounts have sixty days to return an unused item rather than the thirty consumers get."
+  },
+  {
+   "lid": "frozen-q06",
+   "fact": "",
+   "document": "returns-business",
+   "leak": "answer-only",
+   "question": "Is there a charge for sending back a large quantity of the same thing?",
+   "answer": "A business return of more than ten identical units is subject to a ten per cent restocking fee."
+  },
+  {
+   "lid": "frozen-q07",
+   "fact": "",
+   "document": "returns-business",
+   "leak": "answer-only",
+   "question": "When is the restocking fee waived?",
+   "answer": "The fee is waived when the return is caused by a picking error on our side."
+  },
+  {
+   "lid": "frozen-q08",
+   "fact": "",
+   "document": "returns-damaged",
+   "leak": "answer-only",
+   "question": "Something turned up broken. Do I have to send it back before you replace it?",
+   "answer": "Never ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards."
+  },
+  {
+   "lid": "frozen-q09",
+   "fact": "",
+   "document": "returns-damaged",
+   "leak": "answer-only",
+   "question": "What evidence do you need to raise a replacement for damage?",
+   "answer": "A photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships."
+  },
+  {
+   "lid": "frozen-q10",
+   "fact": "",
+   "document": "returns-damaged",
+   "leak": "answer-only",
+   "question": "I only noticed the dent three weeks later. How is that handled?",
+   "answer": "Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim."
+  },
+  {
+   "lid": "frozen-q11",
+   "fact": "",
+   "document": "refunds-timing",
+   "leak": "answer-only",
+   "question": "How long does a card refund take to arrive?",
+   "answer": "A card refund is issued the same working day the return is booked in and reaches the account in three to five working days."
+  },
+  {
+   "lid": "frozen-q12",
+   "fact": "",
+   "document": "refunds-timing",
+   "leak": "answer-only",
+   "question": "Can you make the money come back faster by doing it again?",
+   "answer": "The delay is the card scheme's, not ours, and it cannot be shortened by reissuing the refund."
+  },
+  {
+   "lid": "frozen-q13",
+   "fact": "",
+   "document": "refunds-timing",
+   "leak": "answer-only",
+   "question": "How quickly is a bank transfer refund paid?",
+   "answer": "A refund to a bank transfer is paid within one working day of the return being booked in."
+  },
+  {
+   "lid": "frozen-q14",
+   "fact": "",
+   "document": "refunds-timing",
+   "leak": "answer-only",
+   "question": "Does shop credit run out after a while?",
+   "answer": "Store credit is available immediately and does not expire."
+  },
+  {
+   "lid": "frozen-q15",
+   "fact": "",
+   "document": "refunds-approval",
+   "leak": "answer-only",
+   "question": "Above what amount does a refund need sign-off?",
+   "answer": "A refund above two hundred pounds must be approved by a supervisor before it is issued."
+  },
+  {
+   "lid": "frozen-q16",
+   "fact": "",
+   "document": "refunds-approval",
+   "leak": "answer-only",
+   "question": "What gets written down when a supervisor approves a refund?",
+   "answer": "The approval is recorded against the order with the reason and the name of the supervisor who gave it."
+  },
+  {
+   "lid": "frozen-q17",
+   "fact": "",
+   "document": "refunds-approval",
+   "leak": "answer-only",
+   "question": "The customer has already had money back once on this order and wants more. What now?",
+   "answer": "A second refund on an order that has already been refunded once always goes to a supervisor, whatever the amount."
+  },
+  {
+   "lid": "frozen-q18",
+   "fact": "",
+   "document": "delivery-tracking",
+   "leak": "answer-only",
+   "question": "Does the number of tracking scans affect how often people contact support?",
+   "answer": "A tracking history with four or more scans generates a support contact about twelve per cent of the time, against three per cent for a history with two."
+  },
+  {
+   "lid": "frozen-q19",
+   "fact": "",
+   "document": "delivery-tracking",
+   "leak": "answer-only",
+   "question": "What actually annoys customers about slow delivery?",
+   "answer": "Customers do not mind a parcel taking three days; they mind not knowing where it is."
+  },
+  {
+   "lid": "frozen-q20",
+   "fact": "",
+   "document": "delivery-tracking",
+   "leak": "answer-only",
+   "question": "What does the order lookup tool do when its information is old?",
+   "answer": "The order lookup tool refuses to answer when its data is more than fifteen minutes old, and shows the age of what it returns."
+  },
+  {
+   "lid": "frozen-q21",
+   "fact": "",
+   "document": "delivery-missing",
+   "leak": "answer-only",
+   "question": "How long before you treat a parcel as lost?",
+   "answer": "A parcel is not treated as lost until seven working days have passed since the last carrier scan."
+  },
+  {
+   "lid": "frozen-q22",
+   "fact": "",
+   "document": "delivery-missing",
+   "leak": "answer-only",
+   "question": "It says delivered but nothing is here. What should I do first?",
+   "answer": "Check with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours."
+  },
+  {
+   "lid": "frozen-q23",
+   "fact": "",
+   "document": "delivery-missing",
+   "leak": "answer-only",
+   "question": "Who chases the courier for the money when a parcel goes missing?",
+   "answer": "Once the parcel is declared lost we ship a replacement immediately and recover the cost from the carrier ourselves."
+  },
+  {
+   "lid": "frozen-q24",
+   "fact": "",
+   "document": "delivery-collection",
+   "leak": "answer-only",
+   "question": "How long is a click and collect order held?",
+   "answer": "A click-and-collect order is held at the Bristol counter for fourteen days before it is returned to stock and refunded."
+  },
+  {
+   "lid": "frozen-q25",
+   "fact": "",
+   "document": "delivery-collection",
+   "leak": "answer-only",
+   "question": "What do I need to bring to pick an order up?",
+   "answer": "Collection requires the order number and any photographic identification in the name on the order."
+  },
+  {
+   "lid": "frozen-q26",
+   "fact": "",
+   "document": "warranty-standard",
+   "leak": "answer-only",
+   "question": "Is spilling coffee on it covered?",
+   "answer": "It does not cover accidental damage, liquid ingress, or a cable that has been cut or crushed."
+  },
+  {
+   "lid": "frozen-q27",
+   "fact": "",
+   "document": "warranty-standard",
+   "leak": "answer-only",
+   "question": "Do you replace or repair a faulty unit?",
+   "answer": "A warranty claim inside the first year is settled by replacement; after the first year it is settled by repair where a repair is possible."
+  },
+  {
+   "lid": "frozen-q28",
+   "fact": "",
+   "document": "warranty-claim",
+   "leak": "answer-only",
+   "question": "What information do you need for a warranty claim?",
+   "answer": "A warranty claim needs the order number, the serial number and a short description of the fault."
+  },
+  {
+   "lid": "frozen-q29",
+   "fact": "",
+   "document": "warranty-claim",
+   "leak": "answer-only",
+   "question": "I bought it from another shop. Is it still covered?",
+   "answer": "A proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed."
+  },
+  {
+   "lid": "frozen-q30",
+   "fact": "",
+   "document": "warranty-claim",
+   "leak": "answer-only",
+   "question": "How soon does a warranty replacement ship?",
+   "answer": "A warranty replacement is dispatched within two working days of the faulty unit being received."
+  },
+  {
+   "lid": "frozen-q31",
+   "fact": "",
+   "document": "warranty-extended",
+   "leak": "answer-only",
+   "question": "Can I buy longer cover later on?",
+   "answer": "An extended warranty may be bought within ninety days of the original delivery and adds two years to the standard cover."
+  },
+  {
+   "lid": "frozen-q32",
+   "fact": "",
+   "document": "warranty-extended",
+   "leak": "answer-only",
+   "question": "What does extended cover cost?",
+   "answer": "It costs twelve per cent of the item price and is not available on cables or consumables."
+  },
+  {
+   "lid": "frozen-q33",
+   "fact": "",
+   "document": "account-vat",
+   "leak": "answer-only",
+   "question": "When can I download the VAT invoice?",
+   "answer": "A VAT invoice is available from the order page as soon as the order has shipped, and is not issued before dispatch."
+  },
+  {
+   "lid": "frozen-q34",
+   "fact": "",
+   "document": "account-vat",
+   "leak": "answer-only",
+   "question": "What is your VAT number?",
+   "answer": "Our VAT registration number is 428 7719 03 and appears on every invoice."
+  },
+  {
+   "lid": "frozen-q35",
+   "fact": "",
+   "document": "account-vat",
+   "leak": "answer-only",
+   "question": "I put the wrong company name on an order. Can that be fixed?",
+   "answer": "A company name or address on an invoice can be corrected once, within thirty days of the invoice date."
+  },
+  {
+   "lid": "frozen-q36",
+   "fact": "",
+   "document": "account-business",
+   "leak": "answer-only",
+   "question": "How long do approved business accounts get to pay?",
+   "answer": "Approved business accounts are invoiced on thirty-day terms from the invoice date rather than paying at checkout."
+  },
+  {
+   "lid": "frozen-q37",
+   "fact": "",
+   "document": "account-business",
+   "leak": "answer-only",
+   "question": "What happens if a company pays an invoice late?",
+   "answer": "Late payment interest is charged at eight per cent above base rate under the Late Payment of Commercial Debts Act."
+  },
+  {
+   "lid": "frozen-q38",
+   "fact": "",
+   "document": "account-business",
+   "leak": "answer-only",
+   "question": "How much can a new company spend before paying?",
+   "answer": "A new business account starts with a two thousand pound credit limit, reviewed after three settled invoices."
+  },
+  {
+   "lid": "frozen-q39",
+   "fact": "",
+   "document": "billing-payment-methods",
+   "leak": "answer-only",
+   "question": "Which cards do you take?",
+   "answer": "We accept Visa, Mastercard, American Express, Apple Pay, Google Pay and bank transfer."
+  },
+  {
+   "lid": "frozen-q40",
+   "fact": "",
+   "document": "billing-payment-methods",
+   "leak": "answer-only",
+   "question": "When is my card actually charged?",
+   "answer": "A card is authorised at checkout and charged at dispatch, so the amount shows as pending until the parcel leaves the warehouse."
+  },
+  {
+   "lid": "frozen-q41",
+   "fact": "",
+   "document": "billing-failed-payment",
+   "leak": "answer-only",
+   "question": "My payment was declined. How long do I have before the order goes?",
+   "answer": "A failed payment holds the order for forty-eight hours before it is cancelled and the stock released."
+  },
+  {
+   "lid": "frozen-q42",
+   "fact": "",
+   "document": "billing-failed-payment",
+   "leak": "answer-only",
+   "question": "Why do card payments usually fail here?",
+   "answer": "The most common cause is an address mismatch between the card and the billing address rather than a lack of funds."
+  },
+  {
+   "lid": "frozen-q43",
+   "fact": "",
+   "document": "troubleshoot-dock-no-display",
+   "leak": "answer-only",
+   "question": "Only one of my two monitors works through the dock. Is the dock broken?",
+   "answer": "A dock that drives one screen but not the second is almost always a laptop limitation rather than a fault in the dock."
+  },
+  {
+   "lid": "frozen-q44",
+   "fact": "",
+   "document": "troubleshoot-dock-no-display",
+   "leak": "answer-only",
+   "question": "Neither screen is showing anything through the dock. What now?",
+   "answer": "Unplug the dock from power for thirty seconds before reconnecting it, which clears the internal controller state."
+  },
+  {
+   "lid": "frozen-q45",
+   "fact": "",
+   "document": "troubleshoot-dock-power",
+   "leak": "answer-only",
+   "question": "My laptop charges very slowly through the dock. Is that a fault?",
+   "answer": "A laptop that needs more than the dock's rated output will charge slowly or only while asleep, which is expected behaviour and not a fault."
+  },
+  {
+   "lid": "frozen-q46",
+   "fact": "",
+   "document": "troubleshoot-monitor-arm-drift",
+   "leak": "answer-only",
+   "question": "The monitor arm keeps drooping. How do I fix it?",
+   "answer": "A monitor arm that sags needs its gas spring tension increased with the supplied hex key, turning clockwise."
+  },
+  {
+   "lid": "frozen-q47",
+   "fact": "",
+   "document": "troubleshoot-hdmi-flicker",
+   "leak": "answer-only",
+   "question": "The picture keeps dropping out on a long cable run.",
+   "answer": "Flicker at high refresh rates over a run longer than three metres is usually signal loss and needs an active cable."
+  },
+  {
+   "lid": "frozen-q48",
+   "fact": "",
+   "document": "troubleshoot-firmware",
+   "leak": "answer-only",
+   "question": "Should I install the latest firmware to be safe?",
+   "answer": "Firmware should only be updated when a support agent has identified a fault that a specific release fixes."
+  },
+  {
+   "lid": "frozen-q49",
+   "fact": "",
+   "document": "recycling-weee",
+   "leak": "answer-only",
+   "question": "Will you take away my old one?",
+   "answer": "We take back any old item of the same type free of charge when a replacement is delivered, under the WEEE regulations."
+  },
+  {
+   "lid": "frozen-q50",
+   "fact": "",
+   "document": "price-match",
+   "leak": "answer-only",
+   "question": "Do you match prices from auction sites?",
+   "answer": "Marketplace listings, auction sites and clearance stock are excluded from price matching."
+  }
+ ]
+}
