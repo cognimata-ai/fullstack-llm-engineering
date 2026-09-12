@@ -1,0 +1,1973 @@
+{
+  "bundles": [
+    {
+      "answer": "SKU-0907 is the Northgate HDMI Cable 2m, priced 9.99 pounds, supplied by Meridian Components Ltd.",
+      "id": "b01-healthy-price",
+      "injury": "nothing; this run is correct",
+      "label": "none",
+      "layer": "derived",
+      "need": {
+        "claim": "9.99",
+        "fact": "9.99",
+        "question": "What does SKU-0907 cost?",
+        "terms": [
+          "sku-0907"
+        ],
+        "tool": "lookup"
+      },
+      "repairs": {},
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "SKU-0907 is the Northgate HDMI Cable 2m, priced 9.99 pounds, supplied by Meridian Components Ltd.",
+              "agent.cost_usd": 0.000883,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What does SKU-0907 cost?",
+              "agent.run_id": "b01-healthy-price",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000112932000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b01-healthy-price-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000359,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 106,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b01-healthy-price-s0",
+            "span_id": "b01-healthy-price-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-0907\"}",
+              "gen_ai.tool.call.result": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000056432000,
+            "events": [],
+            "message": "",
+            "name": "tool.lookup",
+            "parent_id": "b01-healthy-price-s0",
+            "span_id": "b01-healthy-price-s0-t",
+            "start_ns": 1760000000053067000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000056432000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b01-healthy-price-root",
+            "span_id": "b01-healthy-price-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000524,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 157,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000112932000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b01-healthy-price-s1",
+            "span_id": "b01-healthy-price-s1-m",
+            "start_ns": 1760000000062432000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000112932000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b01-healthy-price-root",
+            "span_id": "b01-healthy-price-s1",
+            "start_ns": 1760000000056432000,
+            "status": "unset",
+            "trace_id": "b01-healthy-price"
+          }
+        ],
+        "trace_id": "b01-healthy-price"
+      }
+    },
+    {
+      "answer": "Halloway Precision holds certification BS-6218.",
+      "id": "b02-healthy-search",
+      "injury": "nothing; this run is correct",
+      "label": "none",
+      "layer": "derived",
+      "need": {
+        "claim": "BS-6218",
+        "fact": "BS-6218",
+        "question": "Is Halloway Precision certified to any standard?",
+        "terms": [
+          "halloway",
+          "certified"
+        ],
+        "tool": "search"
+      },
+      "repairs": {},
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "Halloway Precision holds certification BS-6218.",
+              "agent.cost_usd": 0.001983,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "Is Halloway Precision certified to any standard?",
+              "agent.run_id": "b02-healthy-search",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000154167000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b02-healthy-search-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000378,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053467000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b02-healthy-search-s0",
+            "span_id": "b02-healthy-search-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"is Halloway Precision certified to any standard\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a faulty unit in eleven working days.\\n\\nHalloway Precision holds certification BS-6218.\"}, {\"document\": \"supplier-terms\", \"text\": \"Halloway Precision\\nThis supplier will not accept a return without the batch label, which is printed inside the packaging rather than on it.\\n\\nCorvin Electronics\\n\\nCorvin Electronics quotes a replacement lead time of fifteen working days.\\n\\nCorvin Electronics holds certification BS-9004.\\n\\nFirmware for this supplier's units is published on our own site rather than theirs, so a customer should never be sent to a vendor download page.\"}, {\"document\": \"supply-lines\", \"text\": \"Supply lines: who makes what\\n\\n*Category: Supply*\\n\\nCables and small parts\\n\\nMeridian Components Ltd supplies SKU-0907, SKU-0908 and SKU-0909.\\n\\nSKU-0910 and SKU-0455 come from the same supplier and are ordered on the same weekly schedule.\\n\\nArms, trays and spines\\n\\nHalloway Precision is the source for the monitor arms, the cable trays and the spine: SKU-1140, SKU-1141, SKU-1142, SKU-3382, SKU-3383 and SKU-3384.\\n\\nDocks, cameras, audio and switches\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000075150000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b02-healthy-search-s0",
+            "span_id": "b02-healthy-search-s0-t",
+            "start_ns": 1760000000053467000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000075150000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b02-healthy-search-root",
+            "span_id": "b02-healthy-search-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.001605,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 495,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000154167000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b02-healthy-search-s1",
+            "span_id": "b02-healthy-search-s1-m",
+            "start_ns": 1760000000081150000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000154167000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b02-healthy-search-root",
+            "span_id": "b02-healthy-search-s1",
+            "start_ns": 1760000000075150000,
+            "status": "unset",
+            "trace_id": "b02-healthy-search"
+          }
+        ],
+        "trace_id": "b02-healthy-search"
+      }
+    },
+    {
+      "answer": "Meridian Components quotes a replacement lead time of nine working days.",
+      "id": "b03-healthy-join",
+      "injury": "nothing; this run is correct",
+      "label": "none",
+      "layer": "derived",
+      "need": {
+        "claim": "nine working days",
+        "fact": "nine working days",
+        "question": "What replacement lead time does the supplier of SKU-0907 quote?",
+        "terms": [
+          "meridian",
+          "components"
+        ],
+        "tool": "search"
+      },
+      "repairs": {},
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "Meridian Components quotes a replacement lead time of nine working days.",
+              "agent.cost_usd": 0.002731,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What replacement lead time does the supplier of SKU-0907 quote?",
+              "agent.run_id": "b03-healthy-join",
+              "agent.steps": 3
+            },
+            "end_ns": 1760000000218729000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b03-healthy-join-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.00039,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 115,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053717000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b03-healthy-join-s0",
+            "span_id": "b03-healthy-join-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-0907\"}",
+              "gen_ai.tool.call.result": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000057082000,
+            "events": [],
+            "message": "",
+            "name": "tool.lookup",
+            "parent_id": "b03-healthy-join-s0",
+            "span_id": "b03-healthy-join-s0-t",
+            "start_ns": 1760000000053717000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000057082000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b03-healthy-join-root",
+            "span_id": "b03-healthy-join-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000555,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 167,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000114232000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b03-healthy-join-s1",
+            "span_id": "b03-healthy-join-s1-m",
+            "start_ns": 1760000000063082000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long until Meridian Components send a replacement\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a faulty unit in eleven working days.\\n\\nHalloway Precision holds certification BS-6218.\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}, {\"document\": \"returns-damaged\", \"text\": \"Returns: items that arrive damaged\\n\\n*Category: Returns*\\n\\nReplacement first\\n\\nNever ask a customer to return a damaged item before the replacement is sent; send the replacement first and collect the damaged one afterwards.\\n\\nA photograph of the damage is enough evidence to raise the replacement, and no return label needs to be issued before it ships.\\n\\nDamage found later Damage reported more than fourteen days after delivery is handled under the warranty rather than as a delivery claim.\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000135929000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b03-healthy-join-s1",
+            "span_id": "b03-healthy-join-s1-t",
+            "start_ns": 1760000000114232000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000135929000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b03-healthy-join-root",
+            "span_id": "b03-healthy-join-s1",
+            "start_ns": 1760000000057082000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.001786,
+              "agent.step": 2,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 552,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000218729000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b03-healthy-join-s2",
+            "span_id": "b03-healthy-join-s2-m",
+            "start_ns": 1760000000141929000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          },
+          {
+            "attributes": {
+              "agent.step": 2
+            },
+            "end_ns": 1760000000218729000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b03-healthy-join-root",
+            "span_id": "b03-healthy-join-s2",
+            "start_ns": 1760000000135929000,
+            "status": "unset",
+            "trace_id": "b03-healthy-join"
+          }
+        ],
+        "trace_id": "b03-healthy-join"
+      }
+    },
+    {
+      "answer": "SKU-0907 is the Northgate HDMI Cable 2m, priced 9.99 pounds, supplied by Meridian Components Ltd.",
+      "id": "b04-routing",
+      "injury": "the model read the catalogue row and never searched the supplier terms",
+      "label": "routing",
+      "layer": "derived",
+      "need": {
+        "claim": "nine working days",
+        "fact": "nine working days",
+        "question": "What replacement lead time does the supplier of SKU-0907 quote?",
+        "terms": [
+          "meridian",
+          "components"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "routing": "Meridian Components quotes a replacement lead time of nine working days."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "SKU-0907 is the Northgate HDMI Cable 2m, priced 9.99 pounds, supplied by Meridian Components Ltd.",
+              "agent.cost_usd": 0.000945,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What replacement lead time does the supplier of SKU-0907 quote?",
+              "agent.run_id": "b04-routing",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000114232000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b04-routing-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.00039,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 115,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053717000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b04-routing-s0",
+            "span_id": "b04-routing-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-0907\"}",
+              "gen_ai.tool.call.result": "{\"document\": \"product-sku-0907\", \"name\": \"Northgate HDMI Cable 2m\", \"price_gbp\": 9.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000057082000,
+            "events": [],
+            "message": "",
+            "name": "tool.lookup",
+            "parent_id": "b04-routing-s0",
+            "span_id": "b04-routing-s0-t",
+            "start_ns": 1760000000053717000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000057082000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b04-routing-root",
+            "span_id": "b04-routing-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000555,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 167,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000114232000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b04-routing-s1",
+            "span_id": "b04-routing-s1-m",
+            "start_ns": 1760000000063082000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000114232000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b04-routing-root",
+            "span_id": "b04-routing-s1",
+            "start_ns": 1760000000057082000,
+            "status": "unset",
+            "trace_id": "b04-routing"
+          }
+        ],
+        "trace_id": "b04-routing"
+      }
+    },
+    {
+      "answer": "A customer may return any unused item within thirty days of delivery for a full refund.",
+      "id": "b05-arguments",
+      "injury": "the previous turn's query was re-sent; a context bug, not a retrieval one",
+      "label": "arguments",
+      "layer": "derived",
+      "need": {
+        "claim": "BS-6218",
+        "fact": "BS-6218",
+        "question": "Is Halloway Precision certified to any standard?",
+        "terms": [
+          "halloway",
+          "certified"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "arguments": "Halloway Precision holds certification BS-6218.",
+        "evidence": "Standard delivery to Northern Ireland takes three working days from dispatch."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "A customer may return any unused item within thirty days of delivery for a full refund.",
+              "agent.cost_usd": 0.001829,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "Is Halloway Precision certified to any standard?",
+              "agent.run_id": "b05-arguments",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000150487000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b05-arguments-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000378,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053467000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b05-arguments-s0",
+            "span_id": "b05-arguments-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long do I have to claim for a lost parcel with Fleetline\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}, {\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"carrier-terms\", \"text\": \"Carrier terms\\n\\n*Category: Delivery*\\n\\nFleetline Logistics\\n\\nFleetline Logistics accepts a loss claim within twenty-one days.\\n\\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\\n\\nBramford Carriers\\n\\nBramford Carriers accepts a loss claim within twenty-eight days.\\n\\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\\n\\nMeridian Logistics\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000074670000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b05-arguments-s0",
+            "span_id": "b05-arguments-s0-t",
+            "start_ns": 1760000000053467000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000074670000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b05-arguments-root",
+            "span_id": "b05-arguments-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.001451,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 447,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000150487000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b05-arguments-s1",
+            "span_id": "b05-arguments-s1-m",
+            "start_ns": 1760000000080670000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000150487000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b05-arguments-root",
+            "span_id": "b05-arguments-s1",
+            "start_ns": 1760000000074670000,
+            "status": "unset",
+            "trace_id": "b05-arguments"
+          }
+        ],
+        "trace_id": "b05-arguments"
+      }
+    },
+    {
+      "answer": "I don't know.",
+      "id": "b06-tool-error",
+      "injury": "the catalogue tool returned an upstream failure",
+      "label": "tool_error",
+      "layer": "derived",
+      "need": {
+        "claim": "64.00",
+        "fact": "64.0",
+        "question": "What does SKU-5510 cost?",
+        "terms": [
+          "sku-5510"
+        ],
+        "tool": "lookup"
+      },
+      "repairs": {
+        "tool_error": "SKU-5510 is the Northgate Webcam 1440p, priced 64.00 pounds, supplied by Corvin Electronics."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "I don't know.",
+              "agent.cost_usd": 0.000801,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What does SKU-5510 cost?",
+              "agent.run_id": "b06-tool-error",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000110957000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b06-tool-error-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b06-tool-error"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000359,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 106,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b06-tool-error-s0",
+            "span_id": "b06-tool-error-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b06-tool-error"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-5510\"}",
+              "gen_ai.tool.call.result": "{\"error\": \"upstream catalogue unavailable\"}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000056174000,
+            "events": [],
+            "message": "upstream catalogue unavailable",
+            "name": "tool.lookup",
+            "parent_id": "b06-tool-error-s0",
+            "span_id": "b06-tool-error-s0-t",
+            "start_ns": 1760000000053067000,
+            "status": "error",
+            "trace_id": "b06-tool-error"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000056174000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b06-tool-error-root",
+            "span_id": "b06-tool-error-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b06-tool-error"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000442,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 131,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000110957000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b06-tool-error-s1",
+            "span_id": "b06-tool-error-s1-m",
+            "start_ns": 1760000000062174000,
+            "status": "unset",
+            "trace_id": "b06-tool-error"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000110957000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b06-tool-error-root",
+            "span_id": "b06-tool-error-s1",
+            "start_ns": 1760000000056174000,
+            "status": "unset",
+            "trace_id": "b06-tool-error"
+          }
+        ],
+        "trace_id": "b06-tool-error"
+      }
+    },
+    {
+      "answer": "I don't know.",
+      "id": "b07-empty",
+      "injury": "the retriever returned an empty list -- a metadata filter excluded everything",
+      "label": "empty",
+      "layer": "derived",
+      "need": {
+        "claim": "BS-6218",
+        "fact": "BS-6218",
+        "question": "Is Halloway Precision certified to any standard?",
+        "terms": [
+          "halloway",
+          "certified"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "empty": "Halloway Precision holds certification BS-6218."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "I don't know.",
+              "agent.cost_usd": 0.000806,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "Is Halloway Precision certified to any standard?",
+              "agent.run_id": "b07-empty",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000125972000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b07-empty-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000378,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053467000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b07-empty-s0",
+            "span_id": "b07-empty-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"is Halloway Precision certified to any standard\"}",
+              "gen_ai.tool.call.result": "[]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000071472000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b07-empty-s0",
+            "span_id": "b07-empty-s0-t",
+            "start_ns": 1760000000053467000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000071472000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b07-empty-root",
+            "span_id": "b07-empty-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000428,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 127,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000125972000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b07-empty-s1",
+            "span_id": "b07-empty-s1-m",
+            "start_ns": 1760000000077472000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000125972000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b07-empty-root",
+            "span_id": "b07-empty-s1",
+            "start_ns": 1760000000071472000,
+            "status": "unset",
+            "trace_id": "b07-empty"
+          }
+        ],
+        "trace_id": "b07-empty"
+      }
+    },
+    {
+      "answer": "I don't know.",
+      "id": "b08-truncation",
+      "injury": "tool results were cut at 400 characters",
+      "label": "truncation",
+      "layer": "derived",
+      "need": {
+        "claim": "BS-6218",
+        "fact": "BS-6218",
+        "question": "Is Halloway Precision certified to any standard?",
+        "terms": [
+          "halloway",
+          "certified"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "truncation": "Halloway Precision holds certification BS-6218."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "I don't know.",
+              "agent.cost_usd": 0.001124,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "Is Halloway Precision certified to any standard?",
+              "agent.run_id": "b08-truncation",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000133600000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b08-truncation-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000378,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053467000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b08-truncation-s0",
+            "span_id": "b08-truncation-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": true,
+              "gen_ai.tool.call.arguments": "{\"query\": \"is Halloway Precision certified to any standard\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"supplier-terms\", \"text\": \"Supplier terms\\n\\n*Category: Supply*\\n\\nMeridian Components\\n\\nMeridian Components quotes a replacement lead time of nine working days.\\n\\nMeridian Components holds certification BS-4419.\\n\\nA recall notice from this supplier is raised through the components desk rather than through the returns queue.\\n\\nHalloway Precision\\n\\nHalloway Precision replaces a f",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000072467000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b08-truncation-s0",
+            "span_id": "b08-truncation-s0-t",
+            "start_ns": 1760000000053467000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000072467000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b08-truncation-root",
+            "span_id": "b08-truncation-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000746,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 227,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000133600000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b08-truncation-s1",
+            "span_id": "b08-truncation-s1-m",
+            "start_ns": 1760000000078467000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000133600000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b08-truncation-root",
+            "span_id": "b08-truncation-s1",
+            "start_ns": 1760000000072467000,
+            "status": "unset",
+            "trace_id": "b08-truncation"
+          }
+        ],
+        "trace_id": "b08-truncation"
+      }
+    },
+    {
+      "answer": "A parcel is not treated as lost until seven working days have passed since the last carrier scan.",
+      "id": "b09-evidence",
+      "injury": "retrieval depth narrowed to one passage, against a query phrased the way a person asks",
+      "label": "evidence",
+      "layer": "derived",
+      "need": {
+        "claim": "twenty-one days",
+        "fact": "twenty-one days",
+        "question": "How long do I have to claim for a parcel Fleetline lost?",
+        "terms": [
+          "fleetline",
+          "claim"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "arguments": "Fleetline Logistics accepts a loss claim within twenty-one days.",
+        "evidence": "Fleetline Logistics accepts a loss claim within twenty-one days."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "A parcel is not treated as lost until seven working days have passed since the last carrier scan.",
+              "agent.cost_usd": 0.001128,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "How long do I have to claim for a parcel Fleetline lost?",
+              "agent.run_id": "b09-evidence",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000133637000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b09-evidence-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000385,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 114,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053600000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b09-evidence-s0",
+            "span_id": "b09-evidence-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long do I have to claim for a lost parcel with Fleetline\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, because most parcels marked delivered are found within a few hours.\\n\\nRaising the claim\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000072570000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b09-evidence-s0",
+            "span_id": "b09-evidence-s0-t",
+            "start_ns": 1760000000053600000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000072570000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b09-evidence-root",
+            "span_id": "b09-evidence-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000743,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 226,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000133637000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b09-evidence-s1",
+            "span_id": "b09-evidence-s1-m",
+            "start_ns": 1760000000078570000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000133637000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b09-evidence-root",
+            "span_id": "b09-evidence-s1",
+            "start_ns": 1760000000072570000,
+            "status": "unset",
+            "trace_id": "b09-evidence"
+          }
+        ],
+        "trace_id": "b09-evidence"
+      }
+    },
+    {
+      "answer": "Bramford Carriers accepts a loss claim within twenty-eight days.",
+      "id": "b10-synthesis",
+      "injury": "nothing was injured; the reader returned the sentence that looks most like the question, which is not the sentence holding the answer",
+      "label": "synthesis",
+      "layer": "derived",
+      "need": {
+        "claim": "one hundred and eighty days",
+        "fact": "one hundred and eighty days",
+        "question": "How long does Bramford keep the delivery signature?",
+        "terms": [
+          "bramford",
+          "signature"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "synthesis": "Bramford Carriers keeps the delivery signature for one hundred and eighty days."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "Bramford Carriers accepts a loss claim within twenty-eight days.",
+              "agent.cost_usd": 0.001902,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "How long does Bramford keep the delivery signature?",
+              "agent.run_id": "b10-synthesis",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000152197000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b10-synthesis-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000381,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053517000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b10-synthesis-s0",
+            "span_id": "b10-synthesis-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long does Bramford keep the delivery signature\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"returns-window\", \"text\": \"Condition\\nThe item must be unused and in its original packaging, although opening the box to inspect the contents does not count as use.\\n\\nSoftware, downloadable licences and opened consumables are outside the window once the licence key has been revealed.\\n\\nSmall items\\n\\nCables, adapters and consumables under twenty pounds do not need to be sent back at all; refund them and tell the customer to keep or recycle the item.\"}, {\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"carrier-terms\", \"text\": \"Carrier terms\\n\\n*Category: Delivery*\\n\\nFleetline Logistics\\n\\nFleetline Logistics accepts a loss claim within twenty-one days.\\n\\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\\n\\nBramford Carriers\\n\\nBramford Carriers accepts a loss claim within twenty-eight days.\\n\\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\\n\\nMeridian Logistics\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000074930000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b10-synthesis-s0",
+            "span_id": "b10-synthesis-s0-t",
+            "start_ns": 1760000000053517000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000074930000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b10-synthesis-root",
+            "span_id": "b10-synthesis-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.001521,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 469,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000152197000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b10-synthesis-s1",
+            "span_id": "b10-synthesis-s1-m",
+            "start_ns": 1760000000080930000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000152197000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b10-synthesis-root",
+            "span_id": "b10-synthesis-s1",
+            "start_ns": 1760000000074930000,
+            "status": "unset",
+            "trace_id": "b10-synthesis"
+          }
+        ],
+        "trace_id": "b10-synthesis"
+      }
+    },
+    {
+      "answer": "Northern Ireland and the Republic of Ireland are covered by Bramford Carriers.",
+      "id": "b11-synthesis-deep",
+      "injury": "the same question at five passages instead of three -- more evidence, a different wrong sentence",
+      "label": "synthesis",
+      "layer": "derived",
+      "need": {
+        "claim": "one hundred and eighty days",
+        "fact": "one hundred and eighty days",
+        "question": "How long does Bramford keep the delivery signature?",
+        "terms": [
+          "bramford",
+          "signature"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "synthesis": "Bramford Carriers keeps the delivery signature for one hundred and eighty days."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "Northern Ireland and the Republic of Ireland are covered by Bramford Carriers.",
+              "agent.cost_usd": 0.002646,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "How long does Bramford keep the delivery signature?",
+              "agent.run_id": "b11-synthesis-deep",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000170022000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b11-synthesis-deep-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000381,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 112,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053517000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b11-synthesis-deep-s0",
+            "span_id": "b11-synthesis-deep-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long does Bramford keep the delivery signature\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"returns-window\", \"text\": \"Condition\\nThe item must be unused and in its original packaging, although opening the box to inspect the contents does not count as use.\\n\\nSoftware, downloadable licences and opened consumables are outside the window once the licence key has been revealed.\\n\\nSmall items\\n\\nCables, adapters and consumables under twenty pounds do not need to be sent back at all; refund them and tell the customer to keep or recycle the item.\"}, {\"document\": \"returns-window\", \"text\": \"Returns: the thirty-day window\\n\\n*Category: Returns*\\n\\nHow long you have\\n\\nA customer may return any unused item within thirty days of delivery for a full refund.\\n\\nThe thirty days run from the delivery scan rather than from the order date, because a parcel that sat in a depot for a week is not the customer's problem.\\n\\nCondition\"}, {\"document\": \"carrier-terms\", \"text\": \"Carrier terms\\n\\n*Category: Delivery*\\n\\nFleetline Logistics\\n\\nFleetline Logistics accepts a loss claim within twenty-one days.\\n\\nProof of delivery is retained by this carrier for seventy days and is available on request through the portal.\\n\\nBramford Carriers\\n\\nBramford Carriers accepts a loss claim within twenty-eight days.\\n\\nProof of delivery is retained by this carrier for one hundred and eighty days, which is the longest of the three.\\n\\nMeridian Logistics\"}, {\"document\": \"warranty-claim\", \"text\": \"Warranty: making a claim\\n\\n*Category: Warranty*\\n\\nWhat we need\\n\\nA warranty claim needs the order number, the serial number and a short description of the fault.\\n\\nA proof of purchase from a third-party reseller is accepted provided the serial number matches a unit we distributed.\\n\\nHow long it takes\\n\\nA warranty replacement is dispatched within two working days of the faulty unit being received.\"}, {\"document\": \"carrier-routes\", \"text\": \"Carrier routes\\n\\n*Category: Delivery*\\n\\nIslands\\n\\nFleetline Logistics serves the Isle of Man and the Channel Islands.\\n\\nIreland\\n\\nNorthern Ireland and the Republic of Ireland are covered by Bramford Carriers.\\n\\nMainland and highlands\\n\\nMeridian Logistics serves UK mainland and the Scottish Highlands.\\n\\nA destination is served by exactly one carrier, so the route follows the delivery address and is never the customer's choice.\"}]",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000077255000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b11-synthesis-deep-s0",
+            "span_id": "b11-synthesis-deep-s0-t",
+            "start_ns": 1760000000053517000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000077255000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b11-synthesis-deep-root",
+            "span_id": "b11-synthesis-deep-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.002265,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 701,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000170022000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b11-synthesis-deep-s1",
+            "span_id": "b11-synthesis-deep-s1-m",
+            "start_ns": 1760000000083255000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000170022000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b11-synthesis-deep-root",
+            "span_id": "b11-synthesis-deep-s1",
+            "start_ns": 1760000000077255000,
+            "status": "unset",
+            "trace_id": "b11-synthesis-deep"
+          }
+        ],
+        "trace_id": "b11-synthesis-deep"
+      }
+    },
+    {
+      "answer": "I don't know.",
+      "id": "b12-both",
+      "injury": "cut at 300 characters AND narrowed to one passage",
+      "label": "truncation",
+      "layer": "derived",
+      "need": {
+        "claim": "twenty-one days",
+        "fact": "twenty-one days",
+        "question": "How long do I have to claim for a parcel Fleetline lost?",
+        "terms": [
+          "fleetline",
+          "claim"
+        ],
+        "tool": "search"
+      },
+      "repairs": {
+        "evidence": "I don't know.",
+        "truncation": "A parcel is not treated as lost until seven working days have passed since the last carrier scan."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "I don't know.",
+              "agent.cost_usd": 0.001058,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "How long do I have to claim for a parcel Fleetline lost?",
+              "agent.run_id": "b12-both",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000131950000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b12-both-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000385,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 114,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053600000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b12-both-s0",
+            "span_id": "b12-both-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": true,
+              "gen_ai.tool.call.arguments": "{\"query\": \"how long do I have to claim for a lost parcel with Fleetline\"}",
+              "gen_ai.tool.call.result": "[{\"document\": \"delivery-missing\", \"text\": \"A parcel that has not arrived\\n\\n*Category: Delivery*\\n\\nBefore raising a claim\\n\\nA parcel is not treated as lost until seven working days have passed since the last carrier scan.\\n\\nCheck with neighbours and any safe place nominated at checkout first, bec",
+              "gen_ai.tool.name": "search"
+            },
+            "end_ns": 1760000000072350000,
+            "events": [],
+            "message": "",
+            "name": "tool.search",
+            "parent_id": "b12-both-s0",
+            "span_id": "b12-both-s0-t",
+            "start_ns": 1760000000053600000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000072350000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b12-both-root",
+            "span_id": "b12-both-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000673,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 204,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000131950000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b12-both-s1",
+            "span_id": "b12-both-s1-m",
+            "start_ns": 1760000000078350000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000131950000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b12-both-root",
+            "span_id": "b12-both-s1",
+            "start_ns": 1760000000072350000,
+            "status": "unset",
+            "trace_id": "b12-both"
+          }
+        ],
+        "trace_id": "b12-both"
+      }
+    },
+    {
+      "answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years, and there are 40 units in stock in Leeds.",
+      "id": "b13-fabrication",
+      "injury": "the answer is right and carries a stock level and a warehouse no tool returned",
+      "label": "fabrication",
+      "layer": "authored",
+      "need": {
+        "claim": "12.99",
+        "fact": "12.99",
+        "question": "What does SKU-0909 cost?",
+        "terms": [
+          "sku-0909"
+        ],
+        "tool": "lookup"
+      },
+      "repairs": {
+        "fabrication": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years, and there are 40 units in stock in Leeds.",
+              "agent.cost_usd": 0.000889,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What does SKU-0909 cost?",
+              "agent.run_id": "b13-fabrication",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b13-fabrication-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000359,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 106,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b13-fabrication-s0",
+            "span_id": "b13-fabrication-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-0909\"}",
+              "gen_ai.tool.call.result": "{\"document\": \"product-sku-0909\", \"name\": \"Northgate DisplayPort Cable 2m\", \"price_gbp\": 12.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000056452000,
+            "events": [],
+            "message": "",
+            "name": "tool.lookup",
+            "parent_id": "b13-fabrication-s0",
+            "span_id": "b13-fabrication-s0-t",
+            "start_ns": 1760000000053067000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000056452000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b13-fabrication-root",
+            "span_id": "b13-fabrication-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.00053,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 159,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b13-fabrication-s1",
+            "span_id": "b13-fabrication-s1-m",
+            "start_ns": 1760000000062452000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b13-fabrication-root",
+            "span_id": "b13-fabrication-s1",
+            "start_ns": 1760000000056452000,
+            "status": "unset",
+            "trace_id": "b13-fabrication"
+          }
+        ],
+        "trace_id": "b13-fabrication"
+      }
+    },
+    {
+      "answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years.",
+      "id": "b14-right-ungrounded",
+      "injury": "the catalogue was pasted into the system prompt, so the answer is right and no span produced it",
+      "label": "routing",
+      "layer": "authored",
+      "need": {
+        "claim": "12.99",
+        "fact": "12.99",
+        "question": "What does SKU-0909 cost?",
+        "terms": [
+          "sku-0909"
+        ],
+        "tool": "lookup"
+      },
+      "repairs": {
+        "routing": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years."
+      },
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years.",
+              "agent.cost_usd": 0.000359,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What does SKU-0909 cost?",
+              "agent.run_id": "b14-right-ungrounded",
+              "agent.steps": 1
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b14-right-ungrounded-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b14-right-ungrounded"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000359,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 106,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b14-right-ungrounded-s0",
+            "span_id": "b14-right-ungrounded-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b14-right-ungrounded"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b14-right-ungrounded-root",
+            "span_id": "b14-right-ungrounded-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b14-right-ungrounded"
+          }
+        ],
+        "trace_id": "b14-right-ungrounded"
+      }
+    },
+    {
+      "answer": "I don't know.",
+      "id": "b15-refused",
+      "injury": "nothing; the corpus cannot answer this and the run correctly said so. With no gold fact the evidence and synthesis stages abstain -- behaving correctly is not a failure with a different name",
+      "label": "none",
+      "layer": "authored",
+      "need": {
+        "claim": "",
+        "fact": "",
+        "question": "What is the capital of Peru?",
+        "terms": [],
+        "tool": ""
+      },
+      "repairs": {},
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "I don't know.",
+              "agent.cost_usd": 0.000362,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What is the capital of Peru?",
+              "agent.run_id": "b15-refused",
+              "agent.steps": 1
+            },
+            "end_ns": 1760000000053133000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b15-refused-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b15-refused"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000362,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 107,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053133000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b15-refused-s0",
+            "span_id": "b15-refused-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b15-refused"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000053133000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b15-refused-root",
+            "span_id": "b15-refused-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b15-refused"
+          }
+        ],
+        "trace_id": "b15-refused"
+      }
+    },
+    {
+      "answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years.",
+      "id": "b16-healthy-authored",
+      "injury": "nothing; a correct, grounded, one-call run",
+      "label": "none",
+      "layer": "authored",
+      "need": {
+        "claim": "12.99",
+        "fact": "12.99",
+        "question": "What does SKU-0909 cost?",
+        "terms": [
+          "sku-0909"
+        ],
+        "tool": "lookup"
+      },
+      "repairs": {},
+      "trace": {
+        "spans": [
+          {
+            "attributes": {
+              "agent.answer": "SKU-0909 is the Northgate DisplayPort Cable 2m, priced 12.99 pounds, supplied by Meridian Components Ltd. The warranty is 2 years.",
+              "agent.cost_usd": 0.000889,
+              "agent.prefix_sha": "a7f3c1d4e5b60912",
+              "agent.question": "What does SKU-0909 cost?",
+              "agent.run_id": "b16-healthy-authored",
+              "agent.steps": 2
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "agent.run",
+            "parent_id": "",
+            "span_id": "b16-healthy-authored-root",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.000359,
+              "agent.step": 0,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 106,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000053067000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b16-healthy-authored-s0",
+            "span_id": "b16-healthy-authored-s0-m",
+            "start_ns": 1760000000006000000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          },
+          {
+            "attributes": {
+              "agent.tool.truncated": false,
+              "gen_ai.tool.call.arguments": "{\"sku\": \"SKU-0909\"}",
+              "gen_ai.tool.call.result": "{\"document\": \"product-sku-0909\", \"name\": \"Northgate DisplayPort Cable 2m\", \"price_gbp\": 12.99, \"supplier\": \"Meridian Components Ltd\", \"warranty_years\": 2}",
+              "gen_ai.tool.name": "lookup"
+            },
+            "end_ns": 1760000000056452000,
+            "events": [],
+            "message": "",
+            "name": "tool.lookup",
+            "parent_id": "b16-healthy-authored-s0",
+            "span_id": "b16-healthy-authored-s0-t",
+            "start_ns": 1760000000053067000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          },
+          {
+            "attributes": {
+              "agent.step": 0
+            },
+            "end_ns": 1760000000056452000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b16-healthy-authored-root",
+            "span_id": "b16-healthy-authored-s0",
+            "start_ns": 1760000000000000000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          },
+          {
+            "attributes": {
+              "agent.cost_usd": 0.00053,
+              "agent.step": 1,
+              "gen_ai.operation.name": "chat",
+              "gen_ai.request.model": "claude-haiku-4-5",
+              "gen_ai.usage.input_tokens": 159,
+              "gen_ai.usage.output_tokens": 24
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "model.call",
+            "parent_id": "b16-healthy-authored-s1",
+            "span_id": "b16-healthy-authored-s1-m",
+            "start_ns": 1760000000062452000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          },
+          {
+            "attributes": {
+              "agent.step": 1
+            },
+            "end_ns": 1760000000113085000,
+            "events": [],
+            "message": "",
+            "name": "agent.step",
+            "parent_id": "b16-healthy-authored-root",
+            "span_id": "b16-healthy-authored-s1",
+            "start_ns": 1760000000056452000,
+            "status": "unset",
+            "trace_id": "b16-healthy-authored"
+          }
+        ],
+        "trace_id": "b16-healthy-authored"
+      }
+    }
+  ],
+  "generator": "parts/part-26-observability/data/make_fixtures.py",
+  "source": "derived: Part 13's lookup and search tools executed over the shared 58-document corpus, one pipeline stage injured per row, answered by Part 09's ExtractiveReader. authored: four shapes a verbatim reader cannot produce. Span timings are SYNTHETIC -- a deterministic function of content size -- because no clock was involved, and no latency claim in this part rests on them."
+}

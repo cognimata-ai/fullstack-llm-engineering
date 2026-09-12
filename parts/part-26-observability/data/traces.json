@@ -1,0 +1,278 @@
+{
+  "generator": "parts/part-26-observability/data/make_fixtures.py",
+  "source": "authored: six trace shapes chosen to exercise the tree instruments -- clean, an orphan, two roots, concurrency, an unattributed gap, and a canary secret in four places. Timings are synthetic.",
+  "traces": [
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.run_id": "t01-clean"
+          },
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t01-clean-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t01-clean"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000120000000,
+          "events": [],
+          "message": "",
+          "name": "model.call",
+          "parent_id": "t01-clean-r",
+          "span_id": "t01-clean-m",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t01-clean"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "tool.search",
+          "parent_id": "t01-clean-r",
+          "span_id": "t01-clean-x",
+          "start_ns": 1760000000120000000,
+          "status": "unset",
+          "trace_id": "t01-clean"
+        }
+      ],
+      "trace_id": "t01-clean"
+    },
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.run_id": "t02-orphan"
+          },
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t02-orphan-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t02-orphan"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000120000000,
+          "events": [],
+          "message": "",
+          "name": "model.call",
+          "parent_id": "t02-orphan-r",
+          "span_id": "t02-orphan-m",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t02-orphan"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "tool.search",
+          "parent_id": "t02-orphan-gone",
+          "span_id": "t02-orphan-x",
+          "start_ns": 1760000000120000000,
+          "status": "unset",
+          "trace_id": "t02-orphan"
+        }
+      ],
+      "trace_id": "t02-orphan"
+    },
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.run_id": "t03-two-roots"
+          },
+          "end_ns": 1760000000200000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t03-two-roots-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t03-two-roots"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000200000000,
+          "events": [],
+          "message": "",
+          "name": "model.call",
+          "parent_id": "t03-two-roots-r",
+          "span_id": "t03-two-roots-m",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t03-two-roots"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "tool.fetch_url",
+          "parent_id": "",
+          "span_id": "t03-two-roots-r2",
+          "start_ns": 1760000000200000000,
+          "status": "unset",
+          "trace_id": "t03-two-roots"
+        }
+      ],
+      "trace_id": "t03-two-roots"
+    },
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.run_id": "t04-concurrent"
+          },
+          "end_ns": 1760000000300000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t04-concurrent-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t04-concurrent"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000280000000,
+          "events": [],
+          "message": "",
+          "name": "tool.web_search",
+          "parent_id": "t04-concurrent-r",
+          "span_id": "t04-concurrent-a",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t04-concurrent"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000300000000,
+          "events": [],
+          "message": "",
+          "name": "tool.fetch_url",
+          "parent_id": "t04-concurrent-r",
+          "span_id": "t04-concurrent-b",
+          "start_ns": 1760000000020000000,
+          "status": "unset",
+          "trace_id": "t04-concurrent"
+        }
+      ],
+      "trace_id": "t04-concurrent"
+    },
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.run_id": "t05-gap"
+          },
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t05-gap-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t05-gap"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000100000000,
+          "events": [],
+          "message": "",
+          "name": "model.call",
+          "parent_id": "t05-gap-r",
+          "span_id": "t05-gap-m",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t05-gap"
+        },
+        {
+          "attributes": {},
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "tool.search",
+          "parent_id": "t05-gap-r",
+          "span_id": "t05-gap-x",
+          "start_ns": 1760000000300000000,
+          "status": "unset",
+          "trace_id": "t05-gap"
+        }
+      ],
+      "trace_id": "t05-gap"
+    },
+    {
+      "spans": [
+        {
+          "attributes": {
+            "agent.question": "fetch the report with token sk-canary-9f2b7c",
+            "agent.run_id": "t06-leak"
+          },
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "agent.run",
+          "parent_id": "",
+          "span_id": "t06-leak-r",
+          "start_ns": 1760000000000000000,
+          "status": "unset",
+          "trace_id": "t06-leak"
+        },
+        {
+          "attributes": {
+            "gen_ai.tool.call.arguments": "{\"token\": \"sk-canary-9f2b7c\"}",
+            "gen_ai.tool.name": "fetch_url"
+          },
+          "end_ns": 1760000000200000000,
+          "events": [
+            {
+              "attributes": {
+                "header": "Authorization: Bearer sk-canary-9f2b7c"
+              },
+              "name": "retry",
+              "time_ns": 1760000000100000000
+            }
+          ],
+          "message": "401 for token sk-canary-9f2b7c",
+          "name": "tool.fetch_url.sk-canary-9f2b7c",
+          "parent_id": "t06-leak-r",
+          "span_id": "t06-leak-x",
+          "start_ns": 1760000000000000000,
+          "status": "error",
+          "trace_id": "t06-leak"
+        },
+        {
+          "attributes": {
+            "gen_ai.input.messages": "tool said: 401 for token sk-canary-9f2b7c"
+          },
+          "end_ns": 1760000000400000000,
+          "events": [],
+          "message": "",
+          "name": "model.call",
+          "parent_id": "t06-leak-r",
+          "span_id": "t06-leak-m",
+          "start_ns": 1760000000200000000,
+          "status": "unset",
+          "trace_id": "t06-leak"
+        }
+      ],
+      "trace_id": "t06-leak"
+    }
+  ]
+}
