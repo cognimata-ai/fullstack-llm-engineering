@@ -92,6 +92,16 @@ grade-solution:  ## Grade every exercise against its solution.py — CI runs thi
 .PHONY: check
 check: lint types test grade-solution  ## Everything CI runs, except notebooks
 
+WEB := parts/part-31-user-facing/capstone/web
+
+.PHONY: web
+web:  ## Type-check, test and rebuild Part 31's TypeScript front end; fail if dist/ is stale (needs Node 24)
+	cd $(WEB) && npm ci --no-audit --no-fund
+	cd $(WEB) && npx tsc -p tsconfig.json --noEmit
+	cd $(WEB) && npm test
+	cd $(WEB) && npx tsc -p tsconfig.json
+	git diff --exit-code -- $(WEB)/dist
+
 # --- notebooks ---------------------------------------------------------------
 
 .PHONY: notebooks
