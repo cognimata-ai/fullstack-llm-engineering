@@ -1,0 +1,132 @@
+:root {
+  --ink: #1d1d1f;
+  --muted: #5f6368;
+  --line: #d8dade;
+  --paper: #fbfbfa;
+  --accent: #2f5bd3;
+  --warn: #9a5b00;
+  --bad: #b3261e;
+  font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+  color: var(--ink);
+  background: var(--paper);
+}
+
+body {
+  margin: 0;
+  padding: 0 16px;
+}
+
+header,
+main {
+  max-width: 46rem;
+  margin: 0 auto;
+}
+
+header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.25rem 0 0.5rem;
+  border-bottom: 1px solid var(--line);
+}
+
+h1 {
+  font-size: 1.25rem;
+  margin: 0;
+}
+
+.badge {
+  font-size: 0.8rem;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+}
+
+#transcript {
+  list-style: none;
+  padding: 0;
+}
+
+.turn {
+  padding: 1rem 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.question {
+  font-weight: 600;
+  margin: 0 0 0.5rem;
+}
+
+.answer {
+  white-space: pre-wrap;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.answer.pending:empty::after {
+  content: "...";
+  color: var(--muted);
+}
+
+.cite {
+  color: var(--accent);
+  text-decoration: none;
+  font-size: 0.85em;
+}
+
+.cite.dangling {
+  color: var(--bad);
+  text-decoration: line-through;
+}
+
+.note {
+  margin: 0.5rem 0 0;
+  font-size: 0.9rem;
+}
+
+.turn.partial .note,
+.turn.unchanged .note {
+  color: var(--warn);
+}
+
+.turn.errored .note {
+  color: var(--bad);
+}
+
+.sources {
+  font-size: 0.85rem;
+  color: var(--muted);
+  padding-left: 1.25rem;
+}
+
+.meta {
+  font-size: 0.75rem;
+  color: var(--muted);
+  font-family: ui-monospace, monospace;
+  overflow-wrap: anywhere;
+}
+
+.warning {
+  color: var(--warn);
+  border-left: 3px solid var(--warn);
+  padding-left: 0.75rem;
+}
+
+form {
+  display: grid;
+  gap: 0.5rem;
+  padding: 1rem 0 2rem;
+}
+
+textarea {
+  width: 100%;
+  box-sizing: border-box;
+  font: inherit;
+  padding: 0.5rem;
+}
+
+.actions {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}

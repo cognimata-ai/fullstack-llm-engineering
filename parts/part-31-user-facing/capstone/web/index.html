@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>fsllm v0.31 -- ask the knowledge base</title>
+    <link rel="stylesheet" href="style.css">
+  </head>
+  <body>
+    <header>
+      <h1>Ask the knowledge base</h1>
+      <span id="release" class="badge">release ...</span>
+    </header>
+    <main>
+      <p id="mixed" class="warning" hidden>
+        This conversation was answered by more than one release. Earlier answers came
+        from a version that is no longer serving.
+      </p>
+      <ol id="transcript"></ol>
+      <form id="ask">
+        <label for="question">Question</label>
+        <textarea id="question" rows="2" required placeholder="How much is the Northgate HDMI Cable 5m?"></textarea>
+        <div class="actions">
+          <button type="submit">Ask</button>
+          <button type="button" id="reset">New conversation</button>
+        </div>
+      </form>
+    </main>
+    <script type="module" src="dist/app.js"></script>
+  </body>
+</html>

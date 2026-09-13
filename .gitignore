@@ -61,3 +61,10 @@ models/
 .DS_Store
 .idea/
 .vscode/
+
+# --- the Part 31 front end ----------------------------------------------------
+# node_modules is installed from package-lock.json; dist/ is committed on purpose,
+# so the page runs from a fresh clone with no npm at all. CI rebuilds it and fails
+# if the committed copy is stale.
+node_modules/
+!parts/*/capstone/web/dist/
