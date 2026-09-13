@@ -33,6 +33,7 @@ from fsllm.errors import (
     ProviderError,
     RefusalError,
     RetryExhausted,
+    StreamInterrupted,
     TransientError,
 )
 from fsllm.harness import llm_call
@@ -85,6 +86,7 @@ __all__ = [
     "RetryPolicy",
     "SchemaViolation",
     "Settings",
+    "StreamInterrupted",
     "Structured",
     "TokenCount",
     "ToolCall",

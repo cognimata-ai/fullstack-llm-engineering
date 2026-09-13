@@ -38,10 +38,13 @@ time-to-first-token by most of what it removed. Everybody quotes the money and
 implies the clock.
 
 Which brings the last instrument. :func:`absent` asks which of these numbers the
-records this repository already produces can actually give you, and the answer
-for ``ttft`` is **none** -- there is no field for it in :class:`fsllm.types.Completion`,
-in :class:`fsllm.agent.ToolResult`, or in any of the forty-one repositories.
-The number that decides whether a chat feels fast is the one nobody records.
+records this repository already produces can actually give you. Written for Part
+27, the answer for ``ttft`` was **none** -- no field for it in
+:class:`fsllm.types.Completion`, in :class:`fsllm.agent.ToolResult`, or in any of
+the forty-one repositories. The number that decides whether a chat feels fast was
+the one nobody recorded. Part 31 streamed the harness and added
+``Completion.first_text_s``, which is the move from ``none`` to ``record`` that
+:func:`absent` computes rather than asserts.
 
 Authored here. Nothing in this module reaches a network, a clock or a model:
 every function takes the durations it works on as an argument.

@@ -1,0 +1,234 @@
+{
+ "source": "derived: Part 10's authored follow-ups, retrieved with BM25 over the shared corpus",
+ "generator": "make_fixtures.py",
+ "retriever": "bm25 k=5, structural chunks of 70 words with headings, 6000-character context",
+ "corpus_sha256": "28ead6cf07a0b5bb4bd3c6006f38d5469b536bef8da7b5d0220ce790b563659e",
+ "part10_corpus_sha256": "40cd7547d6350d799af96a6af0d7ab3eff886772876706988e1d79dbe325df6f",
+ "totals": {
+  "question": 0,
+  "history": 5,
+  "rewritten": 5
+ },
+ "conversations": [
+  {
+   "cid": "f1",
+   "topic": "product price",
+   "fact": "17.49",
+   "doc_id": "product-sku-0908",
+   "modes": {
+    "question": {
+     "query": "How much is it?",
+     "found": false,
+     "gold_retrieved": false,
+     "doc_ids": [
+      "delivery-collection",
+      "fees-surcharges",
+      "warranty-claim",
+      "billing-payment-methods",
+      "returns-window"
+     ]
+    },
+    "history": {
+     "query": "How long is the warranty on the Northgate HDMI Cable 5m? How much is it?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-0908",
+      "product-sku-0908",
+      "warranty-claim",
+      "product-sku-0908",
+      "product-sku-0908"
+     ]
+    },
+    "rewritten": {
+     "query": "How much does the Northgate HDMI Cable 5m cost?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-0908",
+      "product-sku-0908",
+      "product-sku-0908",
+      "product-sku-0908",
+      "product-sku-0907"
+     ]
+    }
+   }
+  },
+  {
+   "cid": "f2",
+   "topic": "product warranty",
+   "fact": "5-year",
+   "doc_id": "product-sku-1140",
+   "modes": {
+    "question": {
+     "query": "What is the warranty on it?",
+     "found": false,
+     "gold_retrieved": false,
+     "doc_ids": [
+      "warranty-standard",
+      "warranty-claim",
+      "product-sku-7713",
+      "product-sku-2203",
+      "product-sku-3384"
+     ]
+    },
+    "history": {
+     "query": "What does the Northgate Monitor Arm Dual cost? What is the warranty on it?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1141"
+     ]
+    },
+    "rewritten": {
+     "query": "How long is the warranty on the Northgate Monitor Arm Dual?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1140",
+      "product-sku-1141"
+     ]
+    }
+   }
+  },
+  {
+   "cid": "f3",
+   "topic": "refund timing",
+   "fact": "five",
+   "doc_id": "refunds-timing",
+   "modes": {
+    "question": {
+     "query": "How long for the money to come back?",
+     "found": false,
+     "gold_retrieved": false,
+     "doc_ids": [
+      "returns-window",
+      "fees-surcharges",
+      "recycling-weee",
+      "warranty-claim",
+      "delivery-collection"
+     ]
+    },
+    "history": {
+     "query": "When is my card actually charged? How long for the money to come back?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "fees-surcharges",
+      "refunds-timing",
+      "billing-payment-methods",
+      "recycling-weee",
+      "fees-surcharges"
+     ]
+    },
+    "rewritten": {
+     "query": "How long does a card refund take to reach the account?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "refunds-timing",
+      "returns-window",
+      "recycling-weee",
+      "returns-window",
+      "warranty-claim"
+     ]
+    }
+   }
+  },
+  {
+   "cid": "f4",
+   "topic": "extended warranty",
+   "fact": "ninety",
+   "doc_id": "warranty-extended",
+   "modes": {
+    "question": {
+     "query": "How long do I have to buy one?",
+     "found": false,
+     "gold_retrieved": false,
+     "doc_ids": [
+      "returns-window",
+      "returns-clauses",
+      "warranty-escalation",
+      "fees-surcharges",
+      "warranty-claim"
+     ]
+    },
+    "history": {
+     "query": "How long does an extended warranty add to the standard cover? How long do I have to buy one?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "warranty-extended",
+      "returns-window",
+      "warranty-escalation",
+      "warranty-claim",
+      "warranty-standard"
+     ]
+    },
+    "rewritten": {
+     "query": "How long after delivery may an extended warranty be bought?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "warranty-extended",
+      "returns-window",
+      "returns-clauses",
+      "warranty-claim",
+      "returns-damaged"
+     ]
+    }
+   }
+  },
+  {
+   "cid": "f5",
+   "topic": "product price",
+   "fact": "119.00",
+   "doc_id": "product-sku-5512",
+   "modes": {
+    "question": {
+     "query": "And what does it cost?",
+     "found": false,
+     "gold_retrieved": false,
+     "doc_ids": [
+      "delivery-missing",
+      "warranty-standard",
+      "returns-clauses",
+      "warranty-escalation",
+      "fees-surcharges"
+     ]
+    },
+    "history": {
+     "query": "How long is the warranty on the Northgate Webcam 4K? And what does it cost?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-5512",
+      "warranty-claim",
+      "product-sku-5512",
+      "product-sku-5512",
+      "product-sku-5512"
+     ]
+    },
+    "rewritten": {
+     "query": "What does the Northgate Webcam 4K sell for?",
+     "found": true,
+     "gold_retrieved": true,
+     "doc_ids": [
+      "product-sku-5512",
+      "product-sku-5512",
+      "product-sku-5512",
+      "product-sku-5512",
+      "product-sku-5510"
+     ]
+    }
+   }
+  }
+ ]
+}

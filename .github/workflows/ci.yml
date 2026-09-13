@@ -33,6 +33,27 @@ jobs:
         # rotted into unsolvable, and nobody notices until a learner is stuck.
         run: make grade-solution
 
+  web:
+    name: browser front end
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - name: Type-check, test, and check the committed build is current
+        # The page's receiver is held to the same conformance corpus as
+        # fsllm.receive, every two-read cut of every stream included. dist/ is
+        # committed so the page runs from a fresh clone with no npm; this fails
+        # if it no longer matches src/.
+        working-directory: parts/part-31-user-facing/capstone/web
+        run: |
+          npm ci --no-audit --no-fund
+          npx tsc -p tsconfig.json --noEmit
+          npm test
+          npx tsc -p tsconfig.json
+          git diff --exit-code -- dist
+
   notebooks:
     name: execute notebooks
     runs-on: ubuntu-latest

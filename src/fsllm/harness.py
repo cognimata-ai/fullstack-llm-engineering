@@ -22,17 +22,23 @@ The ordering inside is deliberate:
 4. Price the real usage and record it.
 
 Reserving after the call would make the gate a report.
+
+From Part 31 the call can be streamed, and that adds one rule to the ladder:
+**the commit point precedes the retry**. The first piece of text handed to
+``on_text`` is the moment the caller may have shown somebody an answer, and a
+re-sent request streams its answer from the first word again. So the ladder
+retries freely up to that piece and never after it.
 """
 
 from __future__ import annotations
 
 import time
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from fsllm.caching import CachePolicy
 from fsllm.config import Path, Settings, get_settings
-from fsllm.errors import ConfigError
+from fsllm.errors import ConfigError, ProviderError, StreamInterrupted
 from fsllm.meter import CostMeter, session_meter
 from fsllm.pricing import cost_usd, estimate_tokens, spec_for
 from fsllm.providers import Provider, get_provider
@@ -103,6 +109,7 @@ def llm_call(
     tag: str | None = None,
     provider: Provider | None = None,
     settings: Settings | None = None,
+    on_text: Callable[[str], None] | None = None,
 ) -> Completion:
     """Call a model on whichever path is configured, and account for it.
 
@@ -137,6 +144,11 @@ def llm_call(
         provider: Inject an adapter directly, bypassing path selection. This is
             how tests drive the harness without touching the environment.
         settings: Inject settings, likewise.
+        on_text: Called with each piece of text as the model produces it, which
+            makes the call streamed. Joining every piece gives
+            ``Completion.text``, and ``Completion.first_text_s`` records when the
+            first one arrived. Tool calls are assembled from their fragments and
+            never handed to it.
 
     Returns:
         A :class:`~fsllm.types.Completion`.
@@ -144,6 +156,8 @@ def llm_call(
     Raises:
         BudgetExceeded: Before the request is sent, when it would breach the cap.
         RetryExhausted: Every attempt raised a transient error.
+        StreamInterrupted: A provider failure after text had already been handed
+            to ``on_text``. Never retried: see the module docstring.
         ProviderError: A non-retryable provider failure.
         ConfigError: The request is invalid for the chosen model or path.
     """
@@ -181,23 +195,52 @@ def llm_call(
         scoped = settings if path is None else settings.model_copy(update={"path": resolved_path})
         provider = get_provider(scoped)
 
+    delivered: list[str] = []
+    first_at: list[float] = []
     started = time.perf_counter()
-    result, attempts = retry_call(
-        lambda: provider.complete(
-            messages,
-            model=model,
-            max_tokens=max_tokens,
-            temperature=temperature,
-            seed=seed,
-            stop=stop,
-            timeout_s=timeout_s,
-            tools=tools,
-            tool_choice=tool_choice,
-            output_schema=output_schema,
-            cache=cache,
-        ),
-        policy=_policy(settings),
-    )
+
+    def emit(piece: str) -> None:
+        # The first piece handed over is the commit point. From here the caller
+        # may have shown somebody text, and nothing may be sent again.
+        if not piece:
+            return
+        if not first_at:
+            first_at.append(time.perf_counter() - started)
+        delivered.append(piece)
+        if on_text is not None:
+            on_text(piece)
+
+    streaming: dict[str, Any] = {} if on_text is None else {"on_text": emit}
+    try:
+        result, attempts = retry_call(
+            lambda: provider.complete(
+                messages,
+                model=model,
+                max_tokens=max_tokens,
+                temperature=temperature,
+                seed=seed,
+                stop=stop,
+                timeout_s=timeout_s,
+                tools=tools,
+                tool_choice=tool_choice,
+                output_schema=output_schema,
+                cache=cache,
+                **streaming,
+            ),
+            policy=_policy(settings),
+            committed=lambda: bool(delivered),
+        )
+    except ProviderError as exc:
+        if not delivered or isinstance(exc, StreamInterrupted):
+            raise
+        raise StreamInterrupted(
+            f"the stream failed after {len(delivered)} piece(s) of text had been "
+            f"delivered, so it was not retried: {exc}",
+            provider=exc.provider,
+            delivered="".join(delivered),
+            deltas=len(delivered),
+            cause=exc,
+        ) from exc
     elapsed = time.perf_counter() - started
 
     completion = Completion(
@@ -212,6 +255,7 @@ def llm_call(
         finish_reason=result.finish_reason,
         tool_calls=result.tool_calls,
         raw=result.raw,
+        first_text_s=first_at[0] if first_at else None,
     )
     meter.record(completion, tag=tag)
     return completion

@@ -1,0 +1,42 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "Installed into throwaway directories, then measured.",
+ "rows": [
+  {
+   "name": "gradio 6.27.0",
+   "units": 48,
+   "unit": "distributions",
+   "megabytes": 238.2,
+   "verdict": "declined as an extra; run with uv run --with gradio"
+  },
+  {
+   "name": "chainlit 2.12.0",
+   "units": 123,
+   "unit": "distributions",
+   "megabytes": 115.4,
+   "verdict": "not used; the audited multi-turn chat's framework, priced for comparison"
+  },
+  {
+   "name": "typescript 7.0.2",
+   "units": 2,
+   "unit": "npm packages",
+   "megabytes": 30.4,
+   "verdict": "the web front end's one devDependency"
+  },
+  {
+   "name": "playwright (npx cache)",
+   "units": 2,
+   "unit": "npm packages",
+   "megabytes": 17.4,
+   "verdict": "recording only; never a dependency"
+  },
+  {
+   "name": "playwright browsers",
+   "units": 6,
+   "unit": "downloads",
+   "megabytes": 1352.3,
+   "verdict": "recording only"
+  }
+ ]
+}

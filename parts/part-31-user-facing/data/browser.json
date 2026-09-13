@@ -1,0 +1,277 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "Chromium via Playwright, reading streamserver.py's byte-for-byte copy of conformance.json. eventsource: each stream read with the handler closing on the first error, as the audited Next.js lesson does.",
+ "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+ "playwright": "1.60.0",
+ "corpus_sha256": "5f296cc84be8d72b8e3584cea513a03ae311a4986ef7bf46a110a6802134e451",
+ "eventsource": {
+  "clean": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"It sells for 17.49 pounds including VAT [1]\"}",
+    "{\"chunk\": \" — and carries a 2-year warranty [2].\"}",
+    "{\"done\": true, \"answer\": \"It sells for 17.49 pounds including VAT [1] — and carries a 2-year warranty [2].\", \"first_text_s\": 0.412, \"cost_usd\": 0.0}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "crlf": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"It sells for 17.49 pounds including VAT [1]\"}",
+    "{\"chunk\": \" — and carries a 2-year warranty [2].\"}",
+    "{\"done\": true, \"answer\": \"It sells for 17.49 pounds including VAT [1] — and carries a 2-year warranty [2].\", \"first_text_s\": 0.412, \"cost_usd\": 0.0}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "wide": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"Délivery is tracked ✓\"}",
+    "{\"chunk\": \" and arrives by van 🚚.\"}",
+    "{\"done\": true, \"answer\": \"Délivery is tracked ✓ and arrives by van 🚚.\", \"first_text_s\": 0.412, \"cost_usd\": 0.0}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "multiline": {
+   "messages": [
+    "# A support copilot",
+    "\n\nIt drafts replies",
+    " from your own\nhelp centre.\n",
+    "- cites the article\n- never guesses"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "no-results": {
+   "messages": [
+    "{\"answer\": \"No relevant information found.\", \"sources\": [], \"done\": true}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "error-after-chunks": {
+   "messages": [
+    "{\"sources\": [\"https://arxiv.org/pdf/1706.03762.pdf\"], \"chunks_used\": 3, \"search_mode\": \"hybrid\"}",
+    "{\"chunk\": \"Transformers replace recurrence \"}",
+    "{\"chunk\": \"with attention\"}",
+    "{\"error\": \"OpenSearch cluster unavailable\"}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "cut": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"It sells for 17.49\"}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "silent": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"It sells for 17.49\"}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "cached-replay": {
+   "messages": [
+    "{\"sources\": [\"https://arxiv.org/pdf/1706.03762.pdf\"], \"chunks_used\": 3, \"search_mode\": \"hybrid\"}",
+    "{\"chunk\": \"Two \"}",
+    "{\"chunk\": \"things \"}",
+    "{\"chunk\": \"matter: \"}",
+    "{\"chunk\": \"- \"}",
+    "{\"chunk\": \"the \"}",
+    "{\"chunk\": \"lead \"}",
+    "{\"chunk\": \"time \"}",
+    "{\"chunk\": \"- \"}",
+    "{\"chunk\": \"the \"}",
+    "{\"chunk\": \"certification \"}",
+    "{\"answer\": \"Two things matter:\\n  - the lead time\\n  - the certification\", \"done\": true}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "named-events": {
+   "messages": [],
+   "named": {
+    "metadata": [
+     "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}"
+    ],
+    "chunk": [
+     "{\"chunk\": \"It sells for 17.49 pounds.\"}"
+    ],
+    "done": [
+     "{\"done\": true}"
+    ]
+   },
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "unterminated": {
+   "messages": [
+    "{\"chunk\": \"a\"}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "comments-bom": {
+   "messages": [
+    "{\"chunk\": \"one\"}",
+    "{\"done\": true}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "no-space": {
+   "messages": [
+    "{\"chunk\": \"x\"}",
+    "{\"done\": true}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "line-separator": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"first second\"}",
+    "{\"done\": true, \"answer\": \"first second\"}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  },
+  "marker-straddle": {
+   "messages": [
+    "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+    "{\"chunk\": \"It sells for 17.49 pounds [\"}",
+    "{\"chunk\": \"1] with a 2-year warranty [2].\"}",
+    "{\"done\": true, \"answer\": \"It sells for 17.49 pounds [1] with a 2-year warranty [2].\", \"first_text_s\": 0.412, \"cost_usd\": 0.0}"
+   ],
+   "named": {},
+   "errors": 1,
+   "opens": 1,
+   "ready_state": 0
+  }
+ },
+ "reconnect": {
+  "stream": "silent",
+  "wait_ms": 7000,
+  "requests": 3,
+  "messages": [
+   "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+   "{\"chunk\": \"It sells for 17.49\"}",
+   "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+   "{\"chunk\": \"It sells for 17.49\"}",
+   "{\"conversation_id\": \"7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012\", \"turn\": 2, \"release\": \"sha256:9f2c41d0a7b3\", \"arm\": \"control\", \"run_id\": \"run-0002\", \"model\": \"fake-echo\", \"sources\": [{\"n\": 1, \"doc_id\": \"product-sku-0908\", \"start\": 180, \"end\": 247, \"title\": \"Northgate HDMI Cable 5m\"}, {\"n\": 2, \"doc_id\": \"product-sku-0908\", \"start\": 910, \"end\": 1009, \"title\": \"Warranty and support\"}]}",
+   "{\"chunk\": \"It sells for 17.49\"}"
+  ],
+  "named": {},
+  "errors": 3,
+  "opens": 3,
+  "ready_state": 0
+ },
+ "media_type": {
+  "type": "text/plain",
+  "requests": 1,
+  "messages": [],
+  "named": {},
+  "errors": 1,
+  "opens": 0,
+  "ready_state": 2
+ },
+ "reads": {
+  "stream": "clean",
+  "yield_sizes": [
+   385,
+   64,
+   60,
+   158
+  ],
+  "spaced": {
+   "delay_s": 0.05,
+   "sizes": [
+    385,
+    64,
+    60,
+    158
+   ]
+  },
+  "unspaced": {
+   "delay_s": 0,
+   "sizes": [
+    667
+   ]
+  }
+ },
+ "decode": {
+  "sizes": [
+   404,
+   197
+  ],
+  "replacement_without_stream": 2,
+  "replacement_with_stream": 0,
+  "stream": "wide",
+  "split": 404
+ },
+ "cut": {
+  "stream": "cut",
+  "rejected": true,
+  "bytes": 424,
+  "error": "TypeError: network error"
+ },
+ "silent": {
+  "stream": "silent",
+  "rejected": false,
+  "bytes": 424,
+  "error": null
+ },
+ "typescript": {
+  "clean": true,
+  "crlf": true,
+  "wide": true,
+  "multiline": true,
+  "no-results": true,
+  "error-after-chunks": true,
+  "cut": true,
+  "silent": true,
+  "cached-replay": true,
+  "named-events": true,
+  "unterminated": true,
+  "comments-bom": true,
+  "no-space": true,
+  "line-separator": true,
+  "marker-straddle": true
+ }
+}

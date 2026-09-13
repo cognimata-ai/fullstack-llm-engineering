@@ -26,7 +26,7 @@ call.
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import TYPE_CHECKING, Any
 
 from fsllm.caching import CachePolicy
@@ -50,6 +50,14 @@ _FINISH: dict[str, FinishReason] = {
 # The scalar `fallbacks: "default"` form pairs with this beta and no other;
 # crossing the two forms is a 400.
 _FALLBACK_BETA = "server-side-fallback-2026-07-01"
+
+_TRANSIENT_TYPES = frozenset({"overloaded_error", "api_error", "rate_limit_error", "timeout_error"})
+"""Error ``type`` values worth retrying, for a failure whose status says nothing.
+
+An ``error`` event inside a stream arrives after the status line said 200.
+Measured on ``anthropic`` 1.0.0: the SDK raises it as a base ``APIStatusError``
+whose ``status_code`` is that 200, so a classifier keyed on the status reads a
+mid-stream ``overloaded_error`` as permanent."""
 
 
 class AnthropicProvider:
@@ -92,8 +100,10 @@ class AnthropicProvider:
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
         cache: CachePolicy | None = None,
+        on_text: Callable[[str], None] | None = None,
     ) -> ProviderResult:
         import anthropic
+        import httpx2
 
         try:
             spec = spec_for(model, path="frontier")
@@ -178,8 +188,16 @@ class AnthropicProvider:
                 else self._client.with_options(timeout=timeout_s).messages
             )
 
+        response: Any
         try:
-            response = client.create(**kwargs)
+            if on_text is None:
+                response = client.create(**kwargs)
+            else:
+                with client.stream(**kwargs) as stream:
+                    for piece in stream.text_stream:
+                        if piece:
+                            on_text(piece)
+                    response = stream.get_final_message()
         except TypeError as exc:
             # The SDK raises a bare TypeError when it cannot resolve any
             # credential. Left unclassified it escapes the ladder as a stack
@@ -194,6 +212,13 @@ class AnthropicProvider:
             raise TransientError("could not reach the Anthropic API", provider=self.name) from exc
         except anthropic.APIStatusError as exc:
             raise self._classify(exc) from exc
+        except httpx2.TransportError as exc:
+            # A connection that breaks mid-body is not wrapped by the SDK while a
+            # stream is being iterated. Left unclassified it would never be
+            # retried -- and before the first delta, retrying is exactly right.
+            raise TransientError(
+                f"the stream from the Anthropic API broke off: {exc}", provider=self.name
+            ) from exc
 
         # Order matters: check stop_reason before reading content. A refusal
         # carries no usable text, and stop_details is populated only here.
@@ -270,6 +295,19 @@ class AnthropicProvider:
     def _classify(self, exc: Any) -> Exception:
         status = getattr(exc, "status_code", None)
         retry_after = _retry_after_seconds(getattr(exc, "response", None))
+        kind = getattr(exc, "type", None)
+        if status is not None and status < 400:
+            # An error event inside a stream: the status is the 200 the stream
+            # opened with, so the event's own type is the only evidence left.
+            if kind in _TRANSIENT_TYPES:
+                return TransientError(
+                    f"anthropic stream reported {kind}", provider=self.name, status_code=status
+                )
+            return PermanentError(
+                f"anthropic stream reported {kind or 'an error'}: {exc}",
+                provider=self.name,
+                status_code=status,
+            )
         # 429 rate limit, 500 api_error, 529 overloaded_error are the retryable
         # three. Everything else -- 400, 401, 403, 404, 413 -- recurs identically.
         if status == 429 or (status is not None and status >= 500):

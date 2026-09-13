@@ -1,0 +1,13 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "The audited client's dispatch, adapted only to point at streamserver.py. 'answer' streams the audited cached path, 'nothing' the audited no-results reply, 'error' an error frame after two chunks.",
+ "gradio": "6.27.0",
+ "mode": "published",
+ "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+ "initial": "Ask a question to get started!",
+ "answer": "Two things matter:\n\nthe lead time\nthe certification\n\nSearch Info:\n\nMode: hybrid\nChunks used: 3\nSources: 1 papers\n1706.03762.pdf",
+ "nothing": "",
+ "error": "Error: OpenSearch cluster unavailable",
+ "nothing_left_previous_answer": false
+}

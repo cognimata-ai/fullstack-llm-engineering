@@ -14,7 +14,7 @@ setting is called ``base_url`` and not ``ollama_url``.
 from __future__ import annotations
 
 import json
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any
 
 from fsllm.caching import CachePolicy
@@ -64,6 +64,7 @@ class OllamaProvider:
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
         cache: CachePolicy | None = None,
+        on_text: Callable[[str], None] | None = None,
     ) -> ProviderResult:
         # max_retries=0 above is not an oversight. The SDK has its own retry
         # loop, and letting both ladders run means the observed attempt count
@@ -109,6 +110,9 @@ class OllamaProvider:
             # Ollama-specific; ignored by other OpenAI-compatible servers.
             kwargs["extra_body"] = {"options": {"num_ctx": self._num_ctx}}
 
+        if on_text is not None:
+            return self._stream(kwargs, model=model, on_text=on_text)
+
         try:
             response = self._client.chat.completions.create(**kwargs)
         except openai.APIConnectionError as exc:
@@ -134,6 +138,93 @@ class OllamaProvider:
             raw=response,
         )
 
+    def _stream(
+        self, kwargs: dict[str, Any], *, model: str, on_text: Callable[[str], None]
+    ) -> ProviderResult:
+        """One attempt with ``stream=True``, handing each text delta over as it arrives.
+
+        A tool call arrives as fragments -- the id and name once, the arguments
+        a few characters at a time, all keyed by the call's ``index`` -- and means
+        nothing until it is reassembled, so fragments are collected and never
+        handed to ``on_text``.
+
+        Two more things differ from the plain call, and both are about failure. The
+        server can report an error *inside* a stream that already answered 200,
+        which the SDK raises as a bare ``openai.APIError`` -- neither a status
+        error nor a connection error, so the plain call's two handlers would let
+        it escape unclassified and it would never be retried even before the
+        first word. And a connection can break mid-body, which the SDK does not
+        wrap while a stream is being iterated. Both are classified here.
+        """
+        import httpx2
+        import openai
+
+        request = {**kwargs, "stream": True, "stream_options": {"include_usage": True}}
+        parts: list[str] = []
+        finish = ""
+        served = ""
+        raw_usage: Any = None
+        chunks = 0
+        calls: dict[int, dict[str, str]] = {}
+        try:
+            stream: Any = self._client.chat.completions.create(**request)
+            for chunk in stream:
+                chunks += 1
+                served = chunk.model or served
+                if chunk.usage is not None:
+                    raw_usage = chunk.usage
+                if not chunk.choices:
+                    continue
+                choice = chunk.choices[0]
+                delta = choice.delta
+                piece = delta.content if delta is not None else None
+                if piece:
+                    parts.append(piece)
+                    on_text(piece)
+                for fragment in (delta.tool_calls or ()) if delta is not None else ():
+                    slot = calls.setdefault(fragment.index, {"id": "", "name": "", "arguments": ""})
+                    slot["id"] = slot["id"] or (fragment.id or "")
+                    if fragment.function is not None:
+                        slot["name"] = slot["name"] or (fragment.function.name or "")
+                        slot["arguments"] += fragment.function.arguments or ""
+                if choice.finish_reason:
+                    finish = choice.finish_reason
+        except openai.APIConnectionError as exc:
+            raise TransientError(
+                f"cannot reach {self.base_url} -- is `ollama serve` running?",
+                provider=self.name,
+            ) from exc
+        except openai.APIStatusError as exc:
+            raise self._classify(exc) from exc
+        except openai.APIError as exc:
+            raise _classify_stream_error(exc, provider=self.name) from exc
+        except httpx2.TransportError as exc:
+            raise TransientError(
+                f"the stream from {self.base_url} broke off: {exc}", provider=self.name
+            ) from exc
+
+        usage = Usage(
+            input_tokens=getattr(raw_usage, "prompt_tokens", 0) or 0,
+            output_tokens=getattr(raw_usage, "completion_tokens", 0) or 0,
+        )
+        tool_calls: list[ToolCall] = []
+        for index in sorted(calls):
+            slot = calls[index]
+            arguments, unparsed = decode_arguments(slot["arguments"] or None)
+            tool_calls.append(
+                ToolCall(
+                    id=slot["id"], name=slot["name"], arguments=arguments, raw_arguments=unparsed
+                )
+            )
+        return ProviderResult(
+            text="".join(parts),
+            model=served or model,
+            usage=usage,
+            finish_reason=_FINISH.get(finish, "unknown"),
+            tool_calls=tuple(tool_calls),
+            raw={"streamed": True, "chunks": chunks},
+        )
+
     def _classify(self, exc: Any) -> Exception:
         """Map an HTTP status onto the retry ladder's two categories."""
         status = getattr(exc, "status_code", None)
@@ -154,6 +245,36 @@ class OllamaProvider:
         return PermanentError(
             f"{self.name} returned {status}: {exc}", provider=self.name, status_code=status
         )
+
+
+_TRANSIENT_STREAM_ERRORS = frozenset(
+    {
+        "rate_limit_exceeded",
+        "rate_limit_error",
+        "overloaded",
+        "overloaded_error",
+        "server_error",
+        "api_error",
+        "timeout",
+    }
+)
+
+
+def _classify_stream_error(exc: Any, *, provider: str) -> Exception:
+    """Classify an error reported inside a stream, where there is no status to read.
+
+    The status line said 200 before the error was written, so the only evidence
+    left is the error object's own ``type`` or ``code``. A value this function
+    does not recognise is permanent -- the rule :mod:`fsllm.retry` already keeps
+    for any failure nobody classified.
+    """
+    kind = getattr(exc, "type", None) or getattr(exc, "code", None)
+    message = getattr(exc, "message", None) or str(exc)
+    if kind in _TRANSIENT_STREAM_ERRORS:
+        return TransientError(f"{provider} stream reported {kind}: {message}", provider=provider)
+    return PermanentError(
+        f"{provider} stream reported {kind or 'an error'}: {message}", provider=provider
+    )
 
 
 def _retry_after_seconds(response: Any) -> float | None:
