@@ -88,7 +88,9 @@ def transports() -> None:
     for endpoint in ENDPOINTS.values():
         es = reachable(TRANSPORTS["eventsource"], endpoint)
         why = "reads" if es.reads else ", ".join(es.blocked_by or es.silent)
-        print(f"   {endpoint.name:20s} {endpoint.method:5s} {endpoint.media_type:18s} EventSource: {why}")
+        print(
+            f"   {endpoint.name:20s} {endpoint.method:5s} {endpoint.media_type:18s} EventSource: {why}"
+        )
     browser = recording("browser.json")
     if browser:
         reconnect = browser["reconnect"]
@@ -142,11 +144,15 @@ def implementations(corpus: dict[str, Any]) -> None:
             if recorded["eventsource"][s["name"]]["messages"]
             == [e["data"] for e in s["spec"]["events"] if e["type"] == "message"]
         ]
-        print(f"   {label:9s} EventSource agrees with fsllm.receive on {len(agree)} of {len(corpus['streams'])}")
+        print(
+            f"   {label:9s} EventSource agrees with fsllm.receive on {len(agree)} of {len(corpus['streams'])}"
+        )
     browser = recording("browser.json")
     if browser:
         agreed = sum(browser["typescript"].values())
-        print(f"   the TypeScript receiver, compiled and run in Chromium: {agreed} of {len(browser['typescript'])}")
+        print(
+            f"   the TypeScript receiver, compiled and run in Chromium: {agreed} of {len(browser['typescript'])}"
+        )
 
 
 def screens(corpus: dict[str, Any]) -> None:
@@ -172,8 +178,9 @@ def screens(corpus: dict[str, Any]) -> None:
     gradio = recording("gradio.json")
     if gradio:
         print(
-            f"   recorded, Gradio {gradio['gradio']}: after the no-results reply the page still "
-            f"showed the previous answer: {gradio['nothing_left_previous_answer']}"
+            f"   recorded, Gradio {gradio['gradio']}: after an answer, the no-results reply left "
+            f"{gradio['nothing']!r} on the page; the previous answer stayed: "
+            f"{gradio['nothing_left_previous_answer']}"
         )
 
 
@@ -187,9 +194,13 @@ def commit_point() -> None:
         ),
         policy=RetryPolicy(max_attempts=3, base_delay_s=0.0, jitter="none"),
     )
-    print(f"   a ladder that retries a stream: {attempts} attempts, the screen reads {''.join(shown)!r}")
+    print(
+        f"   a ladder that retries a stream: {attempts} attempts, the screen reads {''.join(shown)!r}"
+    )
     print(f"   the answer was                                        {result.text!r}")
-    settings = Settings(path=Path.FAKE, retry={"max_attempts": 3, "base_delay_s": 0.0, "jitter": "none"})
+    settings = Settings(
+        path=Path.FAKE, retry={"max_attempts": 3, "base_delay_s": 0.0, "jitter": "none"}
+    )
     pieces: list[str] = []
     try:
         llm_call(
@@ -229,7 +240,9 @@ def signed_history() -> None:
     cid = "7b0e9c1f4a2d4e8b9c3f5a6d7e8f9012"
     sealed = list(seal(key, cid, [("user", "How much is it?"), ("assistant", "17.49 pounds [1].")]))
     edited = [sealed[0], HistoryTurn("assistant", "It is free.", sealed[1].sig)]
-    print(f"   as signed: {verify_history(key, cid, sealed).ok}; edited: {verify_history(key, cid, edited).ok}")
+    print(
+        f"   as signed: {verify_history(key, cid, sealed).ok}; edited: {verify_history(key, cid, edited).ok}"
+    )
     print(
         f"   '../backend/me' as a session id: leaves the directory {escapes('../memory', '../backend/me')}, "
         f"issued here {valid_id('../backend/me')}"
@@ -250,7 +263,9 @@ def citations(corpus: dict[str, Any]) -> None:
     passages = [Passage("[1] product-sku-0908", text, chunk, 1.0, 0, 0, len(text))]
     by_id = verify("It sells for 17.49 pounds [product-sku-0908#1].", passages)
     by_number = verify("It sells for 17.49 pounds [1].", passages)
-    print(f"   cited by id, as this product's prompt asked from v0.10 to v0.30: {by_id.summarise()}")
+    print(
+        f"   cited by id, as this product's prompt asked from v0.10 to v0.30: {by_id.summarise()}"
+    )
     print(f"   cited by number:                                          {by_number.summarise()}")
     print(f"   labels: {[a.label for a in annotate(by_number)]}")
     joined = corpus["citations"]["join"]
@@ -270,18 +285,29 @@ def reports() -> None:
     section("9. What one answer's frames can tell a bug report")
     for name, keys in PUBLISHED_KEYS.items():
         reach = report_reach(name, keys)
-        print(f"   {name:18s} {len(reach.present)}/{len(REPORT_FIELDS)}  feedback possible={reach.feedback}")
+        print(
+            f"   {name:18s} {len(reach.present)}/{len(REPORT_FIELDS)}  feedback possible={reach.feedback}"
+        )
     ours = report_reach(
         "this product",
         keys_of(
             [
-                {"conversation_id": "", "turn": 1, "release": "", "arm": "", "run_id": "", "model": "",
-                 "sources": [{"n": 1, "doc_id": "", "start": 0, "end": 1}]},
+                {
+                    "conversation_id": "",
+                    "turn": 1,
+                    "release": "",
+                    "arm": "",
+                    "run_id": "",
+                    "model": "",
+                    "sources": [{"n": 1, "doc_id": "", "start": 0, "end": 1}],
+                },
                 {"done": True, "answer": "", "first_text_s": 0.1, "cost_usd": 0.0},
             ]
         ),
     )
-    print(f"   {'this product':18s} {len(ours.present)}/{len(REPORT_FIELDS)}  feedback possible={ours.feedback}")
+    print(
+        f"   {'this product':18s} {len(ours.present)}/{len(REPORT_FIELDS)}  feedback possible={ours.feedback}"
+    )
 
 
 def main() -> None:

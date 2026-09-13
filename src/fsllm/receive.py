@@ -745,9 +745,10 @@ ON_ERROR: tuple[str, ...] = ("keep", "replace")
 """What an error frame does to text already on the screen."""
 
 DISPLAY_STATES: tuple[str, ...] = ("complete", "errored", "partial", "unchanged")
-"""What the answer area holds after a stream. ``unchanged`` means nothing was
-ever rendered, so the screen still shows whatever it showed before -- usually
-the previous answer."""
+"""What the answer area holds after a stream. ``unchanged`` means the client never
+rendered anything, so what the reader sees is the framework's choice: a page that
+writes into an element keeps the previous answer, and Gradio 6.27 cleared it --
+recorded in Part 31, where the model had predicted the first."""
 
 
 @dataclass(frozen=True, slots=True)

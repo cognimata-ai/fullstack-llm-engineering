@@ -28,7 +28,7 @@ Changes from v0.30 (Part 31):
   never have been read that way.
 * **``/turns`` is what a follow-up sends, and where the conversation lives.** A
   single-turn API behind a multi-turn window finds the answer to none of Part 10's
-  five follow-ups; sending the turns finds all five. A history held in one process
+  five follow-ups; sending the turns finds all five. v0.31 retrieves with the last two user turns, because its first API sent only the last and running it end to end showed a follow-up with no sources. A history held in one process
   survives several workers only while the browser keeps reusing a connection.
 * **``/history`` signs the turns a client carries back.** A client-held history is
   a history the client wrote, so an assistant turn this server did not sign is
@@ -2375,8 +2375,11 @@ class ChatSession:
         self.turns_since_trim = 0
         self.last_trim = fitted.summarise()
 
-    def retrieve(self, question: str) -> str | None:
+    def retrieve(self, question: str, *, route_on: str | None = None) -> str | None:
         """Find evidence for a question, or say why there is none.
+
+        ``route_on`` is what the router classifies when that is not the query. A
+        follow-up's shape is its own; its subject is the turns before it.
 
         Returns a refusal message when nothing clears :data:`SCORE_FLOOR`. That
         is the behaviour Part 05's capstone said it was missing: "I do not know,
@@ -2406,7 +2409,7 @@ class ChatSession:
         # which on a set that is three-quarters ordinary lookups is a number
         # about the set.
         if self.flags.get("route", True) and self.knowledge.router is not None:
-            self.last_route = self.knowledge.router.route(question)
+            self.last_route = self.knowledge.router.route(route_on or question)
         if self.last_route == "aggregate":
             self.last_aggregate = self.knowledge.aggregate_for(question)
             if self.last_aggregate is not None:
@@ -2463,7 +2466,15 @@ class ChatSession:
         self.last_tools = []
         self.last_trim = None
         self.last_question = prompt
-        refusal = self.retrieve(prompt)
+        # v0.31: retrieve with the conversation, not its last line. A follow-up
+        # such as "how much is it?" names no subject, and /turns measures that the
+        # last turn alone finds the answer to none of Part 10's five follow-ups.
+        # The first API did exactly that, and running it end to end showed its
+        # own follow-up coming back with no sources. The router still classifies
+        # the last turn alone: joined, "how much is it?" beside "how long is the
+        # warranty" was routed as an aggregate and answered with the warranty.
+        questions = [m.content for m in self.history if m.role == "user"]
+        refusal = self.retrieve(fe.retrieval_query(questions), route_on=prompt)
         self.last_context = self.context_text()
         self._maybe_trim()
         return refusal
@@ -10890,8 +10901,16 @@ def receive_report() -> str:
     lost = _stream(corpus, "no-results")["shows"]["jamwithai-gradio"]["lost"]
     lines.append(
         f"    the no-results frame carries sources and done; asked about sources first, the "
-        f"audited client lost {lost} and left the previous answer on the screen"
+        f"audited client lost {lost}, so the reply never reaches the screen"
     )
+    gradio = _recorded("gradio.json")
+    if isinstance(gradio, str):
+        lines.append(f"    Gradio: {gradio}")
+    else:
+        lines.append(
+            f"    recorded in Gradio {gradio['gradio']}: after an answer, the no-results reply left "
+            f"{gradio['nothing']!r} on the page -- the previous answer cleared, the reply never shown"
+        )
     for name, label in (("browser.json", "Chromium"), ("node.json", "Node")):
         recorded = _recorded(name)
         if isinstance(recorded, str):
@@ -10971,6 +10990,10 @@ def turns_report() -> str:
         ("rewritten", "the authored rewrite"),
     ):
         lines.append(f"    {label:42s} {totals[mode]}/5 put the answer in front of the reader")
+    lines.append(
+        f"    this product retrieves with the last {fe.RETRIEVAL_WINDOW} user turns: on these "
+        f"two-turn conversations, the {totals['history']}/5 row"
+    )
     for row in followups["conversations"]:
         alone = row["modes"]["question"]
         lines.append(
@@ -11186,10 +11209,11 @@ def frontend_note() -> str:
         return f"front end: {corpus}"
     if isinstance(followups, str):
         return f"front end: {followups}"
-    state = _stream(corpus, "no-results")["shows"]["jamwithai-gradio"]["state"]
+    lost = _stream(corpus, "no-results")["shows"]["jamwithai-gradio"]["lost"]
+    roles = ", ".join(role for _, role in lost)
     return (
         f"front end: one API, three readers held to {len(corpus['streams'])} streams; the audited "
-        f"client leaves its own no-results reply {state} on screen, and a single-turn API finds "
+        f"client loses the {roles} frame of its own no-results reply, and a single-turn API finds "
         f"{followups['totals']['question']} of 5 follow-ups -- /web, /receive, /turns"
     )
 

@@ -120,8 +120,8 @@ class Shown:
 
     Attributes:
         state: ``"complete"``, ``"errored"``, ``"partial"`` or ``"unchanged"`` --
-            the last meaning nothing was ever rendered, so the screen still shows
-            whatever it showed before.
+            the last meaning the client never rendered anything, so what the
+            reader sees is up to the framework.
         text: The answer area. Empty when unchanged.
         lost: ``(frame index, role)`` for each ``error``, ``done``, ``chunk`` or
             ``answer`` a frame carried that its branch did not act on.

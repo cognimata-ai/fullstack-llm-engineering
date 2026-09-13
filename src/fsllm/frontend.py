@@ -158,7 +158,7 @@ DESIGNS: Mapping[str, Design] = MappingProxyType(
             name="this-product",
             history="browser-storage",
             key="browser-storage",
-            retrieves_with="rewritten",
+            retrieves_with="history",
             streams=True,
             cites=True,
         ),
@@ -169,7 +169,38 @@ DESIGNS: Mapping[str, Design] = MappingProxyType(
 ``jamwithai`` -- the Gradio app over ``/stream``: a request carries one query.
 ``ed-donner-idea`` -- the Next.js page over a ``GET`` ``EventSource``.
 ``ed-donner-twin`` -- a JSON file per session on the server, keyed by an id held in
-React state. ``rasbt-chainlit`` -- a list in Chainlit's per-connection session."""
+React state. ``rasbt-chainlit`` -- a list in Chainlit's per-connection session.
+``this-product`` -- the history in browser storage, signed by the server, and the
+last :data:`RETRIEVAL_WINDOW` user turns sent to retrieval."""
+
+
+RETRIEVAL_WINDOW = 2
+"""How many of the most recent user turns this product retrieves with.
+
+Part 10's follow-ups are two turns long, so on them this is ``"history"`` exactly --
+the row of ``followups.json`` that found all five. A wider window is not measured.
+"""
+
+
+def retrieval_query(questions: Sequence[str], window: int = RETRIEVAL_WINDOW) -> str:
+    """The retrieval query for a conversation's latest turn.
+
+    Args:
+        questions: The user's turns so far, oldest first, the latest included.
+        window: How many of the most recent to join.
+
+    Returns:
+        The last ``window`` questions, stripped and joined with single spaces.
+
+    Raises:
+        ValueError: No questions, or a window below one.
+    """
+    if window < 1:
+        raise ValueError(f"window must be at least 1, got {window}")
+    kept = [q.strip() for q in questions if q.strip()][-window:]
+    if not kept:
+        raise ValueError("a retrieval query needs at least one question")
+    return " ".join(kept)
 
 
 def _outcome(design: Design, event: str) -> str:

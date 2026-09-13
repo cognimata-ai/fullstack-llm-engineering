@@ -5,7 +5,7 @@ Run the API, then::
     uv run --with gradio python parts/part-31-user-facing/capstone/gradio_ui.py
 
 Gradio is neither a dependency nor an extra. Priced in Part 31's REFERENCES.md --
-50 distributions and 274 MB for 6.27.0, pandas and numpy included -- and declined on
+48 distributions and 238 MB for 6.27.0, pandas and numpy included -- and declined on
 the rule the four admitted extras were admitted by: installing it in CI would make
 no check real, because what it does that matters happens in a browser, and CI runs
 none.
@@ -19,8 +19,7 @@ lost by a restart or a second worker.
 
 **Frames go through this product's dispatch** (:data:`fsllm.receive.POLICIES`), not
 the audited client's. That client asks whether a frame carries ``sources`` before it
-asks whether the frame is done, so its own server's no-results reply leaves the
-previous answer on the screen.
+asks whether the frame is done, so the done frame of its own server's no-results reply is lost and the reply never reaches the screen.
 """
 
 from __future__ import annotations

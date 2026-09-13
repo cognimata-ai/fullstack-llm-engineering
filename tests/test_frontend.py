@@ -37,6 +37,7 @@ from fsllm.frontend import (
     report_reach,
     resent_chars,
     resolve,
+    retrieval_query,
     same_worker,
     seal,
     shown,
@@ -429,3 +430,18 @@ def test_a_span_inside_a_source_is_present_and_a_bare_url_carries_none() -> None
     theirs = keys_of([{"sources": ["https://arxiv.org/pdf/1706.03762.pdf"]}])
     assert theirs == ("sources",)
     assert "spans" in report_reach("theirs", theirs).absent
+
+
+def test_this_product_retrieves_with_the_turns_it_measured() -> None:
+    assert DESIGNS["this-product"].retrieves_with == "history"
+    assert (
+        retrieval_query(["How long is the warranty on the cable?", "How much is it?"])
+        == "How long is the warranty on the cable? How much is it?"
+    )
+    assert retrieval_query(["a", "b", "c"]) == "b c"
+    assert retrieval_query(["a", "  ", "c"], window=2) == "a c"
+    assert retrieval_query(["only"]) == "only"
+    with pytest.raises(ValueError):
+        retrieval_query([])
+    with pytest.raises(ValueError):
+        retrieval_query(["a"], window=0)
