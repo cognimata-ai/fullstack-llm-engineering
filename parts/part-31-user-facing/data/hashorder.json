@@ -1,0 +1,67 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "The audited service builds its source list as list(set(urls)) and its Gradio client shows the first three. Each row is one fresh interpreter.",
+ "sources": 5,
+ "processes": 8,
+ "orders": [
+  [
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf"
+  ],
+  [
+   "https://arxiv.org/pdf/1810.04805.pdf",
+   "https://arxiv.org/pdf/1706.03762.pdf",
+   "https://arxiv.org/pdf/2305.18290.pdf",
+   "https://arxiv.org/pdf/2005.14165.pdf",
+   "https://arxiv.org/pdf/2203.02155.pdf"
+  ]
+ ],
+ "distinct_orders": 8,
+ "distinct_shown": 5
+}

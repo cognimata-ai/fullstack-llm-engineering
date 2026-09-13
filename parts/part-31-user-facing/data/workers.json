@@ -1,0 +1,338 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "A dict of histories in each of 4 uvicorn workers, default keep-alive. Each conversation reuses one HTTP/1.1 connection until the server closes it.",
+ "uvicorn": "0.52.4",
+ "workers": 4,
+ "keepalive_s": 5,
+ "rows": [
+  {
+   "conversation": "paused-0",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492565,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "paused-0",
+   "turn": 1,
+   "gap_s": 6.5,
+   "pid": 3492565,
+   "seen": 1,
+   "expected": 1,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-0",
+   "turn": 2,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 0,
+   "expected": 2,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-0",
+   "turn": 3,
+   "gap_s": 6.5,
+   "pid": 3492565,
+   "seen": 2,
+   "expected": 3,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-0",
+   "turn": 4,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 1,
+   "expected": 4,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-0",
+   "turn": 5,
+   "gap_s": 6.5,
+   "pid": 3492566,
+   "seen": 0,
+   "expected": 5,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492564,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 1,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 0,
+   "expected": 1,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 2,
+   "gap_s": 6.5,
+   "pid": 3492564,
+   "seen": 1,
+   "expected": 2,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 3,
+   "gap_s": 6.5,
+   "pid": 3492564,
+   "seen": 2,
+   "expected": 3,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 4,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 1,
+   "expected": 4,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-1",
+   "turn": 5,
+   "gap_s": 6.5,
+   "pid": 3492564,
+   "seen": 3,
+   "expected": 5,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492563,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 1,
+   "gap_s": 6.5,
+   "pid": 3492564,
+   "seen": 0,
+   "expected": 1,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 2,
+   "gap_s": 6.5,
+   "pid": 3492564,
+   "seen": 1,
+   "expected": 2,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 3,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 1,
+   "expected": 3,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 4,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 2,
+   "expected": 4,
+   "reconnected": true
+  },
+  {
+   "conversation": "paused-2",
+   "turn": 5,
+   "gap_s": 6.5,
+   "pid": 3492563,
+   "seen": 3,
+   "expected": 5,
+   "reconnected": true
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492563,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 1,
+   "gap_s": 0.5,
+   "pid": 3492563,
+   "seen": 1,
+   "expected": 1,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 2,
+   "gap_s": 0.5,
+   "pid": 3492563,
+   "seen": 2,
+   "expected": 2,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 3,
+   "gap_s": 0.5,
+   "pid": 3492563,
+   "seen": 3,
+   "expected": 3,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 4,
+   "gap_s": 0.5,
+   "pid": 3492563,
+   "seen": 4,
+   "expected": 4,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-0",
+   "turn": 5,
+   "gap_s": 0.5,
+   "pid": 3492563,
+   "seen": 5,
+   "expected": 5,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492565,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 1,
+   "gap_s": 0.5,
+   "pid": 3492565,
+   "seen": 1,
+   "expected": 1,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 2,
+   "gap_s": 0.5,
+   "pid": 3492565,
+   "seen": 2,
+   "expected": 2,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 3,
+   "gap_s": 0.5,
+   "pid": 3492565,
+   "seen": 3,
+   "expected": 3,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 4,
+   "gap_s": 0.5,
+   "pid": 3492565,
+   "seen": 4,
+   "expected": 4,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-1",
+   "turn": 5,
+   "gap_s": 0.5,
+   "pid": 3492565,
+   "seen": 5,
+   "expected": 5,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 0,
+   "gap_s": 0.0,
+   "pid": 3492566,
+   "seen": 0,
+   "expected": 0,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 1,
+   "gap_s": 0.5,
+   "pid": 3492566,
+   "seen": 1,
+   "expected": 1,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 2,
+   "gap_s": 0.5,
+   "pid": 3492566,
+   "seen": 2,
+   "expected": 2,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 3,
+   "gap_s": 0.5,
+   "pid": 3492566,
+   "seen": 3,
+   "expected": 3,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 4,
+   "gap_s": 0.5,
+   "pid": 3492566,
+   "seen": 4,
+   "expected": 4,
+   "reconnected": false
+  },
+  {
+   "conversation": "quick-2",
+   "turn": 5,
+   "gap_s": 0.5,
+   "pid": 3492566,
+   "seen": 5,
+   "expected": 5,
+   "reconnected": false
+  }
+ ],
+ "summary": [
+  "quick conversations (0.5s pauses): 0 of 15 later turns reached a process missing earlier turns; 0 of 3 conversations changed process; 0 reconnect(s)",
+  "paused conversations (6.5s pauses): 14 of 15 later turns reached a process missing earlier turns; 3 of 3 conversations changed process; 15 reconnect(s)"
+ ]
+}

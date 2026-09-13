@@ -1,0 +1,117 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "This product's three front ends against its own API, FSLLM_PATH=fake.",
+ "summary": [
+  "terminal: turn 1 complete (complete), turn 2 complete (complete); the second turn carried 2 signed turn(s) back",
+  "browser: turns turn complete, turn complete; 2 turn(s) back after a reload; an edited assistant turn -> 'The request failed: HTTP 400: {\"error\":\"the history contains'",
+  "gradio: 2 message(s) before a reload, 2 after; restored=True"
+ ],
+ "terminal": [
+  {
+   "status": 200,
+   "clean": true,
+   "error": "",
+   "ending": "complete",
+   "state": "complete",
+   "text": "[fake:fake-echo] eval token chunk latency.",
+   "frames": [
+    "metadata",
+    "chunk",
+    "chunk",
+    "chunk",
+    "chunk",
+    "chunk",
+    "done"
+   ],
+   "release": "5196ad8240c6",
+   "run_id": "5cd7abf1dcbb469190c4a8fec2db5edc",
+   "arm": "control",
+   "conversation_id": "0dd4cf182f09f111f4837851efcd3157",
+   "sources": [
+    "product-sku-0908",
+    "product-sku-0908",
+    "product-sku-0908",
+    "product-sku-0908",
+    "warranty-claim"
+   ],
+   "first_text_s": 9.809993207454681e-05
+  },
+  {
+   "status": 200,
+   "clean": true,
+   "error": "",
+   "ending": "complete",
+   "state": "complete",
+   "text": "[fake:fake-echo] context eval token chunk.",
+   "frames": [
+    "metadata",
+    "chunk",
+    "chunk",
+    "chunk",
+    "chunk",
+    "chunk",
+    "done"
+   ],
+   "release": "5196ad8240c6",
+   "run_id": "a8b255fb6e0c429c87ac85c5e45a9b0d",
+   "arm": "control",
+   "conversation_id": "0dd4cf182f09f111f4837851efcd3157",
+   "sources": [
+    "product-sku-0908",
+    "warranty-claim",
+    "product-sku-0908",
+    "product-sku-0908",
+    "product-sku-0908"
+   ],
+   "first_text_s": 0.0021050646901130676
+  }
+ ],
+ "browser": {
+  "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+  "version": "release 5196ad8240c6",
+  "first": {
+   "classes": "turn complete",
+   "answer": "[fake:fake-echo] eval token chunk latency.",
+   "note": "",
+   "meta": "release 5196ad8240c6 · run 9238802c7f984119a435ff099c7abfe3 · control · first text 36 ms",
+   "sources": 5,
+   "links": 0,
+   "dangling": 0
+  },
+  "second": {
+   "classes": "turn complete",
+   "answer": "[fake:fake-echo] context eval token chunk.",
+   "note": "",
+   "meta": "release 5196ad8240c6 · run fd3b682c770f4cfab36aed0aa0afc242 · control · first text 29 ms",
+   "sources": 5,
+   "links": 0,
+   "dangling": 0
+  },
+  "stored_turns": 2,
+  "restored_turns": 2,
+  "tampered": {
+   "classes": "turn errored",
+   "answer": "",
+   "note": "The request failed: HTTP 400: {\"error\":\"the history contains turns this server did not write\",\"forged\":[3],\"foreign\":[]}",
+   "meta": "release unknown · run none · no arm · no text",
+   "sources": 0,
+   "links": 0,
+   "dangling": 0
+  },
+  "page_errors": []
+ },
+ "gradio": {
+  "mode": "product",
+  "agent": "Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/148.0.7778.96 Safari/537.36",
+  "before_reload": [
+   "How long is the warranty on the Northgate HDMI Cable 5m?",
+   "[fake:fake-echo] eval token chunk latency.\n[1] Northgate HDMI Cable 5m (SKU-0908) product-sku-0908:0-259[2] Warranty and support product-sku-0908:932-1138[3] Compatibility product-sku-0908:583-930[4] In the box product-sku-0908:261-581[5] Warranty: making a claim warranty-claim:0-393"
+  ],
+  "after_reload": [
+   "How long is the warranty on the Northgate HDMI Cable 5m?",
+   "[fake:fake-echo] eval token chunk latency.\n[1] Northgate HDMI Cable 5m (SKU-0908) product-sku-0908:0-259[2] Warranty and support product-sku-0908:932-1138[3] Compatibility product-sku-0908:583-930[4] In the box product-sku-0908:261-581[5] Warranty: making a claim warranty-claim:0-393"
+  ],
+  "restored": true
+ }
+}
