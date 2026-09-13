@@ -23,7 +23,6 @@ import pytest
 from fsllm import llm_call
 from fsllm.config import Path, Settings
 from fsllm.errors import (
-    ConfigError,
     PermanentError,
     ProviderError,
     RetryExhausted,
@@ -637,19 +636,65 @@ def test_an_unrecognised_local_stream_error_is_permanent() -> None:
     assert len(provider.served) == 1
 
 
-def test_the_local_path_refuses_to_stream_a_tool_call() -> None:
-    provider = _ollama_provider(b"")
+def test_the_local_path_assembles_a_streamed_tool_call() -> None:
+    def call_chunk(fragment: dict[str, Any], *, finish: str | None = None) -> dict[str, Any]:
+        return {
+            "id": "c1",
+            "object": "chat.completion.chunk",
+            "created": 1,
+            "model": "llama3.2:1b",
+            "choices": [{"index": 0, "delta": {"tool_calls": [fragment]}, "finish_reason": finish}],
+        }
+
+    body = (
+        _sse(
+            [
+                (None, _openai_chunk("Let me check. ")),
+                (
+                    None,
+                    call_chunk(
+                        {
+                            "index": 0,
+                            "id": "call_1",
+                            "type": "function",
+                            "function": {"name": "lookup", "arguments": '{"sku": '},
+                        }
+                    ),
+                ),
+                (None, call_chunk({"index": 0, "function": {"arguments": '"SKU-0908"}'}})),
+                (
+                    None,
+                    call_chunk(
+                        {
+                            "index": 1,
+                            "id": "call_2",
+                            "type": "function",
+                            "function": {"name": "price", "arguments": "{}"},
+                        },
+                        finish="tool_calls",
+                    ),
+                ),
+            ]
+        )
+        + b"data: [DONE]\n\n"
+    )
+    provider = _ollama_provider(body)
     spec = ToolSpec(
         name="lookup",
         description="Look something up.",
-        parameters={"type": "object", "properties": {"q": {"type": "string"}}},
+        parameters={"type": "object", "properties": {"sku": {"type": "string"}}},
     )
-    with pytest.raises(ConfigError, match="tool call"):
-        provider.complete(
-            [Message("user", "hi")],
-            model="llama3.2:1b",
-            max_tokens=64,
-            tools=[spec],
-            on_text=lambda _: None,
-        )
-    assert provider.served == []
+    pieces: list[str] = []
+    result = provider.complete(
+        [Message("user", "price of SKU-0908?")],
+        model="llama3.2:1b",
+        max_tokens=64,
+        tools=[spec],
+        on_text=pieces.append,
+    )
+    assert pieces == ["Let me check. "]
+    assert result.finish_reason == "tool_use"
+    assert [(c.id, c.name, c.arguments) for c in result.tool_calls] == [
+        ("call_1", "lookup", {"sku": "SKU-0908"}),
+        ("call_2", "price", {}),
+    ]

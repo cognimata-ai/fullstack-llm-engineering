@@ -147,7 +147,8 @@ def llm_call(
         on_text: Called with each piece of text as the model produces it, which
             makes the call streamed. Joining every piece gives
             ``Completion.text``, and ``Completion.first_text_s`` records when the
-            first one arrived. The local path refuses it together with ``tools``.
+            first one arrived. Tool calls are assembled from their fragments and
+            never handed to it.
 
     Returns:
         A :class:`~fsllm.types.Completion`.

@@ -18,7 +18,7 @@ from collections.abc import Callable, Sequence
 from typing import Any
 
 from fsllm.caching import CachePolicy
-from fsllm.errors import ConfigError, PermanentError, TransientError
+from fsllm.errors import PermanentError, TransientError
 from fsllm.providers.base import check_tool_turns, split_system
 from fsllm.tools import ToolSpec, decode_arguments, encode_tool_choice, encode_tools
 from fsllm.types import FinishReason, Message, ProviderResult, ToolCall, Usage
@@ -111,12 +111,6 @@ class OllamaProvider:
             kwargs["extra_body"] = {"options": {"num_ctx": self._num_ctx}}
 
         if on_text is not None:
-            if tools:
-                raise ConfigError(
-                    "streaming a tool call is not supported on the local path: its "
-                    "arguments arrive as fragments that mean nothing until they are "
-                    "reassembled. Stream the turn that answers, not the one that calls."
-                )
             return self._stream(kwargs, model=model, on_text=on_text)
 
         try:
@@ -149,7 +143,12 @@ class OllamaProvider:
     ) -> ProviderResult:
         """One attempt with ``stream=True``, handing each text delta over as it arrives.
 
-        Two things differ from the plain call, and both are about failure. The
+        A tool call arrives as fragments -- the id and name once, the arguments
+        a few characters at a time, all keyed by the call's ``index`` -- and means
+        nothing until it is reassembled, so fragments are collected and never
+        handed to ``on_text``.
+
+        Two more things differ from the plain call, and both are about failure. The
         server can report an error *inside* a stream that already answered 200,
         which the SDK raises as a bare ``openai.APIError`` -- neither a status
         error nor a connection error, so the plain call's two handlers would let
@@ -166,6 +165,7 @@ class OllamaProvider:
         served = ""
         raw_usage: Any = None
         chunks = 0
+        calls: dict[int, dict[str, str]] = {}
         try:
             stream: Any = self._client.chat.completions.create(**request)
             for chunk in stream:
@@ -176,10 +176,17 @@ class OllamaProvider:
                 if not chunk.choices:
                     continue
                 choice = chunk.choices[0]
-                piece = choice.delta.content if choice.delta is not None else None
+                delta = choice.delta
+                piece = delta.content if delta is not None else None
                 if piece:
                     parts.append(piece)
                     on_text(piece)
+                for fragment in (delta.tool_calls or ()) if delta is not None else ():
+                    slot = calls.setdefault(fragment.index, {"id": "", "name": "", "arguments": ""})
+                    slot["id"] = slot["id"] or (fragment.id or "")
+                    if fragment.function is not None:
+                        slot["name"] = slot["name"] or (fragment.function.name or "")
+                        slot["arguments"] += fragment.function.arguments or ""
                 if choice.finish_reason:
                     finish = choice.finish_reason
         except openai.APIConnectionError as exc:
@@ -200,11 +207,21 @@ class OllamaProvider:
             input_tokens=getattr(raw_usage, "prompt_tokens", 0) or 0,
             output_tokens=getattr(raw_usage, "completion_tokens", 0) or 0,
         )
+        tool_calls: list[ToolCall] = []
+        for index in sorted(calls):
+            slot = calls[index]
+            arguments, unparsed = decode_arguments(slot["arguments"] or None)
+            tool_calls.append(
+                ToolCall(
+                    id=slot["id"], name=slot["name"], arguments=arguments, raw_arguments=unparsed
+                )
+            )
         return ProviderResult(
             text="".join(parts),
             model=served or model,
             usage=usage,
             finish_reason=_FINISH.get(finish, "unknown"),
+            tool_calls=tuple(tool_calls),
             raw={"streamed": True, "chunks": chunks},
         )
 
