@@ -27,6 +27,7 @@ from fsllm.frontend import (
     followup_reach,
     history_budget,
     join,
+    keys_of,
     left_cut,
     load_followups,
     markers,
@@ -412,3 +413,19 @@ def test_a_frame_that_carries_every_key_fills_every_field() -> None:
     full = report_reach("full", REPORT_FIELDS)
     assert full.absent == ()
     assert full.feedback
+
+
+def test_a_span_inside_a_source_is_present_and_a_bare_url_carries_none() -> None:
+    ours = keys_of(
+        [
+            {"sources": [{"n": 1, "doc_id": "a", "start": 0, "end": 9}], "run_id": "r"},
+            {"chunk": "x"},
+            {"done": True, "answer": "x"},
+        ]
+    )
+    assert ours[:2] == ("sources", "sources.n")
+    assert "sources.start" in ours
+    assert "spans" in report_reach("ours", ours).present
+    theirs = keys_of([{"sources": ["https://arxiv.org/pdf/1706.03762.pdf"]}])
+    assert theirs == ("sources",)
+    assert "spans" in report_reach("theirs", theirs).absent

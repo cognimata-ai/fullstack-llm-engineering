@@ -969,7 +969,7 @@ FIELD_KEYS: Mapping[str, tuple[str, ...]] = MappingProxyType(
         "conversation_id": ("conversation_id", "session_id"),
         "turn": ("turn",),
         "sources": ("sources",),
-        "spans": ("spans",),
+        "spans": ("spans", "sources.start"),
         "first_text_s": ("first_text_s",),
         "cost_usd": ("cost_usd",),
     }
@@ -993,6 +993,25 @@ PUBLISHED_KEYS: Mapping[str, tuple[str, ...]] = MappingProxyType(
     }
 )
 """Every key the audited responses carry, read from their schemas and yields."""
+
+
+def keys_of(payloads: Iterable[Mapping[str, object]]) -> tuple[str, ...]:
+    """Every key a stream's frames carry, and ``sources.<key>`` for keys inside a source.
+
+    A span travels inside each source object rather than beside it, so a census of
+    top-level keys alone would call it absent when it is not -- and the audited
+    service's sources are bare URL strings, which carry nothing inside.
+    """
+    found: dict[str, None] = {}
+    for payload in payloads:
+        for key, value in payload.items():
+            found.setdefault(key, None)
+            if key == "sources" and isinstance(value, list):
+                for item in value:
+                    if isinstance(item, Mapping):
+                        for inner in item:
+                            found.setdefault(f"sources.{inner}", None)
+    return tuple(found)
 
 
 @dataclass(frozen=True, slots=True)
