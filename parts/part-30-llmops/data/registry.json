@@ -1,0 +1,437 @@
+{
+ "source": "derived: history.json replayed under the registry design, gated by Part 25's answer suite",
+ "generator": "make_fixtures.py",
+ "gate": {
+  "suite": "regression",
+  "policy": "zero-tolerance",
+  "verdicts": {
+   "r00-baseline": {
+    "tool_call": true,
+    "regression": true
+   },
+   "r01-rename-search": {
+    "tool_call": false,
+    "regression": true
+   },
+   "r02-rename-lookup": {
+    "tool_call": false,
+    "regression": true
+   },
+   "r03-reword-prompt": {
+    "tool_call": true,
+    "regression": true
+   },
+   "r04-extra-step": {
+    "tool_call": false,
+    "regression": true
+   },
+   "r05-slower": {
+    "tool_call": true,
+    "regression": true
+   },
+   "r06-repeat": {
+    "tool_call": false,
+    "regression": true
+   },
+   "r07-narrow-search": {
+    "tool_call": true,
+    "regression": false
+   },
+   "r08-drop-lookup": {
+    "tool_call": false,
+    "regression": false
+   },
+   "r09-drop-search": {
+    "tool_call": false,
+    "regression": false
+   },
+   "r10-cap-steps": {
+    "tool_call": false,
+    "regression": false
+   },
+   "r11-pasted-catalogue": {
+    "tool_call": false,
+    "regression": true
+   },
+   "r12-narrow-and-rename": {
+    "tool_call": false,
+    "regression": false
+   },
+   "r13-deeper-search": {
+    "tool_call": true,
+    "regression": true
+   }
+  }
+ },
+ "refused": [
+  "c04-cap-served",
+  "c07-promote-v1.2",
+  "c13-cap-served",
+  "c22-promote-v2.0",
+  "c24-rollback-v1.0"
+ ],
+ "releases": {
+  "sha256:07e8c4660baa8d1eddfc3811c7c1c77fc512c9be14bc916618227d3dde2152f9": {
+   "label": "r00-baseline",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:11087c90764d457a5eefaf4c8ff6a9c7506038fc093c5c3adc60bca6baa1706e": {
+   "label": "r01-rename-search",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:43c53065bbba6193164f08a52f6539dd51b6ad39c43253917ee6bb178128968f"
+   }
+  },
+  "sha256:2a200e377a028396da04add2dcc8430d9696a69351b2699eaef339a3bdb8df28": {
+   "label": "r04-extra-step",
+   "components": {
+    "code": "sha256:435ef3af01e9f76d7be0ae0f3493ead7cd0c2c8811783b17133cb817a1b76c81",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:4f935fdffc56c20f22c5f72bc80740badec56e4c95c5d7633bf5fe65f1987cb5": {
+   "label": "r07-narrow-search",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:a0da1fce57d0e4f9f0ae4e4cbe040d34dcc046255c6c8d18e97f55aaed0655f0",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:5294900a07dbe5334ce563a24fbb4ec8540ad80d8a29e373351caade0250159b": {
+   "label": "r08-drop-lookup",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ffeba1c85e93c06241b026a82b65a1137e8921a3b26bca8730e932d43981ad8b"
+   }
+  },
+  "sha256:53aac4249755a210f058f26a5642f859ea1d0d3e5522eb5a6364b34acf053f39": {
+   "label": "r13-deeper-search",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:519b31b34b25bfcbd90991607cce57ce4f857d39e1e0df317e828f13595da7af",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a": {
+   "label": "r06-repeat",
+   "components": {
+    "code": "sha256:0958b3f6d81347c026b7f7be0a9ae746cfb4daaf89658754900d51abd6233fdd",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:927247cf4b30a117b9b49a16b790d7c2e5e7be0dfbf2482ffe4212f37b52df37": {
+   "label": "r02-rename-lookup",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:43dc5644d3316713184e890387a30c5dfed1c8b2a038f0359941d35e6a383876"
+   }
+  },
+  "sha256:c2d3052c96a9909c9e33db07549aeae365c9a9a4c6490e19e1325946dca36452": {
+   "label": "r11-pasted-catalogue",
+   "components": {
+    "code": "sha256:f5a004ab972b70e1d571d9b939625d51ba68146bcd9fb84b3b33cc739008e3ef",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:e2a28ed2afdb29a9d2cec84004bf564b8799f8f7b3f4d4366bece4256ab56565",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:c73b2b88d505ab4f729591875c5f934b2d911271780b56ff840ced2368697621": {
+   "label": "r12-narrow-and-rename",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:a0da1fce57d0e4f9f0ae4e4cbe040d34dcc046255c6c8d18e97f55aaed0655f0",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:43c53065bbba6193164f08a52f6539dd51b6ad39c43253917ee6bb178128968f"
+   }
+  },
+  "sha256:cd50d8c4b6ea12289584baa33aa168315c72347575097d6768473077022055e9": {
+   "label": "r10-cap-steps",
+   "components": {
+    "code": "sha256:508af22c6a8f275c4151f95afbbb1c7b4a26cd034e5cc2e51073b9ffc9d00c86",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:d6549f1b530c75b080fa08c9bdd877327f1fefb77667bbac8ae87787c4ec6590": {
+   "label": "r05-slower",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-sonnet-5",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:0bcb4d18c5c0518588f74e554af3f5ce1b5f53b864d75b147d89f9d81fd3d4d7",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  },
+  "sha256:e33dfe34c644f8fa3c7a4480b3f48e394a04b10bfa98c6c5c0c2972da0ded9fa": {
+   "label": "r03-reword-prompt",
+   "components": {
+    "code": "sha256:44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a",
+    "model": "claude-haiku-4-5-20251001",
+    "params": "sha256:615b1dfe8431f94457d6c3d538fdf8c0c13760353942148eb9dd68c5b965c0f1",
+    "prompt": "sha256:a0e86ec8387f84bdb73697254bb90ef32a8d9ee6517265bdddcd2021a0efe163",
+    "tools": "sha256:ba161994960fa5112777c212fb8b62a2f4d01266e3b296a6b97ffb8d78ae596f"
+   }
+  }
+ },
+ "events": [
+  {
+   "seq": 0,
+   "at": "2026-09-01T09:00Z",
+   "kind": "register",
+   "release": "sha256:07e8c4660baa8d1eddfc3811c7c1c77fc512c9be14bc916618227d3dde2152f9",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 1,
+   "at": "2026-09-01T09:00Z",
+   "kind": "promote",
+   "release": "sha256:07e8c4660baa8d1eddfc3811c7c1c77fc512c9be14bc916618227d3dde2152f9",
+   "alias": "production",
+   "previous": "",
+   "verdict": "pass",
+   "note": "first release"
+  },
+  {
+   "seq": 2,
+   "at": "2026-09-02T11:00Z",
+   "kind": "register",
+   "release": "sha256:e33dfe34c644f8fa3c7a4480b3f48e394a04b10bfa98c6c5c0c2972da0ded9fa",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 3,
+   "at": "2026-09-02T11:00Z",
+   "kind": "promote",
+   "release": "sha256:e33dfe34c644f8fa3c7a4480b3f48e394a04b10bfa98c6c5c0c2972da0ded9fa",
+   "alias": "production",
+   "previous": "sha256:07e8c4660baa8d1eddfc3811c7c1c77fc512c9be14bc916618227d3dde2152f9",
+   "verdict": "pass",
+   "note": "c02-promote-v1.1"
+  },
+  {
+   "seq": 4,
+   "at": "2026-09-03T13:00Z",
+   "kind": "register",
+   "release": "sha256:cd50d8c4b6ea12289584baa33aa168315c72347575097d6768473077022055e9",
+   "alias": "",
+   "previous": "",
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "seq": 5,
+   "at": "2026-09-03T14:00Z",
+   "kind": "register",
+   "release": "sha256:11087c90764d457a5eefaf4c8ff6a9c7506038fc093c5c3adc60bca6baa1706e",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 6,
+   "at": "2026-09-03T14:00Z",
+   "kind": "promote",
+   "release": "sha256:11087c90764d457a5eefaf4c8ff6a9c7506038fc093c5c3adc60bca6baa1706e",
+   "alias": "production",
+   "previous": "sha256:e33dfe34c644f8fa3c7a4480b3f48e394a04b10bfa98c6c5c0c2972da0ded9fa",
+   "verdict": "pass",
+   "note": "c05-rename-search"
+  },
+  {
+   "seq": 7,
+   "at": "2026-09-04T16:00Z",
+   "kind": "register",
+   "release": "sha256:4f935fdffc56c20f22c5f72bc80740badec56e4c95c5d7633bf5fe65f1987cb5",
+   "alias": "",
+   "previous": "",
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "seq": 8,
+   "at": "2026-09-06T12:00Z",
+   "kind": "register",
+   "release": "sha256:53aac4249755a210f058f26a5642f859ea1d0d3e5522eb5a6364b34acf053f39",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 9,
+   "at": "2026-09-06T12:00Z",
+   "kind": "promote",
+   "release": "sha256:53aac4249755a210f058f26a5642f859ea1d0d3e5522eb5a6364b34acf053f39",
+   "alias": "production",
+   "previous": "sha256:11087c90764d457a5eefaf4c8ff6a9c7506038fc093c5c3adc60bca6baa1706e",
+   "verdict": "pass",
+   "note": "c11-promote-v1.3"
+  },
+  {
+   "seq": 10,
+   "at": "2026-09-08T15:00Z",
+   "kind": "register",
+   "release": "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 11,
+   "at": "2026-09-08T15:00Z",
+   "kind": "promote",
+   "release": "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a",
+   "alias": "production",
+   "previous": "sha256:53aac4249755a210f058f26a5642f859ea1d0d3e5522eb5a6364b34acf053f39",
+   "verdict": "pass",
+   "note": "c14-repeat-served"
+  },
+  {
+   "seq": 12,
+   "at": "2026-09-09T09:00Z",
+   "kind": "register",
+   "release": "sha256:c2d3052c96a9909c9e33db07549aeae365c9a9a4c6490e19e1325946dca36452",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 13,
+   "at": "2026-09-09T09:00Z",
+   "kind": "promote",
+   "release": "sha256:c2d3052c96a9909c9e33db07549aeae365c9a9a4c6490e19e1325946dca36452",
+   "alias": "production",
+   "previous": "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a",
+   "verdict": "pass",
+   "note": "c16-promote-v1.4"
+  },
+  {
+   "seq": 14,
+   "at": "2026-09-09T10:00Z",
+   "kind": "rollback",
+   "release": "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a",
+   "alias": "production",
+   "previous": "sha256:c2d3052c96a9909c9e33db07549aeae365c9a9a4c6490e19e1325946dca36452",
+   "verdict": "",
+   "note": "c17-env-rollback"
+  },
+  {
+   "seq": 15,
+   "at": "2026-09-10T12:00Z",
+   "kind": "register",
+   "release": "sha256:d6549f1b530c75b080fa08c9bdd877327f1fefb77667bbac8ae87787c4ec6590",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 16,
+   "at": "2026-09-10T12:00Z",
+   "kind": "promote",
+   "release": "sha256:d6549f1b530c75b080fa08c9bdd877327f1fefb77667bbac8ae87787c4ec6590",
+   "alias": "production",
+   "previous": "sha256:7377d81aefc0d69e67f6e17f9bbb56fca06a4d2e8f14a2535691de859313be2a",
+   "verdict": "pass",
+   "note": "c19-dearer-model"
+  },
+  {
+   "seq": 17,
+   "at": "2026-09-12T15:00Z",
+   "kind": "register",
+   "release": "sha256:c73b2b88d505ab4f729591875c5f934b2d911271780b56ff840ced2368697621",
+   "alias": "",
+   "previous": "",
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "seq": 18,
+   "at": "2026-09-13T09:00Z",
+   "kind": "register",
+   "release": "sha256:5294900a07dbe5334ce563a24fbb4ec8540ad80d8a29e373351caade0250159b",
+   "alias": "",
+   "previous": "",
+   "verdict": "fail",
+   "note": ""
+  },
+  {
+   "seq": 19,
+   "at": "2026-09-14T12:00Z",
+   "kind": "register",
+   "release": "sha256:2a200e377a028396da04add2dcc8430d9696a69351b2699eaef339a3bdb8df28",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 20,
+   "at": "2026-09-14T12:00Z",
+   "kind": "promote",
+   "release": "sha256:2a200e377a028396da04add2dcc8430d9696a69351b2699eaef339a3bdb8df28",
+   "alias": "production",
+   "previous": "sha256:d6549f1b530c75b080fa08c9bdd877327f1fefb77667bbac8ae87787c4ec6590",
+   "verdict": "pass",
+   "note": "c27-promote-v2.1"
+  },
+  {
+   "seq": 21,
+   "at": "2026-09-15T13:00Z",
+   "kind": "register",
+   "release": "sha256:927247cf4b30a117b9b49a16b790d7c2e5e7be0dfbf2482ffe4212f37b52df37",
+   "alias": "",
+   "previous": "",
+   "verdict": "pass",
+   "note": ""
+  },
+  {
+   "seq": 22,
+   "at": "2026-09-15T13:00Z",
+   "kind": "promote",
+   "release": "sha256:927247cf4b30a117b9b49a16b790d7c2e5e7be0dfbf2482ffe4212f37b52df37",
+   "alias": "production",
+   "previous": "sha256:2a200e377a028396da04add2dcc8430d9696a69351b2699eaef339a3bdb8df28",
+   "verdict": "pass",
+   "note": "c28-rename-lookup"
+  }
+ ]
+}

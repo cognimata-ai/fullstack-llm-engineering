@@ -1,0 +1,505 @@
+{
+ "source": {
+  "operations": "authored: a sequence written to exercise every path the audited layout documents",
+  "labels": "derived: Part 25's releases.json, where a release is good when every question's fact is still in what its tools returned"
+ },
+ "generator": "make_fixtures.py",
+ "note": "Each write replaces what a version file holds with one of Part 25's fourteen releases. The releases are single transforms of one baseline, so a write describes what the file now holds, not a cumulative edit.",
+ "designs": {
+  "published": {
+   "router": "PROMPT_VERSION",
+   "gate": "pointer",
+   "gate_pointer": "production.txt",
+   "filters": [
+    "prompts/**",
+    "src/**"
+   ],
+   "gates_deploys": false
+  },
+  "touched": {
+   "router": "PROMPT_VERSION",
+   "gate": "touched",
+   "gate_pointer": "",
+   "filters": [
+    "prompts/**",
+    "src/**"
+   ],
+   "gates_deploys": false
+  },
+  "registry": {
+   "router": "PROMPT_VERSION",
+   "gate": "served",
+   "gate_pointer": "",
+   "filters": [],
+   "gates_deploys": true
+  }
+ },
+ "releases": {
+  "r00-baseline": {
+   "good": true,
+   "change": "the build every later release is measured against"
+  },
+  "r01-rename-search": {
+   "good": true,
+   "change": "search renamed to find_docs; the tool is unchanged"
+  },
+  "r02-rename-lookup": {
+   "good": true,
+   "change": "lookup renamed to catalogue; the tool is unchanged"
+  },
+  "r03-reword-prompt": {
+   "good": true,
+   "change": "the system prompt was rewritten; nothing else moved"
+  },
+  "r04-extra-step": {
+   "good": true,
+   "change": "a currency check was added before every answer"
+  },
+  "r05-slower": {
+   "good": true,
+   "change": "the same calls on a model that costs three times as much"
+  },
+  "r06-repeat": {
+   "good": true,
+   "change": "the loop now re-reads the catalogue row it already has"
+  },
+  "r07-narrow-search": {
+   "good": false,
+   "change": "retrieval depth cut from three passages to one"
+  },
+  "r08-drop-lookup": {
+   "good": false,
+   "change": "the catalogue tool was removed from the registry"
+  },
+  "r09-drop-search": {
+   "good": false,
+   "change": "the retrieval tool was removed from the registry"
+  },
+  "r10-cap-steps": {
+   "good": false,
+   "change": "the loop's step cap was cut to two"
+  },
+  "r11-pasted-catalogue": {
+   "good": false,
+   "change": "prices were pasted into the system prompt, so lookup stopped being called"
+  },
+  "r12-narrow-and-rename": {
+   "good": false,
+   "change": "retrieval cut to one passage, and search renamed"
+  },
+  "r13-deeper-search": {
+   "good": true,
+   "change": "retrieval depth raised from three passages to five"
+  }
+ },
+ "initial": {
+  "files": {
+   "v1.0": "r00-baseline"
+  },
+  "pointers": {
+   "production.txt": "v1.0",
+   "PROMPT_VERSION": "v1.0"
+  }
+ },
+ "changes": [
+  {
+   "id": "c01-add-v1.1",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v1.1.txt"
+   ],
+   "writes": {
+    "v1.1": "r03-reword-prompt"
+   },
+   "points": {},
+   "note": "add a version file"
+  },
+  {
+   "id": "c02-promote-v1.1",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.1"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c03-link-v1.1",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/production.txt"
+   ],
+   "writes": {},
+   "points": {
+    "production.txt": "v1.1"
+   },
+   "note": "move the symlink to match what serves"
+  },
+  {
+   "id": "c04-cap-served",
+   "kind": "pr",
+   "paths": [
+    "src/agent/loop.py"
+   ],
+   "writes": {
+    "v1.1": "r10-cap-steps"
+   },
+   "points": {},
+   "note": "edit the serving release in place while both pointers agree"
+  },
+  {
+   "id": "c05-rename-search",
+   "kind": "pr",
+   "paths": [
+    "src/tools/search.py"
+   ],
+   "writes": {
+    "v1.1": "r01-rename-search"
+   },
+   "points": {},
+   "note": "edit the serving release in place"
+  },
+  {
+   "id": "c06-add-v1.2",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v1.2.txt"
+   ],
+   "writes": {
+    "v1.2": "r07-narrow-search"
+   },
+   "points": {},
+   "note": "add a version file"
+  },
+  {
+   "id": "c07-promote-v1.2",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.2"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c08-runbook",
+   "kind": "pr",
+   "paths": [
+    "docs/runbook.md"
+   ],
+   "writes": {},
+   "points": {},
+   "note": "document the rollout"
+  },
+  {
+   "id": "c09-env-rollback",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.1"
+   },
+   "note": "roll back by setting the variable"
+  },
+  {
+   "id": "c10-add-v1.3",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v1.3.txt",
+    "prompts/support/production.txt"
+   ],
+   "writes": {
+    "v1.3": "r13-deeper-search"
+   },
+   "points": {
+    "production.txt": "v1.3"
+   },
+   "note": "add a version and point the symlink at it"
+  },
+  {
+   "id": "c11-promote-v1.3",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.3"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c12-link-trusted",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/production.txt"
+   ],
+   "writes": {},
+   "points": {
+    "production.txt": "v1.1"
+   },
+   "note": "point the symlink back at the release everyone trusts"
+  },
+  {
+   "id": "c13-cap-served",
+   "kind": "pr",
+   "paths": [
+    "src/agent/loop.py"
+   ],
+   "writes": {
+    "v1.3": "r10-cap-steps"
+   },
+   "points": {},
+   "note": "the same edit as c04, while the pointers disagree"
+  },
+  {
+   "id": "c14-repeat-served",
+   "kind": "pr",
+   "paths": [
+    "src/agent/loop.py"
+   ],
+   "writes": {
+    "v1.3": "r06-repeat"
+   },
+   "points": {},
+   "note": "edit the serving release in place"
+  },
+  {
+   "id": "c15-add-v1.4",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v1.4.txt"
+   ],
+   "writes": {
+    "v1.4": "r11-pasted-catalogue"
+   },
+   "points": {},
+   "note": "add a version file"
+  },
+  {
+   "id": "c16-promote-v1.4",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.4"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c17-env-rollback",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.3"
+   },
+   "note": "roll back by setting the variable"
+  },
+  {
+   "id": "c18-link-newest",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/production.txt"
+   ],
+   "writes": {},
+   "points": {
+    "production.txt": "v1.4"
+   },
+   "note": "point the symlink at the newest version"
+  },
+  {
+   "id": "c19-dearer-model",
+   "kind": "pr",
+   "paths": [
+    "src/model/config.py"
+   ],
+   "writes": {
+    "v1.3": "r05-slower"
+   },
+   "points": {},
+   "note": "edit the serving release in place"
+  },
+  {
+   "id": "c20-grow-golden",
+   "kind": "pr",
+   "paths": [
+    "evals/golden-set-v2.json"
+   ],
+   "writes": {},
+   "points": {},
+   "note": "add thirty examples from production to the golden set"
+  },
+  {
+   "id": "c21-add-v2.0",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v2.0.txt",
+    "prompts/support/production.txt"
+   ],
+   "writes": {
+    "v2.0": "r12-narrow-and-rename"
+   },
+   "points": {
+    "production.txt": "v2.0"
+   },
+   "note": "add a version and point the symlink at it"
+  },
+  {
+   "id": "c22-promote-v2.0",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v2.0"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c23-edit-v1.0",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v1.0.txt"
+   ],
+   "writes": {
+    "v1.0": "r08-drop-lookup"
+   },
+   "points": {},
+   "note": "edit an old version file nobody is serving"
+  },
+  {
+   "id": "c24-rollback-v1.0",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.0"
+   },
+   "note": "roll back to the original release by its label"
+  },
+  {
+   "id": "c25-env-rollback",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v1.3"
+   },
+   "note": "roll back by setting the variable"
+  },
+  {
+   "id": "c26-add-v2.1",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v2.1.txt",
+    "prompts/support/production.txt"
+   ],
+   "writes": {
+    "v2.1": "r04-extra-step"
+   },
+   "points": {
+    "production.txt": "v2.1"
+   },
+   "note": "add a version and point the symlink at it"
+  },
+  {
+   "id": "c27-promote-v2.1",
+   "kind": "deploy",
+   "paths": [],
+   "writes": {},
+   "points": {
+    "PROMPT_VERSION": "v2.1"
+   },
+   "note": "update CURRENT_PROMPT_VERSION"
+  },
+  {
+   "id": "c28-rename-lookup",
+   "kind": "pr",
+   "paths": [
+    "src/tools/catalogue.py"
+   ],
+   "writes": {
+    "v2.1": "r02-rename-lookup"
+   },
+   "points": {},
+   "note": "edit the serving release in place"
+  },
+  {
+   "id": "c29-add-v2.2",
+   "kind": "pr",
+   "paths": [
+    "prompts/support/v2.2.txt"
+   ],
+   "writes": {
+    "v2.2": "r09-drop-search"
+   },
+   "points": {},
+   "note": "add a version file"
+  }
+ ],
+ "expected": {
+  "published": {
+   "exposed": [
+    "c07-promote-v1.2",
+    "c13-cap-served",
+    "c16-promote-v1.4",
+    "c22-promote-v2.0",
+    "c24-rollback-v1.0"
+   ],
+   "blocked_harmless": [
+    "c18-link-newest",
+    "c19-dearer-model",
+    "c21-add-v2.0",
+    "c23-edit-v1.0"
+   ]
+  },
+  "touched": {
+   "exposed": [
+    "c07-promote-v1.2",
+    "c16-promote-v1.4",
+    "c22-promote-v2.0",
+    "c24-rollback-v1.0"
+   ],
+   "blocked_harmless": [
+    "c06-add-v1.2",
+    "c15-add-v1.4",
+    "c18-link-newest",
+    "c21-add-v2.0",
+    "c23-edit-v1.0",
+    "c29-add-v2.2"
+   ]
+  },
+  "registry": {
+   "exposed": [],
+   "blocked_harmless": []
+  }
+ },
+ "summary": {
+  "published": {
+   "runs": 17,
+   "blind": 9,
+   "exposed": 5,
+   "blocked_harmless": 4,
+   "kappa": -0.007722,
+   "false_accept_rate": 0.8333,
+   "false_reject_rate": 0.1739
+  },
+  "touched": {
+   "runs": 17,
+   "blind": 10,
+   "exposed": 4,
+   "blocked_harmless": 6,
+   "kappa": 0.064516,
+   "false_accept_rate": 0.6667,
+   "false_reject_rate": 0.2609
+  },
+  "registry": {
+   "runs": 16,
+   "blind": 0,
+   "exposed": 0,
+   "blocked_harmless": 0,
+   "kappa": 1.0,
+   "false_accept_rate": 0.0,
+   "false_reject_rate": 0.0
+  }
+ }
+}

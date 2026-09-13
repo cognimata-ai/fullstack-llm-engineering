@@ -1,0 +1,883 @@
+{
+ "source": "derived: git history of this repository's main branch, merges only, first parent",
+ "generator": "make_fixtures.py",
+ "through": "v0.29",
+ "filters": [
+  "src/**",
+  "parts/*/capstone/**"
+ ],
+ "note": "Component ids are content addresses: git tree and blob ids for directories and files, sha256 over the module-level *SYSTEM constants and over the source of _TOOLS and the *Args classes. The tools digest is a source-level proxy for the contract, and says so.",
+ "releases": [
+  {
+   "version": "v0.2",
+   "part": 2,
+   "commit": "c813829202a37106fa502ac4747b88ca54e62fad",
+   "components": {
+    "app": "d5f37fe5ec8f4f76b569674f8825a3860c33fa41",
+    "code": "dbd20bbf8d60f3b98685aebb4bd4cd37143e8974",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:e90a8aef34cbfbfaa91afaaf79922d2d346664bb2a15c0b8a286992b2b8e34b3",
+   "system_constants": [],
+   "paths_changed": 0,
+   "triggered": false,
+   "moved": []
+  },
+  {
+   "version": "v0.3",
+   "part": 3,
+   "commit": "32baf8db7c1c3479d7327a314b1cad765882efe9",
+   "components": {
+    "app": "5b76d743c786e24619731e7c92bba5b5db820130",
+    "code": "dbd20bbf8d60f3b98685aebb4bd4cd37143e8974",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:e9d9d397f4eb391b89abeb06c62e1629dab14659c8b37a953a90d4b468774a6a",
+   "system_constants": [],
+   "paths_changed": 27,
+   "triggered": true,
+   "moved": [
+    "app"
+   ]
+  },
+  {
+   "version": "v0.4",
+   "part": 4,
+   "commit": "3e678e7cddb2ebab9517c22e1c9cc1581e80b0f2",
+   "components": {
+    "app": "a2b8903f2bd4c0e7494991df06cbd38c90e05c06",
+    "code": "5b8469929ec93810341ac6a38a5554a04786cdc4",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "tools": "sha256:8b0a6d6ee407b4382b8b89898f922516eb7448111c5ebc5a4c9af6725c97a2c5"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:b4254227fd317f42f4f0c482225f818a8d626b628f7a4fc7ff559a57600ea566",
+   "system_constants": [],
+   "paths_changed": 27,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "tools"
+   ]
+  },
+  {
+   "version": "v0.5",
+   "part": 5,
+   "commit": "94a37092e7a6acedfb3547ad43e3c9513e393966",
+   "components": {
+    "app": "f972580515dd703b49ef4fdb501068fdcbdf032c",
+    "code": "29d6bf75bad7fc166a373e633a296cbcf3b9c1f2",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:78ded5d911b08415179a778e49806d61401d40bbf3536883fa8dabb56330a2d9",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 32,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "prompt",
+    "tools"
+   ]
+  },
+  {
+   "version": "v0.6",
+   "part": 6,
+   "commit": "ea16883a78e0dd09b872034a580bb2de90624250",
+   "components": {
+    "app": "a204775400ea014294debeb7101617d3ea31cedb",
+    "code": "d6eadf7a682a989fa813b2f00b1555e32e1502bb",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:bc172d9eaa801d2eeb2a5976cfe699469aa5258adc637d255643249bb369305a",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 40,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.7",
+   "part": 7,
+   "commit": "2543be3879b50b67c71bef8982bfdcc89e181ef9",
+   "components": {
+    "app": "e9c9702bc4dd1f4fdd7c863c17bb33461663e9fc",
+    "code": "a28f4a52ce720bae9520763fe5413f989c6b4c35",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:6e2d3c84e11aefd76f29dbc925666bf5c4f81f8cc9ebf836cd34fc8649f7b329",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 86,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "corpus",
+    "evalset"
+   ]
+  },
+  {
+   "version": "v0.8",
+   "part": 8,
+   "commit": "96c03ff7bfe9cda0b7b2aa750870531f457ce53d",
+   "components": {
+    "app": "1f3a487afede5279f14f6c59e3e81c6a5202bdc8",
+    "code": "865099438347d46039ae018e3d1d16bee11a38d7",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:e5e9b43b0114171536738464dabc2712d83d5f82af19f94b35a9c5b32aea4811",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 21,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.9",
+   "part": 9,
+   "commit": "26c37081b5e6de214d2fc3cd31b00f780575779f",
+   "components": {
+    "app": "c54318d7ced7c404df028408bb048420130b4fd0",
+    "code": "e432b87b7d513d1286e7bdbdc63931054efc9d7a",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:3ccceead49978ac2a6b33fd8b38a6e54898430212cdbc43719a14df2549835c0",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 33,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.10",
+   "part": 10,
+   "commit": "c5680ddaaa07da5f9186b9ed1b142b0f362b0392",
+   "components": {
+    "app": "1147b635a3079b45f018f8e92ddde689fd099d07",
+    "code": "c82f9b982f173b1839df52e84f61559691336de1",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:34f4118a7fc81a0132b27aa04217fbdd0fe368de4bae53d52654edc10089ee59",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 32,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.11",
+   "part": 11,
+   "commit": "d3490daad52f7d3e05b20a2d218c44d679ceb0f7",
+   "components": {
+    "app": "305e74ba136668ec20673ac3320345bd244b26b8",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "code": "45143e505da094706e3c9e28b331ac0e582c9186",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:31ef7dbf4ce357fcc8f84849a25440f60b1c9fbe2ca6324b520c8d9f02df598f",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 28,
+   "triggered": true,
+   "moved": [
+    "app",
+    "baseline",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.12",
+   "part": 12,
+   "commit": "765aefcaa3aaf57cf73324a6ec6aea26b8f7cb85",
+   "components": {
+    "app": "c03e9f567cebcea89044cf0107950064f65840a7",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "9ec9dd9eedf70722b6352e98fca7c9615a524a7a",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:c71452d02e0c151bb0eedcd8e78ac823bd1ec1266c5257b833dbd5910a903f85",
+    "tools": "sha256:1186d3970e8f01ded4d58a23d1f2a41b1ea23830796ae111a3ce7c52d4341c74"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:41a6888c386be8b1b5fe14a35577acdc82e349f2f9764fbe09c49bac2c4ca112",
+   "system_constants": [
+    "SYSTEM"
+   ],
+   "paths_changed": 33,
+   "triggered": true,
+   "moved": [
+    "app",
+    "bridge",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.13",
+   "part": 13,
+   "commit": "f022689b0a70bab5b99cbcc248d85dca13d620f9",
+   "components": {
+    "app": "c4e7759fd0023a6a5af2e133c6deb77a7bb7a295",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "56dfc91a1c5ca6f92824a272d1ddbd9115ddf897",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:50daa52720bc1f122c7da83e00985a283d4b349c8659f387011af42b5033c1e6",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:9e84257486dceabfc8c68877a1b9239c15d85a5bcdf982a9ea013b05767e65c0",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 23,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "prompt",
+    "tools"
+   ]
+  },
+  {
+   "version": "v0.14",
+   "part": 14,
+   "commit": "2b4f5d33653ce6c4ec48bbad486c404d81b5febc",
+   "components": {
+    "app": "b8e6f3f7204417918526b477f6aff220a11317a8",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "ce6bb0196b214f2036d2e112020f43fc3ef70b96",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:5cde043d750fe7d9aa6badbaeab136e3a842e99c13bb341aada1eb1a986557be",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 24,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "prompt"
+   ]
+  },
+  {
+   "version": "v0.15",
+   "part": 15,
+   "commit": "1e4c444b8d7bdd7867b1b96fd20e5a88e515eaab",
+   "components": {
+    "app": "c62e5409632b66645471092495246a92aae51bfa",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "ac6acb92aec216d456a5375c05907eaa479ef5c1",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:69f1076306042044424e3efe7eb28477396dae1f94926df7624a43cd9e58ae9b",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 23,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.16",
+   "part": 16,
+   "commit": "71c80ea570c2b39fa99ae0de5b90b52f1bcd0520",
+   "components": {
+    "app": "30e483ffbf31fc62959a4e5a17b67a65a0f947cd",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "0281014bb5ab72aee1b7c1d5d02e57c310afef6c",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:d1e031624c94f27cf1e53b2f6a91b92d3b5171f5ae68c2e600c83cb5b2f83132",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 26,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.17",
+   "part": 17,
+   "commit": "38d38cfe3a8aa2ea68f7f15bf989007c7d7c47a3",
+   "components": {
+    "app": "df784df1ddca01defb6c1e0de637f1c4d424d273",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "98f66a771be6c61aa1f179b497f9549f4a8858ec",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:8abb976d9f0a6df42aafc95f0719567f955c169fc5c5b8a089e5bd2b5dbe5945",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 32,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.18",
+   "part": 18,
+   "commit": "021976334e8b9bd05ed1b1e308fa6df58a16b200",
+   "components": {
+    "app": "d335f72789e914ed0d394335a058f641dc16a4f2",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "546408468ec47d4111a7566082be2ceebf2b9afb",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:7f86affde1b363d50530ebf2ecde9d4e4598ab42b1944b172e00b118f8fcd0aa",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 25,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.19",
+   "part": 19,
+   "commit": "a26a1d3087b1895558a1d86868bda6da084390ad",
+   "components": {
+    "app": "dc18eef01ebf0ff7cfb1ff955fedcee6d502e771",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "1abc5eec30e8533843d43a1bec4b834e20319328",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:8fd0aa68f6510074c8f30c6ff9f9d6762629a08f330036ae543a59297916f397",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 28,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.20",
+   "part": 20,
+   "commit": "e2fdf1177105cdf11f1e0248ca6b4b6f1facf6a1",
+   "components": {
+    "app": "3b46c15dc41c04714dac96dd714a93ff3e604bae",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "c4afdc0cfc1058177282f38d9f73975f8ab1d721",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:f28094f658d0baea5e55ca4084b3e634ee425bf3bebdf3bf98e14dbb69fb5fa3",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 27,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.21",
+   "part": 21,
+   "commit": "54fbcf41d3a2d9f5593ae3850b7500a863f9e706",
+   "components": {
+    "app": "df53c1e5130875629f9c035a9b59b845cafaf168",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "0ad7081d6d96f4003bf97432f667a5d1da7f14ef",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:5d6835cb8ebddc330e33a4515cdbe1fb174f72b8b4ff9d573db6a5dc4af6a0bb",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 25,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.22",
+   "part": 22,
+   "commit": "4ea020feec02b079a5d5efbfd863ef610288b090",
+   "components": {
+    "app": "f861c522f7d83e31fc51cfa8e028c3ee8bd15e74",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "54307590b978ce00703454a3bcc70edb3bbb7f79",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:af0f90e948617b70c89e2f29a4de1b746cda1d610fca01cde412f0376557ca2f",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 32,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.23",
+   "part": 23,
+   "commit": "9664f0e2240a22a3ed1af05b5ff7078882cf504d",
+   "components": {
+    "app": "90d44c5ea62763e19e1eb8d33f2c93ece552fc11",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "381e512df1524db0dd76c845327a294916b502ad",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:c67178356ac4aa82ea1163016e783da45cbeb044282521a3e6cf1e9c54b9b0af",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 25,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.24",
+   "part": 24,
+   "commit": "0c3358c63b3f1ba6e3d490b1f0d093fe065f0e36",
+   "components": {
+    "app": "ef835802dd1fcf5220c4132abd06810f18960a27",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "26aed785304f487dc129e69c4fb8d7e32132fbe7",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:3eb402a731ed819e93f7ea6aae18cc7e982570c084f6a02817a52fb024201627",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 31,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.25",
+   "part": 25,
+   "commit": "dc6d4644fcf2817477d84e832837dc6af13b10d3",
+   "components": {
+    "app": "b6aa4a70d4adefa28f1c95fde687c98a68bfb8a2",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "6734615c0e5c8b9cca4531e17c472ddd5bed7dcc",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:d06669ea6be35fba85b0045e369e61640dc183647af8fd63ce851c9aff17b789",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 23,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.26",
+   "part": 26,
+   "commit": "cba89ccdb55bb4a8edbe28e946da384867a3b213",
+   "components": {
+    "app": "d3156302869998d566fefe8b3073c4d72c0503fb",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "03b1ba04173790bf78fae3f9ef800435d5b609df",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:0edc3ac0d49b494c2d39db054fafdbfb46a4fbeb199fabbaf7db4863f9250346",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 25,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.27",
+   "part": 27,
+   "commit": "7650e76fa801177f6f282ee2ff5ab3821522f198",
+   "components": {
+    "app": "ef23faab273549e435905dc9d8b4fa50de1f983d",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "9ae4649e4c91d684faf84e510adfc36c3e0f62df",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d4af04ac7f52cd2371db5e804388b9f6b51eb3b8a0f33b1aa1168e7c4152ba21"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:d81e651bdbdfae55dd5f06d81bd77aa309e2fd6876213099e5859d6e66375ae5",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 23,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  },
+  {
+   "version": "v0.28",
+   "part": 28,
+   "commit": "121ba313465a7d46b3cc201c4a907fa66072f5ab",
+   "components": {
+    "app": "be6060fc7447ca6cb45a1aabd24d786830d6a2e4",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "388c3f752bdf156bbd0c38ad64f14c886d11b386",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d39471e6839b10951bccbfeb097baf85953e70bed923e9d71fa1716ae2f676d8"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:b12ab83e723c64a9654301ea72bfb24541799fced7b5752b08fb789cda52eaf2",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 24,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code",
+    "tools"
+   ]
+  },
+  {
+   "version": "v0.29",
+   "part": 29,
+   "commit": "c4d06b329692f7040dd4849cbe074aac33bb15b0",
+   "components": {
+    "app": "8a7653c59b285126880a8db0ca88b790362c49ea",
+    "baseline": "a9c1c3c24977a95ea86705df9eb215976c87272e",
+    "bridge": "83695b6fd5410f951e16087a2fff19e12ccef0f4",
+    "code": "f48271ad01a3ab4e99e77346b6f4235bd850caef",
+    "corpus": "c4538321ee706b94c93a3dcca36c125ace1e7053",
+    "evalset": "ab2d6644729ef64ae4b90335aa74c165238f4617",
+    "model-frontier": "claude-opus-5",
+    "model-local": "llama3.2:1b",
+    "prompt": "sha256:a7fbc94eda02e9d3a0b46b8caa5002dc3b019a2441a128d01b846c8608f4929a",
+    "tools": "sha256:d39471e6839b10951bccbfeb097baf85953e70bed923e9d71fa1716ae2f676d8"
+   },
+   "vias": {
+    "model-local": "tag"
+   },
+   "id": "sha256:04d36adde8c0321b7f59ace5de87ffdb9799802260c06b0b4db558c62fdc5d11",
+   "system_constants": [
+    "AGENT_SYSTEM",
+    "PLANNER_SYSTEM",
+    "SYSTEM"
+   ],
+   "paths_changed": 37,
+   "triggered": true,
+   "moved": [
+    "app",
+    "code"
+   ]
+  }
+ ],
+ "summary": {
+  "releases": 28,
+  "transitions": 27,
+  "triggered": 27,
+  "moved": {
+   "prompt": 3,
+   "tools": 4,
+   "model-local": 0,
+   "model-frontier": 0,
+   "corpus": 1,
+   "bridge": 1,
+   "evalset": 1,
+   "baseline": 1,
+   "app": 27,
+   "code": 26
+  },
+  "content_moved_in": [
+   4,
+   5,
+   7,
+   12,
+   13,
+   14,
+   28
+  ],
+  "prompt_moved_in": [
+   5,
+   13,
+   14
+  ]
+ }
+}

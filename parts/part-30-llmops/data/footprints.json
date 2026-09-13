@@ -1,0 +1,38 @@
+{
+ "recorded": {
+  "date": "2026-09-13",
+  "machine": "srv1042981",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-110-generic-x86_64-with-glibc2.39"
+ },
+ "source": "measured: uv pip install into a throwaway venv per package, npm install into a throwaway directory",
+ "uv": "uv 0.9.20",
+ "packages": {
+  "mlflow-skinny": {
+   "version": "3.16.0",
+   "distributions": 41,
+   "megabytes": 59.6
+  },
+  "mlflow": {
+   "version": "3.16.0",
+   "distributions": 88,
+   "megabytes": 596.3
+  },
+  "wandb": {
+   "version": "0.30.0",
+   "distributions": 24,
+   "megabytes": 98.2
+  },
+  "zenml": {
+   "version": "0.96.4",
+   "distributions": 37,
+   "megabytes": 58.0
+  },
+  "promptfoo": {
+   "version": "0.123.0",
+   "channel": "npm",
+   "packages": 864,
+   "megabytes": 2516.1
+  }
+ }
+}
