@@ -186,6 +186,12 @@ class Completion:
         tool_calls: Tools the model asked for, normalised. Empty unless
             ``tools`` was passed and the model chose to use one.
         raw: The provider-native response, kept for the escape hatch.
+        first_text_s: Seconds from the start of the ladder to the first piece of
+            text handed to ``on_text``, retries and sleeps before it included.
+            ``None`` when the call was not streamed: a caller that is not
+            streamed sees nothing until the end, so the moment does not exist.
+            Added in Part 31; Part 27's :func:`fsllm.latency.absent` had found
+            time to first token recorded nowhere.
     """
 
     text: str
@@ -199,6 +205,7 @@ class Completion:
     finish_reason: FinishReason = "unknown"
     tool_calls: tuple[ToolCall, ...] = ()
     raw: Any = field(default=None, repr=False, compare=False)
+    first_text_s: float | None = None
 
     @property
     def wants_tool(self) -> bool:
@@ -217,8 +224,9 @@ class Completion:
         )
         retried = f" attempts={self.attempts}" if self.attempts > 1 else ""
         tools = " tools=" + ",".join(c.name for c in self.tool_calls) if self.tool_calls else ""
+        streamed = f" first text {self.first_text_s:.2f}s" if self.first_text_s is not None else ""
         return (
             f"[{self.path}:{self.provider}/{self.model}] "
             f"{self.usage.prompt_tokens} in -> {self.usage.output_tokens} out{cached} "
-            f"${self.cost_usd:.6f} {self.latency_s:.2f}s{retried}{tools}"
+            f"${self.cost_usd:.6f} {self.latency_s:.2f}s{streamed}{retried}{tools}"
         )

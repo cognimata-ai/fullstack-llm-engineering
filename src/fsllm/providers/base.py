@@ -16,7 +16,7 @@ An adapter has exactly two jobs beyond making the call:
 
 from __future__ import annotations
 
-from collections.abc import Sequence
+from collections.abc import Callable, Sequence
 from typing import Any, Protocol, runtime_checkable
 
 from fsllm.caching import CachePolicy
@@ -45,9 +45,13 @@ class Provider(Protocol):
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
         cache: CachePolicy | None = None,
+        on_text: Callable[[str], None] | None = None,
     ) -> ProviderResult:
         """Perform one attempt. Must raise a classified
-        :class:`~fsllm.errors.ProviderError` on failure."""
+        :class:`~fsllm.errors.ProviderError` on failure.
+
+        With ``on_text``, hand each piece of text to it as it arrives, so that
+        joining the pieces gives ``ProviderResult.text`` exactly."""
         ...
 
 

@@ -26,8 +26,9 @@ from __future__ import annotations
 
 import hashlib
 import json
+import re
 from collections import deque
-from collections.abc import Iterable, Sequence
+from collections.abc import Callable, Iterable, Sequence
 from typing import Any
 
 from fsllm.caching import CachePolicy
@@ -117,6 +118,21 @@ def synthesize(schema: dict[str, Any], seed: bytes, *, valid: bool = True) -> An
     return None
 
 
+_DELTA = re.compile(r"\s*\S+")
+
+
+def split_deltas(text: str) -> tuple[str, ...]:
+    """The pieces the fake hands to ``on_text``: a word at a time, whitespace in front.
+
+    Joining them gives the text back exactly, newlines and runs of spaces
+    included -- the property Part 29's cached replay path did not have, because
+    it split on whitespace and rejoined with single spaces.
+    """
+    pieces = _DELTA.findall(text)
+    tail = text[len("".join(pieces)) :]
+    return (*pieces, tail) if tail else tuple(pieces)
+
+
 class FakeProvider:
     """Offline stand-in for a real provider.
 
@@ -135,6 +151,14 @@ class FakeProvider:
             producing a valid instance. Models the weak model that needs to be
             shown its own error before it complies.
         latency_s: Fake think time, in case you want the meter to see one.
+        interrupt_after: Make a failure arrive *during* generation: after this
+            many pieces of text have been handed to ``on_text``, raise a
+            :class:`~fsllm.errors.TransientError`. A caller that did not stream
+            sees an ordinary transient failure, which the ladder retries; a
+            caller that did has already been handed the pieces.
+        interrupt_times: How many calls the interruption applies to.
+        delta_latency_s: Fake time between streamed pieces, so a front end can
+            be watched rendering progressively.
     """
 
     name = "fake"
@@ -149,6 +173,9 @@ class FakeProvider:
         fail_permanently: bool = False,
         invalid_times: int = 0,
         latency_s: float = 0.0,
+        interrupt_after: int | None = None,
+        interrupt_times: int = 1,
+        delta_latency_s: float = 0.0,
     ) -> None:
         self._script: deque[str] = deque(script or ())
         self._tool_script: deque[ToolCall | Sequence[ToolCall] | None] = deque(tool_script or ())
@@ -157,6 +184,9 @@ class FakeProvider:
         self._fail_permanently = fail_permanently
         self._remaining_invalid = invalid_times
         self._latency_s = latency_s
+        self._interrupt_after = interrupt_after
+        self._remaining_interrupts = interrupt_times if interrupt_after is not None else 0
+        self._delta_latency_s = delta_latency_s
         self.calls: list[list[Message]] = []
         """Every request the provider saw, in order. Assert against it in tests."""
         self.tool_specs: list[list[ToolSpec]] = []
@@ -176,6 +206,7 @@ class FakeProvider:
         tool_choice: str | None = None,
         output_schema: dict[str, Any] | None = None,
         cache: CachePolicy | None = None,
+        on_text: Callable[[str], None] | None = None,
     ) -> ProviderResult:
         self.calls.append(list(messages))
         self.tool_specs.append(list(tools or ()))
@@ -225,6 +256,19 @@ class FakeProvider:
         output_tokens = min(estimate_tokens(text) if text else 1, max_tokens)
         if output_tokens >= max_tokens and finish == "stop":
             finish = "length"
+        if self._remaining_interrupts > 0:
+            self._remaining_interrupts -= 1
+            if on_text is not None:
+                for piece in split_deltas(text)[: self._interrupt_after]:
+                    on_text(piece)
+            raise TransientError("fake overloaded_error during generation", provider=self.name)
+        if on_text is not None:
+            for piece in split_deltas(text):
+                if self._delta_latency_s:  # pragma: no cover - only used interactively
+                    import time
+
+                    time.sleep(self._delta_latency_s)
+                on_text(piece)
         return ProviderResult(
             text=text,
             model=model,

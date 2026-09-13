@@ -88,6 +88,49 @@ class RefusalError(PermanentError):
         self.category = category
 
 
+class StreamInterrupted(ProviderError):
+    """A streamed call failed after some of its text had already been delivered.
+
+    Deliberately neither :class:`TransientError` nor :class:`PermanentError`. The
+    cause may well be transient -- an overload, a dropped connection -- and
+    retrying it would still be wrong, because the call is past its **commit
+    point**: a re-sent request streams its answer from the first word again, so
+    the caller would show a second answer underneath the half of the first one
+    already on somebody's screen. It is the moment Part 29 found one layer out,
+    where a streamed response's status code is fixed when the response object is
+    returned rather than when its body finishes.
+
+    No usage comes back from a stream that broke, so the meter records nothing
+    for it. A real provider bills the part it delivered.
+
+    Args:
+        message: Human-readable description.
+        provider: Provider name.
+        delivered: The text the caller had already been handed.
+        deltas: How many pieces that text arrived in.
+        cause: The classified failure that ended the stream.
+    """
+
+    def __init__(
+        self,
+        message: str,
+        *,
+        provider: str = "unknown",
+        delivered: str,
+        deltas: int,
+        cause: ProviderError,
+    ) -> None:
+        super().__init__(message, provider=provider, status_code=cause.status_code)
+        self.delivered = delivered
+        self.deltas = deltas
+        self.cause = cause
+
+    @property
+    def transient(self) -> bool:
+        """Whether the ladder would have retried the cause before the commit point."""
+        return isinstance(self.cause, TransientError)
+
+
 class BudgetExceeded(FsllmError):
     """The pending call would push cumulative spend past the configured budget.
 

@@ -4,7 +4,7 @@ Authored from scratch. ``tenacity`` appears in zero of the 41 audited
 repositories and not one of them retries an LLM call at all, so there was
 nothing to adapt -- see ``THIRD_PARTY_NOTICES.md``.
 
-Four rules, and every one of them is a bug in somebody's production code:
+Five rules, and every one of them is a bug in somebody's production code:
 
 1. **Classify before you retry.** A 400 retried four times is a 400, four times
    as slowly. Only :class:`~fsllm.errors.TransientError` is retried; anything
@@ -20,6 +20,11 @@ Four rules, and every one of them is a bug in somebody's production code:
    the client does not. It overrides the computed backoff, capped by
    ``max_retry_after_s`` so a hostile or broken header cannot park the process
    for an hour.
+5. **Never retry past the commit point.** A streamed call hands text over as it
+   arrives. Once any has been handed over, a re-sent request would stream its
+   answer from the first word again, underneath the half already shown.
+   ``committed`` reports that moment, and after it the ladder re-raises instead
+   of sleeping. Added in Part 31, when the harness began to stream.
 
 ``sleep`` and ``rand`` are injected so the tests exercise the real ladder
 without real time passing. A retry policy verified only by a mock that asserts
@@ -127,6 +132,7 @@ def retry_call[T](
     on_retry: Callable[[RetryEvent], None] | None = None,
     sleep: Callable[[float], None] = time.sleep,
     rand: Callable[[float, float], float] = random.uniform,
+    committed: Callable[[], bool] | None = None,
 ) -> tuple[T, int]:
     """Run ``fn``, retrying only :class:`~fsllm.errors.TransientError`.
 
@@ -136,6 +142,9 @@ def retry_call[T](
         on_retry: Called with a :class:`RetryEvent` before each sleep.
         sleep: Injected sleeper.
         rand: Injected uniform sampler.
+        committed: Asked after a transient failure. ``True`` means the attempt
+            had already handed output to somebody, and the ladder re-raises
+            rather than sending the request again.
 
     Returns:
         ``(result, attempts_made)``. ``attempts_made`` is ``1`` when the first
@@ -145,6 +154,8 @@ def retry_call[T](
 
     Raises:
         RetryExhausted: Every attempt raised a transient error.
+        TransientError: A transient failure after ``committed()`` became true,
+            re-raised unchanged and never retried.
         Exception: Any non-transient error, re-raised unchanged from attempt 1.
     """
     policy = policy or RetryPolicy()
@@ -155,6 +166,8 @@ def retry_call[T](
             return fn(), attempt
         except TransientError as exc:
             last = exc
+            if committed is not None and committed():
+                raise
             # No sleep after the final attempt: it delays the exception and
             # buys nothing. This off-by-one is the most common bug in
             # hand-rolled ladders.
