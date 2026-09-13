@@ -828,7 +828,7 @@ class Display:
     Attributes:
         policy: The policy's name.
         text: The answer area's contents at the end. Empty with ``unchanged``.
-        sources: The sources the client last recorded.
+        sources: The sources the client last recorded, as the frame carried them.
         state: One of :data:`DISPLAY_STATES`.
         updates: How many times the answer area was rendered.
         lost: ``(frame index, role)`` for every terminal role a frame carried
@@ -841,7 +841,7 @@ class Display:
 
     policy: str
     text: str
-    sources: tuple[str, ...]
+    sources: tuple[Any, ...]
     state: str
     updates: int
     lost: tuple[tuple[int, str], ...]
@@ -852,7 +852,7 @@ class Display:
 def display(frames: Sequence[Frame], policy: ClientPolicy) -> Display:
     """Replay a frame sequence through a client's dispatch."""
     text = ""
-    sources: tuple[str, ...] = ()
+    sources: tuple[Any, ...] = ()
     updates = 0
     lost: list[tuple[int, str]] = []
     erased = ""
@@ -877,7 +877,7 @@ def display(frames: Sequence[Frame], policy: ClientPolicy) -> Display:
             break
         if branch == "metadata":
             raw = data.get("sources", ())
-            sources = tuple(str(item) for item in raw) if isinstance(raw, list | tuple) else ()
+            sources = tuple(raw) if isinstance(raw, list | tuple) else ()
             continue
         if branch == "chunk":
             text += str(data["chunk"])
