@@ -1,0 +1,28 @@
+# Only what runs, and the four declarations the published shape leaves out.
+FROM ghcr.io/astral-sh/uv:python3.12-bookworm AS base
+
+WORKDIR /app
+
+ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy
+
+COPY pyproject.toml uv.lock ./
+RUN uv sync --frozen --no-dev --no-install-project
+
+FROM python:3.12-slim AS final
+
+ENV PYTHONUNBUFFERED=1 PATH="/app/.venv/bin:$PATH"
+ARG VERSION=0.0.0
+ENV APP_VERSION=$VERSION
+
+WORKDIR /app
+
+COPY --from=base /app/.venv /app/.venv
+COPY src /app/src
+
+RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin svc
+USER 10001
+
+EXPOSE 8000
+HEALTHCHECK --interval=10s --timeout=2s --start-period=5s --retries=3 \
+    CMD ["python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=1).status == 200 else 1)"]
+CMD ["uvicorn", "src.app:app", "--host", "0.0.0.0", "--port", "8000"]

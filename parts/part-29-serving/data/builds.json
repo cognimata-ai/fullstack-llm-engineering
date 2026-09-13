@@ -1,0 +1,545 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "docker": "28.3.3",
+ "note": "Three Dockerfiles for one service, built on one machine. The sizes are exact; the cold starts are a local daemon with every layer already present, so they are a floor on what a registry pull would cost and not an estimate of it.",
+ "variants": {
+  "single": {
+   "bytes": 1094707406,
+   "layers": 12,
+   "user": "root",
+   "healthcheck": false,
+   "history": [
+    {
+     "size": "0B",
+     "instruction": "CMD [\"uvicorn\" \"src.app:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\"]"
+    },
+    {
+     "size": "0B",
+     "instruction": "EXPOSE map[8000/tcp:{}]"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "1.72kB",
+     "instruction": "COPY src /app/src # buildkit"
+    },
+    {
+     "size": "25.9MB",
+     "instruction": "RUN /bin/sh -c uv sync --frozen --no-dev --no-install-project # buildkit"
+    },
+    {
+     "size": "31.2kB",
+     "instruction": "COPY pyproject.toml uv.lock ./ # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV UV_COMPILE_BYTECODE=1 UV_LINK_MODE=copy"
+    },
+    {
+     "size": "0B",
+     "instruction": "WORKDIR /app"
+    },
+    {
+     "size": "0B",
+     "instruction": "CMD [\"/usr/local/bin/uv\"]"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENTRYPOINT []"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV UV_TOOL_BIN_DIR=/usr/local/bin"
+    },
+    {
+     "size": "52.5MB",
+     "instruction": "COPY /uv /uvx /usr/local/bin/ # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "CMD [\"python3\"]"
+    },
+    {
+     "size": "36B",
+     "instruction": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/u"
+    },
+    {
+     "size": "68.6MB",
+     "instruction": "RUN /bin/sh -c set -eux;   wget -O python.tar.xz \"https://www.python.org/ftp/python/${PYTHON_VERSION%%[a-z]*}/Python-$PYTHON_VERSION.tar.xz\";  echo \"$PYTHON_SHA"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_SHA256=fb85a13414b028c49ba18bbd523c2d055a30b56b18b92ce454ea2c51edc656c4"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_VERSION=3.12.12"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "17.8MB",
+     "instruction": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   libbluetooth-dev   tk-dev   uuid-dev  ;  rm -rf /var/lib/apt/lists/* # b"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "588MB",
+     "instruction": "RUN /bin/sh -c set -ex;  apt-get update;  apt-get install -y --no-install-recommends   autoconf   automake   bzip2   default-libmysqlclient-dev   dpkg-dev   fil"
+    },
+    {
+     "size": "177MB",
+     "instruction": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   git   mercurial   openssh-client   subversion     procps  ;  rm -rf /var"
+    },
+    {
+     "size": "48.4MB",
+     "instruction": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   curl   gnupg   netbase   sq   wget  ;  rm -rf /var/lib"
+    },
+    {
+     "size": "117MB",
+     "instruction": "# debian.sh --arch 'amd64' out/ 'bookworm' '@1769990400'"
+    }
+   ],
+   "dockerfile": "dockerfiles/Dockerfile.single"
+  },
+  "published": {
+   "bytes": 142528819,
+   "layers": 6,
+   "user": "root",
+   "healthcheck": false,
+   "history": [
+    {
+     "size": "0B",
+     "instruction": "CMD [\"uvicorn\" \"src.app:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\"]"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "15.1MB",
+     "instruction": "COPY /app /app # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "WORKDIR /app"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV APP_VERSION=0.1.0"
+    },
+    {
+     "size": "0B",
+     "instruction": "ARG VERSION=0.1.0"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHONUNBUFFERED=1"
+    },
+    {
+     "size": "0B",
+     "instruction": "EXPOSE map[8000/tcp:{}]"
+    },
+    {
+     "size": "0B",
+     "instruction": "CMD [\"python3\"]"
+    },
+    {
+     "size": "36B",
+     "instruction": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/u"
+    },
+    {
+     "size": "36.8MB",
+     "instruction": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   g++   gcc   gnupg   "
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_VERSION=3.12.14"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "12MB",
+     "instruction": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  apt-get dist-clean # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "78.6MB",
+     "instruction": "# debian.sh --arch 'amd64' out/ 'trixie' '@1787529600'"
+    }
+   ],
+   "dockerfile": "dockerfiles/Dockerfile.published"
+  },
+  "hardened": {
+   "bytes": 142501937,
+   "layers": 8,
+   "user": "10001",
+   "healthcheck": true,
+   "history": [
+    {
+     "size": "0B",
+     "instruction": "CMD [\"uvicorn\" \"src.app:app\" \"--host\" \"0.0.0.0\" \"--port\" \"8000\"]"
+    },
+    {
+     "size": "0B",
+     "instruction": "HEALTHCHECK &{[\"CMD\" \"python\" \"-c\" \"import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/livez', timeout=1).status == 200 else"
+    },
+    {
+     "size": "0B",
+     "instruction": "EXPOSE map[8000/tcp:{}]"
+    },
+    {
+     "size": "0B",
+     "instruction": "USER 10001"
+    },
+    {
+     "size": "4.35kB",
+     "instruction": "RUN |1 VERSION=0.0.0 /bin/sh -c useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin svc # buildkit"
+    },
+    {
+     "size": "1.72kB",
+     "instruction": "COPY src /app/src # buildkit"
+    },
+    {
+     "size": "15.1MB",
+     "instruction": "COPY /app/.venv /app/.venv # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "WORKDIR /app"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV APP_VERSION=0.0.0"
+    },
+    {
+     "size": "0B",
+     "instruction": "ARG VERSION=0.0.0"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHONUNBUFFERED=1 PATH=/app/.venv/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "0B",
+     "instruction": "CMD [\"python3\"]"
+    },
+    {
+     "size": "36B",
+     "instruction": "RUN /bin/sh -c set -eux;  for src in idle3 pip3 pydoc3 python3 python3-config; do   dst=\"$(echo \"$src\" | tr -d 3)\";   [ -s \"/usr/local/bin/$src\" ];   [ ! -e \"/u"
+    },
+    {
+     "size": "36.8MB",
+     "instruction": "RUN /bin/sh -c set -eux;   savedAptMark=\"$(apt-mark showmanual)\";  apt-get update;  apt-get install -y --no-install-recommends   dpkg-dev   g++   gcc   gnupg   "
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_SHA256=5c8462af5790baf43a321a1559dbe0db06d1be4300fb85fb53c40060668e548a"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PYTHON_VERSION=3.12.14"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305"
+    },
+    {
+     "size": "12MB",
+     "instruction": "RUN /bin/sh -c set -eux;  apt-get update;  apt-get install -y --no-install-recommends   ca-certificates   netbase   tzdata  ;  apt-get dist-clean # buildkit"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV LANG=C.UTF-8"
+    },
+    {
+     "size": "0B",
+     "instruction": "ENV PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+    },
+    {
+     "size": "78.6MB",
+     "instruction": "# debian.sh --arch 'amd64' out/ 'trixie' '@1787529600'"
+    }
+   ],
+   "dockerfile": "dockerfiles/Dockerfile.hardened"
+  }
+ },
+ "version_arg": {
+  "default": "0.1.0",
+  "overridden": "1.2.3"
+ },
+ "interpreter": {
+  "venv_records": "3.12.12",
+  "image_runs": "3.12.14"
+ },
+ "invalidation": {
+  "edit_source": {
+   "cached": [
+    "COPY --from=base /app/.venv /app/.venv",
+    "COPY pyproject.toml uv.lock ./",
+    "RUN uv sync --frozen --no-dev --no-install-project",
+    "WORKDIR /app"
+   ],
+   "ran": [
+    "COPY src /app/src",
+    "FROM docker.io/library/python:3.12-slim",
+    "FROM ghcr.io/astral-sh/uv:python3.12-bookworm",
+    "RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin svc",
+    "load .dockerignore",
+    "load build context",
+    "load build definition from Dockerfile.hardened",
+    "load metadata for docker.io/library/python:3.12-slim",
+    "load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm"
+   ]
+  },
+  "edit_lockfile": {
+   "cached": [
+    "WORKDIR /app"
+   ],
+   "ran": [
+    "COPY --from=base /app/.venv /app/.venv",
+    "COPY pyproject.toml uv.lock ./",
+    "COPY src /app/src",
+    "FROM docker.io/library/python:3.12-slim",
+    "FROM ghcr.io/astral-sh/uv:python3.12-bookworm",
+    "RUN useradd --uid 10001 --no-create-home --shell /usr/sbin/nologin svc",
+    "RUN uv sync --frozen --no-dev --no-install-project",
+    "load .dockerignore",
+    "load build context",
+    "load build definition from Dockerfile.hardened",
+    "load metadata for docker.io/library/python:3.12-slim",
+    "load metadata for ghcr.io/astral-sh/uv:python3.12-bookworm"
+   ]
+  }
+ },
+ "cold_start_ms": {
+  "published": [
+   2277.1955,
+   1724.8593,
+   1420.1236,
+   1351.6185,
+   1345.4446,
+   1358.7632,
+   1260.0987,
+   1369.1577,
+   1447.5867,
+   1503.0891,
+   1448.4025,
+   1423.1656,
+   1376.5686,
+   1233.2536,
+   1423.3314,
+   1473.922,
+   1321.6993,
+   1328.7463,
+   1358.5809,
+   1408.4273,
+   1383.63,
+   1316.3121,
+   1243.8083,
+   1425.0675,
+   1357.4544,
+   1438.3884,
+   1365.6719,
+   1333.0337,
+   1320.0455,
+   1315.031,
+   1362.0068,
+   1428.935,
+   1349.4114,
+   1322.9462,
+   1825.7451,
+   2641.5274,
+   1584.5392,
+   1484.1541,
+   1463.369,
+   1305.8872,
+   1349.0324,
+   1432.7925,
+   1412.9454,
+   1559.9808,
+   1457.9737,
+   1347.991,
+   1514.7619,
+   1340.1808,
+   1457.2781,
+   1455.2675,
+   1406.8565,
+   1407.8522,
+   1405.32,
+   1375.5098,
+   1450.8089,
+   1359.4907,
+   1440.2466,
+   1433.1047,
+   1448.1591,
+   1580.4766,
+   1622.2781,
+   1624.6827,
+   1331.252,
+   1400.3044,
+   1587.0006,
+   1817.9383,
+   1332.783,
+   1682.5015,
+   4002.0287,
+   2050.2218,
+   1810.7532,
+   1623.1513,
+   1549.2692,
+   1535.6783,
+   1371.3731,
+   1268.3133,
+   1688.6876,
+   1663.8135,
+   1654.3502,
+   1549.3915,
+   1385.6583,
+   1401.0769,
+   1522.5166,
+   1398.2875,
+   1555.7229,
+   1441.2135,
+   1342.8137,
+   1336.7512,
+   1403.9872,
+   1377.8617,
+   1282.4194,
+   1357.5211,
+   1385.5537,
+   1500.4408,
+   1497.9634,
+   1333.3184,
+   1407.4336,
+   1444.4609,
+   1336.1136,
+   1399.5479
+  ],
+  "hardened": [
+   2020.9074,
+   2422.494,
+   1318.5094,
+   1284.76,
+   1355.0238,
+   1286.0433,
+   1326.199,
+   1272.3186,
+   1306.1537,
+   1333.9223,
+   1323.0204,
+   1239.3531,
+   1429.3259,
+   1283.7355,
+   1190.3712,
+   1367.6642,
+   1205.5641,
+   1215.2553,
+   1297.8832,
+   1259.9606,
+   1179.819,
+   1198.2884,
+   1329.5533,
+   1429.7021,
+   1291.5893,
+   1264.3569,
+   1339.5273,
+   1224.7254,
+   1225.5914,
+   1331.1054,
+   1391.5242,
+   1433.6859,
+   1346.122,
+   1238.0416,
+   1230.1945,
+   1300.8386,
+   1205.0896,
+   1407.6456,
+   1706.004,
+   1739.1192,
+   1476.0506,
+   1309.5178,
+   1396.3726,
+   1317.3068,
+   1228.3122,
+   1339.4176,
+   1767.8469,
+   2071.9726,
+   1725.6737,
+   1480.5073,
+   1428.8126,
+   1548.9751,
+   1581.1446,
+   1506.5007,
+   1670.3467,
+   1850.109,
+   1567.9906,
+   1557.6559,
+   1435.4836,
+   1426.6481,
+   1381.7336,
+   1350.8148,
+   1420.571,
+   1348.0911,
+   1707.3808,
+   1596.628,
+   1751.1352,
+   2054.6195,
+   2524.5167,
+   2871.2283,
+   2507.5357,
+   1924.7547,
+   1589.4019,
+   1314.4549,
+   1533.4496,
+   1243.0674,
+   2044.8857,
+   2100.2007,
+   2177.2622,
+   1465.3898,
+   1278.3794,
+   1104.5559,
+   1397.3475,
+   1455.0395,
+   1999.6049,
+   2171.6366,
+   1567.0249,
+   1735.6773,
+   1520.2615,
+   1278.6963,
+   1507.3554,
+   1728.8657,
+   1370.7347,
+   2015.8296,
+   2198.5247,
+   1634.5659,
+   1749.5217,
+   1823.0051,
+   1325.4712,
+   2025.1753
+  ]
+ }
+}
