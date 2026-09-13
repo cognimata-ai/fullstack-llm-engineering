@@ -1,0 +1,103 @@
+{
+ "recorded": "2026-09-13",
+ "machine": "Linux x86_64, python 3.12.3",
+ "note": "Thirteen requests against one ASGI app, read off a raw socket so the chunked framing is part of the record. The health handlers are the two shapes this part compares; the stream handlers are the four framing questions.",
+ "versions": {
+  "fastapi": "0.141.1",
+  "starlette": "1.6.0",
+  "uvicorn": "0.52.4"
+ },
+ "observations": {
+  "readiness-published-all-up": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"ok\",\"services\":{\"store\":\"healthy\",\"model\":\"healthy\"}}"
+  },
+  "liveness-all-up": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"ok\"}"
+  },
+  "readiness-strict-all-up": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"ok\"}"
+  },
+  "readiness-published-one-down": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"degraded\",\"services\":{\"store\":\"healthy\",\"model\":\"unhealthy\"}}"
+  },
+  "readiness-strict-one-down": {
+   "status": 503,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"down\"}"
+  },
+  "readiness-published-all-down": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"degraded\",\"services\":{\"store\":\"unhealthy\",\"model\":\"unhealthy\"}}"
+  },
+  "liveness-all-down": {
+   "status": 200,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"status\":\"ok\"}"
+  },
+  "stream-sse": {
+   "status": 200,
+   "media_type": "text/event-stream",
+   "chunked": true,
+   "terminated": true,
+   "body": "17\r\ndata: {\"chunk\": \"c0\"}\n\n\r\n17\r\ndata: {\"chunk\": \"c1\"}\n\n\r\n16\r\ndata: {\"done\": true}\n\n\r\n0\r\n\r\n"
+  },
+  "stream-plain": {
+   "status": 200,
+   "media_type": "text/plain",
+   "chunked": true,
+   "terminated": true,
+   "body": "17\r\ndata: {\"chunk\": \"c0\"}\n\n\r\n17\r\ndata: {\"chunk\": \"c1\"}\n\n\r\n16\r\ndata: {\"done\": true}\n\n\r\n0\r\n\r\n"
+  },
+  "stream-late-error": {
+   "status": 200,
+   "media_type": "text/event-stream",
+   "chunked": true,
+   "terminated": false,
+   "body": "17\r\ndata: {\"chunk\": \"c0\"}\n\n\r\n17\r\ndata: {\"chunk\": \"c1\"}\n\n\r\n"
+  },
+  "stream-early-error": {
+   "status": 200,
+   "media_type": "text/event-stream",
+   "chunked": true,
+   "terminated": false,
+   "body": ""
+  },
+  "stream-before-response": {
+   "status": 500,
+   "media_type": "text/plain",
+   "chunked": false,
+   "terminated": true,
+   "body": "Internal Server Error"
+  },
+  "readiness-strict-unresolvable": {
+   "status": 422,
+   "media_type": "application/json",
+   "chunked": false,
+   "terminated": true,
+   "body": "{\"detail\":[{\"type\":\"missing\",\"loc\":[\"query\",\"response\"],\"msg\":\"Field required\",\"input\":null}]}"
+  }
+ }
+}

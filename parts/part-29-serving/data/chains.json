@@ -1,0 +1,252 @@
+{
+ "synthetic": true,
+ "generator": "make_fixtures.py",
+ "source": "derived+authored",
+ "note": "Deadline chains, outermost hop first. `labels` carries the answers worked out here with arithmetic rather than by calling the library, so the library can be checked against them rather than agreeing with itself.",
+ "layers": {
+  "derived": "the pairing the audited sources actually ship",
+  "authored": "arrangements written to separate the cases"
+ },
+ "chains": [
+  {
+   "name": "published-pairing",
+   "layer": "derived",
+   "source": "a browser calling the audited service, whose own serverless handler declares timeout=1800 for a call that generates five tokens",
+   "hops": [
+    {
+     "name": "client",
+     "timeout_s": 30.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "edge",
+     "timeout_s": 60.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "app",
+     "timeout_s": 300.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 1800.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    }
+   ],
+   "labels": {
+    "binding": "client",
+    "effective_s": 30.0,
+    "unreachable": [
+     "edge",
+     "app",
+     "model"
+    ],
+    "amplification": 1
+   }
+  },
+  {
+   "name": "published-with-retries",
+   "layer": "derived",
+   "source": "the same chain once each hop has grown its own retry",
+   "hops": [
+    {
+     "name": "client",
+     "timeout_s": 30.0,
+     "retries": 1,
+     "backoff_s": 1.0
+    },
+    {
+     "name": "edge",
+     "timeout_s": 60.0,
+     "retries": 1,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "app",
+     "timeout_s": 300.0,
+     "retries": 1,
+     "backoff_s": 2.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 1800.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    }
+   ],
+   "labels": {
+    "binding": "client",
+    "effective_s": 30.0,
+    "unreachable": [
+     "edge",
+     "app",
+     "model"
+    ],
+    "amplification": 8
+   }
+  },
+  {
+   "name": "raised-client",
+   "layer": "authored",
+   "source": "somebody raises the client to 120s to stop the timeouts",
+   "hops": [
+    {
+     "name": "client",
+     "timeout_s": 120.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "edge",
+     "timeout_s": 60.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "app",
+     "timeout_s": 300.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 1800.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    }
+   ],
+   "labels": {
+    "binding": "edge",
+    "effective_s": 60.0,
+    "unreachable": [
+     "app",
+     "model"
+    ],
+    "amplification": 1
+   }
+  },
+  {
+   "name": "ordered",
+   "layer": "authored",
+   "source": "deadlines that decrease inwards, which is the only arrangement with no slack",
+   "hops": [
+    {
+     "name": "client",
+     "timeout_s": 30.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "edge",
+     "timeout_s": 25.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "app",
+     "timeout_s": 20.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 15.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    }
+   ],
+   "labels": {
+    "binding": "model",
+    "effective_s": 15.0,
+    "unreachable": [],
+    "amplification": 1
+   }
+  },
+  {
+   "name": "ordered-with-retries",
+   "layer": "authored",
+   "source": "the same, with one retry at the innermost hop that does fit",
+   "hops": [
+    {
+     "name": "client",
+     "timeout_s": 60.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "edge",
+     "timeout_s": 50.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "app",
+     "timeout_s": 45.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 20.0,
+     "retries": 1,
+     "backoff_s": 2.0
+    }
+   ],
+   "labels": {
+    "binding": "model",
+    "effective_s": 20.0,
+    "unreachable": [],
+    "amplification": 2
+   }
+  },
+  {
+   "name": "retry-does-not-fit",
+   "layer": "authored",
+   "source": "one retry at the innermost hop that cannot finish inside its caller",
+   "hops": [
+    {
+     "name": "app",
+     "timeout_s": 25.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    },
+    {
+     "name": "model",
+     "timeout_s": 20.0,
+     "retries": 2,
+     "backoff_s": 5.0
+    }
+   ],
+   "labels": {
+    "binding": "model",
+    "effective_s": 20.0,
+    "unreachable": [],
+    "amplification": 3
+   }
+  },
+  {
+   "name": "single-hop",
+   "layer": "authored",
+   "source": "a service with nothing in front of it",
+   "hops": [
+    {
+     "name": "app",
+     "timeout_s": 30.0,
+     "retries": 0,
+     "backoff_s": 0.0
+    }
+   ],
+   "labels": {
+    "binding": "app",
+    "effective_s": 30.0,
+    "unreachable": [],
+    "amplification": 1
+   }
+  }
+ ]
+}
