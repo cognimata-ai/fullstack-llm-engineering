@@ -1,0 +1,293 @@
+{
+ "recorded": {
+  "date": "2026-09-13",
+  "machine": "srv1042981",
+  "python": "3.12.3",
+  "platform": "Linux-6.8.0-110-generic-x86_64-with-glibc2.39"
+ },
+ "source": "measured: a shallow clone of each audited repository, text files only, translations excluded",
+ "method": {
+  "terms": {
+   "mlflow": "mlflow",
+   "wandb": "\\bwandb\\b|weights ?& ?biases|weights and biases",
+   "promptfoo": "promptfoo"
+  },
+  "code_suffixes": [
+   ".cfg",
+   ".js",
+   ".py",
+   ".sh",
+   ".toml",
+   ".ts",
+   ".txt",
+   ".yaml",
+   ".yml"
+  ],
+  "notebooks": "code when the term appears in a code cell",
+  "community": "any path segment containing 'community' or 'contrib'",
+  "registry_operations": "\\.use_artifact\\(|wandb\\.Api\\(\\)\\.artifact\\(|mlflow\\.register_model\\(|\\.set_registered_model_alias\\(|\\.get_artifact_version\\("
+ },
+ "repositories": 41,
+ "mentioned_in": {
+  "mlflow": 14,
+  "wandb": 15,
+  "promptfoo": 7
+ },
+ "repos": {
+  "AgenticAiLabs/Ai-Engineering-Roadmap": {
+   "commit": "3d81071f7f906b7c8882316d8716db7d77997d73",
+   "files": {
+    "mlflow:prose:first-party": 2,
+    "wandb:prose:first-party": 3
+   }
+  },
+  "DataTalksClub/llm-zoomcamp": {
+   "commit": "729f5bcb50428bcd82465d3e79cd315058f01382",
+   "files": {
+    "mlflow:prose:first-party": 1
+   }
+  },
+  "Haozhe-Xing/agent_learning": {
+   "commit": "12988c34e41434802ce1977d5abee4dc28df6428",
+   "files": {
+    "mlflow:prose:first-party": 2,
+    "wandb:prose:first-party": 4
+   }
+  },
+  "Karovia/fullstack-ai-agent-roadmap": {
+   "commit": "8b32f5dea4c2d65f3ecceb331f7ce3780bfc5752",
+   "files": {
+    "promptfoo:prose:first-party": 5,
+    "wandb:prose:first-party": 1
+   }
+  },
+  "NirDiamant/Agent_Memory_Techniques": {
+   "commit": "b7f7240eb4d4510f3b45300a89126858a474b31d",
+   "files": {}
+  },
+  "NirDiamant/GenAI_Agents": {
+   "commit": "cd2ee8628868dd0fc16f4ad4501eea20b6a1ad57",
+   "files": {
+    "mlflow:prose:first-party": 1
+   }
+  },
+  "NirDiamant/Prompt_Engineering": {
+   "commit": "d158cdc6b9e8f9c58d2b7b595069aa240d07d204",
+   "files": {}
+  },
+  "NirDiamant/RAG_Techniques": {
+   "commit": "32b603c9cb0ba4d8ca68a677e2ee50faf44c3e50",
+   "files": {}
+  },
+  "NirDiamant/agents-towards-production": {
+   "commit": "141b0679f11b48209f2b872419f78a3a13850e0d",
+   "files": {}
+  },
+  "PacktPublishing/LLM-Engineers-Handbook": {
+   "commit": "28a1ca0cfaaafb6fcccbc872cfe2487dc1185bc8",
+   "files": {}
+  },
+  "Shubhamsaboo/awesome-llm-apps": {
+   "commit": "6272f8bd1fdeb75153d1a95d7fc761e26e477116",
+   "files": {}
+  },
+  "SylphAI-Inc/LLM-engineer-handbook": {
+   "commit": "2b1e84dea80d276a9ff9c1c0c9df5dc13f64cea6",
+   "files": {}
+  },
+  "WenyuChiou/awesome-agentic-ai-zh": {
+   "commit": "6708b0f336d05886d4899d57798f2ed15a380750",
+   "files": {
+    "mlflow:code:first-party": 1,
+    "mlflow:prose:first-party": 5,
+    "promptfoo:code:first-party": 4,
+    "promptfoo:prose:first-party": 35,
+    "wandb:code:first-party": 2,
+    "wandb:prose:first-party": 6
+   }
+  },
+  "aishwaryanr/awesome-generative-ai-guide": {
+   "commit": "d19d4e56804c448777c2b839a4385a303953f266",
+   "files": {
+    "mlflow:prose:first-party": 2,
+    "promptfoo:prose:first-party": 10,
+    "wandb:prose:first-party": 7
+   }
+  },
+  "atryx/ai-engineer-roadmap-2026": {
+   "commit": "ad1a264f90ef30dcd63eefdfe690e10a0a24cc1f",
+   "files": {
+    "promptfoo:prose:first-party": 1
+   }
+  },
+  "bryanyzhu/agentic-ai-system-course": {
+   "commit": "b886cb05df2153785ad0f4f461ea4bfc9de1f45b",
+   "files": {}
+  },
+  "curiousily/AI-Bootcamp": {
+   "commit": "e99fb571d355c368462c60cfaafa33061d3fe6bb",
+   "files": {
+    "mlflow:code:first-party": 1,
+    "mlflow:prose:first-party": 2
+   }
+  },
+  "datawhalechina/hello-agents": {
+   "commit": "4f7682ceafe573d07cd8a7d0b89908500e83227d",
+   "files": {
+    "wandb:code:first-party": 2,
+    "wandb:prose:first-party": 2
+   }
+  },
+  "decodingai-magazine/llm-twin-course": {
+   "commit": "04e12f374f7f4a42bf6b848f8e99b89364fa23a6",
+   "files": {}
+  },
+  "dipakkr/ai-engineering-guide": {
+   "commit": "48a0c1f78ecc932dcb1f003629a608c5945d0941",
+   "files": {
+    "mlflow:prose:first-party": 1
+   }
+  },
+  "dipanjanS/mastering-intelligent-agents-langgraph-workshop-dhs2025": {
+   "commit": "f683b67ed4fc85dc651d8348f30ff44e0e283a97",
+   "files": {}
+  },
+  "ed-donner/agents": {
+   "commit": "0dba44fcd97bf87a485e10730c9ff2099dd0b93e",
+   "files": {
+    "mlflow:code:community": 3
+   }
+  },
+  "ed-donner/llm_engineering": {
+   "commit": "3f9453d3c60c17ee016405a9c87d8ac137dca4d5",
+   "files": {
+    "mlflow:code:community": 3,
+    "mlflow:prose:community": 2,
+    "wandb:code:community": 80,
+    "wandb:code:first-party": 2,
+    "wandb:prose:community": 11
+   }
+  },
+  "ed-donner/production": {
+   "commit": "daeb3dae34be3287842ea7faa3e6f4cba467028b",
+   "files": {}
+  },
+  "h9-tec/llm-systems-engineering-roadmap": {
+   "commit": "48886f84b42ffaa70f0cf80ece400f3c38bc38cd",
+   "files": {}
+  },
+  "huggingface/agents-course": {
+   "commit": "b3946b1d09d29c65736e219d48a8a736a2c52154",
+   "files": {}
+  },
+  "huggingface/smol-course": {
+   "commit": "32dde01a1110fed92a03cc16316c868645a35e9f",
+   "files": {
+    "wandb:code:first-party": 7,
+    "wandb:prose:first-party": 7
+   }
+  },
+  "jamwithai/production-agentic-rag-course": {
+   "commit": "424a0eb99edf841994f2a9a053912b489d2a94ff",
+   "files": {}
+  },
+  "keyuchen21/agentic-engineering-handbook": {
+   "commit": "002d5456ac717fb6c4444005c9bb2ceff416d8c7",
+   "files": {}
+  },
+  "langchain-ai/langchain-academy": {
+   "commit": "fa15bec4a51c541c40c261586b037c9d134977b1",
+   "files": {}
+  },
+  "microsoft/ai-agents-for-beginners": {
+   "commit": "25b7985f3b2dc37a84f4a7387ccd3c9f0e5b1595",
+   "files": {}
+  },
+  "microsoft/generative-ai-for-beginners": {
+   "commit": "c9657f3fdb6e4f50a168b1d026eadf4cda2f0d07",
+   "files": {
+    "wandb:prose:first-party": 2
+   }
+  },
+  "microsoft/mcp-for-beginners": {
+   "commit": "2f43408b764326df5fc928984c6dd7db2b8fb63e",
+   "files": {
+    "mlflow:prose:first-party": 1
+   }
+  },
+  "mlabonne/llm-course": {
+   "commit": "7abd96e8284bfae232048fdb77b52397a2114847",
+   "files": {
+    "wandb:prose:first-party": 1
+   }
+  },
+  "musamaanjum/ai-engineer-roadmap": {
+   "commit": "02509a8227fc75adec6526ca34ef2b1c6855e01c",
+   "files": {
+    "wandb:prose:first-party": 1
+   }
+  },
+  "oxbshw/LLM-Agents-Ecosystem-Handbook": {
+   "commit": "7f8ee3c327bdb818db875844700b2394f09e7031",
+   "files": {
+    "mlflow:prose:first-party": 2,
+    "promptfoo:code:first-party": 1,
+    "promptfoo:prose:first-party": 7
+   }
+  },
+  "patchy631/ai-engineering-hub": {
+   "commit": "7875e2c38855bf6cec5152eb32177d9ce480d709",
+   "files": {
+    "wandb:code:first-party": 2,
+    "wandb:prose:first-party": 2
+   }
+  },
+  "rasbt/LLMs-from-scratch": {
+   "commit": "c41a0229e67b367d2489b1316a1d63e675171d58",
+   "files": {
+    "wandb:code:first-party": 1,
+    "wandb:prose:first-party": 1
+   }
+  },
+  "rohitg00/ai-engineering-from-scratch": {
+   "commit": "d18b8fe5a913c46011a3b06cb6ebd6a924414fd3",
+   "files": {
+    "mlflow:prose:first-party": 7,
+    "promptfoo:code:first-party": 1,
+    "promptfoo:prose:first-party": 5,
+    "wandb:code:first-party": 1,
+    "wandb:prose:first-party": 7
+   }
+  },
+  "tal7aouy/LLM-Engineering": {
+   "commit": "b13f62177a9e3260f63cda3843b02d21e875e3fc",
+   "files": {
+    "promptfoo:prose:first-party": 1
+   }
+  },
+  "towardsai/ai-tutor-rag-system": {
+   "commit": "89776d8511f62da05ed263fa1649119e2722b9c8",
+   "files": {
+    "mlflow:prose:first-party": 1,
+    "wandb:prose:first-party": 2
+   }
+  }
+ },
+ "registry_operations": [
+  {
+   "repo": "PacktPublishing/LLM-Engineers-Handbook",
+   "path": "pipelines/export_artifact_to_json.py",
+   "community": "false"
+  },
+  {
+   "repo": "ed-donner/llm_engineering",
+   "path": "week7/community_contributions/Exercise_Week_7_jom.ipynb",
+   "community": "true"
+  },
+  {
+   "repo": "ed-donner/llm_engineering",
+   "path": "week7/community_contributions/dkisselev-zz/Week_7_Excersise_fine_tuned_model.ipynb",
+   "community": "true"
+  }
+ ]
+}
