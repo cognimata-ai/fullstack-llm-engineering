@@ -65,6 +65,21 @@ otel = [
     "opentelemetry-sdk>=1.40",
     "opentelemetry-exporter-otlp-proto-http>=1.40",
 ]
+# Part 29. An ASGI framework, admitted on the same three-reason test and the
+# cheapest extra in the tree by an order of magnitude. Measured against this
+# environment: `starlette` and `uvicorn` are **already installed**, pulled in
+# by the Part 20 `mcp` extra for a transport this curriculum never uses, so the
+# marginal cost of `fastapi` is 2 distributions and 1.0 MB. No inference
+# runtime, and `fsllm.serve.available()` keeps `import fsllm` clean.
+#
+# The main line does not use it. HTTP serving is a published specification and
+# a framework is one reading of it, so `fsllm.serve` models probes, deadlines
+# and stream framing in the standard library and this part's exercise,
+# notebook and capstone import nothing from this package. The extra exists so
+# `tests/test_serve.py` can check our reading against a real ASGI stack on
+# every push -- the same bargain the three extras above strike, and it earned
+# its place the same way: the conformance suite started at 7 of 9.
+serve = ["fastapi>=0.115"]
 
 [project.scripts]
 fsllm = "fsllm.cli:main"
